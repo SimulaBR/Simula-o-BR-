@@ -176,7 +176,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
     <button class="btn" id="oCancel">Cancelar trabalho</button>
   </div>
   <h4>Controles</h4><div class="keys" id="keys"></div>
-  <h4>Créditos</h4><p class="note" style="margin:0">Ônibus urbano: "<a href="https://sketchfab.com/3d-models/caio-apache-vip-iv-9d368d4f432b40a18f8882563043ee04" style="color:#ffb020">Caio Apache Vip IV</a>" por <a href="https://sketchfab.com/lael.eugenio" style="color:#ffb020">lael.eugenio</a>, licença <a href="http://creativecommons.org/licenses/by/4.0/" style="color:#ffb020">CC-BY-4.0</a> (modelo simplificado e adaptado para o jogo).<br>Rodoviário G7 3 eixos: "<a href="https://sketchfab.com/3d-models/marcopolo-g7-1200-free-3ccb328bf76f435fa6180936b59a8c90" style="color:#ffb020">Marcopolo g7 1200 FREE</a>" por SquielOFICIAL; Rodoviário 4 eixos: "<a href="https://sketchfab.com/3d-models/marcopolo-g7-1200-volvo-auto-viacao-1001-4919ba9b5a8747259ebd55c01f68757e" style="color:#ffb020">Marcopolo G7 1200 VOLVO Auto Viação 1001</a>" por miguterj2106 (sem a pintura original); ambos CC-BY-4.0, simplificados e adaptados.<br>Rodoviário Tourismo: "<a href="https://sketchfab.com/3d-models/mercedes-benz-tourismo-59fde7d180af49a996c09803251b8816" style="color:#ffb020">Mercedes-Benz Tourismo</a>" e Cavalo FH16: "<a href="https://sketchfab.com/3d-models/volvo-fh16-0a5b7d62f1fe4ac3b93c02387274360c" style="color:#ffb020">Volvo FH16</a>", por Nieve5677, CC-BY-4.0, simplificados e adaptados.<br>Interior do ônibus urbano (1ª pessoa): "<a href="https://sketchfab.com/3d-models/busscar-ecoss-mb-of-1721-full-db6df9e45e17418c9f191f81af27bbcf" style="color:#ffb020">Busscar Ecoss MB OF-1721 - FULL</a>" por <a href="https://sketchfab.com/PaTHE" style="color:#ffb020">QCY</a>, <a href="http://creativecommons.org/licenses/by/4.0/" style="color:#ffb020">CC-BY-4.0</a> (simplificado e adaptado).</p>
+  <h4>Créditos</h4><p class="note" style="margin:0">Ônibus urbano: "<a href="https://sketchfab.com/3d-models/caio-apache-vip-iv-9d368d4f432b40a18f8882563043ee04" style="color:#ffb020">Caio Apache Vip IV</a>" por <a href="https://sketchfab.com/lael.eugenio" style="color:#ffb020">lael.eugenio</a>, licença <a href="http://creativecommons.org/licenses/by/4.0/" style="color:#ffb020">CC-BY-4.0</a> (modelo simplificado e adaptado para o jogo).<br>Rodoviário G7 3 eixos: "<a href="https://sketchfab.com/3d-models/marcopolo-g7-1200-free-3ccb328bf76f435fa6180936b59a8c90" style="color:#ffb020">Marcopolo g7 1200 FREE</a>" por SquielOFICIAL; Rodoviário 4 eixos: "<a href="https://sketchfab.com/3d-models/marcopolo-g7-1200-volvo-auto-viacao-1001-4919ba9b5a8747259ebd55c01f68757e" style="color:#ffb020">Marcopolo G7 1200 VOLVO Auto Viação 1001</a>" por miguterj2106 (sem a pintura original); ambos CC-BY-4.0, simplificados e adaptados.<br>Rodoviário Tourismo: "<a href="https://sketchfab.com/3d-models/mercedes-benz-tourismo-59fde7d180af49a996c09803251b8816" style="color:#ffb020">Mercedes-Benz Tourismo</a>" e Cavalo FH16: "<a href="https://sketchfab.com/3d-models/volvo-fh16-0a5b7d62f1fe4ac3b93c02387274360c" style="color:#ffb020">Volvo FH16</a>", por Nieve5677, CC-BY-4.0, simplificados e adaptados.</p>
 </div></div>
 
 <div id="start" class="on"><div class="card">
@@ -193,7 +193,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-11-28k';
+const VERSAO='2026-11-28l';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1676,7 +1676,7 @@ let AC=null,engO=[],engG,hornG,rainG,master;
 function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=G.sound?.7:0;master.connect(AC.destination);
  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;engG=AC.createGain();engG.gain.value=0;lp.connect(engG);engG.connect(master);
  engO=[AC.createOscillator(),AC.createOscillator()];engO[0].type='sawtooth';engO[1].type='square';engO.forEach(o=>{o.connect(lp);o.start()});
- hornG=AC.createGain();hornG.gain.value=0;hornG.connect(master);for(const f of [311,392]){const o=AC.createOscillator();o.type='square';o.frequency.value=f;o.connect(hornG);o.start()};setTimeout(()=>{loadSnd('buzina_forte.wav');loadSnd('buzina_carro.wav')},0)
+ hornG=AC.createGain();hornG.gain.value=0;hornG.connect(master);for(const f of [311,392]){const o=AC.createOscillator();o.type='square';o.frequency.value=f;o.connect(hornG);o.start()};setTimeout(()=>{loadSnd('buzina_forte.wav')},0)
  const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const ns=AC.createBufferSource();ns.buffer=buf;ns.loop=true;const bp=AC.createBiquadFilter();bp.type='lowpass';bp.frequency.value=1600;rainG=AC.createGain();rainG.gain.value=0;ns.connect(bp);bp.connect(rainG);rainG.connect(master);ns.start();
  G.noise=buf}catch(e){AC=null}}
@@ -2007,35 +2007,6 @@ const FACHO_G=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2);
 function facho(o){if(o.facho===undefined){if(!o.hm||!o.hm.head||!o.g){o.facho=null;return}const m=new THREE.Mesh(FACHO_G,new THREE.MeshBasicMaterial({map:FACHO_T,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}));m.renderOrder=2;m.visible=false;o.g.add(m);o.facho=m}
  const m=o.facho;if(!m)return;const noite=clamp(1-G.day*1.6,0,1),op=o.lights?(o.lights===2?.75:.55)*noite:0;m.visible=op>.01;if(!m.visible)return;
  const L=o.lights===2?30:20,W=(o.hw||1.25)*2*3.4;m.material.opacity=op;m.scale.set(W,1,L);m.position.set(0,.055,(o.cz||0)+(o.hl||5)+L/2-.5)}
-/* ---------- cabine completa por segmento: na 1ª pessoa o modelo externo dá lugar ao modelo completo (começando pelo urbano) ---------- */
-const CABC_ARQ={urban:['modelos/cabines/urbano_completo.glb','urbano_completo.glb']},CABC={},CABC_P={};
-function cabCBuscar(l,i){return fetch(l[i]).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(e=>{if(i+1<l.length)return cabCBuscar(l,i+1);throw e})}
-function cabCCarregar(k){if(!CABC_ARQ[k]||CABC_P[k])return;
- CABC_P[k]=cabCBuscar(CABC_ARQ[k],0).then(async ab=>{
-  const dv=new DataView(ab);let o=12,json=null;
-  while(o+8<=ab.byteLength){const len=dv.getUint32(o,true),type=dv.getUint32(o+4,true);if(type===0x4E4F534A){json=JSON.parse(new TextDecoder().decode(ab.slice(o+8,o+8+len)));break}o+=8+len}
-  const M=await parseGLB(ab),ex={};for(const n of (json&&json.nodes)||[])if(n.extras&&n.name)ex[n.name]=n.extras;
-  CABC[k]={M,ex}}).catch(e=>{console.warn('cabine completa',k,e);CABC[k]=null})}
-function cabCMontar(v,k){const C=CABC[k];if(!C)return null;const g=new THREE.Group();g.name='cabC';g.visible=false;g.userData.vol=[];
- for(const n of C.M.nodes)for(const p of n.prims){const m=new THREE.Mesh(p.g,C.M.mats[p.mi]||C.M.mats[0]);m.position.fromArray(n.t);m.castShadow=false;m.receiveShadow=false;
-  const E=C.ex[n.name];if(E&&E.tipo==='volante'){m.userData.eixo=new THREE.Vector3().fromArray(E.eixo);g.userData.vol.push(m)}
-  g.add(m)}
- v.g.add(g);return g}
-function cabCAnim(o){const g=o.cabC;if(!g)return;const s=o.seat||[.6,2.15,4.3];g.position.set(s[0],s[1],s[2]);
- for(const m of g.userData.vol)m.quaternion.setFromAxisAngle(m.userData.eixo,-(o.steer||0)*4)}
-function cabCompleta(o){
- const def=o.busId&&busDef(o.busId),k=def&&def.tipo==='urban'?'urban':null,ativo=!!k&&G.mode==='drive'&&G.active===o;
- if(ativo&&CABC[k]===undefined)cabCCarregar(k);
- const ck=ativo&&G.cam===1&&!G.ajC&&!!o.glbRoot&&(o._cabOn||o.glbRoot.visible);
- if(ck&&CABC[k]&&!o.cabC)o.cabC=cabCMontar(o,k);
- const on=!!(ck&&o.cabC);
- if(on===!!o._cabOn){if(on)cabCAnim(o);return}
- if(on){o._cabPrev={glb:o.glbRoot.visible,proc:o.procParts?o.procParts.map(c=>c.visible):[],cock:o.cock?o.cock.visible:false};
-  o.glbRoot.visible=false;if(o.procParts)o.procParts.forEach(c=>c.visible=false);if(o.cock)o.cock.visible=false;
-  o.cabC.visible=true;o._cabOn=true;cabCAnim(o)}
- else{const P=o._cabPrev||{};if(o.cabC)o.cabC.visible=false;o.glbRoot.visible=P.glb!==false;
-  if(o.procParts)o.procParts.forEach((c,i)=>{c.visible=P.proc&&P.proc[i]!==undefined?P.proc[i]:false});
-  if(o.cock)o.cock.visible=!!P.cock;o._cabOn=false}}
 function sync(o,dt){o.g.position.set(o.x,0,o.z);o.g.rotation.y=o.h;facho(o);
  if(o.corpo&&o.corpo.U.uDet.value){const U=o.corpo.U;U.uFarol.value=o.lights?(o.lights===2?1.25:.9):0;U.uSetaE.value=(o.indL||o.haz)&&G.blink?1:0;U.uSetaD.value=(o.indR||o.haz)&&G.blink?1:0;U.uLetr.value=.3+.7*clamp(1-G.day*1.4,0,1);U.uDRL.value=U.temDRL&&o.on?(o.lights?.55:.9):0}
  for(const d of o.doors){d.cur+=(d.tgt-d.cur)*Math.min(1,dt*3.5);d.piv.rotation[d.axis]=d.cur*d.ang}
@@ -2057,7 +2028,6 @@ function sync(o,dt){o.g.position.set(o.x,0,o.z);o.g.rotation.y=o.h;facho(o);
  if(o.corpo&&o.corpo.U&&o.corpo.U.uSkAj&&o.busId){const k=skAj(o.busId);o.corpo.U.uSkAj.value.set(-k.x/1000,-k.y/1000,1/k.sx,1/k.sy)}
  if(o.corpo&&o.corpo.mat){const ck=G.cam===1&&G.mode==='drive'&&G.active===o,M=o.corpo.mat;if(M.userData.lado0===undefined)M.userData.lado0=M.side;const sd=ck?THREE.FrontSide:M.userData.lado0;if(M.side!==sd){M.side=sd;M.needsUpdate=true}}
  if(o.intMesh&&o.intMesh.length){const ck=(G.cam===1&&G.mode==='drive'&&G.active===o)||o.vidT||o.doors.some(d=>d.cur>.04);for(const m of o.intMesh)m.visible=ck}
- cabCompleta(o);
  if(o.modelo&&CARR_DADOS[o.modelo])lantCarreta(o);
  if(o.lant&&o.lant.led){const L=o.lant,q=o.modelo?cabecaDe(o)||o:o,S=G.aj&&G.aj.v===q?G.aj.teste:null,led=S?(S.freio?1:S.ligado?.5:0):q.brk?1:q.lights?.5:0,re=S?(S.re?1:0):q.on&&q.gear<0?1:0,e=(S?S.alerta:(q.indL||q.haz))&&G.blink?1:0,d=(S?S.alerta:(q.indR||q.haz))&&G.blink?1:0;
   for(const m of L.led)m.opacity=led;for(const m of L.re)m.opacity=re;for(const m of L.E)m.opacity=e;for(const m of L.D)m.opacity=d}}
@@ -2182,9 +2152,9 @@ function motorSet(p){if(MOT.set===p)return;motorStop();MOT.set=p;
  loadSnd(p+'_partida')}
 function motorStop(){for(const k of ['lenta','alto']){if(MOT[k]){try{MOT[k].stop()}catch(e){}MOT[k]=null}}MOT.set=null}
 function pararSom(o){if(o){try{o.g.gain.setTargetAtTime(0,AC.currentTime,.08);o.s.stop(AC.currentTime+.5)}catch(e){}}}
-/* buzina com som gravado: urbano = parecida com a de carro, caminhão e rodoviário = buzina grande. Toque rápido = buzinada curta; segurando = continua até soltar */
+/* buzina com som gravado: a mesma buzina grande em todos os veículos. Toque rápido = buzinada curta; segurando = continua até soltar */
 const BUZ_ARQ={forte:{n:'buzina_forte.wav',a:.22,min:.42,vol:.6},carro:{n:'buzina_carro.wav',a:.08,min:.3,vol:.55}},BUZ={on:false,s:null,g:null,t0:0,k:null,sint:false};
-function buzinaTipo(){const v=G.active,d=v&&v.busId?busDef(v.busId):null;return d?(d.tipo==='urban'?'carro':'forte'):(v===BUS2?'carro':'forte')}
+function buzinaTipo(){return 'forte'}
 function buzina(on){BUZ.on=on;if(!AC)return;const t=AC.currentTime;
  if(on){if(BUZ.s){try{BUZ.g.gain.cancelScheduledValues(t);BUZ.g.gain.setTargetAtTime(0,t,.01);BUZ.s.stop(t+.05)}catch(e){}}
   const k=buzinaTipo(),A=BUZ_ARQ[k],b=SND[A.n];if(!b){loadSnd(A.n);BUZ.sint=true;BUZ.s=null;return}BUZ.sint=false;
