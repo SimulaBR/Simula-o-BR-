@@ -2008,9 +2008,10 @@ function facho(o){if(o.facho===undefined){if(!o.hm||!o.hm.head||!o.g){o.facho=nu
  const m=o.facho;if(!m)return;const noite=clamp(1-G.day*1.6,0,1),op=o.lights?(o.lights===2?.75:.55)*noite:0;m.visible=op>.01;if(!m.visible)return;
  const L=o.lights===2?30:20,W=(o.hw||1.25)*2*3.4;m.material.opacity=op;m.scale.set(W,1,L);m.position.set(0,.055,(o.cz||0)+(o.hl||5)+L/2-.5)}
 /* ---------- cabine completa por segmento: na 1ª pessoa o modelo externo dá lugar ao modelo completo (começando pelo urbano) ---------- */
-const CABC_ARQ={urban:'modelos/cabines/urbano_completo.glb'},CABC={},CABC_P={};
+const CABC_ARQ={urban:['modelos/cabines/urbano_completo.glb','urbano_completo.glb']},CABC={},CABC_P={};
+function cabCBuscar(l,i){return fetch(l[i]).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(e=>{if(i+1<l.length)return cabCBuscar(l,i+1);throw e})}
 function cabCCarregar(k){if(!CABC_ARQ[k]||CABC_P[k])return;
- CABC_P[k]=fetch(CABC_ARQ[k]).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(async ab=>{
+ CABC_P[k]=cabCBuscar(CABC_ARQ[k],0).then(async ab=>{
   const dv=new DataView(ab);let o=12,json=null;
   while(o+8<=ab.byteLength){const len=dv.getUint32(o,true),type=dv.getUint32(o+4,true);if(type===0x4E4F534A){json=JSON.parse(new TextDecoder().decode(ab.slice(o+8,o+8+len)));break}o+=8+len}
   const M=await parseGLB(ab),ex={};for(const n of (json&&json.nodes)||[])if(n.extras&&n.name)ex[n.name]=n.extras;
