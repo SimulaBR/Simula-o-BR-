@@ -2015,6 +2015,62 @@ function ligarSkins(el){el.querySelectorAll('[data-sk]').forEach(b=>b.onclick=as
 function netSalvarPecas(){if(!NET.user||!G.active)return;const r=NET.meus.find(x=>x.modelo===G.active.busId);if(!r)return;const d=G.pintura2[r.modelo]||{};r.pintura=d;NET.sb.from('veiculos_jogador').update({pintura:d}).eq('id',r.id).then(()=>{})}
 
 
+
+/* ================= EDITOR 3D DA ÁREA DE PINTURA (admin): marca no próprio veículo o que é lataria ================= */
+const ED={on:false,v:null,yaw:.8,pitch:.35,dist:16,mode:'balde',r:.5,tol:.14,cv:null,g:null,tex:null,LY:null,T:1024,info:new Map(),mats:[],drag:null};
+function edAbrir(){const v=G.mode==='drive'?G.active:null;if(!v||!v.glbRoot||v.busId!==G.admSk){toast('Entre num '+busDef(G.admSk).nome+' (parado) para marcar a área de pintura',3500);return}
+ if(Math.abs(v.speed)>.3){toast('Pare o veículo primeiro');return}
+ if(!v.pintMats)pinturaSimples(v);const ms=corpoMeshes(v);ED.v=v;ED.ms=ms;ED.mats=v.pintMats||[];ED.LY=layoutMolde(ms.map(m=>m.material));const n=ED.LY.nomes.length;if(!n){toast('Este modelo não tem textura');return}
+ ED.T=Math.min(2048,Math.floor(4000/ED.LY.cols));ED.cv=cnv(ED.LY.cols*ED.T,Math.ceil(n/ED.LY.cols)*ED.T);ED.g=ED.cv.getContext('2d');
+ ED.tex=new THREE.CanvasTexture(ED.cv);ED.tex.flipY=false;ED.tex.wrapS=ED.tex.wrapT=THREE.ClampToEdgeWrapping;ED.info.clear();
+ const s=detalheDe(v.busId);if(s)blobSkin(s).then(imgDeBlob).then(im=>{ED.g.drawImage(im,0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}).catch(()=>{});
+ for(const m of ED.mats){const o=m.userData.pOwn;if(o&&o.uTile.value.x>0){o.uDetMap.value=ED.tex;o.uDetOn.value=1}}
+ ED.cor=v.pintU.uC1.value.clone();ED.on0=v.pintU.uPOn.value;v.pintU.uPOn.value=1;v.pintU.uPat.value=0;v.pintU.uC1.value.set('#ff2bd6');
+ ED.on=true;G.menu&&toggleMenu(false);$('adm')&&$('adm').classList.remove('on');edUI()}
+function edFechar(){if(!ED.on)return;ED.on=false;const v=ED.v;$('pintEd').remove();if(v&&v.pintU){v.pintU.uPOn.value=ED.on0;v.pintU.uC1.value.copy(ED.cor)}pinturaSimples(v)}
+function edUI(){const d=document.createElement('div');d.id='pintEd';d.style.cssText='position:fixed;inset:0;z-index:20;touch-action:none';
+ d.innerHTML=`<div style="position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(10,12,16,.85);padding:8px;border-radius:12px;color:#fff;font:600 14px Rajdhani,Arial">
+  <b style="color:#ffc233">Área de pintura · ${esc(busDef(ED.v.busId).nome)}</b>
+  <button class="btn" data-e="balde">🪣 Preencher peça</button><button class="btn" data-e="pincel">🖌 Pincel</button><button class="btn" data-e="borracha">🧽 Apagar</button>
+  <label>Tamanho <input type="range" id="edR" min=".1" max="1.5" step=".05" value="${ED.r}"></label><label>Tolerância <input type="range" id="edT" min=".04" max=".35" step=".01" value="${ED.tol}"></label>
+  <button class="btn" data-e="limpar">Limpar tudo</button><button class="btn pri" data-e="salvar">💾 Salvar e ativar</button><button class="btn" data-e="sair">Sair</button></div>
+  <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.8);color:#fff;padding:6px 12px;border-radius:10px;font:600 13px Rajdhani,Arial;text-align:center">Arraste para girar · 2 dedos ou roda do mouse para zoom · toque para marcar. Rosa = área que o jogador vai pintar.</div>`;
+ for(const ev of ['pointerdown','pointerup','pointermove','touchstart','touchmove','click','wheel'])d.addEventListener(ev,e=>e.stopPropagation());
+ document.body.appendChild(d);const marca=()=>d.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('pri',b.dataset.e===ED.mode||b.dataset.e==='salvar'));marca();
+ d.querySelectorAll('[data-e]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.e;if(a==='sair')edFechar();else if(a==='salvar')edSalvar();else if(a==='limpar'){if(confirm('Apagar toda a marcação?')){ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}}else{ED.mode=a;marca()}});
+ $('edR').oninput=e=>ED.r=+e.target.value;$('edT').oninput=e=>ED.tol=+e.target.value;
+ const pts=new Map();let pinch=0;
+ d.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});d.setPointerCapture(e.pointerId)});
+ d.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===2){const [a,b]=[...pts.values()],d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)ED.dist=clamp(ED.dist*pinch/d1,3,40);pinch=d1;return}
+  ED.yaw-=(e.clientX-p.x)*.008;ED.pitch=clamp(ED.pitch+(e.clientY-p.y)*.006,-.2,1.4);p.x=e.clientX;p.y=e.clientY});
+ d.addEventListener('pointerup',e=>{const p=pts.get(e.pointerId);pts.delete(e.pointerId);pinch=0;if(p&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<8&&!pts.size)edToque(e.clientX,e.clientY)});
+ d.addEventListener('wheel',e=>{ED.dist=clamp(ED.dist*(e.deltaY>0?1.1:.9),3,40);e.preventDefault()},{passive:false})}
+function edCam(){const v=ED.v;if(!v)return;const P=busDef(v.busId).prof,c=toW(v,0,P.cz||0),y=(P.top||3)*.5,a=v.h+ED.yaw;
+ camera.position.set(c.x+Math.sin(a)*Math.cos(ED.pitch)*ED.dist,y+Math.sin(ED.pitch)*ED.dist,c.z+Math.cos(a)*Math.cos(ED.pitch)*ED.dist);camera.lookAt(c.x,y,c.z)}
+/* por malha: posições soldadas, vizinhos e cor da textura em cada triângulo (para o balde) */
+function edInfo(m){let I=ED.info.get(m);if(I)return I;const g=m.geometry,pa=g.attributes.position,ix=g.index?g.index.array:null,nt=(ix?ix.length:pa.count)/3,vid=k=>ix?ix[k]:k;
+ const key=new Map(),wv=new Int32Array(pa.count);let nw=0;for(let i=0;i<pa.count;i++){const k=Math.round(pa.getX(i)*500)+','+Math.round(pa.getY(i)*500)+','+Math.round(pa.getZ(i)*500);let w=key.get(k);if(w===undefined){w=nw++;key.set(k,w)}wv[i]=w}
+ const vt=Array.from({length:nw},()=>[]);for(let t=0;t<nt;t++)for(let j=0;j<3;j++)vt[wv[vid(t*3+j)]].push(t);
+ const cen=new Float32Array(nt*3);for(let t=0;t<nt;t++)for(let j=0;j<3;j++){const i=vid(t*3+j);cen[t*3]+=pa.getX(i)/3;cen[t*3+1]+=pa.getY(i)/3;cen[t*3+2]+=pa.getZ(i)/3}
+ let col=null;try{const mt=m.material,im=mt.map&&mt.map.image;if(im&&g.attributes.uv){const W=Math.min(1024,im.width||1024),H=Math.min(1024,im.height||1024),c=cnv(W,H),cx=c.getContext('2d');cx.drawImage(im,0,0,W,H);const d=cx.getImageData(0,0,W,H).data,uv=g.attributes.uv;col=new Float32Array(nt*3);
+  for(let t=0;t<nt;t++){let u=0,w=0;for(let j=0;j<3;j++){const i=vid(t*3+j);u+=uv.getX(i)/3;w+=uv.getY(i)/3}const px=Math.min(W-1,Math.max(0,(u-Math.floor(u))*W|0)),py=Math.min(H-1,Math.max(0,(w-Math.floor(w))*H|0)),o=(py*W+px)*4;col[t*3]=d[o]/255;col[t*3+1]=d[o+1]/255;col[t*3+2]=d[o+2]/255}}}catch(e){}
+ I={nt,vid,wv,vt,cen,col};ED.info.set(m,I);return I}
+function edToque(x,y){const r=renderer.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1),camera);
+ const hit=rc.intersectObjects(ED.ms.filter(m=>m.visible!==false),false)[0];if(!hit){toast('Toque em cima do veículo',1200);return}
+ const m=hit.object,I=edInfo(m),sel=[];
+ if(ED.mode==='balde'&&I.col&&hit.faceIndex!==undefined){const s0=hit.faceIndex,c0=[I.col[s0*3],I.col[s0*3+1],I.col[s0*3+2]],vis=new Uint8Array(I.nt),fila=[s0];vis[s0]=1;
+  while(fila.length&&sel.length<400000){const t=fila.pop();sel.push(t);for(let j=0;j<3;j++){for(const u of I.vt[I.wv[I.vid(t*3+j)]]){if(vis[u])continue;vis[u]=1;const dc=Math.abs(I.col[u*3]-c0[0])+Math.abs(I.col[u*3+1]-c0[1])+Math.abs(I.col[u*3+2]-c0[2]);if(dc<ED.tol*3)fila.push(u)}}}
+  edPinta(m,I,sel,true)}
+ else{const p=m.worldToLocal(hit.point.clone()),R2=ED.r*ED.r;for(const mm of ED.ms){const J=edInfo(mm),q=mm===m?p:mm.worldToLocal(hit.point.clone()),s2=[];for(let t=0;t<J.nt;t++){const dx=J.cen[t*3]-q.x,dy=J.cen[t*3+1]-q.y,dz=J.cen[t*3+2]-q.z;if(dx*dx+dy*dy+dz*dz<R2)s2.push(t)}if(s2.length)edPinta(mm,J,s2,ED.mode!=='borracha')}}}
+function edPinta(m,I,tris,marcar){const mt=m.material,o=mt.userData.pOwn;if(!o||!o.uTile.value.x)return;const tl=o.uTile.value,cols=tl.x,W=ED.cv.width,H=ED.cv.height,T=W/cols,ox=tl.y*T,oy=tl.z*T,uv=m.geometry.attributes.uv;if(!uv)return;
+ const g=ED.g;g.save();g.beginPath();g.rect(ox,oy,T,T);g.clip();g.globalCompositeOperation=marcar?'source-over':'destination-out';g.fillStyle=g.strokeStyle='#c0c0c0';g.lineWidth=2.5;g.lineJoin='round';g.beginPath();
+ for(const t of tris){for(let j=0;j<3;j++){const i=I.vid(t*3+j),u=uv.getX(i),w=uv.getY(i),px=ox+(u-Math.floor(u===1?0:u))*T,py=oy+(w-Math.floor(w===1?0:w))*T;j?g.lineTo(px,py):g.moveTo(px,py)}g.closePath()}
+ g.fill();g.stroke();g.restore();ED.tex.needsUpdate=true}
+async function edSalvar(){try{toast('Salvando a área de pintura…',2000);const b=await new Promise(r=>ED.cv.toBlob(r,'image/png')),id=ED.v.busId,path=`oficial/${id}/area_${Date.now()}.png`;
+  const up=await NET.sb.storage.from('skins').upload(path,b,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;const url=NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl;
+  for(const s of Object.values(NET.skins).filter(s=>s.modelo===id&&s.padrao))await NET.sb.from('skins_oficiais').update({padrao:false}).eq('id',s.id);
+  const {error}=await NET.sb.from('skins_oficiais').insert({modelo:id,nome:'Área de pintura '+new Date().toLocaleDateString('pt-BR'),url,status:'publico',preco:0,padrao:true});if(error)throw error;
+  await netSkins();for(const k in DETT)delete DETT[k];toast('Área de pintura salva e ativa para todos',3000);edFechar()}catch(e){toast('Não salvei: '+netErro(e),4000)}}
 /* ================= MODO ONLINE: salas no Supabase, posições de celular para celular (WebRTC) ================= */
 const ONL={sala:null,ch:null,peers:new Map(),tEnv:0,tFall:0,tPing:0,lista:[],criando:false,
  ICE:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
@@ -2161,8 +2217,8 @@ const detalheDe=id=>{const L=Object.values(NET.skins||{}).filter(s=>s.modelo===i
 const DETT={};async function texDetalhe(s){const k=s.id+'|'+(s.url||'').length;if(DETT[k]!==undefined){if(!DETT[k])throw new Error('opaca');return DETT[k]}const im=await imgDeBlob(await blobSkin(s));
  {const c=cnv(64,64),g=c.getContext('2d');g.drawImage(im,0,0,64,64);const a=g.getImageData(0,0,64,64).data;let tr=0;for(let q=3;q<a.length;q+=4)if(a[q]<250)tr++;if(tr<64*64*.05){DETT[k]=null;if(ehAdm())toast('"'+s.nome+'" não tem fundo transparente: é uma skin antiga, não um detalhe. Desative ou apague no painel.',5000);throw new Error('opaca')}}
  const t=new THREE.Texture(im);t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;return DETT[k]=t}
-async function aplicarDetalhe(mats,id){mats=(mats||[]).filter(m=>m.userData.pOwn&&m.userData.pOwn.uTile.value.x>0);const s=detalheDe(id),off=()=>mats.forEach(m=>m.userData.pOwn.uDetOn.value=0);if(!s){off();return}
- try{const t=await texDetalhe(s);for(const m of mats){m.userData.pOwn.uDetMap.value=t;m.userData.pOwn.uDetOn.value=1}}catch(e){off()}}
+async function aplicarDetalhe(mats,id){if(ED.on)return;mats=(mats||[]).filter(m=>m.userData.pOwn&&m.userData.pOwn.uTile.value.x>0);const s=detalheDe(id),off=()=>mats.forEach(m=>m.userData.pOwn.uDetOn.value=0);if(!s){off();return}
+ try{const t=await texDetalhe(s);if(ED.on)return;for(const m of mats){m.userData.pOwn.uDetMap.value=t;m.userData.pOwn.uDetOn.value=1}}catch(e){off()}}
 async function pinturaSimples(v){if(!v||!v.glbRoot||!v.busId)return;const id=v.busId,def=busDef(id),P=def.prof,meu=PV.includes(v),f=meu?(G.pintura2[id]||{}):(v.pintRemote||{});
  const SU=v.pintU||(v.pintU=novoSU());
  if(v.pintRoot!==v.glbRoot){v.pintRoot=v.glbRoot;v.pintMats=prepPintura(corpoMeshes(v),SU,def,v.corpo&&v.corpo.mat)}
@@ -2230,8 +2286,8 @@ function desenharAdmSusp(el){const v=G.active,id=v&&v.busId;if(!id){el.innerHTML
 }
 function desenharAdmSkins(el){G.admSk=G.admSk||(G.active&&G.active.busId)||FROTA.find(b=>b.prof.base).id;const ops=FROTA.map(b=>`<option value="${b.id}"${b.id===G.admSk?' selected':''}>${b.nome}</option>`).join('');G.admSk=G.admSk||(G.active&&G.active.busId)||FROTA.find(b=>b.prof.base).id;
  const L=Object.values(NET.skins).filter(s=>s.modelo===G.admSk).sort((a,b)=>b.id-a.id),st={beta:'🧪 Beta',publico:'✅ Pública',oculto:'🚫 Oculta'};
- let h=`<h4>Detalhes da lataria</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><select id="admSkM" class="admSel">${ops}</select><button class="btn" data-s="molde">⬇ Baixar molde</button><label class="btn" style="cursor:pointer">📤 Enviar detalhes<input id="admSkF" type="file" accept="image/png,image/jpeg" style="display:none"></label></div>
-  <p class="note" style="margin:4px 0 6px">1) Baixe o molde. 2) Numa camada transparente por cima dele, pinte de <b>prata #C0C0C0</b> tudo que o jogador pode pintar (só a lataria) e desenhe os detalhes (faixas, letreiros, logotipos) nas cores que quiser. 3) Salve só essa camada como PNG transparente, do mesmo tamanho do molde, e envie. Marque <b>Ativo</b> e <b>Público</b>: vale para todos e aparece na garagem. Onde ficar transparente, o veículo fica como é.</p>`;
+ let h=`<h4>Detalhes da lataria</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><select id="admSkM" class="admSel">${ops}</select><button class="btn pri" data-s="area3d">🖌 Marcar área de pintura no 3D</button><label class="btn" style="cursor:pointer">📤 Enviar detalhes<input id="admSkF" type="file" accept="image/png,image/jpeg" style="display:none"></label></div>
+  <p class="note" style="margin:4px 0 6px">Entre no veículo escolhido, pare e toque em <b>Marcar área de pintura no 3D</b>. Toque nas peças da lataria com o balde (ele pega a peça inteira pela cor), acerte as bordas com o pincel e a borracha e salve: vale para todos os jogadores e aparece na garagem.</p>`;
  h+=L.map(s=>`<div class="admV" data-sid="${s.id}"><img src="${s.url}" style="width:86px;height:86px;object-fit:cover;border-radius:6px"><input data-k="nome" value="${s.nome.replace(/"/g,'&quot;')}" style="width:130px"><select data-k="status">${Object.entries(st).map(([k,n])=>`<option value="${k}"${k===s.status?' selected':''}>${n}</option>`).join('')}</select><label style="font-size:13px"><input data-k="padrao" type="checkbox"${s.padrao?' checked':''}> Ativo</label><button class="btn" data-s="salvar">Salvar</button><button class="btn" data-s="testar">Testar</button><button class="btn" data-s="apagar">🗑</button></div>`).join('')||'<p class="note">Nenhum detalhe para este veículo ainda.</p>';
  el.innerHTML=h;
  $('admSkM').onchange=e=>{G.admSk=e.target.value;desenharAdm()};
@@ -2243,6 +2299,7 @@ function desenharAdmSkins(el){G.admSk=G.admSk||(G.active&&G.active.busId)||FROTA
    const {error}=await NET.sb.from('skins_oficiais').insert({modelo:G.admSk,nome,url,status:'beta',preco:0});if(error)throw error;
    await netSkins();toast('Detalhes enviados (Beta)',2500);desenharAdm()}catch(err){toast('Não enviei: '+netErro(err),4000)}};
  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const a=b.dataset.s;
+  if(a==='area3d'){edAbrir();return}
   if(a==='molde'){try{toast('Preparando o molde…',1500);const M=await getModel(G.admSk),ms=[];
     for(const n of M.nodes){if(!/^(carroceria|porta)/.test(n.name))continue;for(const p of n.prims)ms.push(M.mats[p.mi]||M.mats[0])}
     const LY=layoutMolde(ms);if(!LY.nomes.length)throw new Error('modelo sem textura');const T=LY.nomes.length===1?2048:LY.nomes.length<=4?1536:1024,cv=cnv(LY.cols*T,Math.ceil(LY.nomes.length/LY.cols)*T),g=cv.getContext('2d');
@@ -2920,7 +2977,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
  arrow.visible=!!tgt&&(!tgt||dist(F,tgt)>14)&&G.cam!==1;if(arrow.visible){arrow.position.set(F.x,(G.mode==='drive'?F.top:2)+2.2+Math.sin(now/300)*.2,F.z);arrow.rotation.y=Math.atan2(tgt.x-F.x,tgt.z-F.z)}
  lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
- renderer.render(scene,camera)}
+ if(ED.on)edCam();renderer.render(scene,camera)}
 requestAnimationFrame(frame);
 }
 </script>
