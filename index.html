@@ -92,6 +92,40 @@ button{font-family:Rajdhani,"Arial Narrow",Arial,sans-serif}
 .gTabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:4px 0 8px}.gTabs button{font:inherit;font-weight:700;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:#1a2027;color:var(--ink)}.gTabs button.on{background:var(--acc,#ffb020);color:#111;border-color:transparent}
 .pcG{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:4px}.pcL{display:flex;flex-direction:column;font-size:12px;color:#aab;gap:3px}.pcL select,.pcL input{font:inherit;font-size:14px;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:#1a2027;color:var(--ink)}
 #wmap{position:fixed;inset:0;z-index:6;display:none;place-items:center;background:rgba(5,7,10,.82);padding:10px}#wmap.on{display:grid}#wmap canvas{max-width:100%;max-height:calc(100vh - 70px);border-radius:12px;border:1px solid var(--line)}#wmx{margin-top:8px}
+
+/* ---------- garagem estilo vitrine (plataforma giratória) ---------- */
+#show{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 60%,#1d2733 0%,#0a0d11 70%);display:none;flex-direction:column;color:#fff;font-family:Rajdhani,Arial,sans-serif;touch-action:none}
+#show.on{display:flex}
+#show .shTop{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;flex:0 0 auto;touch-action:pan-x}
+#show .shTop button{flex:0 0 auto;background:#1a2129;border:1px solid #2c3742;color:#cfd6de;border-radius:20px;padding:7px 14px;font:700 15px Rajdhani,Arial}
+#show .shTop button.on{background:#ffb020;color:#111;border-color:#ffb020}
+#show .shX{margin-left:auto;background:#2a1c1c!important;border-color:#5a2f2f!important}
+#show .shMid{flex:1 1 auto;position:relative;min-height:0}
+#show canvas{width:100%;height:100%;display:block}
+#show .shArr{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:rgba(20,26,33,.85);border:1px solid #3a4652;color:#ffb020;font-size:26px}
+#show .shL{left:12px}#show .shR{right:12px}
+#show .shLoad{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font:700 18px Rajdhani,Arial;color:#ffb020;pointer-events:none}
+#show .shIdx{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font:600 13px Rajdhani,Arial;color:#8b97a3;pointer-events:none}
+#show .shBot{flex:0 0 auto;display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px 16px;align-items:end;padding:10px 14px 12px;background:linear-gradient(0deg,#0a0d11,rgba(10,13,17,.6))}
+#show .shNome{font:700 24px Rajdhani,Arial;line-height:1.05}#show .shDesc{color:#9aa6b2;font-size:14px}
+#show .shTag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:12px;vertical-align:middle}
+#show .bars{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font:700 12px Rajdhani,Arial;color:#b8c2cc;align-items:center}
+#show .bar{height:7px;background:#222b34;border-radius:4px;overflow:hidden}#show .bar i{display:block;height:100%;background:linear-gradient(90deg,#4caf50,#a5e05a)}
+#show .shBtns{display:flex;flex-direction:column;gap:6px;min-width:150px}
+#show .shBtns button{border-radius:10px;padding:10px 14px;font:700 16px Rajdhani,Arial;border:1px solid #3a4652;background:#1a2129;color:#fff}
+#show .shBtns .pri{background:#ffb020;color:#111;border-color:#ffb020}
+#show .shBtns button:disabled{opacity:.45}
+@media (max-height:430px){#show .shBot{padding:6px 12px 8px}#show .shNome{font-size:20px}}
+/* ---------- tela inicial / login ---------- */
+#start .st2{width:min(920px,100%);display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:stretch}
+#start .stL h2{font-size:40px;margin:0 0 4px;letter-spacing:.5px}#start .stL .lead{font-size:16px;color:#aeb8c2}
+#start details{margin-top:8px;background:#0d1014;border:1px solid var(--line);border-radius:10px;padding:6px 10px}#start summary{cursor:pointer;font-weight:700;color:var(--acc)}
+#start .stR{background:#0d1014;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+#start #auth input{font-size:16px;padding:11px 12px;width:100%;box-sizing:border-box;border-radius:9px}
+#start #auth .gTabs button{font-size:17px;padding:10px}
+#start #auth #auOk{width:100%;font-size:18px;padding:12px}
+#start #play{width:100%;font-size:22px;padding:14px;border-radius:12px}
+@media (max-width:700px){#start .st2{grid-template-columns:1fr}}
 .card{background:#12161b;border:1px solid var(--line);border-radius:14px;width:min(640px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 18px 18px;touch-action:pan-y}
 .card h2{margin:0;font-size:28px;line-height:1.05}
 .card h4{margin:14px 0 6px;font-size:14px;color:var(--acc);font-weight:700}
@@ -179,12 +213,12 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <h4>Créditos</h4><p class="note" style="margin:0">Ônibus urbano: "<a href="https://sketchfab.com/3d-models/caio-apache-vip-iv-9d368d4f432b40a18f8882563043ee04" style="color:#ffb020">Caio Apache Vip IV</a>" por <a href="https://sketchfab.com/lael.eugenio" style="color:#ffb020">lael.eugenio</a>, licença <a href="http://creativecommons.org/licenses/by/4.0/" style="color:#ffb020">CC-BY-4.0</a> (modelo simplificado e adaptado para o jogo).<br>Rodoviário G7 3 eixos: "<a href="https://sketchfab.com/3d-models/marcopolo-g7-1200-free-3ccb328bf76f435fa6180936b59a8c90" style="color:#ffb020">Marcopolo g7 1200 FREE</a>" por SquielOFICIAL; Rodoviário 4 eixos: "<a href="https://sketchfab.com/3d-models/marcopolo-g7-1200-volvo-auto-viacao-1001-4919ba9b5a8747259ebd55c01f68757e" style="color:#ffb020">Marcopolo G7 1200 VOLVO Auto Viação 1001</a>" por miguterj2106 (sem a pintura original); ambos CC-BY-4.0, simplificados e adaptados.<br>Rodoviário Tourismo: "<a href="https://sketchfab.com/3d-models/mercedes-benz-tourismo-59fde7d180af49a996c09803251b8816" style="color:#ffb020">Mercedes-Benz Tourismo</a>" e Cavalo FH16: "<a href="https://sketchfab.com/3d-models/volvo-fh16-0a5b7d62f1fe4ac3b93c02387274360c" style="color:#ffb020">Volvo FH16</a>", por Nieve5677, CC-BY-4.0, simplificados e adaptados.</p>
 </div></div>
 
-<div id="start" class="on"><div class="card">
-  <h2>Rota Brasil</h2>
-  <p class="lead">Simulador de caminhão e ônibus. São Paulo é ligada por rodovias a 11 cidades, cada uma com sua rodoviária, posto e pontos de carga. Faça fretes e linhas urbanas ou rodoviárias, desça do veículo, abra as portas, abasteça e cuide da manutenção. O dia vira noite e às vezes chove.</p>
-  <h4>Como jogar</h4><div class="keys" id="keys2"></div>
-  <div id="auth" style="display:none"></div>
-  <div class="row" style="margin-top:16px"><span class="note" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</span><button class="btn pri" id="play">Jogar</button></div>
+<div id="start" class="on"><div class="card st2">
+  <div class="stL"><h2>Rota Brasil</h2>
+  <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
+  <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><button class="btn" id="wmx">Fechar mapa</button></div>
 <div id="rot">Gire o celular para jogar na horizontal ↻</div>
@@ -633,13 +667,33 @@ function montarSinais(){
  grade(0,0,RD,RW/2,247,0);
  for(const c of CIT){const pos=[];for(let i=0;i<=c.N;i++)pos.push((i-c.N/2)*CIDP);grade(c.x,c.z,pos,CIDS/2,c.H-2,CALC)}
  for(const b of BUMPS){const ds=b.ax==='x'?[[1,0],[-1,0]]:[[0,1],[0,-1]];for(const [dx,dz] of ds)sinalRua(b.x-dx*22,b.z-dz*22,dx,dz,'lombada',b.w,CALC)}
- // monta: uma malha por tipo de placa + postes e costas cinza
- const tipos=[...new Set(SINAIS.map(s=>s.tipo))],o=new THREE.Object3D(),PL=new THREE.PlaneGeometry(.75,.75),POL=new THREE.CylinderGeometry(.035,.035,2.6,6),BK=new THREE.PlaneGeometry(.75,.75).rotateY(Math.PI);
- const pole=new THREE.InstancedMesh(POL,mat(0x9a9ea3),SINAIS.length),back=new THREE.InstancedMesh(BK,mat(0x8d9196),SINAIS.length);
- SINAIS.forEach((s,i)=>{o.rotation.set(0,s.ry,0);o.position.set(s.x,s.y+1.3,s.z);o.updateMatrix();pole.setMatrixAt(i,o.matrix);o.position.set(s.x,s.y+2.35,s.z);o.translateZ(.04);o.updateMatrix();back.setMatrixAt(i,o.matrix)});
- for(const m of [pole,back]){m.frustumCulled=false;scene.add(m)}
- for(const tp of tipos){const L=SINAIS.filter(s=>s.tipo===tp),m=new THREE.InstancedMesh(PL,new THREE.MeshLambertMaterial({map:texSinal(tp),transparent:true,alphaTest:.4}),L.length);
-  L.forEach((s,i)=>{o.rotation.set(0,s.ry,0);o.position.set(s.x,s.y+2.35,s.z);o.translateZ(.05);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.frustumCulled=false;scene.add(m)}}
+ // placas azuis de limite (municípios e estados)
+ const UF={cp:'São Paulo',rp:'São Paulo',st:'São Paulo',ud:'Minas Gerais',bh:'Minas Gerais',gy:'Goiás',bs:'Distrito Federal',rj:'Rio de Janeiro',mc:'Rio de Janeiro',vt:'Espírito Santo',ct:'Paraná'};
+ const UFJ={J1:'São Paulo',J2:'São Paulo',J3:'Goiás',J4:'Rio de Janeiro',J5:'Rio de Janeiro',J6:'São Paulo'};
+ const ufIni=r=>r.de?UFJ[r.de]:'São Paulo',ufFim=r=>r.cid!==undefined?UF[CIT[r.cid].id]:UFJ[r.ate];
+ for(const r of RT){const a=ufIni(r),b=ufFim(r);if(a&&b&&a!==b){sinalR(r,r.L*.5,'limite',1);SINAIS[SINAIS.length-1].t=['LIMITE DE ESTADOS',a,b];sinalR(r,r.L*.5+40,'limite',-1);SINAIS[SINAIS.length-1].t=['LIMITE DE ESTADOS',b,a]}}
+ for(const c of CIT){const r=c.rota,viz=CIT.filter(o=>o!==c).sort((p,q)=>Math.hypot(p.x-c.x,p.z-c.z)-Math.hypot(q.x-c.x,q.z-c.z))[0],ant=Math.hypot(c.x,c.z)<Math.hypot(viz.x-c.x,viz.z-c.z)?'São Paulo':viz.n;
+  sinalR(r,Math.max(30,r.L-620),'limite',1);SINAIS[SINAIS.length-1].t=['LIMITE DE MUNICÍPIOS',ant,c.n]}
+ desenharSinais()}
+/* desenha as placas: automáticas (menos as que o administrador tirou) + as colocadas pelo administrador; refaz quando ele edita */
+let SIN_G=null;const SIN_TEX={};
+function texLimite(t){const k=t.join('|');if(SIN_TEX[k])return SIN_TEX[k];const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,512,256);g.fillStyle='#1c4f9c';g.fillRect(7,7,498,242);g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(14,74);g.lineTo(498,74);g.stroke();
+ g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='bold 44px Arial';g.fillText(t[0]||'',256,42,480);g.font='600 52px Arial';
+ const rest=t.slice(1).filter(Boolean);rest.forEach((x,i)=>g.fillText(x,256,74+(182/(rest.length+1))*(i+1),480));const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;return SIN_TEX[k]=tx}
+function listaSinais(){const C=G.placasCfg||{add:[],del:[]},del=C.del||[];const perto=s=>del.some(d=>Math.abs(d[0]-s.x)<1.6&&Math.abs(d[1]-s.z)<1.6);
+ return SINAIS.filter(s=>!perto(s)).concat((C.add||[]).map(a=>Object.assign({y:chaoAlt(a.x,a.z)},a)))}
+function desenharSinais(){if(SIN_G){scene.remove(SIN_G);SIN_G.traverse(o=>{if(o.isInstancedMesh)o.dispose()})}SIN_G=new THREE.Group();scene.add(SIN_G);
+ const L=listaSinais(),peq=L.filter(s=>s.tipo!=='limite'),gr=L.filter(s=>s.tipo==='limite'),o=new THREE.Object3D();
+ const PL=new THREE.PlaneGeometry(.75,.75),POL=new THREE.CylinderGeometry(.035,.035,2.6,6),BK=new THREE.PlaneGeometry(.75,.75).rotateY(Math.PI);
+ if(peq.length){const pole=new THREE.InstancedMesh(POL,mat(0x9a9ea3),peq.length),back=new THREE.InstancedMesh(BK,mat(0x8d9196),peq.length);
+  peq.forEach((s,i)=>{o.rotation.set(0,s.ry,0);o.position.set(s.x,s.y+1.3,s.z);o.updateMatrix();pole.setMatrixAt(i,o.matrix);o.position.set(s.x,s.y+2.35,s.z);o.translateZ(.04);o.updateMatrix();back.setMatrixAt(i,o.matrix)});
+  for(const m of [pole,back]){m.frustumCulled=false;SIN_G.add(m)}
+  for(const tp of [...new Set(peq.map(s=>s.tipo))]){const Q=peq.filter(s=>s.tipo===tp);SIN_TEX[tp]=SIN_TEX[tp]||texSinal(tp);const m=new THREE.InstancedMesh(PL,new THREE.MeshLambertMaterial({map:SIN_TEX[tp],transparent:true,alphaTest:.4}),Q.length);
+   Q.forEach((s,i)=>{o.rotation.set(0,s.ry,0);o.position.set(s.x,s.y+2.35,s.z);o.translateZ(.05);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.frustumCulled=false;SIN_G.add(m)}}
+ const PB=new THREE.PlaneGeometry(3.4,1.7),BB=new THREE.PlaneGeometry(3.4,1.7).rotateY(Math.PI),PO=new THREE.CylinderGeometry(.05,.05,3.2,6),cinza=mat(0x8d9196),poste=mat(0x9a9ea3);
+ for(const s of gr){const g=new THREE.Group();g.position.set(s.x,s.y,s.z);g.rotation.y=s.ry;for(const sx of [-1.1,1.1]){const p=new THREE.Mesh(PO,poste);p.position.set(sx,1.6,0);g.add(p)}
+  const f=new THREE.Mesh(PB,new THREE.MeshLambertMaterial({map:texLimite(s.t||['LIMITE DE MUNICÍPIOS','',''])}));f.position.set(0,2.75,.07);g.add(f);const b=new THREE.Mesh(BB,cinza);b.position.set(0,2.75,.05);g.add(b);SIN_G.add(g)}}
 montarSinais();
 /* postos de rodovia */
 for(const [ri,sv,ld] of POSTOS_R){const f=aoLado(RT[ri],sv,ld);posto(f,chunk(f.x,f.z).g,'POSTO '+RT[ri].n)}
@@ -1090,13 +1144,71 @@ function engatarLivre(k){if(G.job&&G.job.kind==='truck'){toast('Termine ou cance
   if(collide(t,[v])||(t.reboque&&collide(t.reboque,[v,t]))){removeTrailer(t);toast('Sem espaço atrás do caminhão');return}
   t.attached=v;v.trailer=t;t.legs.forEach(l=>l.visible=false);if(G.active!==v&&G.mode==='drive')switchTo(v);toast('Carreta '+CARR_TIPOS[k].n+' engatada');renderBusSel()};
  if(k!=='bau'&&!CARR_OK){toast('Carregando carretas…',1500);carregarCarretas().then(go).catch(()=>toast('Não consegui carregar a carreta'))}else go()}
+
+/* ---------- garagem estilo vitrine: categorias, plataforma giratória e botão "Usar" (trocar só com toque de propósito) ---------- */
+const SH={cat:'rod',i:0,on:false,ren:null,scene:null,cam:null,grp:null,plat:null,ang:0,drag:null,tok:0};
+const SH_CATS=[['rod','Rodoviários',d=>d.tipo==='coach'&&!/^dd_/.test(d.id)],['dd','Dois andares',d=>/^dd_/.test(d.id)],['urb','Urbanos',d=>d.tipo==='urban'&&!/^(articulado_|micro_)/.test(d.id)],
+ ['art','Articulados',d=>/^articulado_/.test(d.id)],['mic','Micros',d=>/^micro_/.test(d.id)],['cam','Caminhões',d=>d.tipo==='truck'],['car','Carretas',null]];
+function shItens(cat){const C=SH_CATS.find(c=>c[0]===cat),on=!!NET.user,out=[];
+ if(cat==='car'){for(const k of Object.keys(CARR_TIPOS)){const id='carreta_'+k,r=on&&NET.meus.find(x=>x.modelo===id),c=on&&NET.cat[id];
+   if(on&&!r&&!(c&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))))continue;out.push({id,k,car:true,nome:netNome(id),r,c})}return out}
+ for(const d of FROTA){if(!C[2](d))continue;const r=on&&NET.meus.find(x=>x.modelo===d.id),c=on&&NET.cat[d.id];
+  if(on){if(!r&&!(c&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))))continue}else if(d.oculto)continue;
+  out.push({id:d.id,d,nome:(c&&c.nome)||d.nome,r,c})}return out}
+function abrirShowroom(cat){if(G.menu)toggleMenu(false);let el=$('show');
+ if(!el){el=document.createElement('div');el.id='show';document.body.appendChild(el);
+  for(const ev of ['pointerdown','pointerup','touchstart','click','keydown'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+  el.innerHTML=`<div class="shTop">${SH_CATS.map(c=>`<button data-c="${c[0]}">${c[1]}</button>`).join('')}<button class="shX" data-x>✕ Fechar</button></div>
+   <div class="shMid"><canvas id="shCv"></canvas><button class="shArr shL" data-d="-1">◀</button><button class="shArr shR" data-d="1">▶</button><div class="shLoad" id="shLoad"></div><div class="shIdx" id="shIdx"></div></div>
+   <div class="shBot"><div><div class="shNome" id="shNome"></div><div class="shDesc" id="shDesc"></div></div><div class="bars" id="shBars"></div><div class="shBtns" id="shBtns"></div></div>`;
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SH.cat=b.dataset.c;SH.i=0;shMostrar()});
+  el.querySelector('[data-x]').onclick=fecharShowroom;el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const L=shItens(SH.cat);if(!L.length)return;SH.i=(SH.i+ +b.dataset.d+L.length)%L.length;shMostrar()});
+  const cv=$('shCv');cv.addEventListener('pointerdown',e=>{SH.drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(SH.drag!==null){SH.ang+=(e.clientX-SH.drag)*.01;SH.drag=e.clientX}});
+  cv.addEventListener('pointerup',()=>SH.drag=null);cv.addEventListener('pointercancel',()=>SH.drag=null)}
+ if(!SH.ren){SH.ren=new THREE.WebGLRenderer({canvas:$('shCv'),antialias:true});SH.ren.setPixelRatio(Math.min(2,devicePixelRatio||1));SH.scene=new THREE.Scene();SH.cam=new THREE.PerspectiveCamera(32,1,.1,400);
+  SH.scene.add(new THREE.HemisphereLight(0xdfe8ff,0x20262c,.9));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(8,14,10);SH.scene.add(dl);const dl2=new THREE.DirectionalLight(0x9fc6ff,.4);dl2.position.set(-10,6,-8);SH.scene.add(dl2);
+  SH.plat=new THREE.Group();const disco=new THREE.Mesh(new THREE.CylinderGeometry(10,10.4,.35,64),new THREE.MeshPhongMaterial({color:0x2a313a,shininess:60,specular:0x445566}));disco.position.y=-.18;SH.plat.add(disco);
+  const aro=new THREE.Mesh(new THREE.TorusGeometry(10.2,.07,8,96),new THREE.MeshBasicMaterial({color:0x3fa9ff}));aro.rotation.x=Math.PI/2;aro.position.y=.01;SH.plat.add(aro);
+  const brilho=new THREE.Mesh(new THREE.CircleGeometry(12,48),new THREE.MeshBasicMaterial({color:0x2f7fd0,transparent:true,opacity:.25,depthWrite:false}));brilho.rotation.x=-Math.PI/2;brilho.position.y=-.34;SH.plat.add(brilho);SH.scene.add(SH.plat)}
+ SH.cat=cat||SH.cat;SH.on=true;el.classList.add('on');shTamanho();shMostrar();requestAnimationFrame(shLoop)}
+function fecharShowroom(){SH.on=false;const el=$('show');if(el)el.classList.remove('on')}
+function shTamanho(){const cv=$('shCv');if(!cv||!SH.ren)return;const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight*.6;SH.ren.setSize(w,h,false);SH.cam.aspect=w/h;SH.cam.updateProjectionMatrix()}
+function shLoop(){if(!SH.on)return;requestAnimationFrame(shLoop);if(SH.drag===null)SH.ang+=.004;SH.plat.rotation.y=SH.ang;shTamanho();SH.ren.render(SH.scene,SH.cam)}
+function shGrupo(M,pular){const g=new THREE.Group();for(const n of M.nodes){if(n.name==='interior')continue;const piv=new THREE.Group();piv.position.fromArray(n.t);g.add(piv);
+ for(const p of n.prims){const m=new THREE.Mesh(p.g,M.mats[p.mi]||M.mats[0]);piv.add(m)}}return g}
+async function shModelo(it){if(it.car){const T=CARR_TIPOS[it.k];if(!T||!T.arq)return null;await carregarCarretas().catch(()=>{});const gs=T.arq.map(a=>MODELS[a]).filter(Boolean);if(!gs.length)return null;
+  const g=new THREE.Group();gs.forEach((M,i)=>{const s=shGrupo(M);s.position.z=-i*13;g.add(s)});return g}
+ const d=it.d,pv=d.prof.leve?it.id+'_leve':it.id;let M=null;try{M=await getModel(pv)}catch(e){M=await getModel(it.id)}const g=shGrupo(M);
+ if(d.prof.artic){try{const T=await getModel(it.id+'_tras'),t=shGrupo(T);t.position.z=d.prof.engate;g.add(t)}catch(e){}}return g}
+async function shMostrar(){const el=$('show');if(!el)return;el.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===SH.cat));
+ const L=shItens(SH.cat);if(SH.i>=L.length)SH.i=0;const it=L[SH.i];$('shIdx').textContent=L.length?`${SH.i+1} / ${L.length}`:'';
+ if(SH.grp){SH.plat.remove(SH.grp);SH.grp=null}
+ if(!it){$('shNome').textContent='Nada aqui ainda';$('shDesc').textContent=NET.user?'Nenhum veículo desta categoria na loja ou na sua garagem.':'';$('shBars').innerHTML='';$('shBtns').innerHTML='';$('shLoad').textContent='';return}
+ const d=it.d,ativo=it.car?(TRUCK.trailer&&TRUCK.trailer.tipo===it.k):(G.mode==='drive'&&G.active&&G.active.busId===it.id),beta=it.c&&it.c.status==='beta';
+ $('shNome').innerHTML=it.nome+(beta?'<span class="shTag" style="background:#7d5ba6">BETA</span>':'')+(it.r?'<span class="shTag" style="background:#2e7d4f">SEU</span>':'')+(ativo?'<span class="shTag" style="background:#ffb020;color:#111">EM USO</span>':'');
+ $('shDesc').textContent=it.car?(CARR_TIPOS[it.k].n):`${d.desc} · ${String(d.comp).replace('.',',')} m · ${d.peso} t`+(it.r?` · combustível ${Math.round(it.r.combustivel)}% · lataria ${Math.round(it.r.lataria)}%`:'');
+ const bar=(n,v)=>`<span>${n}</span><div class="bar"><i style="width:${Math.round(clamp(v,.05,1)*100)}%"></i></div>`;
+ $('shBars').innerHTML=it.car?'':bar('Aceleração',(d.fis.accel-1.3)/1.8)+bar('Velocidade',(d.fis.maxSpeed-18)/11)+bar('Manobra',(d.fis.maxSteer-.45)/.2)+bar('Tamanho',d.comp/22);
+ let h='';const on=!!NET.user;
+ if(ativo)h+=`<button disabled>Em uso</button>`;else if(!on||it.r)h+=`<button class="pri" data-u>Usar este${it.car?'a':''}</button>`;
+ if(on&&!it.r&&it.c)h+=`<button class="pri" data-b>${beta&&ehAdm()?'Testar (admin)':'Comprar · '+brl(it.c.preco)}</button>`;
+ if(!it.car)h+=`<button data-p>Pintura e ajustes</button>`;
+ $('shBtns').innerHTML=h;const B=$('shBtns');
+ if(B.querySelector('[data-u]'))B.querySelector('[data-u]').onclick=()=>{if(it.car){if(!G.active||G.active!==TRUCK){toast('Entre no seu caminhão para engatar');return}engatarLivre(it.k)}else if(on)netTrocar(it.r);else escolherOnibus(it.id);setTimeout(shMostrar,600)};
+ if(B.querySelector('[data-b]'))B.querySelector('[data-b]').onclick=async()=>{await netComprar(it.c);shMostrar()};
+ if(B.querySelector('[data-p]'))B.querySelector('[data-p]').onclick=()=>{fecharShowroom();G.abaGar=d.tipo==='truck'?'cam':'oni';toggleMenu(true);renderBusSel();setTimeout(()=>{const e=$('pinturaSec');if(e)e.scrollIntoView({block:'start'})},60)};
+ const tok=++SH.tok;$('shLoad').textContent='Carregando…';let g=null;try{g=await shModelo(it)}catch(e){}if(tok!==SH.tok)return;$('shLoad').textContent=g?'':'Sem prévia 3D';if(!g)return;
+ const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());g.position.x-=c.x;g.position.z-=c.z;g.position.y-=bb.min.y;
+ const k=Math.min(1,18/Math.max(sz.z,sz.x));g.scale.setScalar(k);SH.grp=g;SH.plat.add(g);const L2=Math.max(sz.z,sz.x)*k,H=sz.y*k;
+ SH.cam.position.set(L2*.95,H*.9+2.2,L2*.95);SH.cam.lookAt(0,H*.38,0)}
+addEventListener('keydown',e=>{if(!SH.on)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const L=shItens(SH.cat);if(L.length){SH.i=(SH.i+(e.key==='ArrowRight'?1:-1)+L.length)%L.length;shMostrar()}}if(e.key==='Escape')fecharShowroom()});
 function renderBusSel(){const el=$('busSel');if(!el)return;el.innerHTML='';
  const aba=G.abaGar||(G.active&&G.active.type==='truck'?'cam':'oni');
  const tabs=document.createElement('div');tabs.className='gTabs';tabs.innerHTML=[['oni','🚌 Ônibus'],['cam','🚛 Caminhões'],['car','🔗 Carretas']].map(([k,n])=>`<button data-aba="${k}" class="${aba===k?'on':''}">${n}</button>`).join('');
  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{G.abaGar=b.dataset.aba;renderBusSel()});el.appendChild(tabs);
- if(aba==='car'){if(NET.user)netGaragem(el,'car');else renderCarretas(el);return}
- if(NET.user)netGaragem(el,aba);
- for(const [t,tit] of (NET.user?[]:aba==='cam'?[['truck','Cavalos mecânicos']]:[['coach','Rodoviários'],['urban','Urbanos']])){const h=document.createElement('div');h.className='bsT';h.textContent=tit;el.appendChild(h);
+ {const gb=document.createElement('button');gb.className='btn pri';gb.style.cssText='width:100%;margin:6px 0 10px;font-size:17px;padding:12px';gb.textContent='🏁 Abrir garagem (escolher, comprar e usar)';gb.onclick=()=>abrirShowroom(aba==='cam'?'cam':aba==='car'?'car':'rod');el.appendChild(gb)}
+ if(aba==='car')return;
+ for(const [t,tit] of []){const h=document.createElement('div');h.className='bsT';h.textContent=tit;el.appendChild(h);
   for(const b of FROTA.filter(x=>x.tipo===t&&!x.oculto)){const on=G.busSel[t]===b.id,bt=document.createElement('button');bt.className='job'+(on?' sel':'');
    const vel=Math.round(b.fis.maxSpeed*3.6);
    bt.innerHTML=`<span>${b.nome}<small>${b.desc} · ${String(b.comp).replace('.',',')} m · ${b.peso} t · até ${vel} km/h</small></span><b>${G.carregando===b.id?'…':on?'✓':''}</b>`;
@@ -1425,7 +1537,7 @@ function netTrazer(v){if(!NET.user)return true;const c=G.mode==='drive'?G.active
  Object.assign(v,{x:rx,z:rz,h:rh,speed:0,vx:0,vz:0,steer:0,hb:true});
  for(const o of PV){o.g.visible=o===v;if(o!==v){o.x=o.z=-1e5;o.speed=0;o.vx=o.vz=0}}
  if(c){c.hb=true;G.active=v;v.hb=false}return true}
-function abrirGaragemOnline(aba){$('gar').style.display='none';G.abaGar=aba;toggleMenu(true);renderBusSel();setTimeout(()=>{const e=$('busSel');if(e)e.scrollIntoView({block:'start'})},50);toast('Troque o veículo aqui, numa garagem (O no mapa)',2500)}
+function abrirGaragemOnline(aba){abrirShowroom(aba==='cam'?'cam':aba==='car'?'car':'rod');return;$('gar').style.display='none';G.abaGar=aba;toggleMenu(true);renderBusSel();setTimeout(()=>{const e=$('busSel');if(e)e.scrollIntoView({block:'start'})},50);toast('Troque o veículo aqui, numa garagem (O no mapa)',2500)}
 const netPosRef=()=>G.mode==='drive'&&G.active?G.active:P;
 const netNaGaragem=()=>{const o=netPosRef();return SHOP.some(s=>dist(o,s)<40)};
 async function netPos(){if(!NET.user||!G.started)return;const o=netPosRef(),m=G.mode==='drive'&&G.active?G.active.busId:null;
@@ -1468,16 +1580,46 @@ async function netTrocar(r){if(G.carregando)return;const def=busDef(r.modelo);if
 /* ---- ajustes do administrador (valem para todos) ---- */
 G.farolArq={};G.farolLocal=(()=>{try{return JSON.parse(localStorage.getItem('sb_farol_aj')||'{}')}catch(e){return{}}})();
 async function netAjustes(){if(!NET.sb)return;const {data,error}=await NET.sb.from('ajustes').select('*');if(error||!data)return;
- for(const a of data){if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}}}
+ for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}}}
 async function netSalvarAjuste(modelo,tipo,dados){if(!NET.user||!ehAdm())return false;
  const {error}=await NET.sb.from('ajustes').upsert({modelo,tipo,dados,atualizado_em:new Date().toISOString(),atualizado_por:NET.user.id});if(error){toast('Não salvei no servidor: '+netErro(error),4000);return false}return true}
+
+/* editor de placas (administrador): anda até o lugar, escolhe a placa, coloca, gira, tira; salva para todos */
+const TIPOS_PLACA=[['vel40','Velocidade 40'],['vel60','Velocidade 60'],['vel80','Velocidade 80'],['vel100','Velocidade 100'],['pare','PARE'],['preferencia','Dê a preferência'],['curvaE','Curva à esquerda'],['curvaD','Curva à direita'],
+ ['lombada','Lombada'],['pedestre','Pedestre'],['cruzamento','Cruzamento'],['proib_ultrap','Proibido ultrapassar'],['proib_estac','Proibido estacionar'],['posto','Posto'],['onibus','Ponto de ônibus'],['restaurante','Restaurante'],['limite','Placa azul (limite / texto)']];
+function editorPos(){const v=G.mode==='walk'?P:G.active,h=v.h||0,f=fwd(h),rx=-Math.cos(h),rz=Math.sin(h),d=G.mode==='walk'?1.5:(v.hw||1.3)+2;return{x:v.x+f.x*2+rx*d,z:v.z+f.z*2+rz*d,ry:h+Math.PI}}
+function abrirEditorPlacas(){G.placasCfg=G.placasCfg||{add:[],del:[]};G.placasCfg.add=G.placasCfg.add||[];G.placasCfg.del=G.placasCfg.del||[];
+ let el=$('edPl');if(!el){el=document.createElement('div');el.id='edPl';el.style.cssText='position:fixed;left:8px;top:60px;z-index:55;width:min(300px,46vw);max-height:calc(100vh - 80px);overflow:auto;background:rgba(14,18,23,.94);border:1px solid #333c46;border-radius:12px;padding:10px;color:#fff;font:600 14px Rajdhani,Arial';document.body.appendChild(el);
+  for(const ev of ['pointerdown','pointerup','touchstart','click','keydown'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true})}
+ const C=G.placasCfg,ult=C.add[C.add.length-1];
+ el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">🪧 Placas na rua</b><button class="btn" data-e="x">✕</button></div>
+  <p class="note" style="margin:4px 0">Vá até o lugar (a pé ou dirigindo). A placa fica do seu lado direito, virada para você.</p>
+  <select id="edTp" style="width:100%;margin:4px 0">${TIPOS_PLACA.map(([k,n])=>`<option value="${k}"${k===G.edTp?' selected':''}>${n}</option>`).join('')}</select>
+  <div id="edTx" style="display:${G.edTp==='limite'?'grid':'none'};gap:4px;margin:4px 0"><input id="edT0" value="${G.edT?G.edT[0]:'LIMITE DE MUNICÍPIOS'}"><input id="edT1" value="${G.edT?G.edT[1]:''}" placeholder="linha 2"><input id="edT2" value="${G.edT?G.edT[2]:''}" placeholder="linha 3"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+   <button class="btn pri" data-e="por" style="grid-column:span 2">Colocar aqui</button>
+   <button class="btn" data-e="gE"${ult?'':' disabled'}>⟲ Girar</button><button class="btn" data-e="gD"${ult?'':' disabled'}>⟳ Girar</button>
+   <button class="btn" data-e="desf"${ult?'':' disabled'}>Desfazer última</button><button class="btn" data-e="tirar">Tirar a mais perto</button>
+   <button class="btn pri" data-e="salvar" style="grid-column:span 2">💾 Salvar para todos</button></div>
+  <p class="note" style="margin:6px 0 0">Colocadas: ${C.add.length} · tiradas: ${C.del.length}</p>`;
+ const tp=$('edTp');tp.onchange=()=>{G.edTp=tp.value;abrirEditorPlacas()};if(!G.edTp)G.edTp=tp.value;
+ const txt=()=>[$('edT0').value,$('edT1').value,$('edT2').value];
+ el.querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{const a=b.dataset.e;
+  if(a==='x'){el.remove();return}
+  if(a==='por'){const p=editorPos(),n={x:+p.x.toFixed(2),z:+p.z.toFixed(2),ry:+p.ry.toFixed(3),tipo:G.edTp};if(G.edTp==='limite'){G.edT=txt();n.t=G.edT}C.add.push(n);toast('Placa colocada (falta salvar)',1500)}
+  if(a==='gE'||a==='gD'){ult.ry=+(ult.ry+(a==='gE'?1:-1)*Math.PI/12).toFixed(3)}
+  if(a==='desf')C.add.pop();
+  if(a==='tirar'){const v=G.mode==='walk'?P:G.active;let best=null,bd=12;for(const s of listaSinais()){const d=Math.hypot(s.x-v.x,s.z-v.z);if(d<bd){bd=d;best=s}}
+   if(!best){toast('Nenhuma placa a menos de 12 m',2000);return}const k=C.add.indexOf(C.add.find(a2=>a2.x===best.x&&a2.z===best.z));if(k>=0)C.add.splice(k,1);else C.del.push([+best.x.toFixed(2),+best.z.toFixed(2)]);toast('Placa tirada (falta salvar)',1500)}
+  if(a==='salvar'){if(await netSalvarAjuste('_placas','suspensao',C))toast('Placas salvas para todos',2500);return}
+  desenharSinais();abrirEditorPlacas()})}
 /* painel do administrador */
 function abrirAdm(){if(!ehAdm())return;if(G.menu)toggleMenu(false);let el=$('adm');if(!el){el=document.createElement('div');el.id='adm';document.body.appendChild(el);for(const ev of ['pointerdown','pointerup','touchstart','click','wheel'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true})}
  el.className='on';desenharAdm()}
 function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).map(b=>({id:b.id,tipo:CAT_TIPO[b.tipo],nome:b.nome})),...Object.keys(CARR_TIPOS).map(k=>({id:'carreta_'+k,tipo:'carreta',nome:'Carreta '+CARR_TIPOS[k].n}))];
  const st={beta:'🧪 Beta (só você)',publico:'✅ Público',oculto:'🚫 Fora da loja'};
  let h=`<div class="card"><div class="row"><h2 style="font-size:22px">🛠 Administrador</h2><button class="btn" data-a="x">Fechar</button></div>
-  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn" data-a="lantpc">🚌 Peças de lanterna traseira</button></div>
+  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn" data-a="lantpc">🚌 Peças de lanterna traseira</button><button class="btn" data-a="placas">🪧 Placas na rua</button></div>
   <div id="admSu"></div><div id="admSk"></div>
   <h4>Veículos</h4><p class="note" style="margin:0 0 6px">Veículo novo entra como <b>Beta</b>: só você vê e testa. Aprovou? Mude para <b>Público</b>, defina o preço e salve.</p>`;
  for(const t of ['onibus','caminhao','carreta']){h+=`<div class="bsT">${{onibus:'🚌 Ônibus',caminhao:'🚛 Caminhões',carreta:'🔗 Carretas'}[t]}</div>`;
@@ -1486,6 +1628,7 @@ function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).ma
  el.innerHTML=h+'</div>';desenharAdmSkins($('admSk'));desenharAdmSusp($('admSu'));
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,row=b.closest('.admV');
   if(a==='x'){el.className='';return}
+  if(a==='placas'){el.className='';abrirEditorPlacas();return}
   if(a==='luzes'){el.className='';abrirLuzes();return}
   if(a==='lantpc'){el.className='';abrirAjLant();return}
   const id=row.dataset.id,v=todos.find(x=>x.id===id);
@@ -1938,7 +2081,7 @@ function act(a,down){
  case 'gTruck':if(NET.user){abrirGaragemOnline('cam');break}switchTo(TRUCK);break;
  case 'gBus':if(NET.user){abrirGaragemOnline('oni');break}switchTo(BUS);break;
  case 'pintura':{if(!G.menu)toggleMenu();renderBusSel();const h=$('pinturaSec');if(h)h.scrollIntoView({block:'start'})}break;
- case 'busSel':{if(!G.menu)toggleMenu();renderBusSel();const h=$('busSelH');if(h)h.scrollIntoView({block:'start'})}break;
+ case 'busSel':abrirShowroom();break;
  case 'gBus2':if(NET.user){abrirGaragemOnline('oni');break}switchTo(BUS2);break;
  case 'ign':if(v){if(v.on){v.on=false;blip(180,.12);toast('Motor desligado',900)}else if(v.fuel<=0)toast('Sem combustível! Chame o guincho no menu');else if(v.eng<=0)toast('Motor quebrado! Chame o guincho no menu');else{v.on=true;blip(90,.35,.1);setTimeout(()=>blip(140,.2,.08),250);toast('Motor ligado',900)}}break;
  case 'panel':$('panel').classList.toggle('on');$('bPanel').classList.toggle('on',$('panel').classList.contains('on'));break;
