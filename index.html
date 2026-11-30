@@ -284,6 +284,7 @@ function solid(x,z,hw,hl,small){SOL.push({x,z,h:0,hw,hl,cz:0,r:Math.hypot(hw,hl)
 const PH=o=>new THREE.MeshPhongMaterial(Object.assign({shininess:0,specular:0x000000},o));
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),PH({color:0x5d7a3e}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 const ROADM=PH({color:0x3a3d42}),LOTM=PH({color:0x4a4d52}),WALKM=mat(0x9c9a93);
+for(const m of [ROADM,LOTM])uvMundo(m,1/9);
 const RD=[-240,-120,0,120,240],RW=14,RL=494;
 for(const r of RD){flat(RL,RW,ROADM,0,.02,r);flat(RL,RW,ROADM,r,.022,0,Math.PI/2)}
 
@@ -410,7 +411,12 @@ function texEstrada(faixas){const c=document.createElement('canvas');c.width=128
  g.fillStyle='#ece9df';g.fillRect(6,0,3,256);g.fillRect(119,0,3,256);
  if(faixas===4){for(const u of [35,91])g.fillRect(u,0,2,120);g.fillStyle='#e8b82a';g.fillRect(60,0,3,256);g.fillRect(65,0,3,256)}else{g.fillStyle='#e8b82a';g.fillRect(62,0,4,120)}
  const t=new THREE.CanvasTexture(c);t.wrapS=THREE.ClampToEdgeWrapping;t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
-const RMAT4=offM(PH({map:texEstrada(4)}),-3),RMAT2=offM(PH({map:texEstrada(2)}),-3);ROADMS.push(RMAT4,RMAT2);
+const RMAT4=offM(PH({map:texEstrada(4)}),-3),RMAT2=offM(PH({map:texEstrada(2)}),-3);
+/* asfalto do "pack de ruas": rodovias (faixas pintadas na textura) e ruas/pátios (asfalto liso, coordenada do mundo) */
+const TEXL=new THREE.TextureLoader(),texRua=(f,cb)=>TEXL.load('modelos/texturas/'+f+'.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());cb(t)},undefined,()=>{});
+texRua('asfalto_rod2',t=>{t.repeat.set(1,16/27.2);RMAT2.map=t;RMAT2.needsUpdate=true});texRua('asfalto_rod4',t=>{t.repeat.set(1,16/19.4);RMAT4.map=t;RMAT4.needsUpdate=true});
+texRua('asfalto_liso',t=>{ROADM.map=t;ROADM.needsUpdate=true;const t2=t.clone();t2.needsUpdate=true;LOTM.map=t2;LOTM.needsUpdate=true});
+function uvMundo(m,esc){m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <uv_vertex>','#ifdef USE_UV\n vUv=(modelMatrix*vec4(position,1.)).xz*'+esc.toFixed(4)+';\n#endif')};m.needsUpdate=true}ROADMS.push(RMAT4,RMAT2);
 function arredonda(P,rad){const pts=[P[0]];
  for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],L1=Math.hypot(b[0]-a[0],b[1]-a[1]),L2=Math.hypot(c[0]-b[0],c[1]-b[1]);
   const d1=[(b[0]-a[0])/L1,(b[1]-a[1])/L1],d2=[(c[0]-b[0])/L2,(c[1]-b[1])/L2],th=Math.acos(clamp(d1[0]*d2[0]+d1[1]*d2[1],-1,1));
@@ -419,7 +425,7 @@ function arredonda(P,rad){const pts=[P[0]];
  pts.push(P[P.length-1]);const out=[];
  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/4));for(let k=0;k<n;k++)out.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}
  out.push(pts[pts.length-1]);return out}
-function estrada(r){const pts=arredonda(r.P,r.rad||170),n=pts.length,s=[0],tg=[];
+function estrada(r){const pts=arredonda(r.P,r.rad||320),n=pts.length,s=[0],tg=[];
  for(let i=1;i<n;i++)s.push(s[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
  for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;tg.push([(b[0]-a[0])/l,(b[1]-a[1])/l])}
  const hw=r.w/2,pos=new Float32Array(n*6),nor=new Float32Array(n*6),uv=new Float32Array(n*4),idx=[];
@@ -476,8 +482,18 @@ const RT=[
  {n:'BR-116',w:14,y:.029,P:[[0,700],[-600,900],[-1200,1100],'ct'],de:'J6'}];
 for(const r of RT){const last=r.P[r.P.length-1];if(typeof last==='string'){r.cid=cid(last);r.P[r.P.length-1]=CIT[r.cid].entrada;CIT[r.cid].rota=r}estrada(r)}
 /* trevos (entroncamentos) */
-for(const r of RT)if(r.ate){const [x,z]=r.P[r.P.length-1];const m=new THREE.Mesh(new THREE.CircleGeometry(19,28),offM(PH({color:0x46494e}),-4));m.rotation.x=-Math.PI/2;m.position.set(x,.034,z);m.receiveShadow=true;scene.add(m);ROADMS.push(m.material)}
+for(const r of RT)if(r.ate){const [x,z]=r.P[r.P.length-1];
+ const tm=offM(PH({color:0xd8d8d8}),-4);uvMundo(tm,1/9);texRua('asfalto_liso',t=>{tm.map=t;tm.needsUpdate=true});ROADMS.push(tm);const asf=new THREE.Mesh(new THREE.CircleGeometry(30,48),tm);asf.rotation.x=-Math.PI/2;asf.position.set(x,.034,z);asf.receiveShadow=true;scene.add(asf);
+ const ilha=new THREE.Mesh(new THREE.CylinderGeometry(15,15.3,.18,40),PH({color:0x5e8f3e}));ilha.position.set(x,.09,z);ilha.receiveShadow=true;scene.add(ilha);
+ const mf=new THREE.Mesh(new THREE.TorusGeometry(15.25,.16,6,48),PH({color:0xd9d4c7}));mf.rotation.x=Math.PI/2;mf.position.set(x,.12,z);scene.add(mf);
+ const fx=new THREE.Mesh(new THREE.RingGeometry(29,29.25,48),offM(new THREE.MeshBasicMaterial({color:0xece9df}),-5));fx.rotation.x=-Math.PI/2;fx.position.set(x,.04,z);scene.add(fx);
+ for(let k=0;k<6;k++){const a=k/6*Math.PI*2;arvore(x+Math.cos(a)*8,z+Math.sin(a)*8,'pal')}}
 const POSTOS_R=RT.map((r,i)=>[i,Math.min(560,r.L*.45),i%2?1:-1]).filter(p=>RT[p[0]].L>900);
+/* guard-rail no lado de fora das curvas */
+{const MB2=new Map();for(const r of RT){for(let sv=40;sv<r.L-40;sv+=4){const p=noPonto(r,sv),a=p.t,b=noPonto(r,Math.min(r.L,sv+30)).t,cr=a.x*b.z-a.z*b.x;if(Math.abs(cr)<.06)continue;
+  const ox=cr>0?a.z:-a.z,oz=cr>0?-a.x:a.x,d=r.w/2+1.4,x=p.x+ox*d,z=p.z+oz*d,h=Math.atan2(a.x,a.z),c=chunk(x,z);let B=MB2.get(c);if(!B){B=MBk();MB2.set(c,B)}
+  mbAdd(B,UB,x,.37,z,h,0x6d6f72,.14,.74,.14);mbAdd(B,UB,x+ox*.1,.6,z+oz*.1,h,0xb9bec4,.06,.32,4.15);solidR(x,z,.12,2.08,h)}}
+ for(const [c,B] of MB2)mbMesh(B,CMAT,c.g)}
 const rotaKm=r=>{let L=r.L;let p=r;while(p.de){const t=RT.find(q=>q.ate===p.de);L+=t.L;p=t}return L+250};
 const destinos=r=>r.cid!==undefined?[CIT[r.cid].n]:RT.filter(q=>q.de===r.ate).flatMap(destinos);
 /* placas de direção */
@@ -720,6 +736,14 @@ const RIO=[];
  for(const c of CIT.filter(c=>c.tema==='serra'))for(let t=0,n=0;t<120&&n<10;t++){const a=WR()*6.283,d=380+WR()*700,x=c.x+Math.cos(a)*d,z=c.z+Math.sin(a)*d,r=90+WR()*160;if(Math.abs(x)>4000||Math.abs(z)>4000||!livre(x,z,r))continue;mt(x,z,r,r*(1+WR()*.8),[0x3f6235,0x4c7040,0x56704a][n%3]);occC(x,z,r);n++}
  for(let t=0,n=0;t<260&&n<26;t++){const x=(WR()-.5)*7600,z=(WR()-.5)*7600,r=70+WR()*120;if(!livre(x,z,r))continue;mt(x,z,r,r*(.35+WR()*.3),[0x5d7a3e,0x67803f,0x556f38][n%3]);occC(x,z,r);n++}
  for(const [c2,B] of MB2){const e=mbMesh(B,CMAT,c2.g,false)}}
+/* florestas densas: na borda são ralas e no miolo quase não sobra passagem (cada árvore tem colisão) */
+const FLORESTAS=[];{const TIPOF={litoral:['arv','pal','arv','con'],agro:['arv','con'],serra:['pin','pin','con','arv'],interior:['arv','con','arv'],campo:['arv','con','pin']};
+ const cand=[];for(const c of CIT)if(c.tema==='serra'||c.tema==='litoral')for(let k=0;k<2;k++){const a=WR()*6.283,d=520+WR()*500;cand.push([c.x+Math.cos(a)*d,c.z+Math.sin(a)*d])}
+ for(let k=0;k<8;k++)cand.push([(WR()-.4)*6000,-3800+WR()*4600]);
+ for(const [fx,fz] of cand){const R=120+WR()*140;if(!livre(fx,fz,40)||Math.abs(fx)>4100||Math.abs(fz)>4100)continue;FLORESTAS.push({x:fx,z:fz,r:R});
+  const reg=(()=>{let best='campo',bd=1300;for(const c of CIT){const d=Math.hypot(c.x-fx,c.z-fz);if(d<bd){bd=d;best=c.tema}}return best})(),ts=TIPOF[reg]||TIPOF.campo;
+  for(let x=fx-R;x<=fx+R;x+=5.5)for(let z=fz-R;z<=fz+R;z+=5.5){const jx=x+(WR()-.5)*4,jz=z+(WR()-.5)*4,d=Math.hypot(jx-fx,jz-fz)/R;if(d>1)continue;
+   const p=.12+.88*Math.pow(1-d,.6);if(WR()>p||!livre(jx,jz))continue;arvore(jx,jz,ts[(WR()*ts.length)|0],.9+WR()*.7*(1-d))}}}
 /* árvores à beira das rodovias, pelo tipo de região */
 const regiao=(x,z)=>{let best=null,bd=1300;for(const c of CIT){const d=Math.hypot(c.x-x,c.z-z);if(d<bd){bd=d;best=c}}return best?best.tema:'campo'};
 {const TIPO={litoral:['pal','arv','arv'],agro:['arv','con'],serra:['pin','pin','con'],interior:['arv','con','arv'],sertao:['cac','sec','sec'],ribeira:['arv','arv','pal'],campo:['arv','con','arv','sec']};
@@ -2239,7 +2263,7 @@ function env(dt,F){if(!G.aj)G.time=(G.time+dt/60)%24;G.wNext-=dt/60;if(G.wNext<=
  sun.intensity=.95*day*(1-.75*G.rain);sun.color.copy(cSunD).lerp(cSunE,dusk*.7);
  sun.position.set(F.x+Math.cos(a)*90,Math.max(.15,el)*110,F.z+35);sun.target.position.set(F.x,0,F.z);
  const night=clamp(1-day*1.6,0,1);for(const m of BMAT)m.emissiveIntensity=night*.9;LAMPM.emissiveIntensity=day<.45?1:0;POOLM.opacity=night*.5;POOLM.visible=night>.05;
- ROADM.color.copy(cRoad).lerp(cWet,G.rain);for(const m of ROADMS)m.color.setHex(m.map?0xffffff:0x46494e).lerp(cWet,G.rain*.7);LOTM.color.setHex(0x4a4d52).lerp(cWet,G.rain*.8);
+ ROADM.color.copy(ROADM.map?new THREE.Color(0xd8d8d8):cRoad).lerp(cWet,G.rain);for(const m of ROADMS)m.color.setHex(m.map?0xffffff:0x46494e).lerp(cWet,G.rain*.7);LOTM.color.setHex(LOTM.map?0xc4c4c4:0x4a4d52).lerp(cWet,G.rain*.8);
  rainL.visible=G.rain>.04;if(rainL.visible){const cp=camera.position;for(let i=0;i<RN;i++){let y=roff[i*3+1]-28*dt;if(y<0)y+=30;roff[i*3+1]=y;const x=cp.x+roff[i*3],z=cp.z+roff[i*3+2],yy=cp.y-12+y,o=i*6;rpos[o]=x;rpos[o+1]=yy;rpos[o+2]=z;rpos[o+3]=x+.05;rpos[o+4]=yy-.7;rpos[o+5]=z+.12}
   rgeo.attributes.position.needsUpdate=true;rgeo.setDrawRange(0,Math.floor(RN*2*G.rain))}
  $('wipe').style.display=G.mode==='drive'&&G.cam===1&&G.wiper?'block':'none'}
