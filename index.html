@@ -35,7 +35,7 @@ button{font-family:Rajdhani,"Arial Narrow",Arial,sans-serif}
 #top{position:fixed;top:8px;right:8px;display:flex;gap:6px;z-index:3}
 .rb{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;touch-action:none}
 .rb svg{width:21px;height:21px}.rb.on{background:var(--acc);color:#111}
-#toast{top:24%;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:18px;font-weight:700;opacity:0;transition:opacity .25s;text-align:center;max-width:70vw;background:rgba(13,16,20,.85);border:1px solid var(--line);border-radius:10px}
+#toast{z-index:30;top:24%;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:18px;font-weight:700;opacity:0;transition:opacity .25s;text-align:center;max-width:70vw;background:rgba(13,16,20,.85);border:1px solid var(--line);border-radius:10px}
 #ctx{position:fixed;left:50%;transform:translateX(-50%);bottom:56px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:3;width:max-content;max-width:70vw}
 .tc #ctx{max-width:calc(100vw - 390px)}
 #ctx button{min-height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--acc);background:rgba(13,16,20,.82);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;touch-action:none}
@@ -2018,16 +2018,19 @@ function netSalvarPecas(){if(!NET.user||!G.active)return;const r=NET.meus.find(x
 
 /* ================= EDITOR 3D DA ÁREA DE PINTURA (admin): marca no próprio veículo o que é lataria ================= */
 const ED={on:false,v:null,yaw:.8,pitch:.35,dist:16,mode:'balde',r:.5,tol:.14,cv:null,g:null,tex:null,LY:null,T:1024,info:new Map(),mats:[],drag:null};
-function edAbrir(){const v=G.mode==='drive'?G.active:null;if(!v||!v.glbRoot||v.busId!==G.admSk){toast('Entre num '+busDef(G.admSk).nome+' (parado) para marcar a área de pintura',3500);return}
- if(Math.abs(v.speed)>.3){toast('Pare o veículo primeiro');return}
- if(!v.pintMats)pinturaSimples(v);const ms=corpoMeshes(v);ED.v=v;ED.ms=ms;ED.mats=v.pintMats||[];ED.LY=layoutMolde(ms.map(m=>m.material));const n=ED.LY.nomes.length;if(!n){toast('Este modelo não tem textura');return}
+async function edAbrir(){const id=G.admSk,def=busDef(id);if(!def){toast('Escolha um veículo');return}
+ $('adm')&&$('adm').classList.remove('on');toast('Abrindo '+def.nome+'…',1500);
+ let M;try{M=await getModel(id)}catch(e){toast('Não consegui abrir o modelo: '+netErro(e),3500);return}
+ if(ED.vt){scene.remove(ED.vt.g);ED.vt=null}
+ const v=makeVehicle(def.tipo==='truck'?'truck':'bus',0x9aa3ad,true);v.edTemp=true;v.x=6000;v.z=6000;v.h=0;applyGLB(v,M,def);sync(v,0);v.g.updateMatrixWorld(true);ED.vt=v;
+ await pinturaSimples(v);const ms=corpoMeshes(v);ED.v=v;ED.ms=ms;ED.mats=v.pintMats||[];ED.LY=layoutMolde(ms.map(m=>m.material));const n=ED.LY.nomes.length;if(!n){toast('Este modelo não tem textura');edFechar(true);return}
  ED.T=Math.min(2048,Math.floor(4000/ED.LY.cols));ED.cv=cnv(ED.LY.cols*ED.T,Math.ceil(n/ED.LY.cols)*ED.T);ED.g=ED.cv.getContext('2d');
  ED.tex=new THREE.CanvasTexture(ED.cv);ED.tex.flipY=false;ED.tex.wrapS=ED.tex.wrapT=THREE.ClampToEdgeWrapping;ED.info.clear();
  const s=detalheDe(v.busId);if(s)blobSkin(s).then(imgDeBlob).then(im=>{ED.g.drawImage(im,0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}).catch(()=>{});
  for(const m of ED.mats){const o=m.userData.pOwn;if(o&&o.uTile.value.x>0){o.uDetMap.value=ED.tex;o.uDetOn.value=1}}
  ED.cor=v.pintU.uC1.value.clone();ED.on0=v.pintU.uPOn.value;v.pintU.uPOn.value=1;v.pintU.uPat.value=0;v.pintU.uC1.value.set('#ff2bd6');
  ED.on=true;G.menu&&toggleMenu(false);$('adm')&&$('adm').classList.remove('on');edUI()}
-function edFechar(){if(!ED.on)return;ED.on=false;const v=ED.v;$('pintEd').remove();if(v&&v.pintU){v.pintU.uPOn.value=ED.on0;v.pintU.uC1.value.copy(ED.cor)}pinturaSimples(v)}
+function edFechar(){ED.on=false;const d=$('pintEd');if(d)d.remove();if(ED.vt){scene.remove(ED.vt.g);ED.vt=null}ED.v=null;ED.info.clear();if(G.active&&G.active.busId){G.active.pintRoot=null;pinturaSimples(G.active)}for(const a of AI)if(a.v.busId===G.admSk){a.v.pintRoot=null;pinturaSimples(a.v)}}
 function edUI(){const d=document.createElement('div');d.id='pintEd';d.style.cssText='position:fixed;inset:0;z-index:20;touch-action:none';
  d.innerHTML=`<div style="position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(10,12,16,.85);padding:8px;border-radius:12px;color:#fff;font:600 14px Rajdhani,Arial">
   <b style="color:#ffc233">Área de pintura · ${esc(busDef(ED.v.busId).nome)}</b>
@@ -2204,11 +2207,11 @@ function novoSU(){return{uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{valu
 /* molde de pintura: todas as texturas da lataria lado a lado numa grade (ordem pelo nome do material) */
 function layoutMolde(mats){const nomes=[...new Set(mats.filter(m=>m&&m.map&&m.map.image&&!(m.transparent&&m.opacity<.9)).map(m=>m.name||''))].sort(),n=nomes.length,cols=Math.max(1,Math.ceil(Math.sqrt(n)));
  return{nomes,cols,tile:mt=>{const i=nomes.indexOf(mt.name||'');return i<0||!mt.map?new THREE.Vector3(0,0,0):new THREE.Vector3(cols,i%cols,Math.floor(i/cols))}}}
-function prepPintura(meshes,SU,def,corpoMat){const map=new Map(),cont=new Map(),out=[],LY=layoutMolde(meshes.map(m=>m.material));
+function prepPintura(meshes,SU,def,corpoMat,cache){const map=new Map(),cont=new Map(),out=[],LY=layoutMolde(meshes.map(m=>m.material));
  for(const m of meshes){const g=m.geometry;cont.set(m.material,(cont.get(m.material)||0)+(g.index?g.index.count:g.attributes.position.count))}
  let princ=null,pn=0;for(const [mt,n] of cont)if(mt.map&&n>pn){pn=n;princ=mt}
  for(const m of meshes){const mt=m.material;if(def.prof.vidroEscuro&&def.prof.vidroEscuro.includes(mt.name))continue;if(mt.transparent&&mt.opacity<.9)continue;
-  let nm=map.get(mt);if(!nm){nm=mt===corpoMat?mt:mt.clone();nm.name=mt.name;const vy=def.prof.vidroY&&def.prof.vidroY[mt.name],own={uTile:{value:LY.tile(mt)},uVidY:{value:vy!==undefined&&vy!==null?vy:999},uVref:{value:vRef(mt)},uDetOn:{value:0},uDetMap:{value:TEX1},uCorpoM:{value:mt===corpoMat?1:0}};nm.userData.pOwn=own;nm.userData.princ=mt===princ;patchPintura(nm,SU,own);map.set(mt,nm);out.push(nm)}
+  let nm=map.get(mt);if(!nm&&cache&&mt!==corpoMat&&cache.has(mt)){nm=cache.get(mt);map.set(mt,nm);out.push(nm)}if(!nm){nm=mt===corpoMat?mt:mt.clone();if(cache&&mt!==corpoMat)cache.set(mt,nm);nm.name=mt.name;const vy=def.prof.vidroY&&def.prof.vidroY[mt.name],own={uTile:{value:LY.tile(mt)},uVidY:{value:vy!==undefined&&vy!==null?vy:999},uVref:{value:vRef(mt)},uDetOn:{value:0},uDetMap:{value:TEX1},uCorpoM:{value:mt===corpoMat?1:0}};nm.userData.pOwn=own;nm.userData.princ=mt===princ;patchPintura(nm,SU,own);map.set(mt,nm);out.push(nm)}
   m.material=nm}return out}
 function aplicarZonas(SU,P,f,zr,corpo){const cor=(c,h)=>c.set(h||'#ffffff');if(corpo&&!f.c1)f=Object.assign({},f,{c1:'#ededed',pat:'inteira'});SU.uPOn.value=f.c1?1:0;SU.uHw.value=P.hw||1.25;SU.uPat.value=PAT_N[f.pat]||0;SU.uH.value=f.h!==undefined?+f.h:.42;cor(SU.uC1.value,f.c1);cor(SU.uC2.value,f.c2||f.c1);cor(SU.uC3.value,f.c3||f.c2||f.c1);
  SU.uTop.value=P.top||3;SU.uZr.value.set(zr[0],zr[1]);const E=P.pintaEscuro;SU.uEsc.value=E?1:0;if(E)SU.uBox.value.set(E[0],E[1],E[2],E[3])}
@@ -2219,16 +2222,16 @@ const DETT={};async function texDetalhe(s){const k=s.id+'|'+(s.url||'').length;i
  const t=new THREE.Texture(im);t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;return DETT[k]=t}
 async function aplicarDetalhe(mats,id){if(ED.on)return;mats=(mats||[]).filter(m=>m.userData.pOwn&&m.userData.pOwn.uTile.value.x>0);const s=detalheDe(id),off=()=>mats.forEach(m=>m.userData.pOwn.uDetOn.value=0);if(!s){off();return}
  try{const t=await texDetalhe(s);if(ED.on)return;for(const m of mats){m.userData.pOwn.uDetMap.value=t;m.userData.pOwn.uDetOn.value=1}}catch(e){off()}}
-async function pinturaSimples(v){if(!v||!v.glbRoot||!v.busId)return;const id=v.busId,def=busDef(id),P=def.prof,meu=PV.includes(v),f=meu?(G.pintura2[id]||{}):(v.pintRemote||{});
- const SU=v.pintU||(v.pintU=novoSU());
- if(v.pintRoot!==v.glbRoot){v.pintRoot=v.glbRoot;v.pintMats=prepPintura(corpoMeshes(v),SU,def,v.corpo&&v.corpo.mat)}
+async function pinturaSimples(v){if(!v||!v.glbRoot||!v.busId)return;const id=v.busId,def=busDef(id),P=def.prof,meu=PV.includes(v),leve0=!meu&&!v.remoto&&!v.corpo&&!v.edTemp&&!P.vidroY&&!P.pintaEscuro&&!detalheDe(id),f=meu?(G.pintura2[id]||{}):(v.pintRemote||{});
+ if(leve0)return;const SU=v.pintU||(v.pintU=novoSU());
+ if(v.pintRoot!==v.glbRoot){v.pintRoot=v.glbRoot;v.pmCache=v.pmCache&&v.pmCacheId===id?v.pmCache:new Map();v.pmCacheId=id;v.pintMats=prepPintura(corpoMeshes(v),SU,def,v.corpo&&v.corpo.mat,v.pmCache)}
  aplicarZonas(SU,P,f,[(P.cz||0)-(P.hl||6),(P.cz||0)+(P.hl||6)],!!v.corpo);
  const t=v.trailer;if(t&&t.artic){const A=P.artic,SU2=t.pintU||(t.pintU=Object.assign(novoSU(),SU,{uZr:{value:new THREE.Vector2()}}));SU2.uZr.value.set(A.cz-A.hl,A.cz+A.hl);
   if(t.pintRoot!==t.g){t.pintRoot=t.g;const ms=[];t.g.traverse(m=>{if(m.isMesh&&!t.wheels.some(w=>w===m.parent||w===m))ms.push(m)});t.pintMats=prepPintura(ms,SU2,def,null)}aplicarDetalhe(t.pintMats,id+'_tras')}
  aplicarDetalhe(v.pintMats,id);
  // cabine de 1ª pessoa (de outro veículo): retrovisores e acabamento de fora na cor deste veículo
  {const cab=v.cabCasco&&v.glbRoot.getObjectByName('cabineG7');if(cab){const SUc=v.cabU||(v.cabU=novoSU());
-  if(v.cabRoot!==cab){v.cabRoot=cab;const ms=[];cab.traverse(m=>{if(m.isMesh&&m.material!==LIMP_M)ms.push(m)});prepPintura(ms,SUc,{prof:{}},null)}
+  if(v.cabRoot!==cab){v.cabRoot=cab;v.cabCache=v.cabCache||new Map();const ms=[];cab.traverse(m=>{if(m.isMesh&&m.material!==LIMP_M)ms.push(m)});prepPintura(ms,SUc,{prof:{}},null,v.cabCache)}
   const pm=(v.pintMats||[]).find(m=>m.userData.princ);SUc.uPOn.value=1;SUc.uPat.value=0;SUc.uC1.value.set(f.c1||(v.corpo?'#ededed':domCor(pm)));SUc.uHw.value=P.hw||1.25;SUc.uTop.value=999;SUc.uZr.value.set(-1e4,1e4)}}
  if(meu||v.remoto)try{await aplicarLogo(v,f)}catch(e){console.warn('logo',e)}}
 function domCor(mt){if(!mt)return'#ededed';if(mt.userData.dom)return mt.userData.dom;let r='#ededed';
@@ -2237,7 +2240,7 @@ function domCor(mt){if(!mt)return'#ededed';if(mt.userData.dom)return mt.userData
   let bk=0,bn=0;for(const [q,n] of H)if(n>bn){bn=n;bk=q}if(bn){const h=x=>(x*16+8).toString(16).padStart(2,'0');r='#'+h((bk>>8)&15)+h((bk>>4)&15)+h(bk&15)}}catch(e){}
  return mt.userData.dom=r}
 /* vitrine da garagem: detalhes ativos também aparecem */
-async function detalheVitrine(g,id){const s=detalheDe(id);const ms=[];g.traverse(o=>{if(o.isMesh&&o.userData.corpoPrev)ms.push(o)});const SU=novoSU(),mats=prepPintura(ms,SU,busDef(id),null);if(s)await aplicarDetalhe(mats,id)}
+async function detalheVitrine(g,id){const s=detalheDe(id);{const P=busDef(id).prof;if(!s&&!P.vidroY&&!P.pintaEscuro)return}const ms=[];g.traverse(o=>{if(o.isMesh&&o.userData.corpoPrev)ms.push(o)});const SU=novoSU(),mats=prepPintura(ms,SU,busDef(id),null);if(s)await aplicarDetalhe(mats,id)}
 let DECAL_P=null;const decalLib=()=>DECAL_P||(DECAL_P=new Promise((res,rej)=>{if(THREE.DecalGeometry)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/DecalGeometry.js';s.onload=res;s.onerror=()=>{DECAL_P=null;rej(new Error('Não consegui carregar o decalque'))};document.head.appendChild(s)}));
 const LOGOT={};
 async function aplicarLogo(v,f){if(v.logoMs){for(const m of v.logoMs){if(m.parent)m.parent.remove(m);m.geometry.dispose()}if(v.dentro)v.dentro=v.dentro.filter(m=>!v.logoMs.includes(m));v.logoMs=null}
