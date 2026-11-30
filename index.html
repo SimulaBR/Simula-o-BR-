@@ -181,7 +181,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 
 <div id="start" class="on"><div class="card">
   <h2>Rota Brasil</h2>
-  <p class="lead">Simulador de caminhão e ônibus. A capital é ligada por rodovias a 6 cidades, cada uma com sua rodoviária, posto e pontos de carga. Faça fretes e linhas urbanas ou rodoviárias, desça do veículo, abra as portas, abasteça e cuide da manutenção. O dia vira noite e às vezes chove.</p>
+  <p class="lead">Simulador de caminhão e ônibus. São Paulo é ligada por rodovias a 11 cidades, cada uma com sua rodoviária, posto e pontos de carga. Faça fretes e linhas urbanas ou rodoviárias, desça do veículo, abra as portas, abasteça e cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <h4>Como jogar</h4><div class="keys" id="keys2"></div>
   <div id="auth" style="display:none"></div>
   <div class="row" style="margin-top:16px"><span class="note" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</span><button class="btn pri" id="play">Jogar</button></div>
@@ -335,7 +335,7 @@ const OCC=new Set(),OC=8,ock=(x,z)=>(Math.floor(x/OC)+700)*2000+Math.floor(z/OC)
 function occC(x,z,r){for(let a=-r;a<=r;a+=OC)for(let b=-r;b<=r;b+=OC)if(a*a+b*b<=r*r+OC*OC)OCC.add(ock(x+a,z+b))}
 function occR(x0,z0,x1,z1){for(let x=x0;x<=x1;x+=OC)for(let z=z0;z<=z1;z+=OC)OCC.add(ock(x,z))}
 const occF=(f,w,d)=>{for(let a=-w/2-6;a<=w/2+6;a+=OC/2)for(let b=-d-6;b<=6;b+=OC/2){const p=toW(f,a,b);OCC.add(ock(p.x,p.z))}};
-const livre=(x,z,r=0)=>{if(Math.abs(x)<340&&Math.abs(z)<340)return false;if(!r)return!OCC.has(ock(x,z));for(let a=-r;a<=r;a+=OC)for(let b=-r;b<=r;b+=OC)if(OCC.has(ock(x+a,z+b)))return false;return true};
+const livre=(x,z,r=0)=>{if(z>zCosta(x)-14-r)return false;if(Math.abs(x)<340&&Math.abs(z)<340)return false;if(!r)return!OCC.has(ock(x,z));for(let a=-r;a<=r;a+=OC)for(let b=-r;b<=r;b+=OC)if(OCC.has(ock(x+a,z+b)))return false;return true};
 /* pedaços do mapa (cada um some quando o jogador está longe) */
 const CHK=new Map(),CHS=600;
 function chunk(x,z){const i=Math.floor(x/CHS),j=Math.floor(z/CHS),k=(i+50)*1000+j+50;let c=CHK.get(k);if(!c){c={g:new THREE.Group(),x:(i+.5)*CHS,z:(j+.5)*CHS,tr:{}};scene.add(c.g);CHK.set(k,c)}return c}
@@ -406,34 +406,51 @@ function placa(r,sv,txt,sentido=1,cor='#1b6e3a'){const p=noPonto(r,sv),t={x:p.t.
 const fmtKm=m=>(m/1000).toFixed(1).replace('.',',')+' km';
 /* ---------- cidades ---------- */
 const CIT=[
- {id:'pa',n:'Porto Azul',tema:'litoral',x:2400,z:300,N:6,ent:'W',est:'grande',br:'BR-101',cargas:['Porto de Contêineres','Mercado do Peixe','Shopping Atlântico','Centro de Distribuição'],pontos:['Orla','Mercado Municipal']},
- {id:'ns',n:'Nova Safra',tema:'agro',x:-2400,z:150,N:4,ent:'E',est:'concreto',br:'BR-364',cargas:['Cooperativa Agrícola','Silos Safra','Usina de Etanol','Revenda de Máquinas'],pontos:['Praça da Matriz','Parque de Exposições']},
- {id:'sv',n:'Serra Verde',tema:'serra',x:1400,z:-2100,N:4,ent:'S',est:'madeira',br:'BR-381',cargas:['Laticínio Serrano','Madeireira Pinhal','Vinícola Alto da Serra','Mercado Serrano'],pontos:['Mirante','Vila dos Chalés']},
- {id:'sa',n:'Santa Aurora',tema:'interior',x:-1500,z:-1900,N:4,ent:'S',est:'tijolo',br:'BR-262',cargas:['Fábrica de Doces','Cerâmica Aurora','Atacadão Aurora','Engenho Velho'],pontos:['Igreja Matriz','Coreto']},
- {id:'ps',n:'Pedra Seca',tema:'sertao',x:1500,z:2200,N:4,ent:'N',est:'praca',br:'BR-232',cargas:['Feira do Sertão','Fábrica de Redes','Mineradora Pedra Seca','Depósito de Água'],pontos:['Feira Livre','Açude']},
- {id:'rn',n:'Ribeira do Norte',tema:'ribeira',x:-1300,z:2100,N:4,ent:'N',est:'vidro',br:'BR-319',cargas:['Porto Fluvial','Frigorífico Ribeira','Fábrica de Açaí','Armazém Ribeirinho'],pontos:['Beira-Rio','Mercado do Açaí']}];
+ {id:'cp',n:'Campinas',tema:'interior',x:-900,z:-350,N:4,ent:'E',est:'tijolo',br:'SP-348',cargas:['Polo Tecnológico','Aeroporto de Viracopos','CEASA Campinas','Distrito Industrial'],pontos:['Centro','Barão Geraldo']},
+ {id:'rp',n:'Ribeirão Preto',tema:'agro',x:-1100,z:-1500,N:4,ent:'E',est:'concreto',br:'SP-330',cargas:['Usina de Açúcar','Cooperativa de Café','Agrishow','Atacadão Ribeirão'],pontos:['Praça XV','Parque Curupira']},
+ {id:'ud',n:'Uberlândia',tema:'agro',x:100,z:-2350,N:4,ent:'W',est:'concreto',br:'BR-050',cargas:['Frigorífico do Triângulo','Silos do Cerrado','Centro Atacadista','Fábrica de Rações'],pontos:['Praça Tubal Vilela','Parque do Sabiá']},
+ {id:'gy',n:'Goiânia',tema:'agro',x:-1450,z:-3250,N:4,ent:'E',est:'vidro',br:'BR-153',cargas:['CEASA Goiânia','Indústria de Alimentos','Polo Confeccionista','Revenda de Máquinas'],pontos:['Praça Cívica','Lago das Rosas']},
+ {id:'bs',n:'Brasília',tema:'interior',x:250,z:-3450,N:4,ent:'W',est:'vidro',br:'BR-040',cargas:['Esplanada (Correios)','CEASA-DF','Aeroporto de Brasília','Setor de Indústria'],pontos:['Eixo Monumental','Rodoviária do Plano']},
+ {id:'bh',n:'Belo Horizonte',tema:'serra',x:1300,z:-1900,N:4,ent:'W',est:'madeira',br:'BR-381',cargas:['Mineradora','Siderúrgica','Mercado Central','Polo Automotivo'],pontos:['Praça da Liberdade','Pampulha']},
+ {id:'rj',n:'Rio de Janeiro',tema:'litoral',x:1900,z:-280,N:6,ent:'W',est:'grande',br:'BR-116',cargas:['Porto do Rio','CEASA Irajá','Shopping da Barra','Centro de Distribuição'],pontos:['Copacabana','Centro do Rio']},
+ {id:'mc',n:'Macaé',tema:'litoral',x:2950,z:-780,N:4,ent:'W',est:'praca',br:'BR-101',cargas:['Base de Petróleo','Porto de Imbetiba','Estaleiro','Mercado de Peixe'],pontos:['Orla','Centro']},
+ {id:'vt',n:'Vitória',tema:'litoral',x:3700,z:-1250,N:4,ent:'W',est:'grande',br:'BR-101',cargas:['Porto de Tubarão','Siderúrgica','Café do Espírito Santo','Atacadão Vitória'],pontos:['Praia do Canto','Centro']},
+ {id:'st',n:'Santos',tema:'litoral',x:450,z:480,N:4,ent:'W',est:'concreto',br:'SP-150',cargas:['Porto de Santos','Terminal de Contêineres','Armazém de Café','Mercado do Peixe'],pontos:['Orla','Centro Histórico']},
+ {id:'ct',n:'Curitiba',tema:'serra',x:-1750,z:1150,N:4,ent:'E',est:'tijolo',br:'BR-116',cargas:['Polo Automotivo','Madeireira','Erva-Mate','CEASA Curitiba'],pontos:['Jardim Botânico','Rua XV']}];
+/* litoral: a costa vai de sudoeste (Santos) para nordeste (Vitória); o mar fica do lado sul/leste */
+function zCosta(x){return 1100-.55*(x+100)}
 const CIDP=70,CIDS=14,CIDB=56;
 for(const c of CIT){c.H=c.N/2*CIDP+CIDS/2;const d={W:[-1,0],E:[1,0],N:[0,-1],S:[0,1]}[c.ent];c.dir=d;c.entrada=[c.x+d[0]*(c.H-3),c.z+d[1]*(c.H-3)];occR(c.x-c.H-75,c.z-c.H-75,c.x+c.H+75,c.z+c.H+75)}
 const cid=id=>CIT.findIndex(c=>c.id===id);
 const RT=[
- {n:'BR-101',w:20,y:.03,P:[[238,0],[650,0],[1150,120],[1500,300],'pa']},
- {n:'BR-364',w:20,y:.03,P:[[-238,0],[-650,0],[-1150,-60],[-1600,150],'ns']},
- {n:'BR-040',w:20,y:.03,P:[[0,-238],[0,-900]],ate:'J1'},
- {n:'BR-381',w:14,y:.029,P:[[0,-900],[400,-1150],[1400,-1450],'sv'],de:'J1'},
- {n:'BR-262',w:14,y:.029,P:[[0,-900],[-400,-1150],[-1500,-1350],'sa'],de:'J1'},
- {n:'BR-116',w:20,y:.03,P:[[0,238],[0,900]],ate:'J2'},
- {n:'BR-232',w:14,y:.029,P:[[0,900],[400,1150],[1500,1400],'ps'],de:'J2'},
- {n:'BR-319',w:14,y:.029,P:[[0,900],[-400,1150],[-1300,1350],'rn'],de:'J2'}];
+ {n:'SP-348',w:20,y:.03,P:[[-238,0],[-480,0],'cp']},
+ {n:'BR-050',w:20,y:.03,P:[[0,-238],[0,-700],[-150,-1000]],ate:'J1'},
+ {n:'BR-381',w:14,y:.029,P:[[-150,-1000],[400,-1300],[800,-1850],'bh'],de:'J1'},
+ {n:'SP-330',w:20,y:.03,P:[[-150,-1000],[-350,-1600],[-400,-2000]],de:'J1',ate:'J2'},
+ {n:'SP-330',w:14,y:.029,P:[[-400,-2000],[-650,-1700],'rp'],de:'J2'},
+ {n:'BR-050',w:14,y:.029,P:[[-400,-2000],[-250,-2300],'ud'],de:'J2',rad:80},
+ {n:'BR-050',w:20,y:.03,P:[[-400,-2000],[-450,-2600],[-500,-2900]],de:'J2',ate:'J3'},
+ {n:'BR-153',w:14,y:.029,P:[[-500,-2900],[-900,-3150],'gy'],de:'J3'},
+ {n:'BR-040',w:14,y:.029,P:[[-500,-2900],[-150,-3300],'bs'],de:'J3'},
+ {n:'BR-116',w:20,y:.03,P:[[238,0],[650,-60],[1000,-250]],ate:'J4'},
+ {n:'BR-116',w:14,y:.029,P:[[1000,-250],[1350,-300],'rj'],de:'J4'},
+ {n:'BR-101',w:20,y:.03,P:[[1000,-250],[1600,-700],[2300,-950]],de:'J4',ate:'J5'},
+ {n:'BR-101',w:14,y:.029,P:[[2300,-950],[2550,-850],'mc'],de:'J5',rad:80},
+ {n:'BR-101',w:14,y:.029,P:[[2300,-950],[2900,-1200],[3250,-1250],'vt'],de:'J5'},
+ {n:'SP-150',w:20,y:.03,P:[[0,238],[0,700]],ate:'J6'},
+ {n:'SP-150',w:14,y:.029,P:[[0,700],[150,560],'st'],de:'J6',rad:80},
+ {n:'BR-116',w:14,y:.029,P:[[0,700],[-600,900],[-1200,1100],'ct'],de:'J6'}];
 for(const r of RT){const last=r.P[r.P.length-1];if(typeof last==='string'){r.cid=cid(last);r.P[r.P.length-1]=CIT[r.cid].entrada;CIT[r.cid].rota=r}estrada(r)}
-/* trevos */
-for(const [x,z] of [[0,-900],[0,900]]){const m=new THREE.Mesh(new THREE.CircleGeometry(19,28),offM(PH({color:0x46494e}),-4));m.rotation.x=-Math.PI/2;m.position.set(x,.034,z);m.receiveShadow=true;scene.add(m);ROADMS.push(m.material)}
-const rotaKm=r=>{let L=r.L;if(r.de){const t=RT.find(q=>q.ate===r.de);L+=t.L}return L+250};
+/* trevos (entroncamentos) */
+for(const r of RT)if(r.ate){const [x,z]=r.P[r.P.length-1];const m=new THREE.Mesh(new THREE.CircleGeometry(19,28),offM(PH({color:0x46494e}),-4));m.rotation.x=-Math.PI/2;m.position.set(x,.034,z);m.receiveShadow=true;scene.add(m);ROADMS.push(m.material)}
+const POSTOS_R=RT.map((r,i)=>[i,Math.min(560,r.L*.45),i%2?1:-1]).filter(p=>RT[p[0]].L>900);
+const rotaKm=r=>{let L=r.L;let p=r;while(p.de){const t=RT.find(q=>q.ate===p.de);L+=t.L;p=t}return L+250};
+const destinos=r=>r.cid!==undefined?[CIT[r.cid].n]:RT.filter(q=>q.de===r.ate).flatMap(destinos);
 /* placas de direção */
-{const E=RT[0],O=RT[1],N=RT[2],S=RT[5];
- placa(E,60,`${E.n} · PORTO AZUL ${fmtKm(E.L)}`);placa(O,60,`${O.n} · NOVA SAFRA ${fmtKm(O.L)}`);
- placa(N,60,`${N.n} · SERRA VERDE · SANTA AURORA`);placa(S,60,`${S.n} · PEDRA SECA · RIBEIRA DO NORTE`);
- placa(N,N.L-160,'◄ SANTA AURORA     SERRA VERDE ►');placa(S,S.L-160,'◄ PEDRA SECA     RIBEIRA DO NORTE ►');
- for(const c of CIT){const r=c.rota;placa(r,r.L-430,`${c.n.toUpperCase()} · ${fmtKm(430)}`);placa(r,r.L-240,'RODOVIÁRIA E POSTO ►',1,'#0f4c81');placa(r,r.L-40,'◄ CAPITAL '+fmtKm(rotaKm(r)),-1)}}
+{for(const r of RT){if(!r.de)placa(r,60,`${r.n} · ${destinos(r).join(' · ').toUpperCase()}`);
+  if(r.ate){const br=RT.filter(q=>q.de===r.ate);placa(r,r.L-160,br.map(q=>q.n+' '+destinos(q).join('/')).join('   ·   ').toUpperCase())}
+  if(r.de)placa(r,45,`${r.n} · ${destinos(r).join(' · ').toUpperCase()}`)}
+ for(const c of CIT){const r=c.rota;placa(r,r.L-430,`${c.n.toUpperCase()} · ${fmtKm(430)}`);placa(r,r.L-240,'RODOVIÁRIA E POSTO ►',1,'#0f4c81');placa(r,r.L-40,'◄ SÃO PAULO '+fmtKm(rotaKm(r)),-1)}}
 /* ---------- lotes (rodoviária, posto, carga) ---------- */
 const STATIONS=[],FUEL=[POI.fuel],SHOP=[POI.shop],TOW=[{x:-60,z:18,h:0}],CP=[];
 STATIONS.push({n:'Rodoviária Central',cid:-1,occ:bays,bays:BAYX.map(x=>({x,z:-88,h:Math.PI})),ctr:{x:60,z:-80},
@@ -607,7 +624,7 @@ function montarSinais(){
   let ult=-1e9;for(let sv=60;sv<r.L-160;sv+=20){const a=noPonto(r,sv).t,b=noPonto(r,sv+140).t,cr=a.x*b.z-a.z*b.x,dt=Math.asin(clamp(cr,-1,1));
    if(Math.abs(dt)>.3&&sv-ult>350){ult=sv;const lado=dt>0?'curvaD':'curvaE',op=dt>0?'curvaE':'curvaD';/* dt>0: vira para a direita de quem vem */sinalR(r,sv-90,lado,1);sinalR(r,sv-60,'proib_ultrap',1);sinalR(r,sv+230,op,-1);sinalR(r,sv+200,'proib_ultrap',-1)}}}
  // postos e paradas na rodovia
- for(const [ri,sv] of [[0,560],[1,560],[2,420],[5,420]]){const r=RT[ri];sinalR(r,sv-380,'posto',1);sinalR(r,sv-360,'restaurante',1);sinalR(r,sv+380,'posto',-1);sinalR(r,sv+360,'restaurante',-1)}
+ for(const [ri,sv] of POSTOS_R){const r=RT[ri];sinalR(r,sv-380,'posto',1);sinalR(r,sv-360,'restaurante',1);sinalR(r,sv+380,'posto',-1);sinalR(r,sv+360,'restaurante',-1)}
  for(const c of CIT){const r=c.rota;sinalR(r,r.L-330,'onibus',1);sinalR(r,r.L-310,'posto',1)}
  // cidades: PARE / preferência nos cruzamentos, lombada antes do quebra-molas, pedestre perto do centro
  const grade=(X0,Z0,pos,meia,lim,y)=>{for(let a=0;a<pos.length;a++)for(let b=0;b<pos.length;b++){const X=X0+pos[a],Z=Z0+pos[b],vert=(a+b)%2===0;
@@ -625,31 +642,28 @@ function montarSinais(){
   L.forEach((s,i)=>{o.rotation.set(0,s.ry,0);o.position.set(s.x,s.y+2.35,s.z);o.translateZ(.05);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.frustumCulled=false;scene.add(m)}}
 montarSinais();
 /* postos de rodovia */
-for(const [ri,sv,ld] of [[0,560,1],[1,560,1],[2,420,-1],[5,420,1]]){const f=aoLado(RT[ri],sv,ld);posto(f,chunk(f.x,f.z).g,'POSTO '+RT[ri].n)}
+for(const [ri,sv,ld] of POSTOS_R){const f=aoLado(RT[ri],sv,ld);posto(f,chunk(f.x,f.z).g,'POSTO '+RT[ri].n)}
 /* ---------- paisagem ---------- */
 function mancha(x,z,w,d,cor,f=0,ry=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),offM(PH({color:cor}),f));m.rotation.set(-Math.PI/2,0,ry);m.position.set(x,.006,z);m.receiveShadow=true;scene.add(m);return m}
-/* litoral: areia, mar e coqueiros */
-{const c=CIT[0],x0=c.x+c.H+6;mancha(x0+40,c.z,80,2600,0xcdb27e);const mar=mancha((x0+80+4300)/2,c.z,4300-x0-80,3000,0x2f7fb5);mar.position.y=.009;mar.material.emissive=new THREE.Color(0x0b2a44);
- solidR(x0+78,c.z,2,1500,0);occR(x0,c.z-1300,4300,c.z+1300);for(let z=c.z-600;z<c.z+600;z+=16)if(WR()<.7)arvore(x0+10+WR()*55,z+WR()*8,'pal')}
-/* agro: lavouras */
-{const c=CIT[1],cor=[0x6f9a3a,0xc9b458,0x8b5a2b,0x5f8f3f,0x9bb04a];let n=0;
- for(let t=0;t<60&&n<14;t++){const a=WR()*6.283,r=260+WR()*700,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r,w=140+WR()*140,d=100+WR()*120;
+/* litoral: mar e praia ao longo da costa (SP–Santos–Rio–Macaé–Vitória), com coqueiros */
+{const X0=-4600,X1=4600,q=(pts,y,cor,em)=>{const pos=new Float32Array(pts.flatMap(p=>[p[0],y,p[1]])),gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(pos,3));gg.setIndex([0,2,1,0,3,2]);gg.computeVertexNormals();
+  if(gg.attributes.normal.array[1]<0){gg.setIndex([0,1,2,0,2,3]);gg.computeVertexNormals()}const m=offM(PH({color:cor}),-1);if(em)m.emissive=new THREE.Color(em);const e=new THREE.Mesh(gg,m);e.receiveShadow=true;scene.add(e);return e};
+ q([[X0,zCosta(X0)-70],[X1,zCosta(X1)-70],[X1,zCosta(X1)],[X0,zCosta(X0)]],.007,0xcdb27e);
+ q([[X0,zCosta(X0)],[X1,zCosta(X1)],[X1,zCosta(X1)+6000],[X0,zCosta(X0)+6000]],.009,0x2f7fb5,0x0b2a44);
+ const hc=Math.atan2(1,-.55);for(let x=X0;x<=X1;x+=60)solidR(x,zCosta(x)+8,3,32,hc);
+ for(let x=X0;x<X1;x+=17)if(WR()<.6){const z=zCosta(x)-12-WR()*45;if(livre(x,z))arvore(x,z,'pal')}}
+/* agro: lavouras em volta das cidades do agro */
+for(const c of CIT.filter(c=>c.tema==='agro')){const cor=[0x6f9a3a,0xc9b458,0x8b5a2b,0x5f8f3f,0x9bb04a];let n=0;
+ for(let t=0;t<60&&n<10;t++){const a=WR()*6.283,r=260+WR()*600,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r,w=140+WR()*140,d=100+WR()*120;
   if(!livre(x,z,Math.max(w,d)/2+8))continue;n++;const m=mancha(x,z,w,d,cor[(WR()*cor.length)|0]);m.position.y=.008;occR(x-w/2,z-d/2,x+w/2,z+d/2);
-  const tx=document.createElement('canvas');tx.width=tx.height=32;const q=tx.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,32,32);q.fillStyle='rgba(0,0,0,.22)';for(let y=0;y<32;y+=8)q.fillRect(0,y,32,3);const tt=new THREE.CanvasTexture(tx);tt.wrapS=tt.wrapT=THREE.RepeatWrapping;tt.repeat.set(w/30,d/6);m.material.map=tt}}
-/* sertão: chão vermelho; serra: verde escuro; ribeira: verde forte */
-mancha(CIT[4].x,CIT[4].z,2200,2000,0xa8774a);mancha(CIT[2].x,CIT[2].z,2400,2000,0x4f6f3a);mancha(CIT[5].x,CIT[5].z-200,2200,2000,0x4c8a3c);
-/* rio com ponte (Ribeira do Norte) */
-const RIO=[];{const zr=x=>1640+40*Math.sin((x+1300)/170);for(let x=-2400;x<=-420;x+=6)RIO.push([x,zr(x)]);
- const pos=new Float32Array(RIO.length*6),idx=[],hw=19;RIO.forEach((p,i)=>{pos.set([p[0],.012,p[1]-hw,p[0],.012,p[1]+hw],i*6);if(i<RIO.length-1)idx.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);occC(p[0],p[1],hw+8)});
- const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();if(gg.attributes.normal.array[1]<0)gg.setIndex(idx.map((v,i)=>i%3===1?idx[i+1]:i%3===2?idx[i-1]:v));gg.computeVertexNormals();
- const rm=offM(new THREE.MeshLambertMaterial({color:0x3b7fa0,emissive:0x0a2a3a}),-2);scene.add(new THREE.Mesh(gg,rm));
- for(let i=0;i<RIO.length;i+=2){const p=RIO[i];if(Math.abs(p[0]+1300)<13)continue;solidR(p[0],p[1],7,17,0)}
- const zb=zr(-1300),q=chunk(-1300,zb).g;for(const s of [-1,1]){box(.5,1.1,64,mat(0xbfbab0),-1300+s*7.4,.55,zb,q);solidR(-1300+s*7.4,zb,.3,32,0)}
- const PB=MBk();for(const x of [-1480,-1430,-1380,-1220,-1170,-1120])for(const s of [-1,1]){const z=zr(x)+s*34;if(Math.abs(x+1300)<30)continue;casa(PB,x,z,7,6,3,PAL.ribeira[(WR()*6)|0],0x6b4f35,'palafita',s>0?0:Math.PI)}
- mbMesh(PB,CMAT,q);for(const x of [-1520,-1260,-1080]){box(2.2,.6,6,mat(0x8a5a33),x,.3,zr(x),chunk(x,zr(x)).g)}}
+  const tx=document.createElement('canvas');tx.width=tx.height=32;const qq=tx.getContext('2d');qq.fillStyle='#fff';qq.fillRect(0,0,32,32);qq.fillStyle='rgba(0,0,0,.22)';for(let y=0;y<32;y+=8)qq.fillRect(0,y,32,3);const tt=new THREE.CanvasTexture(tx);tt.wrapS=tt.wrapT=THREE.RepeatWrapping;tt.repeat.set(w/30,d/6);m.material.map=tt}}
+/* serra (BH, Curitiba): verde escuro; cerrado (Goiânia, Brasília, Uberlândia): chão avermelhado */
+for(const c of CIT.filter(c=>c.tema==='serra'))mancha(c.x,c.z,1600,1500,0x4f6f3a);
+for(const c of CIT.filter(c=>['gy','bs','ud'].includes(c.id)))mancha(c.x,c.z,1500,1300,0x9a7a4a);
+const RIO=[];
 /* serra: montanhas; resto do mapa: morros baixos */
 {const MB2=new Map();const mt=(x,z,r,h,cor)=>{const c=chunk(x,z);let B=MB2.get(c);if(!B){B=MBk();MB2.set(c,B)}mbAdd(B,new THREE.ConeGeometry(.5,1,10,1).translate(0,.5,0).toNonIndexed(),x,0,z,WR()*6,cor,r*2,h,r*2);solidR(x,z,r*.72,r*.72,0)};
- const c=CIT[2];for(let t=0,n=0;t<140&&n<16;t++){const a=WR()*6.283,d=420+WR()*900,x=c.x+Math.cos(a)*d,z=c.z+Math.sin(a)*d,r=90+WR()*160;if(Math.abs(x)>4000||Math.abs(z)>4000||!livre(x,z,r))continue;mt(x,z,r,r*(1+WR()*.8),[0x3f6235,0x4c7040,0x56704a][n%3]);occC(x,z,r);n++}
+ for(const c of CIT.filter(c=>c.tema==='serra'))for(let t=0,n=0;t<120&&n<10;t++){const a=WR()*6.283,d=380+WR()*700,x=c.x+Math.cos(a)*d,z=c.z+Math.sin(a)*d,r=90+WR()*160;if(Math.abs(x)>4000||Math.abs(z)>4000||!livre(x,z,r))continue;mt(x,z,r,r*(1+WR()*.8),[0x3f6235,0x4c7040,0x56704a][n%3]);occC(x,z,r);n++}
  for(let t=0,n=0;t<260&&n<26;t++){const x=(WR()-.5)*7600,z=(WR()-.5)*7600,r=70+WR()*120;if(!livre(x,z,r))continue;mt(x,z,r,r*(.35+WR()*.3),[0x5d7a3e,0x67803f,0x556f38][n%3]);occC(x,z,r);n++}
  for(const [c2,B] of MB2){const e=mbMesh(B,CMAT,c2.g,false)}}
 /* árvores à beira das rodovias, pelo tipo de região */
@@ -696,15 +710,15 @@ let npcT=0;function npcUpd(dt){npcT-=dt;if(npcT>0)return;npcT=2.5;const pf=G.mod
   else{const f=free();if(f.length>2)spawnNPC(st,f[(Math.random()*f.length)|0])}}}
 const pertoDe=(v,L,r=14)=>L.find(p=>dist(v,p)<r);
 /* ---------- mapa do mundo ---------- */
-function desenhaMapa(){const cv=$('wmc'),W=cv.width=Math.min(innerWidth,innerHeight*1.4)*Math.min(2,devicePixelRatio||1),Hh=cv.height=W/1.4|0,g=cv.getContext('2d'),k=Math.min(W/8600,Hh/6200),M=(x,z)=>[W/2+x*k,Hh/2+z*k];
+function desenhaMapa(){const cv=$('wmc'),W=cv.width=Math.min(innerWidth,innerHeight*1.4)*Math.min(2,devicePixelRatio||1),Hh=cv.height=W/1.4|0,g=cv.getContext('2d'),k=Math.min(W/7400,Hh/5600),M=(x,z)=>[W/2+(x-900)*k,Hh/2+(z+1250)*k];
  g.fillStyle='#3b5532';g.fillRect(0,0,W,Hh);
- {const c=CIT[0];const a=M(c.x+c.H+86,-1200);g.fillStyle='#2f6f9c';g.fillRect(a[0],a[1],W-a[0],3000*k)}
+ {g.fillStyle='#2f6f9c';g.beginPath();[[-4600,zCosta(-4600)],[4600,zCosta(4600)],[4600,6000],[-4600,6000]].forEach((p,i)=>{const q=M(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.fill()}
  g.strokeStyle='#3b7fa0';g.lineWidth=Math.max(3,38*k);g.beginPath();RIO.forEach((p,i)=>{const q=M(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke();
  g.fillStyle='#8a877f';g.fillRect(...M(-250,-250),500*k,500*k);
  g.strokeStyle='#c9c4b8';g.lineCap='round';for(const r of ROADS){g.lineWidth=Math.max(2,r.w*k*1.6);g.beginPath();r.pts.forEach((p,i)=>{if(i%4&&i<r.pts.length-1)return;const q=M(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
  g.font=`700 ${Math.max(12,W/60)|0}px Rajdhani,Arial`;g.textAlign='center';
  for(const c of CIT){const a=M(c.x-c.H,c.z-c.H);g.fillStyle='#9a978f';g.fillRect(a[0],a[1],2*c.H*k,2*c.H*k);g.fillStyle='#fff';const t=M(c.x,c.z-c.H-60);g.fillText(c.n,t[0],t[1])}
- g.fillStyle='#fff';{const t=M(0,-300);g.fillText('Capital',t[0],t[1])}
+ g.fillStyle='#fff';{const t=M(0,-300);g.fillText('São Paulo',t[0],t[1])}
  const dot=(x,z,col,r=5)=>{const q=M(x,z);g.fillStyle=col;g.beginPath();g.arc(q[0],q[1],r,0,7);g.fill()};
  for(const p of CP)dot(p.x,p.z,'#c9a26b',4);for(const s of STATIONS)dot(s.ctr.x,s.ctr.z,'#4aa3ff',6);for(const p of FUEL)dot(p.x,p.z,'#5fd38d',4);
  const tgt=jobTarget();if(tgt){const q=M(tgt.x,tgt.z);g.strokeStyle='#ffc233';g.lineWidth=3;g.beginPath();g.arc(q[0],q[1],10,0,7);g.stroke()}
@@ -2220,7 +2234,7 @@ function drawMini(F,h,tgt){const S=mc.width,R=S/2,sp=G.mode==='drive'?Math.abs(G
  const M=(x,z)=>{const a=(x-F.x)*k,b=(z-F.z)*k;return[R+a*c-b*s,R+a*s+b*c]},vis=(x,z,m)=>Math.abs(x-F.x)<vw+m&&Math.abs(z-F.z)<vw+m;
  const poly=(pts,col)=>{mx.fillStyle=col;mx.beginPath();pts.forEach((p,i)=>{const q=M(p[0],p[1]);i?mx.lineTo(q[0],q[1]):mx.moveTo(q[0],q[1])});mx.closePath();mx.fill()};
  const sq=(x,z,hw,col)=>poly([[x-hw,z-hw],[x+hw,z-hw],[x+hw,z+hw],[x-hw,z+hw]],col);
- if(vis(CIT[0].x+CIT[0].H+86,CIT[0].z,1600)){const x0=CIT[0].x+CIT[0].H+86;poly([[x0,-1200],[4300,-1200],[4300,1800],[x0,1800]],'#2f6f9c')}
+ {const x0=F.x-vw-200,x1=F.x+vw+200;if(F.z+vw>zCosta(F.x)-vw*2)poly([[x0,zCosta(x0)],[x1,zCosta(x1)],[x1,zCosta(x1)+4000],[x0,zCosta(x0)+4000]],'#2f6f9c')}
  if(vis(-1300,1640,1000)){mx.strokeStyle='#3b7fa0';mx.lineWidth=38*k;mx.beginPath();RIO.forEach((p,i)=>{const q=M(p[0],p[1]);i?mx.lineTo(q[0],q[1]):mx.moveTo(q[0],q[1])});mx.stroke()}
  if(vis(0,0,260)){for(const bx of BC)for(const bz of BC){const t=SPECIAL[bx+','+bz];if(t==='park')continue;sq(bx,bz,53,t?'#6d7076':'#9a978f')}}
  for(const ct of CIT)if(vis(ct.x,ct.z,ct.H)){for(const b of ct.blocks)sq(b.bx,b.bz,28,b.uso==='praca'?'#5e8f3e':'#9a978f');
