@@ -2017,7 +2017,7 @@ function netSalvarPecas(){if(!NET.user||!G.active)return;const r=NET.meus.find(x
 
 
 /* ================= EDITOR 3D DA ÁREA DE PINTURA (admin): marca no próprio veículo o que é lataria ================= */
-const ED={on:false,v:null,yaw:.8,pitch:.35,dist:16,mode:'balde',r:.5,tol:.14,cv:null,g:null,tex:null,LY:null,T:1024,info:new Map(),mats:[],drag:null};
+const ED={on:false,v:null,yaw:.8,pitch:.35,dist:16,mode:'balde',r:.25,tol:.14,alvo:'lat',pinta:true,soCor:true,tgt:null,cv:null,g:null,tex:null,LY:null,T:1024,info:new Map(),mats:[],drag:null};
 async function edAbrir(){const id=G.admSk,def=busDef(id);if(!def){toast('Escolha um veículo');return}
  $('adm')&&$('adm').classList.remove('on');toast('Abrindo '+def.nome+'…',1500);
  let M;try{M=await getModel(id)}catch(e){toast('Não consegui abrir o modelo: '+netErro(e),3500);return}
@@ -2028,47 +2028,85 @@ async function edAbrir(){const id=G.admSk,def=busDef(id);if(!def){toast('Escolha
  ED.tex=new THREE.CanvasTexture(ED.cv);ED.tex.flipY=false;ED.tex.wrapS=ED.tex.wrapT=THREE.ClampToEdgeWrapping;ED.info.clear();
  const s=detalheDe(v.busId);if(s)blobSkin(s).then(imgDeBlob).then(im=>{ED.g.drawImage(im,0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}).catch(()=>{});
  for(const m of ED.mats){const o=m.userData.pOwn;if(o&&o.uTile.value.x>0){o.uDetMap.value=ED.tex;o.uDetOn.value=1}}
- ED.cor=v.pintU.uC1.value.clone();ED.on0=v.pintU.uPOn.value;v.pintU.uPOn.value=1;v.pintU.uPat.value=0;v.pintU.uC1.value.set('#ff2bd6');
+ v.pintU.uEdit.value=1;ED.cor=v.pintU.uC1.value.clone();ED.on0=v.pintU.uPOn.value;v.pintU.uPOn.value=1;v.pintU.uPat.value=0;v.pintU.uC1.value.set('#ff2bd6');
  ED.on=true;G.menu&&toggleMenu(false);$('adm')&&$('adm').classList.remove('on');edUI()}
-function edFechar(){ED.on=false;const d=$('pintEd');if(d)d.remove();if(ED.vt){scene.remove(ED.vt.g);ED.vt=null}ED.v=null;ED.info.clear();if(G.active&&G.active.busId){G.active.pintRoot=null;pinturaSimples(G.active)}for(const a of AI)if(a.v.busId===G.admSk){a.v.pintRoot=null;pinturaSimples(a.v)}}
+function edFechar(){ED.on=false;camera.near=.1;camera.updateProjectionMatrix();const d=$('pintEd');if(d)d.remove();if(ED.vt){scene.remove(ED.vt.g);ED.vt=null}ED.v=null;ED.info.clear();if(G.active&&G.active.busId){G.active.pintRoot=null;pinturaSimples(G.active)}for(const a of AI)if(a.v.busId===G.admSk){a.v.pintRoot=null;pinturaSimples(a.v)}}
 function edUI(){const d=document.createElement('div');d.id='pintEd';d.style.cssText='position:fixed;inset:0;z-index:20;touch-action:none';
- d.innerHTML=`<div style="position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(10,12,16,.85);padding:8px;border-radius:12px;color:#fff;font:600 14px Rajdhani,Arial">
-  <b style="color:#ffc233">Área de pintura · ${esc(busDef(ED.v.busId).nome)}</b>
-  <button class="btn" data-e="balde">🪣 Preencher peça</button><button class="btn" data-e="pincel">🖌 Pincel</button><button class="btn" data-e="borracha">🧽 Apagar</button>
-  <label>Tamanho <input type="range" id="edR" min=".1" max="1.5" step=".05" value="${ED.r}"></label><label>Tolerância <input type="range" id="edT" min=".04" max=".35" step=".01" value="${ED.tol}"></label>
-  <button class="btn" data-e="limpar">Limpar tudo</button><button class="btn pri" data-e="salvar">💾 Salvar e ativar</button><button class="btn" data-e="sair">Sair</button></div>
-  <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.8);color:#fff;padding:6px 12px;border-radius:10px;font:600 13px Rajdhani,Arial;text-align:center">Arraste para girar · 2 dedos ou roda do mouse para zoom · toque para marcar. Rosa = área que o jogador vai pintar.</div>`;
+ const B=(k,t)=>`<button class="btn" data-e="${k}">${t}</button>`;
+ d.innerHTML=`<div id="edBar" style="position:absolute;top:6px;left:6px;right:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:rgba(10,12,16,.88);padding:6px 8px;border-radius:12px;color:#fff;font:600 13px Rajdhani,Arial">
+  <b style="color:#ffc233">${esc(busDef(ED.v.busId).nome)}</b>
+  <span style="opacity:.7">Marcar:</span>${B('alvo_lat','🩷 Lataria (pinta)')}${B('alvo_real','💚 Realce (grade, farol, lanterna)')}
+  <span style="opacity:.7">Ferramenta:</span>${B('balde','🪣 Peça inteira')}${B('pincel','🖌 Pincel')}${B('borracha','🧽 Apagar')}
+  <label>Pincel <input type="range" id="edR" min=".03" max="1" step=".01" value="${ED.r}"></label>
+  <label title="Só marca pixels da mesma cor do ponto tocado: deixa o contorno de vidros e faróis exato"><input type="checkbox" id="edCor"${ED.soCor?' checked':''}> Só a mesma cor</label>
+  <label>Tolerância <input type="range" id="edT" min=".04" max=".4" step=".01" value="${ED.tol}"></label>
+  ${B('limpar','Limpar tudo')}${B('salvar','💾 Salvar e ativar')}${B('sair','Sair')}</div>
+ <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px">
+  ${B('mover','✋ Mover')}${B('marcar','✏️ Marcar')}${B('v_fr','Frente')}${B('v_tr','Trás')}${B('v_es','Esquerda')}${B('v_di','Direita')}${B('v_ci','Cima')}${B('z_mais','➕')}${B('z_menos','➖')}</div>
+ <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.8);color:#fff;padding:6px 12px;border-radius:10px;font:600 13px Rajdhani,Arial;text-align:center;max-width:90vw">
+  ✋ Mover: arraste para girar, 2 dedos para zoom, toque duplo para centralizar e chegar perto. ✏️ Marcar: arraste o dedo para pintar. Rosa = o jogador pinta · Verde = realce.</div>`;
  for(const ev of ['pointerdown','pointerup','pointermove','touchstart','touchmove','click','wheel'])d.addEventListener(ev,e=>e.stopPropagation());
- document.body.appendChild(d);const marca=()=>d.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('pri',b.dataset.e===ED.mode||b.dataset.e==='salvar'));marca();
- d.querySelectorAll('[data-e]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.e;if(a==='sair')edFechar();else if(a==='salvar')edSalvar();else if(a==='limpar'){if(confirm('Apagar toda a marcação?')){ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}}else{ED.mode=a;marca()}});
- $('edR').oninput=e=>ED.r=+e.target.value;$('edT').oninput=e=>ED.tol=+e.target.value;
- const pts=new Map();let pinch=0;
- d.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});d.setPointerCapture(e.pointerId)});
- d.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===2){const [a,b]=[...pts.values()],d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)ED.dist=clamp(ED.dist*pinch/d1,3,40);pinch=d1;return}
-  ED.yaw-=(e.clientX-p.x)*.008;ED.pitch=clamp(ED.pitch+(e.clientY-p.y)*.006,-.2,1.4);p.x=e.clientX;p.y=e.clientY});
- d.addEventListener('pointerup',e=>{const p=pts.get(e.pointerId);pts.delete(e.pointerId);pinch=0;if(p&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<8&&!pts.size)edToque(e.clientX,e.clientY)});
- d.addEventListener('wheel',e=>{ED.dist=clamp(ED.dist*(e.deltaY>0?1.1:.9),3,40);e.preventDefault()},{passive:false})}
-function edCam(){const v=ED.v;if(!v)return;const P=busDef(v.busId).prof,c=toW(v,0,P.cz||0),y=(P.top||3)*.5,a=v.h+ED.yaw;
- camera.position.set(c.x+Math.sin(a)*Math.cos(ED.pitch)*ED.dist,y+Math.sin(ED.pitch)*ED.dist,c.z+Math.cos(a)*Math.cos(ED.pitch)*ED.dist);camera.lookAt(c.x,y,c.z)}
-/* por malha: posições soldadas, vizinhos e cor da textura em cada triângulo (para o balde) */
+ document.body.appendChild(d);
+ const marca=()=>d.querySelectorAll('[data-e]').forEach(b=>{const k=b.dataset.e;b.classList.toggle('pri',k===ED.mode||k==='salvar'||k==='alvo_'+ED.alvo||(k==='mover'&&!ED.pinta)||(k==='marcar'&&ED.pinta))});marca();
+ const vista=(y,p)=>{ED.yaw=y;ED.pitch=p;ED.tgt=null};
+ d.querySelectorAll('[data-e]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.e;
+  if(a==='sair')edFechar();else if(a==='salvar')edSalvar();else if(a==='limpar'){if(confirm('Apagar toda a marcação?')){ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}}
+  else if(a==='mover')ED.pinta=false;else if(a==='marcar')ED.pinta=true;else if(a==='alvo_lat')ED.alvo='lat';else if(a==='alvo_real')ED.alvo='real';
+  else if(a==='v_fr')vista(0,.15);else if(a==='v_tr')vista(Math.PI,.15);else if(a==='v_es')vista(Math.PI/2,.12);else if(a==='v_di')vista(-Math.PI/2,.12);else if(a==='v_ci')vista(ED.yaw,1.45);
+  else if(a==='z_mais')ED.dist=clamp(ED.dist*.75,1.2,40);else if(a==='z_menos')ED.dist=clamp(ED.dist/.75,1.2,40);
+  else{ED.mode=a;if(a!=='balde')ED.pinta=true}marca()});
+ $('edR').oninput=e=>ED.r=+e.target.value;$('edT').oninput=e=>ED.tol=+e.target.value;$('edCor').onchange=e=>ED.soCor=e.target.checked;
+ const pts=new Map();let pinch=0,ultT=0,ultToque=0,arrastou=false;
+ d.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label,#edBar'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});d.setPointerCapture(e.pointerId);arrastou=false;
+  if(ED.pinta&&pts.size===1&&ED.mode!=='balde'){edToque(e.clientX,e.clientY);ultT=performance.now()}});
+ d.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+  if(pts.size===2){const [a,b]=[...pts.values()];const d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)ED.dist=clamp(ED.dist*pinch/d1,1.2,40);pinch=d1;arrastou=true;return}
+  if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>6)arrastou=true;
+  if(ED.pinta&&ED.mode!=='balde'){const t=performance.now();if(t-ultT>35){ultT=t;edToque(e.clientX,e.clientY)}p.x=e.clientX;p.y=e.clientY;return}
+  ED.yaw-=(e.clientX-p.x)*.008;ED.pitch=clamp(ED.pitch+(e.clientY-p.y)*.006,-.3,1.5);p.x=e.clientX;p.y=e.clientY});
+ d.addEventListener('pointerup',e=>{const p=pts.get(e.pointerId);pts.delete(e.pointerId);pinch=0;if(!p||pts.size)return;const tap=!arrastou;
+  if(tap&&!ED.pinta){const t=performance.now();if(t-ultToque<350){edCentra(e.clientX,e.clientY)}ultToque=t}
+  if(tap&&ED.pinta&&ED.mode==='balde')edToque(e.clientX,e.clientY)});
+ d.addEventListener('wheel',e=>{ED.dist=clamp(ED.dist*(e.deltaY>0?1.1:.9),1.2,40);e.preventDefault()},{passive:false})}
+function edRaio(x,y){const r=renderer.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1),camera);return rc.intersectObjects(ED.ms,false)[0]}
+function edCentra(x,y){const h=edRaio(x,y);if(!h)return;ED.tgt=h.point.clone();ED.dist=clamp(ED.dist*.5,1.2,40)}
+function edCam(){const v=ED.v;if(!v)return;const P=busDef(v.busId).prof,c0=toW(v,0,P.cz||0),c=ED.tgt||new THREE.Vector3(c0.x,(P.top||3)*.5,c0.z),a=v.h+ED.yaw;
+ camera.position.set(c.x+Math.sin(a)*Math.cos(ED.pitch)*ED.dist,c.y+Math.sin(ED.pitch)*ED.dist,c.z+Math.cos(a)*Math.cos(ED.pitch)*ED.dist);camera.lookAt(c.x,c.y,c.z);camera.near=.05;camera.updateProjectionMatrix()}
 function edInfo(m){let I=ED.info.get(m);if(I)return I;const g=m.geometry,pa=g.attributes.position,ix=g.index?g.index.array:null,nt=(ix?ix.length:pa.count)/3,vid=k=>ix?ix[k]:k;
  const key=new Map(),wv=new Int32Array(pa.count);let nw=0;for(let i=0;i<pa.count;i++){const k=Math.round(pa.getX(i)*500)+','+Math.round(pa.getY(i)*500)+','+Math.round(pa.getZ(i)*500);let w=key.get(k);if(w===undefined){w=nw++;key.set(k,w)}wv[i]=w}
  const vt=Array.from({length:nw},()=>[]);for(let t=0;t<nt;t++)for(let j=0;j<3;j++)vt[wv[vid(t*3+j)]].push(t);
  const cen=new Float32Array(nt*3);for(let t=0;t<nt;t++)for(let j=0;j<3;j++){const i=vid(t*3+j);cen[t*3]+=pa.getX(i)/3;cen[t*3+1]+=pa.getY(i)/3;cen[t*3+2]+=pa.getZ(i)/3}
- let col=null;try{const mt=m.material,im=mt.map&&mt.map.image;if(im&&g.attributes.uv){const W=Math.min(1024,im.width||1024),H=Math.min(1024,im.height||1024),c=cnv(W,H),cx=c.getContext('2d');cx.drawImage(im,0,0,W,H);const d=cx.getImageData(0,0,W,H).data,uv=g.attributes.uv;col=new Float32Array(nt*3);
+ let col=null,img=null;try{const mt=m.material,im=mt.map&&mt.map.image;if(im&&g.attributes.uv){const W=Math.min(1024,im.width||1024),H=Math.min(1024,im.height||1024),c=cnv(W,H),cx=c.getContext('2d');cx.drawImage(im,0,0,W,H);const d=cx.getImageData(0,0,W,H).data,uv=g.attributes.uv;col=new Float32Array(nt*3);img={d,W,H};
   for(let t=0;t<nt;t++){let u=0,w=0;for(let j=0;j<3;j++){const i=vid(t*3+j);u+=uv.getX(i)/3;w+=uv.getY(i)/3}const px=Math.min(W-1,Math.max(0,(u-Math.floor(u))*W|0)),py=Math.min(H-1,Math.max(0,(w-Math.floor(w))*H|0)),o=(py*W+px)*4;col[t*3]=d[o]/255;col[t*3+1]=d[o+1]/255;col[t*3+2]=d[o+2]/255}}}catch(e){}
- I={nt,vid,wv,vt,cen,col};ED.info.set(m,I);return I}
-function edToque(x,y){const r=renderer.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1),camera);
- const hit=rc.intersectObjects(ED.ms.filter(m=>m.visible!==false),false)[0];if(!hit){toast('Toque em cima do veículo',1200);return}
- const m=hit.object,I=edInfo(m),sel=[];
- if(ED.mode==='balde'&&I.col&&hit.faceIndex!==undefined){const s0=hit.faceIndex,c0=[I.col[s0*3],I.col[s0*3+1],I.col[s0*3+2]],vis=new Uint8Array(I.nt),fila=[s0];vis[s0]=1;
-  while(fila.length&&sel.length<400000){const t=fila.pop();sel.push(t);for(let j=0;j<3;j++){for(const u of I.vt[I.wv[I.vid(t*3+j)]]){if(vis[u])continue;vis[u]=1;const dc=Math.abs(I.col[u*3]-c0[0])+Math.abs(I.col[u*3+1]-c0[1])+Math.abs(I.col[u*3+2]-c0[2]);if(dc<ED.tol*3)fila.push(u)}}}
-  edPinta(m,I,sel,true)}
- else{const p=m.worldToLocal(hit.point.clone()),R2=ED.r*ED.r;for(const mm of ED.ms){const J=edInfo(mm),q=mm===m?p:mm.worldToLocal(hit.point.clone()),s2=[];for(let t=0;t<J.nt;t++){const dx=J.cen[t*3]-q.x,dy=J.cen[t*3+1]-q.y,dz=J.cen[t*3+2]-q.z;if(dx*dx+dy*dy+dz*dz<R2)s2.push(t)}if(s2.length)edPinta(mm,J,s2,ED.mode!=='borracha')}}}
-function edPinta(m,I,tris,marcar){const mt=m.material,o=mt.userData.pOwn;if(!o||!o.uTile.value.x)return;const tl=o.uTile.value,cols=tl.x,W=ED.cv.width,H=ED.cv.height,T=W/cols,ox=tl.y*T,oy=tl.z*T,uv=m.geometry.attributes.uv;if(!uv)return;
- const g=ED.g;g.save();g.beginPath();g.rect(ox,oy,T,T);g.clip();g.globalCompositeOperation=marcar?'source-over':'destination-out';g.fillStyle=g.strokeStyle='#c0c0c0';g.lineWidth=2.5;g.lineJoin='round';g.beginPath();
- for(const t of tris){for(let j=0;j<3;j++){const i=I.vid(t*3+j),u=uv.getX(i),w=uv.getY(i),px=ox+(u-Math.floor(u===1?0:u))*T,py=oy+(w-Math.floor(w===1?0:w))*T;j?g.lineTo(px,py):g.moveTo(px,py)}g.closePath()}
- g.fill();g.stroke();g.restore();ED.tex.needsUpdate=true}
+ I={nt,vid,wv,vt,cen,col,img};ED.info.set(m,I);return I}
+function edToque(x,y){const hit=edRaio(x,y);if(!hit){if(ED.mode==='balde')toast('Toque em cima do veículo',1200);return}
+ const m=hit.object,I=edInfo(m);
+ if(ED.mode==='balde'&&I.col&&hit.faceIndex!==undefined){const s0=hit.faceIndex,c0=edCorUV(m,I,hit),vis=new Uint8Array(I.nt),fila=[s0],sel=[];vis[s0]=1;
+  const ct=[I.col[s0*3],I.col[s0*3+1],I.col[s0*3+2]];
+  while(fila.length&&sel.length<400000){const t=fila.pop();sel.push(t);for(let j=0;j<3;j++){for(const u of I.vt[I.wv[I.vid(t*3+j)]]){if(vis[u])continue;vis[u]=1;const dc=Math.abs(I.col[u*3]-ct[0])+Math.abs(I.col[u*3+1]-ct[1])+Math.abs(I.col[u*3+2]-ct[2]);if(dc<ED.tol*3)fila.push(u)}}}
+  edPinta(m,I,sel,{cor:c0,tol:ED.tol});return}
+ const p=hit.point;for(const mm of ED.ms){const J=edInfo(mm),q=mm.worldToLocal(p.clone()),R=ED.r,R2=(R+.6)*(R+.6),s2=[];
+  for(let t=0;t<J.nt;t++){const dx=J.cen[t*3]-q.x,dy=J.cen[t*3+1]-q.y,dz=J.cen[t*3+2]-q.z;if(dx*dx+dy*dy+dz*dz<R2)s2.push(t)}
+  if(s2.length)edPinta(mm,J,s2,{centro:q,r:R,cor:ED.soCor?edCorUV(m,I,hit):null,tol:ED.tol})}}
+/* cor da textura exatamente no ponto tocado */
+function edCorUV(m,I,hit){if(!I.img||!hit.uv)return null;const u=hit.uv.x-Math.floor(hit.uv.x),v=hit.uv.y-Math.floor(hit.uv.y),{d,W,H}=I.img,o=((Math.min(H-1,v*H|0))*W+Math.min(W-1,u*W|0))*4;return[d[o]/255,d[o+1]/255,d[o+2]/255]}
+/* pinta pixel a pixel no molde: só dentro do raio (pincel) e/ou só onde a cor bate (contorno exato) */
+function edPinta(m,I,tris,op){if(tris.length<=400&&!op._g){for(const t of tris)edPinta(m,I,[t],Object.assign({},op,{_g:1}));return}const mt=m.material,o=mt.userData.pOwn;if(!o||!o.uTile.value.x)return;const uv=m.geometry.attributes.uv,pa=m.geometry.attributes.position;if(!uv)return;
+ const tl=o.uTile.value,cols=tl.x,T=ED.cv.width/cols,ox=Math.round(tl.y*T),oy=Math.round(tl.z*T),Ti=Math.round(T);
+ const apaga=ED.mode==='borracha',cr=ED.alvo==='real'?[0,255,0]:[192,192,192],img=I.img;
+ let x0=1e9,y0=1e9,x1=-1,y1=-1;const P=[];
+ for(const t of tris){const q=[];for(let j=0;j<3;j++){const i=I.vid(t*3+j);let u=uv.getX(i),w=uv.getY(i);u-=Math.floor(u===1?0:u);w-=Math.floor(w===1?0:w);q.push([u*Ti,w*Ti,i])}
+  P.push(q);for(const [a,b] of q){x0=Math.min(x0,a);y0=Math.min(y0,b);x1=Math.max(x1,a);y1=Math.max(y1,b)}}
+ x0=Math.max(0,Math.floor(x0)-1);y0=Math.max(0,Math.floor(y0)-1);x1=Math.min(Ti-1,Math.ceil(x1)+1);y1=Math.min(Ti-1,Math.ceil(y1)+1);if(x1<x0||y1<y0)return;
+ const bw=x1-x0+1,bh=y1-y0+1,id=ED.g.getImageData(ox+x0,oy+y0,bw,bh),D=id.data,R2=op.r?op.r*op.r:0,tol3=(op.tol||.14)*3;
+ for(const q of P){const [A,B,C]=q,mnx=Math.max(x0,Math.floor(Math.min(A[0],B[0],C[0]))),mxx=Math.min(x1,Math.ceil(Math.max(A[0],B[0],C[0]))),mny=Math.max(y0,Math.floor(Math.min(A[1],B[1],C[1]))),mxy=Math.min(y1,Math.ceil(Math.max(A[1],B[1],C[1])));
+  const den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);if(Math.abs(den)<1e-9)continue;
+  for(let py=mny;py<=mxy;py++)for(let px=mnx;px<=mxx;px++){const cx=px+.5,cy=py+.5,l0=((B[1]-C[1])*(cx-C[0])+(C[0]-B[0])*(cy-C[1]))/den,l1=((C[1]-A[1])*(cx-C[0])+(A[0]-C[0])*(cy-C[1]))/den,l2=1-l0-l1;
+   if(l0<-.02||l1<-.02||l2<-.02)continue;
+   if(op.centro){const X=pa.getX(A[2])*l0+pa.getX(B[2])*l1+pa.getX(C[2])*l2-op.centro.x,Y=pa.getY(A[2])*l0+pa.getY(B[2])*l1+pa.getY(C[2])*l2-op.centro.y,Z=pa.getZ(A[2])*l0+pa.getZ(B[2])*l1+pa.getZ(C[2])*l2-op.centro.z;if(X*X+Y*Y+Z*Z>R2)continue}
+   if(op.cor&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.abs(img.d[so]/255-op.cor[0])+Math.abs(img.d[so+1]/255-op.cor[1])+Math.abs(img.d[so+2]/255-op.cor[2])>tol3)continue}
+   const k=((py-y0)*bw+(px-x0))*4;if(apaga){D[k+3]=0}else{D[k]=cr[0];D[k+1]=cr[1];D[k+2]=cr[2];D[k+3]=255}}}
+ ED.g.putImageData(id,ox+x0,oy+y0);ED.tex.needsUpdate=true}
 async function edSalvar(){try{toast('Salvando a área de pintura…',2000);const b=await new Promise(r=>ED.cv.toBlob(r,'image/png')),id=ED.v.busId,path=`oficial/${id}/area_${Date.now()}.png`;
   const up=await NET.sb.storage.from('skins').upload(path,b,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;const url=NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl;
   for(const s of Object.values(NET.skins).filter(s=>s.modelo===id&&s.padrao))await NET.sb.from('skins_oficiais').update({padrao:false}).eq('id',s.id);
@@ -2194,15 +2232,17 @@ if(uPOn>.5){vec3 pc=diffuseColor.rgb;float pV=max(pc.r,max(pc.g,pc.b)),pMn=min(p
  else if(uPat>4.5)col=yn<uH?uC1:(yn<uH+.14?uC3:uC2);
  diffuseColor.rgb=mix(pc,col*psh,pm*(1.-pVid));}
 if(uPOn<.5&&uEsc>.5){float zn=clamp((vPL.z-uZr.x)/(uZr.y-uZr.x),0.,1.),yn=clamp(vPL.y/uTop,0.,1.);if(zn>uBox.x&&zn<uBox.y&&yn>uBox.z&&yn<uBox.w&&abs(normalize(vPN).x)>.55)diffuseColor.rgb=vec3(.84,.85,.86);}
-if(uDetOn>.5&&pPrata<.5)diffuseColor.rgb=mix(diffuseColor.rgb,pdm.rgb,pdm.a);
+float pReal=step(.5,pdm.a)*step(.8,pdm.g)*step(pdm.r,.2)*step(pdm.b,.2);
+if(pReal>.5){vec3 rc=diffuseColor.rgb;float rl=dot(rc,vec3(.299,.587,.114));rc=mix(vec3(rl),rc,1.6);rc=clamp((rc-.42)*1.55+.42,0.,1.);diffuseColor.rgb=mix(rc,vec3(.1,1.,.3),uEdit*.35);}
+else if(uDetOn>.5&&pPrata<.5)diffuseColor.rgb=mix(diffuseColor.rgb,pdm.rgb,pdm.a);
 `;
 function patchPintura(mt,SU,own){const prev=mt.onBeforeCompile,pk=mt.customProgramCacheKey?mt.customProgramCacheKey():'';
  mt.onBeforeCompile=(sh,r)=>{if(prev)prev.call(mt,sh,r);Object.assign(sh.uniforms,SU,own);if(own.uCorpoM.value>.5)sh.fragmentShader='#define PINT_CORPO\n'+sh.fragmentShader;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPL=position;vPN=objectNormal;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;')
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY,uEdit;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;')
    .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n'+PINT_GLSL)};
- mt.customProgramCacheKey=()=>pk+'|pint6';mt.needsUpdate=true}
-function novoSU(){return{uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
+ mt.customProgramCacheKey=()=>pk+'|pint7';mt.needsUpdate=true}
+function novoSU(){return{uEdit:{value:0},uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
 /* troca os materiais da lataria (uma vez por modelo montado) pelos que aceitam pintura e detalhes */
 /* molde de pintura: todas as texturas da lataria lado a lado numa grade (ordem pelo nome do material) */
 function layoutMolde(mats){const nomes=[...new Set(mats.filter(m=>m&&m.map&&m.map.image&&!(m.transparent&&m.opacity<.9)).map(m=>m.name||''))].sort(),n=nomes.length,cols=Math.max(1,Math.ceil(Math.sqrt(n)));
