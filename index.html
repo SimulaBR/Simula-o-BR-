@@ -35,6 +35,7 @@ button{font-family:Rajdhani,"Arial Narrow",Arial,sans-serif}
 #top{position:fixed;top:8px;right:8px;display:flex;gap:6px;z-index:3}
 .rb{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;touch-action:none}
 .rb svg{width:21px;height:21px}.rb.on{background:var(--acc);color:#111}
+body.editando>*:not(#pintEd):not(#game):not(#toast){visibility:hidden!important}
 #toast{z-index:30;top:24%;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:18px;font-weight:700;opacity:0;transition:opacity .25s;text-align:center;max-width:70vw;background:rgba(13,16,20,.85);border:1px solid var(--line);border-radius:10px}
 #ctx{position:fixed;left:50%;transform:translateX(-50%);bottom:56px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:3;width:max-content;max-width:70vw}
 .tc #ctx{max-width:calc(100vw - 390px)}
@@ -2030,20 +2031,21 @@ async function edAbrir(){const id=G.admSk,def=busDef(id);if(!def){toast('Escolha
  for(const m of ED.mats){const o=m.userData.pOwn;if(o&&o.uTile.value.x>0){o.uDetMap.value=ED.tex;o.uDetOn.value=1}}
  v.pintU.uEdit.value=1;ED.cor=v.pintU.uC1.value.clone();ED.on0=v.pintU.uPOn.value;v.pintU.uPOn.value=1;v.pintU.uPat.value=0;v.pintU.uC1.value.set('#ff2bd6');
  ED.on=true;G.menu&&toggleMenu(false);$('adm')&&$('adm').classList.remove('on');edUI()}
-function edFechar(){ED.on=false;camera.near=.1;camera.updateProjectionMatrix();const d=$('pintEd');if(d)d.remove();if(ED.vt){scene.remove(ED.vt.g);ED.vt=null}ED.v=null;ED.info.clear();if(G.active&&G.active.busId){G.active.pintRoot=null;pinturaSimples(G.active)}for(const a of AI)if(a.v.busId===G.admSk){a.v.pintRoot=null;pinturaSimples(a.v)}}
-function edUI(){const d=document.createElement('div');d.id='pintEd';d.style.cssText='position:fixed;inset:0;z-index:20;touch-action:none';
+function edFechar(){ED.on=false;document.body.classList.remove('editando');camera.near=.1;camera.updateProjectionMatrix();const d=$('pintEd');if(d)d.remove();if(ED.vt){scene.remove(ED.vt.g);ED.vt=null}ED.v=null;ED.info.clear();if(G.active&&G.active.busId){G.active.pintRoot=null;pinturaSimples(G.active)}for(const a of AI)if(a.v.busId===G.admSk){a.v.pintRoot=null;pinturaSimples(a.v)}}
+function edUI(){document.body.classList.add('editando');const d=document.createElement('div');d.id='pintEd';d.style.cssText='position:fixed;inset:0;z-index:20;touch-action:none';
  const B=(k,t)=>`<button class="btn" data-e="${k}">${t}</button>`;
  d.innerHTML=`<div id="edBar" style="position:absolute;top:6px;left:6px;right:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:rgba(10,12,16,.88);padding:6px 8px;border-radius:12px;color:#fff;font:600 13px Rajdhani,Arial">
   <b style="color:#ffc233">${esc(busDef(ED.v.busId).nome)}</b>
   <span style="opacity:.7">Marcar:</span>${B('alvo_lat','🩷 Lataria (pinta)')}${B('alvo_real','💚 Realce (grade, farol, lanterna)')}
-  <span style="opacity:.7">Ferramenta:</span>${B('balde','🪣 Peça inteira')}${B('pincel','🖌 Pincel')}${B('borracha','🧽 Apagar')}
+  <span style="opacity:.7">Ferramenta:</span>${B('balde','🪣 Peça inteira')}${B('pincel','🖌 Pincel')}${B('borracha','🚫 Proteger (não pinta)')}
   <label>Pincel <input type="range" id="edR" min=".03" max="1" step=".01" value="${ED.r}"></label>
   <label title="Só marca pixels da mesma cor do ponto tocado: deixa o contorno de vidros e faróis exato"><input type="checkbox" id="edCor"${ED.soCor?' checked':''}> Só a mesma cor</label>
   <label>Tolerância <input type="range" id="edT" min=".04" max=".4" step=".01" value="${ED.tol}"></label>
-  ${B('fechar','🩹 Fechar rachaduras')}${B('limpar','Limpar tudo')}${B('salvar','💾 Salvar e ativar')}${B('sair','Sair')}</div>
- <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px">
+  ${B('auto','✨ Marcar tudo automático')}${B('fechar','🩹 Fechar rachaduras')}${B('limpar','Limpar tudo')}${B('salvar','💾 Salvar e ativar')}${B('sair','Sair')}</div>
+ <button class="btn" id="edMin" style="position:absolute;left:8px;bottom:8px;z-index:2">▾ Esconder ferramentas</button>
+ <div id="edLado" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;max-height:96vh;overflow:auto">
   ${B('mover','✋ Mover')}${B('marcar','✏️ Marcar')}${B('v_fr','Frente')}${B('v_tr','Trás')}${B('v_es','Esquerda')}${B('v_di','Direita')}${B('v_ci','Cima')}${B('z_mais','➕')}${B('z_menos','➖')}</div>
- <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.8);color:#fff;padding:6px 12px;border-radius:10px;font:600 13px Rajdhani,Arial;text-align:center;max-width:90vw">
+ <div id="edDica" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.8);color:#fff;padding:6px 12px;border-radius:10px;font:600 13px Rajdhani,Arial;text-align:center;max-width:90vw">
   ✋ Mover: arraste para girar, 2 dedos para zoom, toque duplo para centralizar e chegar perto. ✏️ Marcar: arraste o dedo para pintar. Rosa = o jogador pinta · Verde = realce.</div>`;
  for(const ev of ['pointerdown','pointerup','pointermove','touchstart','touchmove','click','wheel'])d.addEventListener(ev,e=>e.stopPropagation());
  document.body.appendChild(d);
@@ -2052,13 +2054,15 @@ function edUI(){const d=document.createElement('div');d.id='pintEd';d.style.cssT
  d.querySelectorAll('[data-e]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.e;
   if(a==='sair')edFechar();else if(a==='salvar')edSalvar();else if(a==='limpar'){if(confirm('Apagar toda a marcação?')){ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}}
   else if(a==='fechar'){toast('Fechando rachaduras…',1200);setTimeout(()=>{const W=ED.cv.width,H=ED.cv.height,c=ED.LY.cols,T=W/c;for(let r=0;r*T<H;r++)for(let q=0;q<c;q++){const id=ED.g.getImageData(q*T,r*T,T,T);edDilata(id.data,T,T,4);ED.g.putImageData(id,q*T,r*T)}ED.tex.needsUpdate=true;toast('Pronto',1000)},50)}
+  else if(a==='auto'){toast('Marcando a lataria… (alguns segundos)',2500);setTimeout(()=>{try{edAuto();toast('Pronto: confira e use 🚫 Proteger onde não deve pintar',3500)}catch(e){toast('Erro: '+e.message,3000)}},60)}
   else if(a==='mover')ED.pinta=false;else if(a==='marcar')ED.pinta=true;else if(a==='alvo_lat')ED.alvo='lat';else if(a==='alvo_real')ED.alvo='real';
   else if(a==='v_fr')vista(0,.15);else if(a==='v_tr')vista(Math.PI,.15);else if(a==='v_es')vista(Math.PI/2,.12);else if(a==='v_di')vista(-Math.PI/2,.12);else if(a==='v_ci')vista(ED.yaw,1.45);
   else if(a==='z_mais')ED.dist=clamp(ED.dist*.75,1.2,40);else if(a==='z_menos')ED.dist=clamp(ED.dist/.75,1.2,40);
   else{ED.mode=a;if(a!=='balde')ED.pinta=true}marca()});
+ $('edMin').onclick=ev=>{ev.stopPropagation();ED.min=!ED.min;for(const k of ['edBar','edLado','edDica'])$(k).style.display=ED.min?'none':'';$('edMin').textContent=ED.min?'▴ Mostrar ferramentas':'▾ Esconder ferramentas'};
  $('edR').oninput=e=>ED.r=+e.target.value;$('edT').oninput=e=>ED.tol=+e.target.value;$('edCor').onchange=e=>ED.soCor=e.target.checked;
  const pts=new Map();let pinch=0,ultT=0,ultToque=0,arrastou=false;
- d.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label,#edBar'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});d.setPointerCapture(e.pointerId);arrastou=false;
+ d.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label,#edBar,#edLado'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});d.setPointerCapture(e.pointerId);arrastou=false;
   if(ED.pinta&&pts.size===1&&ED.mode!=='balde'){edToque(e.clientX,e.clientY);ultT=performance.now()}});
  d.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
   if(pts.size===2){const [a,b]=[...pts.values()];const d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)ED.dist=clamp(ED.dist*pinch/d1,1.2,40);pinch=d1;arrastou=true;return}
@@ -2070,23 +2074,30 @@ function edUI(){const d=document.createElement('div');d.id='pintEd';d.style.cssT
   if(tap&&ED.pinta&&ED.mode==='balde')edToque(e.clientX,e.clientY)});
  d.addEventListener('wheel',e=>{ED.dist=clamp(ED.dist*(e.deltaY>0?1.1:.9),1.2,40);e.preventDefault()},{passive:false})}
 function edRaio(x,y){const r=renderer.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1),camera);return rc.intersectObjects(ED.ms,false)[0]}
+function edAuto(){const v=ED.v,P=busDef(v.busId).prof,hw=P.hw||1.25,top=P.top||3.4,z0=(P.cz||0)-(P.hl||6),z1=(P.cz||0)+(P.hl||6);
+ for(const m of ED.ms){const I=edLeve(m),pa=m.geometry.attributes.position,o=m.material.userData.pOwn;if(!o||!o.uTile.value.x)continue;const sel=[];
+  for(let t=0;t<I.nt;t++){const a=I.vid(t*3),b=I.vid(t*3+1),c=I.vid(t*3+2),ax=pa.getX(a),ay=pa.getY(a),az=pa.getZ(a),ux=pa.getX(b)-ax,uy=pa.getY(b)-ay,uz=pa.getZ(b)-az,wx=pa.getX(c)-ax,wy=pa.getY(c)-ay,wz=pa.getZ(c)-az;
+   let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const L=Math.hypot(nx,ny,nz)||1;nx/=L;ny/=L;nz/=L;const x=I.cen[t*3],y=I.cen[t*3+1],z=I.cen[t*3+2],zn=(z-z0)/(z1-z0);
+   const lado=Math.abs(x)>hw-.32&&nx*Math.sign(x)>.15,teto=y>top-.4&&ny>.3,pontas=(zn<.06||zn>.94)&&nz*Math.sign(zn-.5)>.15;if(lado||teto||pontas)sel.push(t)}
+  if(sel.length)edPinta(m,I,sel,{vmin:Math.max(.3,o.uVref.value*.55),_g:1})}}
 function edCentra(x,y){const h=edRaio(x,y);if(!h)return;ED.tgt=h.point.clone();ED.dist=clamp(ED.dist*.5,1.2,40)}
 function edCam(){const v=ED.v;if(!v)return;const P=busDef(v.busId).prof,c0=toW(v,0,P.cz||0),c=ED.tgt||new THREE.Vector3(c0.x,(P.top||3)*.5,c0.z),a=v.h+ED.yaw;
  camera.position.set(c.x+Math.sin(a)*Math.cos(ED.pitch)*ED.dist,c.y+Math.sin(ED.pitch)*ED.dist,c.z+Math.cos(a)*Math.cos(ED.pitch)*ED.dist);camera.lookAt(c.x,c.y,c.z);camera.near=.05;camera.updateProjectionMatrix()}
-function edInfo(m){let I=ED.info.get(m);if(I)return I;const g=m.geometry,pa=g.attributes.position,ix=g.index?g.index.array:null,nt=(ix?ix.length:pa.count)/3,vid=k=>ix?ix[k]:k;
- const key=new Map(),wv=new Int32Array(pa.count);let nw=0;for(let i=0;i<pa.count;i++){const k=Math.round(pa.getX(i)*500)+','+Math.round(pa.getY(i)*500)+','+Math.round(pa.getZ(i)*500);let w=key.get(k);if(w===undefined){w=nw++;key.set(k,w)}wv[i]=w}
- const vt=Array.from({length:nw},()=>[]);for(let t=0;t<nt;t++)for(let j=0;j<3;j++)vt[wv[vid(t*3+j)]].push(t);
+function edLeve(m){let I=ED.info.get(m);if(I)return I;const g=m.geometry,pa=g.attributes.position,ix=g.index?g.index.array:null,nt=(ix?ix.length:pa.count)/3,vid=k=>ix?ix[k]:k;
  const cen=new Float32Array(nt*3);for(let t=0;t<nt;t++)for(let j=0;j<3;j++){const i=vid(t*3+j);cen[t*3]+=pa.getX(i)/3;cen[t*3+1]+=pa.getY(i)/3;cen[t*3+2]+=pa.getZ(i)/3}
- let col=null,img=null;try{const mt=m.material,im=mt.map&&mt.map.image;if(im&&g.attributes.uv){const W=Math.min(1024,im.width||1024),H=Math.min(1024,im.height||1024),c=cnv(W,H),cx=c.getContext('2d');cx.drawImage(im,0,0,W,H);const d=cx.getImageData(0,0,W,H).data,uv=g.attributes.uv;col=new Float32Array(nt*3);img={d,W,H};
+ let img=null,col=null;try{const mt=m.material,im=mt.map&&mt.map.image;if(im&&g.attributes.uv){const W=Math.min(1024,im.width||1024),H=Math.min(1024,im.height||1024),c=cnv(W,H),cx=c.getContext('2d');cx.drawImage(im,0,0,W,H);const d=cx.getImageData(0,0,W,H).data,uv=g.attributes.uv;img={d,W,H};col=new Float32Array(nt*3);
   for(let t=0;t<nt;t++){let u=0,w=0;for(let j=0;j<3;j++){const i=vid(t*3+j);u+=uv.getX(i)/3;w+=uv.getY(i)/3}const px=Math.min(W-1,Math.max(0,(u-Math.floor(u))*W|0)),py=Math.min(H-1,Math.max(0,(w-Math.floor(w))*H|0)),o=(py*W+px)*4;col[t*3]=d[o]/255;col[t*3+1]=d[o+1]/255;col[t*3+2]=d[o+2]/255}}}catch(e){}
- I={nt,vid,wv,vt,cen,col,img};ED.info.set(m,I);return I}
+ g.computeBoundingSphere();I={nt,vid,cen,img,col,bs:g.boundingSphere};ED.info.set(m,I);return I}
+function edInfo(m){const I=edLeve(m);if(I.vt)return I;const g=m.geometry,pa=g.attributes.position,key=new Map(),wv=new Int32Array(pa.count);let nw=0;
+ for(let i=0;i<pa.count;i++){const k=Math.round(pa.getX(i)*500)+','+Math.round(pa.getY(i)*500)+','+Math.round(pa.getZ(i)*500);let w=key.get(k);if(w===undefined){w=nw++;key.set(k,w)}wv[i]=w}
+ const vt=Array.from({length:nw},()=>[]);for(let t=0;t<I.nt;t++)for(let j=0;j<3;j++)vt[wv[I.vid(t*3+j)]].push(t);I.wv=wv;I.vt=vt;return I}
 function edToque(x,y){const hit=edRaio(x,y);if(!hit){if(ED.mode==='balde')toast('Toque em cima do veículo',1200);return}
- const m=hit.object,I=edInfo(m);
+ const m=hit.object,I=ED.mode==='balde'?edInfo(m):edLeve(m);
  if(ED.mode==='balde'&&I.col&&hit.faceIndex!==undefined){const s0=hit.faceIndex,c0=edCorUV(m,I,hit),vis=new Uint8Array(I.nt),fila=[s0],sel=[];vis[s0]=1;
   const ct=[I.col[s0*3],I.col[s0*3+1],I.col[s0*3+2]];
   while(fila.length&&sel.length<400000){const t=fila.pop();sel.push(t);for(let j=0;j<3;j++){for(const u of I.vt[I.wv[I.vid(t*3+j)]]){if(vis[u])continue;vis[u]=1;const dc=Math.abs(I.col[u*3]-ct[0])+Math.abs(I.col[u*3+1]-ct[1])+Math.abs(I.col[u*3+2]-ct[2]);if(dc<ED.tol*3)fila.push(u)}}}
   edPinta(m,I,sel,{cor:c0,tol:ED.tol});return}
- const p=hit.point;for(const mm of ED.ms){const J=edInfo(mm),q=mm.worldToLocal(p.clone()),R=ED.r,R2=(R+.6)*(R+.6),s2=[];
+ const p=hit.point;for(const mm of ED.ms){const q=mm.worldToLocal(p.clone()),R=ED.r,R2=(R+.6)*(R+.6),s2=[];const bs=mm.geometry.boundingSphere;if(bs&&bs.center.distanceTo(q)>bs.radius+R+.6)continue;const J=edLeve(mm);
   for(let t=0;t<J.nt;t++){const dx=J.cen[t*3]-q.x,dy=J.cen[t*3+1]-q.y,dz=J.cen[t*3+2]-q.z;if(dx*dx+dy*dy+dz*dz<R2)s2.push(t)}
   if(s2.length)edPinta(mm,J,s2,{centro:q,r:R,cor:ED.soCor?edCorUV(m,I,hit):null,tol:ED.tol})}}
 /* cor da textura exatamente no ponto tocado */
@@ -2105,6 +2116,7 @@ function edPinta(m,I,tris,op){if(tris.length<=400&&!op._g){for(const t of tris)e
   for(let py=mny;py<=mxy;py++)for(let px=mnx;px<=mxx;px++){const cx=px+.5,cy=py+.5,l0=((B[1]-C[1])*(cx-C[0])+(C[0]-B[0])*(cy-C[1]))/den,l1=((C[1]-A[1])*(cx-C[0])+(A[0]-C[0])*(cy-C[1]))/den,l2=1-l0-l1;
    if(l0<-.02||l1<-.02||l2<-.02)continue;
    if(op.centro){const X=pa.getX(A[2])*l0+pa.getX(B[2])*l1+pa.getX(C[2])*l2-op.centro.x,Y=pa.getY(A[2])*l0+pa.getY(B[2])*l1+pa.getY(C[2])*l2-op.centro.y,Z=pa.getZ(A[2])*l0+pa.getZ(B[2])*l1+pa.getZ(C[2])*l2-op.centro.z;if(X*X+Y*Y+Z*Z>R2)continue}
+   if(op.vmin&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.max(img.d[so],img.d[so+1],img.d[so+2])/255<op.vmin)continue}
    if(op.cor&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.abs(img.d[so]/255-op.cor[0])+Math.abs(img.d[so+1]/255-op.cor[1])+Math.abs(img.d[so+2]/255-op.cor[2])>tol3)continue}
    const k=((py-y0)*bw+(px-x0))*4;if(apaga){D[k+3]=0}else{D[k]=cr[0];D[k+1]=cr[1];D[k+2]=cr[2];D[k+3]=255}}}
  if(!apaga)edDilata(D,bw,bh,3);ED.g.putImageData(id,ox+x0,oy+y0);ED.tex.needsUpdate=true}
