@@ -566,6 +566,64 @@ function marcarGrade(cx,cz,pos,a,b,W,par){const B=MBk(),Y=0xe8b82a,Wt=0xf1efe6,h
  const m=mbMesh(B,MARKM,par||scene,false);if(m){m.position.y=.034;m.receiveShadow=true}}
 marcarGrade(0,0,RD,-247,247,RW);
 for(const c of CIT){const pos=[];for(let i=0;i<=c.N;i++)pos.push((i-c.N/2)*CIDP);marcarGrade(c.x,c.z,pos,-c.H,c.H,CIDS,c.g)}
+
+/* ---------- placas de sinalização (desenhadas no jogo, padrão brasileiro) ---------- */
+const SINAIS=[];
+function texSinal(tipo){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),C=64;
+ const circ=(fill,ring,rw)=>{g.beginPath();g.arc(C,C,60,0,7);g.fillStyle=ring;g.fill();g.beginPath();g.arc(C,C,60-rw,0,7);g.fillStyle=fill;g.fill()};
+ const losango=()=>{g.save();g.translate(C,C);g.rotate(Math.PI/4);g.fillStyle='#111';g.fillRect(-44,-44,88,88);g.fillStyle='#f6c400';g.fillRect(-40,-40,80,80);g.restore();g.fillStyle='#111';g.strokeStyle='#111'};
+ const azul=()=>{g.fillStyle='#fff';g.fillRect(6,6,116,116);g.fillStyle='#1c4f9c';g.fillRect(10,10,108,108);g.fillStyle='#fff';g.fillRect(24,24,80,80);g.fillStyle='#111';g.strokeStyle='#111'};
+ const barra=()=>{g.strokeStyle='#d01c1c';g.lineWidth=11;g.beginPath();g.moveTo(C-38,C-38);g.lineTo(C+38,C+38);g.stroke()};
+ g.lineCap='round';g.lineJoin='round';
+ if(tipo.startsWith('vel')){circ('#fff','#d01c1c',13);g.fillStyle='#111';g.font='bold '+(tipo.length>5?40:50)+'px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(tipo.slice(3),C,C+4);
+  g.font='bold 15px Arial';g.fillText('km/h',C,C+36)}
+ else if(tipo==='pare'){g.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;g.lineTo(C+62*Math.cos(a),C+62*Math.sin(a))}g.closePath();g.fillStyle='#fff';g.fill();
+  g.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;g.lineTo(C+56*Math.cos(a),C+56*Math.sin(a))}g.closePath();g.fillStyle='#d01c1c';g.fill();
+  g.fillStyle='#fff';g.font='bold 33px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('PARE',C,C+2)}
+ else if(tipo==='preferencia'){g.beginPath();g.moveTo(6,12);g.lineTo(122,12);g.lineTo(C,122);g.closePath();g.fillStyle='#d01c1c';g.fill();g.beginPath();g.moveTo(26,24);g.lineTo(102,24);g.lineTo(C,100);g.closePath();g.fillStyle='#fff';g.fill()}
+ else if(tipo==='curvaE'||tipo==='curvaD'){losango();const s=tipo==='curvaE'?-1:1;g.lineWidth=10;g.beginPath();g.moveTo(C-8*s,C+34);g.lineTo(C-8*s,C);g.quadraticCurveTo(C-8*s,C-22,C+14*s,C-22);g.stroke();
+  g.beginPath();g.moveTo(C+28*s,C-22);g.lineTo(C+10*s,C-36);g.lineTo(C+10*s,C-8);g.closePath();g.fill()}
+ else if(tipo==='lombada'){losango();g.beginPath();g.moveTo(C-36,C+14);g.lineTo(C-16,C+14);g.quadraticCurveTo(C,C-22,C+16,C+14);g.lineTo(C+36,C+14);g.lineTo(C+36,C+22);g.lineTo(C-36,C+22);g.closePath();g.fill()}
+ else if(tipo==='pedestre'){losango();g.lineWidth=7;g.beginPath();g.arc(C+2,C-26,7,0,7);g.fill();g.beginPath();g.moveTo(C,C-16);g.lineTo(C-4,C+8);g.lineTo(C-16,C+30);g.moveTo(C-4,C+8);g.lineTo(C+12,C+30);g.moveTo(C-14,C-6);g.lineTo(C+16,C-2);g.stroke();
+  g.lineWidth=3;for(let k=-1;k<=1;k++){g.beginPath();g.moveTo(C-3+k*10,C+34);g.lineTo(C+3+k*10,C+34);g.stroke()}}
+ else if(tipo==='cruzamento'){losango();g.fillRect(C-6,C-36,12,72);g.fillRect(C-36,C-6,72,12)}
+ else if(tipo==='proib_ultrap'){circ('#fff','#d01c1c',12);const car=(x,y,cor)=>{g.fillStyle=cor;g.fillRect(x-9,y-16,18,32);g.fillStyle='#fff';g.fillRect(x-6,y-9,12,6)};car(C-15,C+4,'#d01c1c');car(C+15,C-2,'#111')}
+ else if(tipo==='proib_estac'){circ('#1c4f9c','#d01c1c',12);g.fillStyle='#fff';g.font='bold 58px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('E',C,C+3);barra()}
+ else if(tipo==='posto'){azul();g.fillRect(40,40,30,52);g.fillStyle='#fff';g.fillRect(45,46,20,14);g.fillStyle='#111';g.lineWidth=5;g.beginPath();g.moveTo(70,50);g.lineTo(82,58);g.lineTo(82,82);g.stroke();g.fillRect(36,90,38,6)}
+ else if(tipo==='onibus'){azul();g.fillRect(36,40,56,40);g.fillStyle='#fff';g.fillRect(41,45,46,16);g.fillStyle='#111';g.beginPath();g.arc(47,84,7,0,7);g.arc(81,84,7,0,7);g.fill()}
+ else if(tipo==='restaurante'){azul();g.lineWidth=6;g.beginPath();g.moveTo(48,38);g.lineTo(48,92);g.moveTo(40,38);g.lineTo(40,56);g.lineTo(56,56);g.lineTo(56,38);g.moveTo(78,92);g.lineTo(78,38);g.quadraticCurveTo(92,50,78,64);g.stroke()}
+ const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+// placa na beira da rodovia, do lado direito de quem anda no "sentido" (1 = sv crescente)
+function sinalR(r,sv,tipo,sentido=1){if(sv<10||sv>r.L-10)return;const p=noPonto(r,sv),t={x:p.t.x*sentido,z:p.t.z*sentido},h=Math.atan2(t.x,t.z),rx=-Math.cos(h),rz=Math.sin(h);
+ SINAIS.push({x:p.x+rx*(r.w/2+2.2),z:p.z+rz*(r.w/2+2.2),ry:Math.atan2(-t.x,-t.z),tipo,y:0})}
+// placa na calçada de uma rua (cx,cz = ponto da rua, d = direção de quem vem, lado direito)
+function sinalRua(cx,cz,dx,dz,tipo,meia,y){const rx=-dz,rz=dx;SINAIS.push({x:cx+rx*(meia+1.3),z:cz+rz*(meia+1.3),ry:Math.atan2(-dx,-dz),tipo,y:y||0})}
+function montarSinais(){
+ // rodovias: velocidade, curvas, proibido ultrapassar, posto
+ for(const r of RT){const vmax=r.w>16?'vel100':'vel80',temCid=r.cid!==undefined;
+  for(let sv=150;sv<r.L-600;sv+=900)sinalR(r,sv,vmax,1);for(let sv=r.L-(temCid?600:150);sv>300;sv-=900)sinalR(r,sv,vmax,-1);
+  if(temCid){sinalR(r,r.L-520,'vel60',1);sinalR(r,r.L-90,'vel40',1)}
+  if(!r.de){sinalR(r,330,'vel60',-1)}
+  let ult=-1e9;for(let sv=60;sv<r.L-160;sv+=20){const a=noPonto(r,sv).t,b=noPonto(r,sv+140).t,cr=a.x*b.z-a.z*b.x,dt=Math.asin(clamp(cr,-1,1));
+   if(Math.abs(dt)>.3&&sv-ult>350){ult=sv;const lado=dt>0?'curvaD':'curvaE',op=dt>0?'curvaE':'curvaD';/* dt>0: vira para a direita de quem vem */sinalR(r,sv-90,lado,1);sinalR(r,sv-60,'proib_ultrap',1);sinalR(r,sv+230,op,-1);sinalR(r,sv+200,'proib_ultrap',-1)}}}
+ // postos e paradas na rodovia
+ for(const [ri,sv] of [[0,560],[1,560],[2,420],[5,420]]){const r=RT[ri];sinalR(r,sv-380,'posto',1);sinalR(r,sv-360,'restaurante',1);sinalR(r,sv+380,'posto',-1);sinalR(r,sv+360,'restaurante',-1)}
+ for(const c of CIT){const r=c.rota;sinalR(r,r.L-330,'onibus',1);sinalR(r,r.L-310,'posto',1)}
+ // cidades: PARE / preferência nos cruzamentos, lombada antes do quebra-molas, pedestre perto do centro
+ const grade=(X0,Z0,pos,meia,lim,y)=>{for(let a=0;a<pos.length;a++)for(let b=0;b<pos.length;b++){const X=X0+pos[a],Z=Z0+pos[b],vert=(a+b)%2===0;
+   for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const ax=X-dx*(meia+3),az=Z-dz*(meia+3);if(Math.abs(ax-X0)>lim||Math.abs(az-Z0)>lim)continue;
+    const menor=vert?dz!==0:dx!==0;sinalRua(ax,az,dx,dz,menor?'pare':'preferencia',meia,y)}}};
+ grade(0,0,RD,RW/2,247,0);
+ for(const c of CIT){const pos=[];for(let i=0;i<=c.N;i++)pos.push((i-c.N/2)*CIDP);grade(c.x,c.z,pos,CIDS/2,c.H-2,CALC)}
+ for(const b of BUMPS){const ds=b.ax==='x'?[[1,0],[-1,0]]:[[0,1],[0,-1]];for(const [dx,dz] of ds)sinalRua(b.x-dx*22,b.z-dz*22,dx,dz,'lombada',b.w,CALC)}
+ // monta: uma malha por tipo de placa + postes e costas cinza
+ const tipos=[...new Set(SINAIS.map(s=>s.tipo))],o=new THREE.Object3D(),PL=new THREE.PlaneGeometry(.75,.75),POL=new THREE.CylinderGeometry(.035,.035,2.6,6),BK=new THREE.PlaneGeometry(.75,.75).rotateY(Math.PI);
+ const pole=new THREE.InstancedMesh(POL,mat(0x9a9ea3),SINAIS.length),back=new THREE.InstancedMesh(BK,mat(0x8d9196),SINAIS.length);
+ SINAIS.forEach((s,i)=>{o.rotation.set(0,s.ry,0);o.position.set(s.x,s.y+1.3,s.z);o.updateMatrix();pole.setMatrixAt(i,o.matrix);o.position.set(s.x,s.y+2.35,s.z);o.translateZ(.04);o.updateMatrix();back.setMatrixAt(i,o.matrix)});
+ for(const m of [pole,back]){m.frustumCulled=false;scene.add(m)}
+ for(const tp of tipos){const L=SINAIS.filter(s=>s.tipo===tp),m=new THREE.InstancedMesh(PL,new THREE.MeshLambertMaterial({map:texSinal(tp),transparent:true,alphaTest:.4}),L.length);
+  L.forEach((s,i)=>{o.rotation.set(0,s.ry,0);o.position.set(s.x,s.y+2.35,s.z);o.translateZ(.05);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.frustumCulled=false;scene.add(m)}}
+montarSinais();
 /* postos de rodovia */
 for(const [ri,sv,ld] of [[0,560,1],[1,560,1],[2,420,-1],[5,420,1]]){const f=aoLado(RT[ri],sv,ld);posto(f,chunk(f.x,f.z).g,'POSTO '+RT[ri].n)}
 /* ---------- paisagem ---------- */
