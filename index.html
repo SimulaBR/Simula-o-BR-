@@ -1081,7 +1081,7 @@ const PROF={
   lamps:{head:[[.8,.85,6.04],[-.8,.85,6.04]],tail:[[1.12,1.6,-6.04],[-1.12,1.6,-6.04]],il:[[1.1,1.1,6.02],[1.12,1.1,-6.05]],ir:[[-1.1,1.1,6.02],[-1.12,1.1,-6.05]]}},
  urban:{wb:4.83,seat:[.6,2.15,4.3],cockOff:[0,-.45,-.75],hl:5.28,hw:1.18,exit:[-2.2,4.07],door:[-1.7,4.07],hasLug:false,interior:'urban',hubs:true,
   lamps:{head:[[.82,.92,5.24],[-.82,.92,5.24]],tail:[[.98,1.35,-5.26],[-.98,1.35,-5.26]],il:[[1,1.26,5.16],[1.05,1.65,-5.26]],ir:[[-1,1.26,5.16],[-1.05,1.65,-5.26]]}}};
-const PKEYS=['limp','intMesh','eng5','engY','wheels','front','doors','wb','glows','halos','seat','cockOff','hl','hw','cz','exit','door','hasLug','lant','dentro','corpo','name','accel','maxSpeed','brakeF','gears','redline','maxSteer','top','camD','camH'];
+const PKEYS=['cabCasco','limp','intMesh','eng5','engY','wheels','front','doors','wb','glows','halos','seat','cockOff','hl','hw','cz','exit','door','hasLug','lant','dentro','corpo','name','accel','maxSpeed','brakeF','gears','redline','maxSteer','top','camD','camH'];
 function interior(root,kind){const add=(geo,m,x,y,z,rx)=>{const e=new THREE.Mesh(geo,m);e.position.set(x,y,z);if(rx)e.rotation.x=rx;root.add(e);return e};
  const bx=(w,h,d,x,y,z,m,rx)=>{const e=add(BOX1,m,x,y,z,rx);e.scale.set(w,h,d);return e};
  const FL=mat(0x4a4f57),WALL=mat(0x3a3f47),CEIL=mat(0xd8d6d0),YEL=mat(0xe0c341),GRY=mat(0x8d9398),RED=mat(0xc8312e);
@@ -1192,7 +1192,7 @@ const ALVO={};function montarLant(root,cfg,id){const pecas=(cfg.pecas||[cfg]).fi
 function applyGLB(v,M,def){const PR={...def.prof};{const F=farolCfg(def.id);if(F&&F.head&&PR.lamps){const [x,y,z]=F.head;PR.lamps={...PR.lamps,head:[[x,y,z],[-x,y,z]]}}PR.farTam=F&&F.tam||PR.farTam||1}
  if(v.glbRoot){v.g.remove(v.glbRoot);v.glbRoot=null}
  const root=new THREE.Group();v.g.add(root);v.glbRoot=root;v.busId=def.id;
- const G2={cabPropria:!!PR.cabPropria,wheels:[],front:[],doors:[],glows:[],halos:[],dentro:[],intMesh:[],lant:null,name:def.tipo==='coach'?'ônibus':def.tipo==='truck'?'caminhão':'ônibus urbano',eng5:PR.engate,engY:PR.engY,...def.fis};for(const k of PKEYS)if(PR[k]!==undefined)G2[k]=PR[k];
+ const G2={cabCasco:false,cabPropria:!!PR.cabPropria,wheels:[],front:[],doors:[],glows:[],halos:[],dentro:[],intMesh:[],lant:null,name:def.tipo==='coach'?'ônibus':def.tipo==='truck'?'caminhão':'ônibus urbano',eng5:PR.engate,engY:PR.engY,...def.fis};for(const k of PKEYS)if(PR[k]!==undefined)G2[k]=PR[k];
  for(const n of M.nodes){const piv=new THREE.Group();piv.position.fromArray(n.t);root.add(piv);const sp=new THREE.Group();piv.add(sp);
   for(const p of n.prims){let mt=M.mats[p.mi]||M.mats[0];if(def.prof.vidroEscuro&&def.prof.vidroEscuro.includes(mt.name)){M.vEsc=M.vEsc||{};mt=M.vEsc[mt.name]||(M.vEsc[mt.name]=Object.assign(mt.clone(),{name:mt.name}));mt.color.setRGB(.34,.37,.42)}const m=new THREE.Mesh(p.g,mt);m.castShadow=!mt.transparent;m.receiveShadow=true;if(n.name==='carroceria')m.userData.corpo=true;if(n.name==='carroceria_dentro'){G2.dentro.push(m);m.userData.lata=true}if(n.name==='interior'){G2.intMesh.push(m);m.visible=false;m.castShadow=false}sp.add(m);if(n.name.startsWith('porta')){const c=new THREE.Mesh(p.g,PORTA_COSTAS);c.userData.costas=true;sp.add(c)}}
   if(n.name.startsWith('roda')){G2.wheels.push(sp);if(n.name.includes('dianteira'))G2.front.push(piv);
@@ -1903,7 +1903,7 @@ function cabineG7(root,def,G2){const k=def.tipo==='truck'?'truck':def.tipo==='ur
  const sx=(hw-I.esp)/I.W,Y0=(I.casco?I.Y:seat[1]),Y=Y0+(+C.dy||0);let Z0=seat[2];if(I.casco)Z0=F-I.zf;else if(Z0+I.zf>F-.3)Z0=F-.3-I.zf;const Z=Z0+(+C.dz||0);
  const g=new THREE.Group(),sc=+C.sc||1;g.name='cabineG7';g.position.set(0,Y,Z);g.scale.set((+C.sw||1)*sc,sc,sc);g.userData={Y0,Z0,coach:!I.casco,sx0:I.EX!==undefined?I.EX*sx:seat[0]>0?.62*sx:seat[0]};root.add(g);G2.seat=seatCab(g.userData,Y,Z,C);
  const key=k+'|'+sx.toFixed(3)+'|'+Y0.toFixed(3);
- G2.limp=[];const lpg={};
+ G2.limp=[];G2.cabCasco=!!I.casco;const lpg={};
  for(const n of M.nodes)for(const [j,p] of n.prims.entries()){const kk=key+'|'+n.name+j,lp=/^limpador/.test(n.name);let geo=CAB_GEO[kk];
   if(!geo){geo=p.g.clone();const a=geo.attributes.position,b0=.40-Y0;
    for(let i=0;i<a.count;i++){let x=a.getX(i)*sx,y=a.getY(i);
@@ -2582,12 +2582,12 @@ function sync(o,dt){o.g.position.set(o.x,0,o.z);o.g.rotation.y=o.h;if(o.wb)suspD
   if(o.spots)for(const s of o.spots){s.intensity=o.lights===2?5.5:o.lights?3.6:0;s.distance=o.lights===2?170:95;s.angle=o.lights===2?.4:.52}if(o.sw)o.sw.rotation.z=-o.steer*4;if(o.needles){o.needles[0].rotation.z=2.2-Math.min(1,Math.abs(o.speed)*3.6/120)*4.4;o.needles[1].rotation.z=2.2-Math.min(1,o.rpm/3000)*4.4}}
  if(o.mBrake&&o.trailer)o.trailer.mBrake.emissiveIntensity=o.mBrake.emissiveIntensity;
  if(o.dentro){const ck=G.cam===1&&G.mode==='drive'&&G.active===o;for(const m of o.dentro)m.visible=!ck}
- if(o.corpo&&o.corpo.U&&o.corpo.U.uTransp&&o.busId){const U=o.corpo.U,M=o.corpo.mat,bus=busDef(o.busId).tipo!=='truck',meu=bus&&G.mode==='drive'&&G.active===o&&!(G.cam===1);U.uTransp.value=meu?.78:0;o.vidT=meu;
+ if(o.corpo&&o.corpo.U&&o.corpo.U.uTransp&&o.busId){const U=o.corpo.U,M=o.corpo.mat,bus=busDef(o.busId).tipo!=='truck',meu=bus&&!o.cabCasco&&G.mode==='drive'&&G.active===o&&!(G.cam===1);U.uTransp.value=meu?.78:0;o.vidT=meu;
   if(M&&M.transparent!==meu){M.transparent=meu;M.depthWrite=true;M.needsUpdate=true}
   o.g.updateMatrixWorld();const P=busDef(o.busId).prof,F=(P.hl||6)+(P.cz||0),fz=bus?F-1.1:F-.6;U.uFp.value.set(0,0,fz).applyMatrix4(o.g.matrixWorld);U.uFd.value.set(0,0,1).transformDirection(o.g.matrixWorld)}
  if(o.corpo&&o.corpo.U&&o.corpo.U.uSkAj&&o.busId){const k=skAj(o.busId);o.corpo.U.uSkAj.value.set(-k.x/1000,-k.y/1000,1/k.sx,1/k.sy)}
  if(o.corpo&&o.corpo.mat){const ck=G.cam===1&&G.mode==='drive'&&G.active===o,M=o.corpo.mat;if(M.userData.lado0===undefined)M.userData.lado0=M.side;const sd=ck?THREE.FrontSide:M.userData.lado0;if(M.side!==sd){M.side=sd;M.needsUpdate=true}}
- if(o.intMesh&&o.intMesh.length){const ck=(G.cam===1&&G.mode==='drive'&&G.active===o)||o.vidT||o.doors.some(d=>d.cur>.04);for(const m of o.intMesh)m.visible=ck}
+ if(o.intMesh&&o.intMesh.length){const fp=G.cam===1&&G.mode==='drive'&&G.active===o,ck=fp||(!o.cabCasco&&(o.vidT||o.doors.some(d=>d.cur>.04)));for(const m of o.intMesh)m.visible=ck}
  if(o.modelo&&CARR_DADOS[o.modelo])lantCarreta(o);
  if(o.lant&&o.lant.led){const L=o.lant,q=o.modelo?cabecaDe(o)||o:o,S=G.aj&&G.aj.v===q?G.aj.teste:null,led=S?(S.freio?1:S.ligado?.5:0):q.brk?1:q.lights?.5:0,re=S?(S.re?1:0):q.on&&q.gear<0?1:0,e=(S?S.alerta:(q.indL||q.haz))&&G.blink?1:0,d=(S?S.alerta:(q.indR||q.haz))&&G.blink?1:0;
   for(const m of L.led)m.opacity=led;for(const m of L.re)m.opacity=re;for(const m of L.E)m.opacity=e;for(const m of L.D)m.opacity=d}}
