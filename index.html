@@ -778,6 +778,7 @@ async function parseGLTF(json,base){const u=json.buffers[0].uri;let bin;
 async function buildModel(json,bin,base){
  const CT={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
  const acc=i=>{const a=json.accessors[i],bv=json.bufferViews[a.bufferView],T=CT[a.componentType],n=NC[a.type],off=(bv.byteOffset||0)+(a.byteOffset||0);const r=new T(bin.slice(off,off+a.count*n*T.BYTES_PER_ELEMENT));
+  if(a.extras&&a.extras.oct){const o=new Float32Array(a.count*3);for(let v=0;v<a.count;v++){let x=r[v*2]/127.5-1,y=r[v*2+1]/127.5-1,z=1-Math.abs(x)-Math.abs(y);if(z<0){const t=x;x=(1-Math.abs(y))*(t>=0?1:-1);y=(1-Math.abs(t))*(y>=0?1:-1)}const l=Math.hypot(x,y,z)||1;o[v*3]=x/l;o[v*3+1]=y/l;o[v*3+2]=z/l}return o}
   if(!(a.extras&&a.extras.q))return r;
   // modelo compactado (v0.10): inteiro -> float usando offset/escala guardados no extras.q
   const q=a.extras.q,k=q.length/2,o=new Float32Array(a.count*k);for(let v=0;v<a.count;v++)for(let c=0;c<k;c++)o[v*k+c]=q[c]+r[v*n+c]*q[k+c];return o};
