@@ -2025,7 +2025,7 @@ async function edAbrir(){const id=G.admSk,def=busDef(id);if(!def){toast('Escolha
  const v=makeVehicle(def.tipo==='truck'?'truck':'bus',0x9aa3ad,true);v.edTemp=true;v.x=6000;v.z=6000;v.h=0;applyGLB(v,M,def);sync(v,0);v.g.updateMatrixWorld(true);ED.vt=v;
  await pinturaSimples(v);const ms=corpoMeshes(v);ED.v=v;ED.ms=ms;ED.mats=v.pintMats||[];ED.LY=layoutMolde(ms.map(m=>m.material));const n=ED.LY.nomes.length;if(!n){toast('Este modelo não tem textura');edFechar(true);return}
  ED.T=Math.min(2048,Math.floor(4000/ED.LY.cols));ED.cv=cnv(ED.LY.cols*ED.T,Math.ceil(n/ED.LY.cols)*ED.T);ED.g=ED.cv.getContext('2d');
- ED.tex=new THREE.CanvasTexture(ED.cv);ED.tex.flipY=false;ED.tex.wrapS=ED.tex.wrapT=THREE.ClampToEdgeWrapping;ED.info.clear();
+ ED.tex=new THREE.CanvasTexture(ED.cv);ED.tex.flipY=false;ED.tex.generateMipmaps=false;ED.tex.minFilter=THREE.LinearFilter;ED.tex.wrapS=ED.tex.wrapT=THREE.ClampToEdgeWrapping;ED.info.clear();
  const s=detalheDe(v.busId);if(s)blobSkin(s).then(imgDeBlob).then(im=>{ED.g.drawImage(im,0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}).catch(()=>{});
  for(const m of ED.mats){const o=m.userData.pOwn;if(o&&o.uTile.value.x>0){o.uDetMap.value=ED.tex;o.uDetOn.value=1}}
  v.pintU.uEdit.value=1;ED.cor=v.pintU.uC1.value.clone();ED.on0=v.pintU.uPOn.value;v.pintU.uPOn.value=1;v.pintU.uPat.value=0;v.pintU.uC1.value.set('#ff2bd6');
@@ -2040,7 +2040,7 @@ function edUI(){const d=document.createElement('div');d.id='pintEd';d.style.cssT
   <label>Pincel <input type="range" id="edR" min=".03" max="1" step=".01" value="${ED.r}"></label>
   <label title="Só marca pixels da mesma cor do ponto tocado: deixa o contorno de vidros e faróis exato"><input type="checkbox" id="edCor"${ED.soCor?' checked':''}> Só a mesma cor</label>
   <label>Tolerância <input type="range" id="edT" min=".04" max=".4" step=".01" value="${ED.tol}"></label>
-  ${B('limpar','Limpar tudo')}${B('salvar','💾 Salvar e ativar')}${B('sair','Sair')}</div>
+  ${B('fechar','🩹 Fechar rachaduras')}${B('limpar','Limpar tudo')}${B('salvar','💾 Salvar e ativar')}${B('sair','Sair')}</div>
  <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px">
   ${B('mover','✋ Mover')}${B('marcar','✏️ Marcar')}${B('v_fr','Frente')}${B('v_tr','Trás')}${B('v_es','Esquerda')}${B('v_di','Direita')}${B('v_ci','Cima')}${B('z_mais','➕')}${B('z_menos','➖')}</div>
  <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.8);color:#fff;padding:6px 12px;border-radius:10px;font:600 13px Rajdhani,Arial;text-align:center;max-width:90vw">
@@ -2051,6 +2051,7 @@ function edUI(){const d=document.createElement('div');d.id='pintEd';d.style.cssT
  const vista=(y,p)=>{ED.yaw=y;ED.pitch=p;ED.tgt=null};
  d.querySelectorAll('[data-e]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.e;
   if(a==='sair')edFechar();else if(a==='salvar')edSalvar();else if(a==='limpar'){if(confirm('Apagar toda a marcação?')){ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}}
+  else if(a==='fechar'){toast('Fechando rachaduras…',1200);setTimeout(()=>{const W=ED.cv.width,H=ED.cv.height,c=ED.LY.cols,T=W/c;for(let r=0;r*T<H;r++)for(let q=0;q<c;q++){const id=ED.g.getImageData(q*T,r*T,T,T);edDilata(id.data,T,T,4);ED.g.putImageData(id,q*T,r*T)}ED.tex.needsUpdate=true;toast('Pronto',1000)},50)}
   else if(a==='mover')ED.pinta=false;else if(a==='marcar')ED.pinta=true;else if(a==='alvo_lat')ED.alvo='lat';else if(a==='alvo_real')ED.alvo='real';
   else if(a==='v_fr')vista(0,.15);else if(a==='v_tr')vista(Math.PI,.15);else if(a==='v_es')vista(Math.PI/2,.12);else if(a==='v_di')vista(-Math.PI/2,.12);else if(a==='v_ci')vista(ED.yaw,1.45);
   else if(a==='z_mais')ED.dist=clamp(ED.dist*.75,1.2,40);else if(a==='z_menos')ED.dist=clamp(ED.dist/.75,1.2,40);
@@ -2097,7 +2098,7 @@ function edPinta(m,I,tris,op){if(tris.length<=400&&!op._g){for(const t of tris)e
  let x0=1e9,y0=1e9,x1=-1,y1=-1;const P=[];
  for(const t of tris){const q=[];for(let j=0;j<3;j++){const i=I.vid(t*3+j);let u=uv.getX(i),w=uv.getY(i);u-=Math.floor(u===1?0:u);w-=Math.floor(w===1?0:w);q.push([u*Ti,w*Ti,i])}
   P.push(q);for(const [a,b] of q){x0=Math.min(x0,a);y0=Math.min(y0,b);x1=Math.max(x1,a);y1=Math.max(y1,b)}}
- x0=Math.max(0,Math.floor(x0)-1);y0=Math.max(0,Math.floor(y0)-1);x1=Math.min(Ti-1,Math.ceil(x1)+1);y1=Math.min(Ti-1,Math.ceil(y1)+1);if(x1<x0||y1<y0)return;
+ x0=Math.max(0,Math.floor(x0)-4);y0=Math.max(0,Math.floor(y0)-4);x1=Math.min(Ti-1,Math.ceil(x1)+4);y1=Math.min(Ti-1,Math.ceil(y1)+4);if(x1<x0||y1<y0)return;
  const bw=x1-x0+1,bh=y1-y0+1,id=ED.g.getImageData(ox+x0,oy+y0,bw,bh),D=id.data,R2=op.r?op.r*op.r:0,tol3=(op.tol||.14)*3;
  for(const q of P){const [A,B,C]=q,mnx=Math.max(x0,Math.floor(Math.min(A[0],B[0],C[0]))),mxx=Math.min(x1,Math.ceil(Math.max(A[0],B[0],C[0]))),mny=Math.max(y0,Math.floor(Math.min(A[1],B[1],C[1]))),mxy=Math.min(y1,Math.ceil(Math.max(A[1],B[1],C[1])));
   const den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);if(Math.abs(den)<1e-9)continue;
@@ -2106,7 +2107,8 @@ function edPinta(m,I,tris,op){if(tris.length<=400&&!op._g){for(const t of tris)e
    if(op.centro){const X=pa.getX(A[2])*l0+pa.getX(B[2])*l1+pa.getX(C[2])*l2-op.centro.x,Y=pa.getY(A[2])*l0+pa.getY(B[2])*l1+pa.getY(C[2])*l2-op.centro.y,Z=pa.getZ(A[2])*l0+pa.getZ(B[2])*l1+pa.getZ(C[2])*l2-op.centro.z;if(X*X+Y*Y+Z*Z>R2)continue}
    if(op.cor&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.abs(img.d[so]/255-op.cor[0])+Math.abs(img.d[so+1]/255-op.cor[1])+Math.abs(img.d[so+2]/255-op.cor[2])>tol3)continue}
    const k=((py-y0)*bw+(px-x0))*4;if(apaga){D[k+3]=0}else{D[k]=cr[0];D[k+1]=cr[1];D[k+2]=cr[2];D[k+3]=255}}}
- ED.g.putImageData(id,ox+x0,oy+y0);ED.tex.needsUpdate=true}
+ if(!apaga)edDilata(D,bw,bh,3);ED.g.putImageData(id,ox+x0,oy+y0);ED.tex.needsUpdate=true}
+function edDilata(D,w,h,n){for(let it=0;it<n;it++){const src=D.slice();for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=(y*w+x)*4;if(src[k+3])continue;let f=-1;if(x>0&&src[k-1])f=k-4;else if(x<w-1&&src[k+7])f=k+4;else if(y>0&&src[k-w*4+3])f=k-w*4;else if(y<h-1&&src[k+w*4+3])f=k+w*4;if(f>=0){D[k]=src[f];D[k+1]=src[f+1];D[k+2]=src[f+2];D[k+3]=src[f+3]}}}}
 async function edSalvar(){try{toast('Salvando a área de pintura…',2000);const b=await new Promise(r=>ED.cv.toBlob(r,'image/png')),id=ED.v.busId,path=`oficial/${id}/area_${Date.now()}.png`;
   const up=await NET.sb.storage.from('skins').upload(path,b,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;const url=NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl;
   for(const s of Object.values(NET.skins).filter(s=>s.modelo===id&&s.padrao))await NET.sb.from('skins_oficiais').update({padrao:false}).eq('id',s.id);
@@ -2222,7 +2224,7 @@ if(uPOn>.5){vec3 pc=diffuseColor.rgb;float pV=max(pc.r,max(pc.g,pc.b)),pMn=min(p
   pm*=max(lado,max(teto,pontas));
   psh=clamp(pV/max(uVref,.2),0.,1.12);}
  #endif
- if(uDetOn>.5)pm=pPrata;
+ if(uDetOn>.5){pm=pPrata;psh=clamp(.84+.16*pV/max(uVref,.2),.84,1.06);}
  float pf=0.;if(uEsc>.5&&uDetOn<.5&&zn>uBox.x&&zn<uBox.y&&yn>uBox.z&&yn<uBox.w&&abs(nn.x)>.55)pf=1.;pm=max(pm,pf);psh=max(psh,pf*.92);
  vec3 col=uC1;
  if(uPat>.5&&uPat<1.5)col=yn<uH?uC1:uC2;
@@ -2259,7 +2261,7 @@ function aplicarZonas(SU,P,f,zr,corpo){const cor=(c,h)=>c.set(h||'#ffffff');if(c
 const detalheDe=id=>{const L=Object.values(NET.skins||{}).filter(s=>s.modelo===id&&s.status!=='oculto');return (G.detTeste&&G.detTeste[id])||L.find(s=>s.padrao&&(s.status==='publico'||ehAdm()))||null};
 const DETT={};async function texDetalhe(s){const k=s.id+'|'+(s.url||'').length;if(DETT[k]!==undefined){if(!DETT[k])throw new Error('opaca');return DETT[k]}const im=await imgDeBlob(await blobSkin(s));
  {const c=cnv(64,64),g=c.getContext('2d');g.drawImage(im,0,0,64,64);const a=g.getImageData(0,0,64,64).data;let tr=0;for(let q=3;q<a.length;q+=4)if(a[q]<250)tr++;if(tr<64*64*.05){DETT[k]=null;if(ehAdm())toast('"'+s.nome+'" não tem fundo transparente: é uma skin antiga, não um detalhe. Desative ou apague no painel.',5000);throw new Error('opaca')}}
- const t=new THREE.Texture(im);t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;return DETT[k]=t}
+ const t=new THREE.Texture(im);t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return DETT[k]=t}
 async function aplicarDetalhe(mats,id){if(ED.on)return;mats=(mats||[]).filter(m=>m.userData.pOwn&&m.userData.pOwn.uTile.value.x>0);const s=detalheDe(id),off=()=>mats.forEach(m=>m.userData.pOwn.uDetOn.value=0);if(!s){off();return}
  try{const t=await texDetalhe(s);if(ED.on)return;for(const m of mats){m.userData.pOwn.uDetMap.value=t;m.userData.pOwn.uDetOn.value=1}}catch(e){off()}}
 async function pinturaSimples(v){if(!v||!v.glbRoot||!v.busId)return;const id=v.busId,def=busDef(id),P=def.prof,meu=PV.includes(v),leve0=!meu&&!v.remoto&&!v.corpo&&!v.edTemp&&!P.vidroY&&!P.pintaEscuro&&!detalheDe(id),f=meu?(G.pintura2[id]||{}):(v.pintRemote||{});
