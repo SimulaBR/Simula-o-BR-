@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 41 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 42 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1574,7 +1574,7 @@ function desenharAjLant(){const A=G.aj;if(!A)return;let C=A.cfg;
  h+=`<select data-l="peca"><option value="-1">Todas as peças (${C.pecas.length})</option>${C.pecas.map((p,k)=>`<option value="${k}"${k===A.peca?' selected':''}>${k+1}. ${(p.fr||LDES[p.des]&&LDES[p.des].fr)?'Frente · ':'Trás · '}${LNOME[p.des]||p.des}${p.uni?' (centro)':''}</option>`).join('')}</select>`;
  if(A.peca>=0&&C.pecas[A.peca]){const P=C.pecas[A.peca],D=LDES[P.des]||{},mesmo=Object.keys(LDES).filter(k=>(LDES[k].tipo||(LDES[k].c.length===3?'lanterna':''))===(D.tipo||(D.c&&D.c.length===3?'lanterna':''))&&k!=='tampa');
   if(!D.tampa&&mesmo.length>1)h+=`<select data-l="des">${mesmo.map(k=>`<option value="${k}"${k===P.des?' selected':''}>${LNOME[k]||k}</option>`).join('')}</select>`;
-  h+=bt('tirarpeca','🗑 Tirar esta peça','#7a2a1f')}
+  h+=bt('duplicar','⧉ Duplicar')+bt('tirarpeca','🗑 Tirar esta peça','#7a2a1f')}
  if(A.peca<0||!(C.pecas[A.peca]&&C.pecas[A.peca].uni))h+=`<select data-l="lado">${[['ambos','Os dois lados'],['E','Só o esquerdo'],['D','Só o direito']].map(([v,t])=>`<option value="${v}"${v===A.lado?' selected':''}>${t}</option>`).join('')}</select>`;
  const r0=alvoAjLant()[0]||{},ref=A.lado==='ambos'?r0:{...r0,...(r0.lados&&r0.lados[A.lado]||{})};
  for(const [k,t] of CAMPOS_LANT)h+=`<span class="aj">${k==='x'&&ref.uni?'Lado':t} ${bt('-:'+k,'−')}<i>${A.peca<0?'·':(+ref[k]||0).toFixed(k==='ang'?0:2)}</i>${bt('+:'+k,'+')}</span>`;
@@ -1604,6 +1604,7 @@ function ligarAjLant(){const A=G.aj,C=A.cfg;
    if(k==='desfazer'){if(!A.hist||!A.hist.length){toast('Nada para desfazer',1200);return}A.cfg=JSON.parse(A.hist.pop());if(A.peca>=(A.cfg.pecas||[]).length)A.peca=-1;aplicarAjLant();return}
    if(k==='tirar'){if(!confirm('Tirar todas as peças deste veículo (para todos)?'))return;const id0=A.id,d0={off:true,ver:busDef(id0).prof.lantVer||1};G.lantLocal[id0]=d0;try{localStorage.setItem('sb_lant_aj',JSON.stringify(G.lantLocal))}catch(e){}
     G.lantPrev=null;refazLantId(id0);netSalvarAjuste(id0,'lanterna',d0).then(ok=>{if(ok){G.lantArq[id0]=d0;delete G.lantLocal[id0];try{localStorage.setItem('sb_lant_aj',JSON.stringify(G.lantLocal))}catch(e){}}toast(ok?'🚫 Peças retiradas para todos':'🚫 Retiradas neste aparelho',3000)});fecharAjLant();return}
+   if(k==='duplicar'){if(A.peca<0)return;ajGuarda();const P=JSON.parse(JSON.stringify(C.pecas[A.peca]));P.y=+((+P.y||0)+(+P.h||.5)+.05).toFixed(3);C.pecas.push(P);A.peca=C.pecas.length-1;aplicarAjLant();toast('Cópia criada logo acima. Ajuste a posição e, se quiser, troque o modelo.',3000);return}
    if(k==='tirarpeca'){if(A.peca<0)return;ajGuarda();C.pecas.splice(A.peca,1);A.peca=-1;aplicarAjLant();return}
    if(k==='salvar'){const arred=o=>Object.fromEntries(Object.entries(o).map(([a,v])=>[a,typeof v==='number'?Math.round(v*1000)/1000:v&&typeof v==='object'?(Array.isArray(v)?v.map(arred):arred(v)):v]));
     const d0={...arred(A.cfg),ver:busDef(A.id).prof.lantVer||1};if(!d0.pecas||!d0.pecas.length)d0.off=true;G.lantLocal[A.id]=d0;try{localStorage.setItem('sb_lant_aj',JSON.stringify(G.lantLocal))}catch(e){}
@@ -1677,7 +1678,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 41) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 42) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
