@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 34 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 35 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1635,7 +1635,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 34) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 35) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -2307,7 +2307,7 @@ function vRef(mt){if(mt.userData.vref)return mt.userData.vref;let r=Math.max(mt.
  return mt.userData.vref=Math.max(.2,r)}
 const PINT_GLSL=`vec4 pdm=vec4(0.);float pPrata=0.;
 #ifdef USE_MAP
-if(uDetOn>.5){pdm=texture2D(uDetMap,(fract(vUv)+uTile.yz)/uTile.x);pPrata=step(.5,pdm.a)*step(max(abs(pdm.r-.753),max(abs(pdm.g-.753),abs(pdm.b-.753))),.09);}
+if(uDetOn>.5){pdm=texture2D(uDetMap,(fract(vUv)+uTile.yz)/uTile.x);pPrata=step(.5,pdm.a)*step(max(abs(pdm.r-.753),max(abs(pdm.g-.753),abs(pdm.b-.753))),.035);}
 #endif
 float pVidM=step(.5,pdm.a)*step(.8,pdm.b)*step(pdm.r,.2)*step(pdm.g,.2);
 float pVid=max(step(uVidY,vPL.y),pVidM);diffuseColor.rgb*=mix(vec3(1.),vec3(.3,.33,.38),pVid);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15,.35,1.),pVidM*uEdit*.35);
@@ -2346,7 +2346,7 @@ function patchPintura(mt,SU,own){const prev=mt.onBeforeCompile,pk=mt.customProgr
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPL=position;vPN=objectNormal;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY,uEdit;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;')
    .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n'+PINT_GLSL)};
- mt.customProgramCacheKey=()=>pk+'|pint8';mt.needsUpdate=true}
+ mt.customProgramCacheKey=()=>pk+'|pint9';mt.needsUpdate=true}
 function novoSU(){return{uEdit:{value:0},uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
 /* troca os materiais da lataria (uma vez por modelo montado) pelos que aceitam pintura e detalhes */
 /* molde de pintura: todas as texturas da lataria lado a lado numa grade (ordem pelo nome do material) */
@@ -2398,6 +2398,9 @@ async function moldeVistas(id){const def=busDef(id),Mo=await getModel(id);
   return{ref,VS,LY,locs,marca,AW,AH,AT}}
  finally{scene.remove(v.g)}}
 /* projeta o desenho das vistas de volta no molde da lataria; só o que mudou em relação ao molde baixado */
+/* cor de detalhe nunca pode cair nas cores reservadas (prata = pintável, verde = realce, azul = vidro) */
+function corLivre(r,g,b){if(Math.max(Math.abs(r-192),Math.abs(g-192),Math.abs(b-192))<=16){const d=(r+g+b)/3>=192?20:-20;return[r+d,g+d,b+d].map(x=>Math.max(0,Math.min(255,x)))}
+ if(g>200&&r<55&&b<55)return[60,g,b];if(b>200&&r<55&&g<55)return[60,g,b];return[r,g,b]}
 async function projetarVistas(I,up){const {ref,VS,LY,locs,marca,AW,AH,AT}=I,RW=ref.width,RH=ref.height,uc=cnv(RW,RH),ug=uc.getContext('2d');ug.imageSmoothingEnabled=false;ug.drawImage(up,0,0,RW,RH);
  const U=ug.getImageData(0,0,RW,RH).data,Rf=ref.getContext('2d').getImageData(0,0,RW,RH).data,dif=new Uint8Array(RW*RH);let nd=0;
  for(let i=0,k=0;i<dif.length;i++,k+=4)if(U[k+3]>127&&Math.abs(U[k]-Rf[k])+Math.abs(U[k+1]-Rf[k+1])+Math.abs(U[k+2]-Rf[k+2])>60){dif[i]=1;nd++}
@@ -2416,7 +2419,7 @@ async function projetarVistas(I,up){const {ref,VS,LY,locs,marca,AW,AH,AT}=I,RW=r
     P.set(A.x*l0+B.x*l1+C.x*l2,A.y*l0+B.y*l1+C.y*l2,A.z*l0+B.z*l1+C.z*l2);
     for(const V of ord){const e=V.M.elements,nx=e[0]*P.x+e[4]*P.y+e[8]*P.z+e[12],ny=e[1]*P.x+e[5]*P.y+e[9]*P.z+e[13],nz=e[2]*P.x+e[6]*P.y+e[10]*P.z+e[14];
      const sx=Math.floor((nx+1)/2*V.W),sy=Math.floor((1-ny)/2*V.H);if(sx<0||sy<0||sx>=V.W||sy>=V.H)continue;if((nz+1)/2>V.dep[sy*V.W+sx]+V.tol)continue;
-     const gx=V.ox+sx,gy=V.oy+sy,gi=gy*RW+gx;if(dif[gi]){const k=(py*Ti+qx)*4,s=gi*4;D[k]=U[s];D[k+1]=U[s+1];D[k+2]=U[s+2];D[k+3]=255;mud=true;feitos++}break}}
+     const gx=V.ox+sx,gy=V.oy+sy,gi=gy*RW+gx;if(dif[gi]){const k=(py*Ti+qx)*4,s=gi*4;const c=corLivre(U[s],U[s+1],U[s+2]);D[k]=c[0];D[k+1]=c[1];D[k+2]=c[2];D[k+3]=255;mud=true;feitos++}break}}
    if((t&1023)===1023)await new Promise(r=>setTimeout(r,0))}
   if(mud)og.putImageData(tile,ox,oy)}
  if(!feitos)throw new Error('o desenho não caiu em cima da lataria');return out}
