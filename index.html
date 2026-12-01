@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 28 · 30/11</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 29 · 30/11</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1635,7 +1635,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 28) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 29) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -2018,16 +2018,16 @@ function netSalvarPecas(){if(!NET.user||!G.active)return;const r=NET.meus.find(x
 
 
 /* ================= EDITOR 3D DA ÁREA DE PINTURA (admin): marca no próprio veículo o que é lataria ================= */
-const ED={desl:40,lupa:true,zoomL:3,desf:[],pan:[0,0],esq:true,laco:[],on:false,v:null,yaw:.8,pitch:.35,dist:16,mode:'balde',r:.25,tol:.14,alvo:'lat',pinta:true,soCor:true,tgt:null,cv:null,g:null,tex:null,LY:null,T:1024,info:new Map(),mats:[],drag:null};
+const ED={preciso:true,desl:40,lupa:true,zoomL:3,desf:[],pan:[0,0],esq:true,laco:[],on:false,v:null,yaw:.8,pitch:.35,dist:16,mode:'balde',r:.25,tol:.14,alvo:'lat',pinta:true,soCor:true,tgt:null,cv:null,g:null,tex:null,LY:null,T:1024,info:new Map(),mats:[],drag:null};
 async function edAbrir(){const id=G.admSk,def=busDef(id);if(!def){toast('Escolha um veículo');return}
  $('adm')&&$('adm').classList.remove('on');toast('Abrindo '+def.nome+'…',1500);
  let M;try{M=await getModel(id)}catch(e){toast('Não consegui abrir o modelo: '+netErro(e),3500);return}
  if(ED.vt){scene.remove(ED.vt.g);ED.vt=null}
  const v=makeVehicle(def.tipo==='truck'?'truck':'bus',0x9aa3ad,true);v.edTemp=true;v.x=6000;v.z=6000;v.h=0;applyGLB(v,M,def);sync(v,0);v.g.updateMatrixWorld(true);ED.vt=v;
  await pinturaSimples(v);const ms=corpoMeshes(v);ED.v=v;ED.ms=ms;ED.mats=v.pintMats||[];ED.LY=layoutMolde(ms.map(m=>m.material));const n=ED.LY.nomes.length;if(!n){toast('Este modelo não tem textura');edFechar(true);return}
- ED.T=Math.min(2048,Math.floor(4000/ED.LY.cols));ED.cv=cnv(ED.LY.cols*ED.T,Math.ceil(n/ED.LY.cols)*ED.T);ED.g=ED.cv.getContext('2d');
+ {const rows=Math.ceil(n/ED.LY.cols),lim=Math.min((renderer.capabilities&&renderer.capabilities.maxTextureSize)||4096,5120);ED.T=Math.max(256,Math.min(2048,Math.floor(lim/Math.max(ED.LY.cols,rows))))}ED.cv=cnv(ED.LY.cols*ED.T,Math.ceil(n/ED.LY.cols)*ED.T);ED.g=ED.cv.getContext('2d');ED.g.imageSmoothingEnabled=false;
  ED.tex=new THREE.CanvasTexture(ED.cv);ED.tex.flipY=false;ED.tex.generateMipmaps=false;ED.tex.minFilter=THREE.LinearFilter;ED.tex.wrapS=ED.tex.wrapT=THREE.ClampToEdgeWrapping;ED.info.clear();
- const s=detalheDe(v.busId);if(s)blobSkin(s).then(imgDeBlob).then(im=>{ED.g.drawImage(im,0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}).catch(()=>{});
+ const s=detalheDe(v.busId);if(s)blobSkin(s).then(imgDeBlob).then(im=>{ED.tc=null;ED.g.drawImage(im,0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}).catch(()=>{});
  for(const m of ED.mats){const o=m.userData.pOwn;if(o&&o.uTile.value.x>0){o.uDetMap.value=ED.tex;o.uDetOn.value=1}}
  v.pintU.uEdit.value=1;ED.cor=v.pintU.uC1.value.clone();ED.on0=v.pintU.uPOn.value;v.pintU.uPOn.value=1;v.pintU.uPat.value=0;v.pintU.uC1.value.set('#ff2bd6');
  ED.luz=[new THREE.AmbientLight(0xffffff,.18),new THREE.DirectionalLight(0xffffff,.3)];for(const l of ED.luz)scene.add(l);ED.desf=[];ED.passo=null;ED.pan=[0,0];ED.tgt=null;
@@ -2042,7 +2042,7 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
   <div class="edg"><b style="color:#ffc233">${esc(busDef(ED.v.busId).nome)}</b> · Marcar: ${B('alvo_lat','🩷 Lataria')}${B('alvo_vidro','🔷 Vidro')}${B('alvo_real','💚 Realce')}${B('alvo_apagar','🚫 Proteger/apagar')}
    · ${B('desfaz','↶ Desfazer')}${B('salvar','💾 Salvar')}${B('sair','Sair')}</div>
   <div class="edg">${B('balde','🪣 Peça')}${B('pincel','🖌 Pincel')}${B('f_ret','▭ Retângulo')}${B('f_circ','◯ Círculo')}${B('f_tri','△ Triângulo')}${B('f_faixa','▬ Faixa')}${B('f_laco','⬠ Laço')}
-   <label>Tam. <input type="range" id="edR" min=".01" max="1" step=".005" value="${ED.r}"> <span id="edRv">${Math.round(ED.r*100)}</span></label><label>Desloc. <input type="range" id="edD" min="0" max="140" step="1" value="${ED.desl}"> <span id="edDv">${ED.desl}</span></label><label><input type="checkbox" id="edLp"${ED.lupa?' checked':''}> 🔍 Lupa</label><label><input type="checkbox" id="edCor"${ED.soCor?' checked':''}> Mesma cor</label><label>Tol. <input type="range" id="edT" min=".04" max=".4" step=".01" value="${ED.tol}"></label>
+   <label>Tam. <input type="range" id="edR" min=".01" max="1" step=".005" value="${ED.r}"> <span id="edRv">${Math.round(ED.r*100)}</span></label><label>Desloc. <input type="range" id="edD" min="0" max="140" step="1" value="${ED.desl}"> <span id="edDv">${ED.desl}</span></label><label><input type="checkbox" id="edPr"${ED.preciso?' checked':''}> 🎯 Preciso</label><label><input type="checkbox" id="edLp"${ED.lupa?' checked':''}> 🔍 Lupa</label><label><input type="checkbox" id="edCor"${ED.soCor?' checked':''}> Mesma cor</label><label>Tol. <input type="range" id="edT" min=".04" max=".4" step=".01" value="${ED.tol}"></label>
    ${B('auto','✨ Auto')}${B('fechar','🩹 Rachaduras')}${B('limpar','Limpar')}</div>
   <div class="edg" id="edLacoBar" style="display:none">Laço: toque ponto por ponto · ${B('laco_ok','✔ Fechar e marcar')}${B('laco_volta','↶ Tirar ponto')}${B('laco_cancela','✖ Cancelar')}<label><input type="checkbox" id="edEsq"${ED.esq?' checked':''}> Esquadro (retas a 90°/45°)</label></div></div>
  <div id="edLado" class="edg" style="position:absolute;right:4px;bottom:4px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw">${B('mover','✋ Mover')}${B('marcar','✏️ Marcar')}${B('v_fr','Frente')}${B('v_tr','Trás')}${B('v_es','Esq.')}${B('v_di','Dir.')}${B('v_ci','Cima')}${B('z_mais','➕')}${B('z_menos','➖')}${B('centro','⌖ Centro')}</div>
@@ -2068,7 +2068,7 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
   else if(a==='z_mais')ED.dist=clamp(ED.dist*.75,1.2,40);else if(a==='z_menos')ED.dist=clamp(ED.dist/.75,1.2,40);else if(a==='centro'){ED.tgt=null;ED.pan=[0,0]}
   else if(a==='laco_ok'){if(ED.laco.length>=3)edForma(ED.laco.slice());ED.laco=[];desenha(null)}else if(a==='laco_volta'){ED.laco.pop();desenha(ED.laco)}else if(a==='laco_cancela'){ED.laco=[];desenha(null)}
   else{ED.mode=a;ED.pinta=true;ED.laco=[];desenha(null)}marca()});
- $('edR').oninput=e=>{ED.r=+e.target.value;ED.verTam=performance.now();ED.ultD=0;$('edRv').textContent=Math.round(ED.r*100)};$('edD').oninput=e=>{ED.desl=+e.target.value;$('edDv').textContent=ED.desl};$('edLp').onchange=e=>ED.lupa=e.target.checked;$('edT').oninput=e=>ED.tol=+e.target.value;$('edCor').onchange=e=>ED.soCor=e.target.checked;$('edEsq').onchange=e=>ED.esq=e.target.checked;
+ $('edR').oninput=e=>{ED.r=+e.target.value;ED.verTam=performance.now();ED.ultD=0;$('edRv').textContent=Math.round(ED.r*100)};$('edD').oninput=e=>{ED.desl=+e.target.value;$('edDv').textContent=ED.desl};$('edLp').onchange=e=>ED.lupa=e.target.checked;$('edPr').onchange=e=>ED.preciso=e.target.checked;$('edT').oninput=e=>ED.tol=+e.target.value;$('edCor').onchange=e=>ED.soCor=e.target.checked;$('edEsq').onchange=e=>ED.esq=e.target.checked;
  $('edMin').onclick=ev=>{ev.stopPropagation();ED.min=!ED.min;for(const k of ['edBar','edLado'])$(k).style.display=ED.min?'none':'';$('edMin').textContent=ED.min?'▴ Ferramentas':'▾ Esconder'};
  const pts=new Map();let pinch=0,mid=null,ultT=0,ultToque=0,arrastou=false,ini=null,dois=false;const bp=e=>[e.clientX,e.clientY-ED.desl];
  d.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label,.edg'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});d.setPointerCapture(e.pointerId);arrastou=false;
@@ -2076,7 +2076,7 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
   if(pts.size>2)return;dois=false;
   if(ED.pinta){ED.toc=true;ED.dedo=[e.clientX,e.clientY]}
   if(ED.pinta&&forma(ED.mode)&&ED.mode!=='f_laco'){ini=bp(e);return}
-  if(ED.pinta&&ED.mode==='pincel'){edPasso();edToque(...bp(e));ultT=performance.now()}});
+  if(ED.pinta&&ED.mode==='pincel'){edPasso();ED.ultP=bp(e);edToque(...ED.ultP);ultT=performance.now()}});
  d.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
   if(pts.size===2){const [a,b]=[...pts.values()];p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-b.x,a.y-b.y),m=[(a.x+b.x)/2,(a.y+b.y)/2];
    if(pinch)ED.dist=clamp(ED.dist*pinch/d1,1.2,40);if(mid){ED.pan[0]+=(m[0]-mid[0])*ED.dist*.0016;ED.pan[1]+=(m[1]-mid[1])*ED.dist*.0016}pinch=d1;mid=m;arrastou=true;return}
@@ -2084,7 +2084,7 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
   if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>6)arrastou=true;
   if(ED.pinta)ED.dedo=[e.clientX,e.clientY];
   if(ED.pinta&&ini){desenha(poli(ED.mode,ini,bp(e)));return}
-  if(ED.pinta&&ED.mode==='pincel'){const t=performance.now();if(t-ultT>35){ultT=t;edToque(...bp(e))}p.x=e.clientX;p.y=e.clientY;return}
+  if(ED.pinta&&ED.mode==='pincel'){const t=performance.now();if(t-ultT>35){ultT=t;const q=bp(e),l=ED.ultP||q,dd=Math.hypot(q[0]-l[0],q[1]-l[1]),pas=Math.max(2,edRpx()*.6),n=Math.min(4,Math.ceil(dd/pas));for(let i=1;i<=n;i++)edToque(l[0]+(q[0]-l[0])*i/n,l[1]+(q[1]-l[1])*i/n);if(!n)edToque(...q);ED.ultP=q}p.x=e.clientX;p.y=e.clientY;return}
   if(ED.pinta&&ED.mode==='f_laco'){p.x=e.clientX;p.y=e.clientY;desenha(ED.laco.concat([esq(bp(e))]));return}
   ED.yaw-=(e.clientX-p.x)*.008;ED.pitch=clamp(ED.pitch+(e.clientY-p.y)*.006,-.3,1.5);p.x=e.clientX;p.y=e.clientY});
  const fim=e=>{const p=pts.get(e.pointerId);pts.delete(e.pointerId);if(pts.size<2){pinch=0;mid=null}if(!p||pts.size)return;const eraDois=dois;dois=false;ED.toc=false;ED.passo=null;if(eraDois)return;const tap=!arrastou,q=bp(e);
@@ -2134,19 +2134,18 @@ function edToque(x,y){const hit=edRaio(x,y);if(hit)ED.ultD=hit.distance;if(!hit)
   edPinta(m,I,sel,{cor:c0,tol:ED.tol});return}
  const p=hit.point;for(const mm of ED.ms){const q=mm.worldToLocal(p.clone()),R=ED.r,R2=(R+.6)*(R+.6),s2=[];const bs=mm.geometry.boundingSphere;if(bs&&bs.center.distanceTo(q)>bs.radius+R+.6)continue;const J=edLeve(mm);
   for(let t=0;t<J.nt;t++){const dx=J.cen[t*3]-q.x,dy=J.cen[t*3+1]-q.y,dz=J.cen[t*3+2]-q.z;if(dx*dx+dy*dy+dz*dz<R2)s2.push(t)}
-  if(s2.length)edPinta(mm,J,s2,{centro:q,r:R,cor:ED.soCor?edCorUV(m,I,hit):null,tol:ED.tol})}}
+  if(s2.length)edPinta(mm,J,s2,{centro:q,r:R,cor:ED.soCor?edCorUV(m,I,hit):null,tol:ED.tol,ponto:mm===m&&hit.uv&&hit.faceIndex!==undefined?[hit.uv.x-Math.floor(hit.uv.x),hit.uv.y-Math.floor(hit.uv.y)]:null})}}
 /* cor da textura exatamente no ponto tocado */
 function edCorUV(m,I,hit){if(!I.img||!hit.uv)return null;const u=hit.uv.x-Math.floor(hit.uv.x),v=hit.uv.y-Math.floor(hit.uv.y),{d,W,H}=I.img,o=((Math.min(H-1,v*H|0))*W+Math.min(W-1,u*W|0))*4;return[d[o]/255,d[o+1]/255,d[o+2]/255]}
 /* pinta pixel a pixel no molde: só dentro do raio (pincel) e/ou só onde a cor bate (contorno exato) */
-function edPinta(m,I,tris,op){if(tris.length<=400&&!op._g){for(const t of tris)edPinta(m,I,[t],Object.assign({},op,{_g:1}));return}const mt=m.material,o=mt.userData.pOwn;if(!o||!o.uTile.value.x)return;const uv=m.geometry.attributes.uv,pa=m.geometry.attributes.position;if(!uv)return;
+function edTile(ox,oy,Ti){if(!ED.tc)ED.tc=new Map();const k=ox+','+oy;let t=ED.tc.get(k);if(!t){edGuarda(ox,oy,Ti);t={id:ED.g.getImageData(ox,oy,Ti,Ti),ox,oy,Ti};ED.tc.set(k,t)}return t}
+function edPinta(m,I,tris,op){const mt=m.material,o=mt.userData.pOwn;if(!o||!o.uTile.value.x)return;const uv=m.geometry.attributes.uv,pa=m.geometry.attributes.position;if(!uv)return;
  const tl=o.uTile.value,cols=tl.x,T=ED.cv.width/cols,ox=Math.round(tl.y*T),oy=Math.round(tl.z*T),Ti=Math.round(T);
  const apaga=ED.mode==='borracha'||ED.alvo==='apagar',cr=ED.alvo==='real'?[0,255,0]:ED.alvo==='vidro'?[0,0,255]:[192,192,192],img=I.img;
- let x0=1e9,y0=1e9,x1=-1,y1=-1;const P=[];
+ const TT=edTile(ox,oy,Ti),D=TT.id.data,R2=op.r?op.r*op.r:0,tol3=(op.tol||.14)*3,NV=[];let X0=1e9,Y0=1e9,X1=-1,Y1=-1;
+ const put=(px,py)=>{const k=(py*Ti+px)*4;if(apaga){if(!D[k+3])return;D[k+3]=0}else{if(D[k+3]===255&&D[k]===cr[0]&&D[k+1]===cr[1]&&D[k+2]===cr[2])return;D[k]=cr[0];D[k+1]=cr[1];D[k+2]=cr[2];D[k+3]=255;NV.push(py*Ti+px)}if(px<X0)X0=px;if(px>X1)X1=px;if(py<Y0)Y0=py;if(py>Y1)Y1=py};
  for(const t of tris){const q=[];for(let j=0;j<3;j++){const i=I.vid(t*3+j);let u=uv.getX(i),w=uv.getY(i);u-=Math.floor(u===1?0:u);w-=Math.floor(w===1?0:w);q.push([u*Ti,w*Ti,i])}
-  P.push(q);for(const [a,b] of q){x0=Math.min(x0,a);y0=Math.min(y0,b);x1=Math.max(x1,a);y1=Math.max(y1,b)}}
- x0=Math.max(0,Math.floor(x0)-4);y0=Math.max(0,Math.floor(y0)-4);x1=Math.min(Ti-1,Math.ceil(x1)+4);y1=Math.min(Ti-1,Math.ceil(y1)+4);if(x1<x0||y1<y0)return;
- edGuarda(ox,oy,Ti);const bw=x1-x0+1,bh=y1-y0+1,id=ED.g.getImageData(ox+x0,oy+y0,bw,bh),D=id.data,R2=op.r?op.r*op.r:0,tol3=(op.tol||.14)*3;
- for(const q of P){const [A,B,C]=q,mnx=Math.max(x0,Math.floor(Math.min(A[0],B[0],C[0]))),mxx=Math.min(x1,Math.ceil(Math.max(A[0],B[0],C[0]))),mny=Math.max(y0,Math.floor(Math.min(A[1],B[1],C[1]))),mxy=Math.min(y1,Math.ceil(Math.max(A[1],B[1],C[1])));
+  const [A,B,C]=q,mnx=Math.max(0,Math.floor(Math.min(A[0],B[0],C[0]))),mxx=Math.min(Ti-1,Math.ceil(Math.max(A[0],B[0],C[0]))),mny=Math.max(0,Math.floor(Math.min(A[1],B[1],C[1]))),mxy=Math.min(Ti-1,Math.ceil(Math.max(A[1],B[1],C[1])));
   const den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);if(Math.abs(den)<1e-9)continue;
   for(let py=mny;py<=mxy;py++)for(let px=mnx;px<=mxx;px++){const cx=px+.5,cy=py+.5,l0=((B[1]-C[1])*(cx-C[0])+(C[0]-B[0])*(cy-C[1]))/den,l1=((C[1]-A[1])*(cx-C[0])+(A[0]-C[0])*(cy-C[1]))/den,l2=1-l0-l1;
    if(l0<-.02||l1<-.02||l2<-.02)continue;
@@ -2154,14 +2153,16 @@ function edPinta(m,I,tris,op){if(tris.length<=400&&!op._g){for(const t of tris)e
    if(op.proj){const X=pa.getX(A[2])*l0+pa.getX(B[2])*l1+pa.getX(C[2])*l2,Y=pa.getY(A[2])*l0+pa.getY(B[2])*l1+pa.getY(C[2])*l2,Z=pa.getZ(A[2])*l0+pa.getZ(B[2])*l1+pa.getZ(C[2])*l2,e=op.proj.elements,w=e[3]*X+e[7]*Y+e[11]*Z+e[15];if(w<=0)continue;const sx=op.rx+((e[0]*X+e[4]*Y+e[8]*Z+e[12])/w*.5+.5)*op.rw,sy=op.ry+(.5-(e[1]*X+e[5]*Y+e[9]*Z+e[13])/w*.5)*op.rh;if(!noPoli(sx,sy,op.poly))continue}
    if(op.vmin&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.max(img.d[so],img.d[so+1],img.d[so+2])/255<op.vmin)continue}
    if(op.cor&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.abs(img.d[so]/255-op.cor[0])+Math.abs(img.d[so+1]/255-op.cor[1])+Math.abs(img.d[so+2]/255-op.cor[2])>tol3)continue}
-   const k=((py-y0)*bw+(px-x0))*4;if(apaga){D[k+3]=0}else{D[k]=cr[0];D[k+1]=cr[1];D[k+2]=cr[2];D[k+3]=255}}}
- if(!apaga)edDilata(D,bw,bh,3);ED.g.putImageData(id,ox+x0,oy+y0);ED.tex.needsUpdate=true}
+   put(px,py)}}
+ if(op.ponto)put(Math.min(Ti-1,op.ponto[0]*Ti|0),Math.min(Ti-1,op.ponto[1]*Ti|0));
+ if(!apaga&&NV.length&&!(ED.preciso&&(op.centro||op.proj))){let f=NV;for(let it=0;it<2&&f.length;it++){const nx=[];for(const i of f){const x=i%Ti,y=(i/Ti)|0;for(const j of [x>0?i-1:-1,x<Ti-1?i+1:-1,y>0?i-Ti:-1,y<Ti-1?i+Ti:-1]){if(j<0||D[j*4+3])continue;D[j*4]=D[i*4];D[j*4+1]=D[i*4+1];D[j*4+2]=D[i*4+2];D[j*4+3]=D[i*4+3];nx.push(j);const jx=j%Ti,jy=(j/Ti)|0;if(jx<X0)X0=jx;if(jx>X1)X1=jx;if(jy<Y0)Y0=jy;if(jy>Y1)Y1=jy}}f=nx}}
+ if(X1>=X0){ED.g.putImageData(TT.id,ox,oy,X0,Y0,X1-X0+1,Y1-Y0+1);ED.tex.needsUpdate=true}}
 /* desfazer: cada ação guarda só os pedaços do molde que mudou */
-function edPasso(full){if(!ED.desf)ED.desf=[];const p={tiles:new Map(),b:0};if(full){const c=cnv(ED.cv.width,ED.cv.height);c.getContext('2d').drawImage(ED.cv,0,0);p.full=c;p.b=ED.cv.width*ED.cv.height*4}ED.desf.push(p);ED.passo=p;
+function edPasso(full){ED.tc=null;if(!ED.desf)ED.desf=[];const p={tiles:new Map(),b:0};if(full){const c=cnv(ED.cv.width,ED.cv.height);c.getContext('2d').drawImage(ED.cv,0,0);p.full=c;p.b=ED.cv.width*ED.cv.height*4}ED.desf.push(p);ED.passo=p;
  let tot=0;for(const q of ED.desf)tot+=q.b;while(ED.desf.length>1&&(ED.desf.length>15||tot>160e6)){tot-=ED.desf.shift().b}}
 function edGuarda(x,y,T){let p=ED.passo;if(!p){edPasso();p=ED.passo}if(p.full)return;const k=x+','+y;if(p.tiles.has(k))return;p.tiles.set(k,ED.g.getImageData(x,y,T,T));p.b+=T*T*4;
  let tot=0;for(const q of ED.desf)tot+=q.b;while(ED.desf.length>1&&tot>160e6){tot-=ED.desf.shift().b}}
-function edDesfaz(){const L=ED.desf||[];while(L.length){const p=L.pop();if(!p.full&&!p.tiles.size)continue;if(p.full){ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.g.drawImage(p.full,0,0)}else for(const [k,id] of p.tiles){const [x,y]=k.split(',').map(Number);ED.g.putImageData(id,x,y)}ED.tex.needsUpdate=true;ED.passo=null;toast('Desfeito',800);return}ED.passo=null;toast('Nada para desfazer',1000)}
+function edDesfaz(){ED.tc=null;const L=ED.desf||[];while(L.length){const p=L.pop();if(!p.full&&!p.tiles.size)continue;if(p.full){ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.g.drawImage(p.full,0,0)}else for(const [k,id] of p.tiles){const [x,y]=k.split(',').map(Number);ED.g.putImageData(id,x,y)}ED.tex.needsUpdate=true;ED.passo=null;toast('Desfeito',800);return}ED.passo=null;toast('Nada para desfazer',1000)}
 /* lupa + círculo do pincel (desenhados logo após cada quadro) */
 function edRpx(){const r=renderer.domElement.getBoundingClientRect(),d=ED.ultD||ED.dist;return ED.r*r.height/(2*d*Math.tan(camera.fov*Math.PI/360))}
 function edLupa(){const cv=$('edCur'),L=$('edLupa');if(!cv||!L)return;const c=cv.getContext('2d');if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}c.clearRect(0,0,cv.width,cv.height);
@@ -2170,13 +2171,14 @@ function edLupa(){const cv=$('edCur'),L=$('edLupa');if(!cv||!L)return;const c=cv
  if(p){if(ED.desl>2){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.5;c.setLineDash([3,4]);c.beginPath();c.moveTo(ED.dedo[0],ED.dedo[1]);c.lineTo(p[0],p[1]);c.stroke();c.setLineDash([]);c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(ED.dedo[0],ED.dedo[1],9,0,7);c.fill()}
   rpx=pinc?Math.max(2,edRpx()):4;alvo(p[0],p[1],rpx)}
  else if(performance.now()-(ED.verTam||0)<1300){rpx=Math.max(2,edRpx());alvo(innerWidth/2,innerHeight/2,rpx)}
- if(!p||!ED.lupa){L.style.display='none';return}
+ L.style.display='none';if(!p||!ED.lupa)return;
  const S=150,top=($('edBar')&&$('edBar').style.display!=='none'?$('edBar').getBoundingClientRect().bottom:0)+6;let lx=6;if(p[0]<S+30&&p[1]<top+S+30)lx=innerWidth-S-6;
- L.style.cssText=`display:block;position:absolute;left:${lx}px;top:${top}px;width:${S}px;height:${S}px;border:2px solid #ffc233;border-radius:12px;background:#000;pointer-events:none`;
- const dom=renderer.domElement,R=dom.getBoundingClientRect(),k=dom.width/R.width,Z=ED.zoomL||3,kk=Math.round(S*(devicePixelRatio||1));if(L.width!==kk){L.width=kk;L.height=kk}
- const lc=L.getContext('2d'),w=S/Z;lc.clearRect(0,0,kk,kk);try{lc.drawImage(dom,(p[0]-R.left-w/2)*k,(p[1]-R.top-w/2)*k,w*k,w*k,0,0,kk,kk)}catch(e){}
- const f=kk/S,m=kk/2;lc.lineWidth=2*f;lc.strokeStyle='#000';lc.beginPath();lc.arc(m,m,rpx*Z*f+f,0,7);lc.stroke();lc.strokeStyle='#fff';lc.beginPath();lc.arc(m,m,rpx*Z*f,0,7);lc.stroke();
- lc.strokeStyle='rgba(255,194,51,.9)';lc.lineWidth=1*f;lc.beginPath();lc.moveTo(m-10*f,m);lc.lineTo(m+10*f,m);lc.moveTo(m,m-10*f);lc.lineTo(m,m+10*f);lc.stroke()}
+ const dom=renderer.domElement,R=dom.getBoundingClientRect(),Z=ED.zoomL||3,w=S/Z,ax=lx-R.left,ay=top-R.top;
+ camera.setViewOffset(R.width,R.height,p[0]-R.left-w/2,p[1]-R.top-w/2,w,w);renderer.setScissorTest(true);renderer.setScissor(ax,R.height-ay-S,S,S);renderer.setViewport(ax,R.height-ay-S,S,S);
+ try{renderer.render(scene,camera)}catch(e){}camera.clearViewOffset();renderer.setScissorTest(false);renderer.setViewport(0,0,R.width,R.height);
+ const m0=lx+S/2,m1=top+S/2;c.lineWidth=3;c.strokeStyle='#ffc233';c.beginPath();c.rect(lx,top,S,S);c.stroke();
+ c.lineWidth=2;c.strokeStyle='#000';c.beginPath();c.arc(m0,m1,rpx*Z+1,0,7);c.stroke();c.strokeStyle='#fff';c.beginPath();c.arc(m0,m1,rpx*Z,0,7);c.stroke();
+ c.strokeStyle='rgba(255,194,51,.9)';c.lineWidth=1;c.beginPath();c.moveTo(m0-10,m1);c.lineTo(m0+10,m1);c.moveTo(m0,m1-10);c.lineTo(m0,m1+10);c.stroke()}
 function edDilata(D,w,h,n){for(let it=0;it<n;it++){const src=D.slice();for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=(y*w+x)*4;if(src[k+3])continue;let f=-1;if(x>0&&src[k-1])f=k-4;else if(x<w-1&&src[k+7])f=k+4;else if(y>0&&src[k-w*4+3])f=k-w*4;else if(y<h-1&&src[k+w*4+3])f=k+w*4;if(f>=0){D[k]=src[f];D[k+1]=src[f+1];D[k+2]=src[f+2];D[k+3]=src[f+3]}}}}
 async function edSalvar(){try{toast('Salvando a área de pintura…',2000);const b=await new Promise(r=>ED.cv.toBlob(r,'image/png')),id=ED.v.busId,path=`oficial/${id}/area_${Date.now()}.png`;
   const up=await NET.sb.storage.from('skins').upload(path,b,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;const url=NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl;
