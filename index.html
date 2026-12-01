@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 31 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 32 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1635,7 +1635,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 31) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 32) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -2351,6 +2351,14 @@ function prepPintura(meshes,SU,def,corpoMat,cache){const map=new Map(),cont=new 
   m.material=nm}return out}
 function aplicarZonas(SU,P,f,zr,corpo){const cor=(c,h)=>c.set(h||'#ffffff');if(corpo&&!f.c1)f=Object.assign({},f,{c1:'#ededed',pat:'inteira'});SU.uPOn.value=f.c1?1:0;SU.uHw.value=P.hw||1.25;SU.uPat.value=PAT_N[f.pat]||0;SU.uH.value=f.h!==undefined?+f.h:.42;cor(SU.uC1.value,f.c1);cor(SU.uC2.value,f.c2||f.c1);cor(SU.uC3.value,f.c3||f.c2||f.c1);
  SU.uTop.value=P.top||3;SU.uZr.value.set(zr[0],zr[1]);const E=P.pintaEscuro;SU.uEsc.value=E?1:0;if(E)SU.uBox.value.set(E[0],E[1],E[2],E[3])}
+/* molde para desenhar detalhes: texturas da lataria + a marcação do 3D clarinha por cima (mesmo tamanho da marcação) */
+async function moldeAdm(id){const Mo=await getModel(id),ms=[];for(const n of Mo.nodes){if(!/^(carroceria|porta)/.test(n.name))continue;for(const p of n.prims)ms.push(Mo.mats[p.mi]||Mo.mats[0])}
+ const LY=layoutMolde(ms),n=LY.nomes.length;if(!n)throw new Error('modelo sem textura');const rows=Math.ceil(n/LY.cols);let marca=null;const sd=detalheDe(id);
+ if(sd){try{marca=await imgDeBlob(await blobSkin(sd))}catch(e){}}
+ let W,H;if(marca){W=marca.width;H=marca.height}else{const lim=Math.min((renderer.capabilities&&renderer.capabilities.maxTextureSize)||4096,5120),T=Math.max(256,Math.min(2048,Math.floor(lim/Math.max(LY.cols,rows))));W=LY.cols*T;H=rows*T}
+ const T=W/LY.cols,ref=cnv(W,H),g=ref.getContext('2d');g.fillStyle='#222';g.fillRect(0,0,W,H);
+ for(const [i,nm] of LY.nomes.entries()){const mt=ms.find(m=>(m.name||'')===nm&&m.map&&m.map.image);if(mt)g.drawImage(mt.map.image,(i%LY.cols)*T,Math.floor(i/LY.cols)*T,T,T)}
+ if(marca){g.globalAlpha=.35;g.drawImage(marca,0,0,W,H);g.globalAlpha=1}return{ref,marca}}
 /* detalhes oficiais: o administrador envia um PNG transparente no molde; o marcado como ativo aparece para todos */
 const detalheDe=id=>{const L=Object.values(NET.skins||{}).filter(s=>s.modelo===id&&s.status!=='oculto');return (G.detTeste&&G.detTeste[id])||L.find(s=>s.padrao&&(s.status==='publico'||ehAdm()))||null};
 const DETT={};async function texDetalhe(s){const k=s.id+'|'+(s.url||'').length;if(DETT[k]!==undefined){if(!DETT[k])throw new Error('opaca');return DETT[k]}const im=await imgDeBlob(await blobSkin(s));
@@ -2425,20 +2433,29 @@ function desenharAdmSusp(el){const v=G.active,id=v&&v.busId;if(!id){el.innerHTML
 }
 function desenharAdmSkins(el){G.admSk=G.admSk||(G.active&&G.active.busId)||FROTA.find(b=>b.prof.base).id;const ops=FROTA.map(b=>`<option value="${b.id}"${b.id===G.admSk?' selected':''}>${b.nome}</option>`).join('');G.admSk=G.admSk||(G.active&&G.active.busId)||FROTA.find(b=>b.prof.base).id;
  const L=Object.values(NET.skins).filter(s=>s.modelo===G.admSk).sort((a,b)=>b.id-a.id),st={beta:'🧪 Beta',publico:'✅ Pública',oculto:'🚫 Oculta'};
- let h=`<h4>Detalhes da lataria</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><select id="admSkM" class="admSel">${ops}</select><button class="btn pri" data-s="area3d">🖌 Marcar área de pintura no 3D</button><label class="btn" style="cursor:pointer">📤 Enviar detalhes<input id="admSkF" type="file" accept="image/png,image/jpeg" style="display:none"></label></div>
-  <p class="note" style="margin:4px 0 6px">Entre no veículo escolhido, pare e toque em <b>Marcar área de pintura no 3D</b>. Toque nas peças da lataria com o balde (ele pega a peça inteira pela cor), acerte as bordas com o pincel e a borracha e salve: vale para todos os jogadores e aparece na garagem.</p>`;
+ let h=`<h4>Detalhes da lataria</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><select id="admSkM" class="admSel">${ops}</select><button class="btn pri" data-s="area3d">🖌 Marcar área de pintura no 3D</button><button class="btn" data-s="molde2">⬇ Baixar molde</button><label class="btn" style="cursor:pointer">📤 Enviar detalhes<input id="admSkF" type="file" accept="image/png,image/jpeg" style="display:none"></label></div>
+  <p class="note" style="margin:4px 0 6px">Entre no veículo escolhido, pare e toque em <b>Marcar área de pintura no 3D</b>. Toque nas peças da lataria com o balde (ele pega a peça inteira pela cor), acerte as bordas com o pincel e a borracha e salve: vale para todos os jogadores e aparece na garagem.<br><b>Detalhes desenhados:</b> toque em <b>⬇ Baixar molde</b>, desenhe por cima no seu editor de imagem (sem mudar o tamanho) e envie em <b>📤 Enviar detalhes</b>. O jogo pega só o que você desenhou e junta com a marcação do 3D.</p>`;
  h+=L.map(s=>`<div class="admV" data-sid="${s.id}"><img src="${s.url}" style="width:86px;height:86px;object-fit:cover;border-radius:6px"><input data-k="nome" value="${s.nome.replace(/"/g,'&quot;')}" style="width:130px"><select data-k="status">${Object.entries(st).map(([k,n])=>`<option value="${k}"${k===s.status?' selected':''}>${n}</option>`).join('')}</select><label style="font-size:13px"><input data-k="padrao" type="checkbox"${s.padrao?' checked':''}> Ativo</label><button class="btn" data-s="salvar">Salvar</button><button class="btn" data-s="testar">Testar</button><button class="btn" data-s="apagar">🗑</button></div>`).join('')||'<p class="note">Nenhum detalhe para este veículo ainda.</p>';
  el.innerHTML=h;
  $('admSkM').onchange=e=>{G.admSk=e.target.value;desenharAdm()};
- $('admSkF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const nome=prompt('Nome dos detalhes:',f.name.replace(/\.[^.]+$/,''));if(!nome)return;
-  try{const im=await blobImg(f);if(im.width!==im.height)toast('Use o mesmo tamanho do molde',3500);
-   const ext=f.type==='image/png'?'png':'jpg',path=`oficial/${G.admSk}/${Date.now()}.${ext}`;toast('Enviando…',2000);
-   const up=await NET.sb.storage.from('skins').upload(path,f,{upsert:true,contentType:f.type});if(up.error)throw up.error;
+ $('admSkF').onchange=async e=>{let f=e.target.files[0];if(!f)return;const nome=prompt('Nome dos detalhes:',f.name.replace(/\.[^.]+$/,''));if(!nome)return;
+  try{const im=await blobImg(f);toast('Separando o que você desenhou…',2500);
+   const M=await moldeAdm(G.admSk),W=M.ref.width,H=M.ref.height,c=cnv(W,H),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,0,0,W,H);
+   const rg=M.ref.getContext('2d');let mg=null;if(M.marca){const mk=cnv(W,H);mg=mk.getContext('2d');mg.imageSmoothingEnabled=false;mg.drawImage(M.marca,0,0,W,H)}let nd=0;
+   for(let y0=0;y0<H;y0+=256){const h=Math.min(256,H-y0),U=g.getImageData(0,y0,W,h),u=U.data,Rf=rg.getImageData(0,y0,W,h).data,O=mg?mg.getImageData(0,y0,W,h):g.createImageData(W,h),o=O.data;
+    for(let k=0;k<u.length;k+=4){if(u[k+3]<128)continue;if(Math.abs(u[k]-Rf[k])+Math.abs(u[k+1]-Rf[k+1])+Math.abs(u[k+2]-Rf[k+2])>60){o[k]=u[k];o[k+1]=u[k+1];o[k+2]=u[k+2];o[k+3]=255;nd++}}
+    g.putImageData(O,0,y0);await new Promise(r=>setTimeout(r,0))}
+   if(!nd)throw new Error('não achei nada desenhado (use o molde baixado aqui, no mesmo tamanho)');
+   f=await new Promise(r=>c.toBlob(r,'image/png'));
+   const ext='png',path=`oficial/${G.admSk}/${Date.now()}.${ext}`;toast('Enviando…',2000);
+   const up=await NET.sb.storage.from('skins').upload(path,f,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;
    const url=NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl;
    const {error}=await NET.sb.from('skins_oficiais').insert({modelo:G.admSk,nome,url,status:'beta',preco:0});if(error)throw error;
-   await netSkins();toast('Detalhes enviados (Beta)',2500);desenharAdm()}catch(err){toast('Não enviei: '+netErro(err),4000)}};
+   await netSkins();toast('Detalhes enviados (Beta), já com a marcação do 3D. Teste e marque Ativo.',4500);desenharAdm()}catch(err){toast('Não enviei: '+netErro(err),4000)}};
  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const a=b.dataset.s;
   if(a==='area3d'){edAbrir();return}
+  if(a==='molde2'){try{toast('Preparando o molde…',2000);const M=await moldeAdm(G.admSk);M.ref.toBlob(bl=>{const aEl=document.createElement('a');aEl.href=URL.createObjectURL(bl);aEl.download='molde_'+G.admSk+'.png';document.body.appendChild(aEl);aEl.click();setTimeout(()=>aEl.remove(),1000)},'image/png');
+    toast('Molde baixado ('+M.ref.width+' x '+M.ref.height+'). Desenhe por cima sem mudar o tamanho e envie em 📤 Enviar detalhes.',6000)}catch(e){toast('Não consegui o molde: '+netErro(e),3500)}return}
   if(a==='molde'){try{toast('Preparando o molde…',1500);const M=await getModel(G.admSk),ms=[];
     for(const n of M.nodes){if(!/^(carroceria|porta)/.test(n.name))continue;for(const p of n.prims)ms.push(M.mats[p.mi]||M.mats[0])}
     const LY=layoutMolde(ms);if(!LY.nomes.length)throw new Error('modelo sem textura');const T=LY.nomes.length===1?2048:LY.nomes.length<=4?1536:1024,cv=cnv(LY.cols*T,Math.ceil(LY.nomes.length/LY.cols)*T),g=cv.getContext('2d');
