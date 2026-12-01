@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 29 · 30/11</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 30 · 30/11</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1635,7 +1635,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 29) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 30) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -2114,7 +2114,7 @@ function edAuto(){const v=ED.v,P=busDef(v.busId).prof,hw=P.hw||1.25,top=P.top||3
   for(let t=0;t<I.nt;t++){const a=I.vid(t*3),b=I.vid(t*3+1),c=I.vid(t*3+2),ax=pa.getX(a),ay=pa.getY(a),az=pa.getZ(a),ux=pa.getX(b)-ax,uy=pa.getY(b)-ay,uz=pa.getZ(b)-az,wx=pa.getX(c)-ax,wy=pa.getY(c)-ay,wz=pa.getZ(c)-az;
    let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const L=Math.hypot(nx,ny,nz)||1;nx/=L;ny/=L;nz/=L;const x=I.cen[t*3],y=I.cen[t*3+1],z=I.cen[t*3+2],zn=(z-z0)/(z1-z0);
    const lado=Math.abs(x)>hw-.32&&nx*Math.sign(x)>.15,teto=y>top-.4&&ny>.3,pontas=(zn<.06||zn>.94)&&nz*Math.sign(zn-.5)>.15;if(lado||teto||pontas)sel.push(t)}
-  if(sel.length)edPinta(m,I,sel,{vmin:Math.max(.3,o.uVref.value*.55),_g:1})}}
+  if(sel.length)edPintaLargo(m,I,sel,{vmin:Math.max(.3,o.uVref.value*.55),_g:1})}}
 function edCentra(x,y){const h=edRaio(x,y);if(!h)return;ED.tgt=h.point.clone();ED.dist=clamp(ED.dist*.5,1.2,40)}
 function edCam(){const v=ED.v;if(!v)return;const P=busDef(v.busId).prof,c0=toW(v,0,P.cz||0),a=v.h+ED.yaw,c=(ED.tgt?ED.tgt.clone():new THREE.Vector3(c0.x,(P.top||3)*.5,c0.z));const pn=ED.pan||[0,0];c.x-=Math.cos(a)*pn[0];c.z+=Math.sin(a)*pn[0];c.y+=pn[1];
  camera.position.set(c.x+Math.sin(a)*Math.cos(ED.pitch)*ED.dist,c.y+Math.sin(ED.pitch)*ED.dist,c.z+Math.cos(a)*Math.cos(ED.pitch)*ED.dist);camera.lookAt(c.x,c.y,c.z);if(ED.luz)ED.luz[1].position.copy(camera.position).add(new THREE.Vector3(0,6,0));camera.near=.05;camera.updateProjectionMatrix()}
@@ -2131,13 +2131,32 @@ function edToque(x,y){const hit=edRaio(x,y);if(hit)ED.ultD=hit.distance;if(!hit)
  if(ED.mode==='balde'&&I.col&&hit.faceIndex!==undefined){const s0=hit.faceIndex,c0=edCorUV(m,I,hit),vis=new Uint8Array(I.nt),fila=[s0],sel=[];vis[s0]=1;
   const ct=[I.col[s0*3],I.col[s0*3+1],I.col[s0*3+2]];
   while(fila.length&&sel.length<400000){const t=fila.pop();sel.push(t);for(let j=0;j<3;j++){for(const u of I.vt[I.wv[I.vid(t*3+j)]]){if(vis[u])continue;vis[u]=1;const dc=Math.abs(I.col[u*3]-ct[0])+Math.abs(I.col[u*3+1]-ct[1])+Math.abs(I.col[u*3+2]-ct[2]);if(dc<ED.tol*3)fila.push(u)}}}
-  edPinta(m,I,sel,{cor:c0,tol:ED.tol});return}
+  edPintaLargo(m,I,sel,{cor:c0,tol:ED.tol});return}
  const p=hit.point;for(const mm of ED.ms){const q=mm.worldToLocal(p.clone()),R=ED.r,R2=(R+.6)*(R+.6),s2=[];const bs=mm.geometry.boundingSphere;if(bs&&bs.center.distanceTo(q)>bs.radius+R+.6)continue;const J=edLeve(mm);
   for(let t=0;t<J.nt;t++){const dx=J.cen[t*3]-q.x,dy=J.cen[t*3+1]-q.y,dz=J.cen[t*3+2]-q.z;if(dx*dx+dy*dy+dz*dz<R2)s2.push(t)}
   if(s2.length)edPinta(mm,J,s2,{centro:q,r:R,cor:ED.soCor?edCorUV(m,I,hit):null,tol:ED.tol,ponto:mm===m&&hit.uv&&hit.faceIndex!==undefined?[hit.uv.x-Math.floor(hit.uv.x),hit.uv.y-Math.floor(hit.uv.y)]:null})}}
 /* cor da textura exatamente no ponto tocado */
 function edCorUV(m,I,hit){if(!I.img||!hit.uv)return null;const u=hit.uv.x-Math.floor(hit.uv.x),v=hit.uv.y-Math.floor(hit.uv.y),{d,W,H}=I.img,o=((Math.min(H-1,v*H|0))*W+Math.min(W-1,u*W|0))*4;return[d[o]/255,d[o+1]/255,d[o+2]/255]}
 /* pinta pixel a pixel no molde: só dentro do raio (pincel) e/ou só onde a cor bate (contorno exato) */
+/* peça inteira e automático: alcance largo (cresce e fecha as frestas, como antes) */
+function edPintaLargo(m,I,tris,op){ED.tc=null;if(tris.length<=400&&!op._g){for(const t of tris)edPintaLargo(m,I,[t],Object.assign({},op,{_g:1}));return}const mt=m.material,o=mt.userData.pOwn;if(!o||!o.uTile.value.x)return;const uv=m.geometry.attributes.uv,pa=m.geometry.attributes.position;if(!uv)return;
+ const tl=o.uTile.value,cols=tl.x,T=ED.cv.width/cols,ox=Math.round(tl.y*T),oy=Math.round(tl.z*T),Ti=Math.round(T);
+ const apaga=ED.mode==='borracha'||ED.alvo==='apagar',cr=ED.alvo==='real'?[0,255,0]:ED.alvo==='vidro'?[0,0,255]:[192,192,192],img=I.img;
+ let x0=1e9,y0=1e9,x1=-1,y1=-1;const P=[];
+ for(const t of tris){const q=[];for(let j=0;j<3;j++){const i=I.vid(t*3+j);let u=uv.getX(i),w=uv.getY(i);u-=Math.floor(u===1?0:u);w-=Math.floor(w===1?0:w);q.push([u*Ti,w*Ti,i])}
+  P.push(q);for(const [a,b] of q){x0=Math.min(x0,a);y0=Math.min(y0,b);x1=Math.max(x1,a);y1=Math.max(y1,b)}}
+ x0=Math.max(0,Math.floor(x0)-4);y0=Math.max(0,Math.floor(y0)-4);x1=Math.min(Ti-1,Math.ceil(x1)+4);y1=Math.min(Ti-1,Math.ceil(y1)+4);if(x1<x0||y1<y0)return;
+ edGuarda(ox,oy,Ti);const bw=x1-x0+1,bh=y1-y0+1,id=ED.g.getImageData(ox+x0,oy+y0,bw,bh),D=id.data,R2=op.r?op.r*op.r:0,tol3=(op.tol||.14)*3;
+ for(const q of P){const [A,B,C]=q,mnx=Math.max(x0,Math.floor(Math.min(A[0],B[0],C[0]))),mxx=Math.min(x1,Math.ceil(Math.max(A[0],B[0],C[0]))),mny=Math.max(y0,Math.floor(Math.min(A[1],B[1],C[1]))),mxy=Math.min(y1,Math.ceil(Math.max(A[1],B[1],C[1])));
+  const den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);if(Math.abs(den)<1e-9)continue;
+  for(let py=mny;py<=mxy;py++)for(let px=mnx;px<=mxx;px++){const cx=px+.5,cy=py+.5,l0=((B[1]-C[1])*(cx-C[0])+(C[0]-B[0])*(cy-C[1]))/den,l1=((C[1]-A[1])*(cx-C[0])+(A[0]-C[0])*(cy-C[1]))/den,l2=1-l0-l1;
+   if(l0<-.02||l1<-.02||l2<-.02)continue;
+   if(op.centro){const X=pa.getX(A[2])*l0+pa.getX(B[2])*l1+pa.getX(C[2])*l2-op.centro.x,Y=pa.getY(A[2])*l0+pa.getY(B[2])*l1+pa.getY(C[2])*l2-op.centro.y,Z=pa.getZ(A[2])*l0+pa.getZ(B[2])*l1+pa.getZ(C[2])*l2-op.centro.z;if(X*X+Y*Y+Z*Z>R2)continue}
+   if(op.proj){const X=pa.getX(A[2])*l0+pa.getX(B[2])*l1+pa.getX(C[2])*l2,Y=pa.getY(A[2])*l0+pa.getY(B[2])*l1+pa.getY(C[2])*l2,Z=pa.getZ(A[2])*l0+pa.getZ(B[2])*l1+pa.getZ(C[2])*l2,e=op.proj.elements,w=e[3]*X+e[7]*Y+e[11]*Z+e[15];if(w<=0)continue;const sx=op.rx+((e[0]*X+e[4]*Y+e[8]*Z+e[12])/w*.5+.5)*op.rw,sy=op.ry+(.5-(e[1]*X+e[5]*Y+e[9]*Z+e[13])/w*.5)*op.rh;if(!noPoli(sx,sy,op.poly))continue}
+   if(op.vmin&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.max(img.d[so],img.d[so+1],img.d[so+2])/255<op.vmin)continue}
+   if(op.cor&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.abs(img.d[so]/255-op.cor[0])+Math.abs(img.d[so+1]/255-op.cor[1])+Math.abs(img.d[so+2]/255-op.cor[2])>tol3)continue}
+   const k=((py-y0)*bw+(px-x0))*4;if(apaga){D[k+3]=0}else{D[k]=cr[0];D[k+1]=cr[1];D[k+2]=cr[2];D[k+3]=255}}}
+ if(!apaga)edDilata(D,bw,bh,3);ED.g.putImageData(id,ox+x0,oy+y0);ED.tex.needsUpdate=true}
 function edTile(ox,oy,Ti){if(!ED.tc)ED.tc=new Map();const k=ox+','+oy;let t=ED.tc.get(k);if(!t){edGuarda(ox,oy,Ti);t={id:ED.g.getImageData(ox,oy,Ti,Ti),ox,oy,Ti};ED.tc.set(k,t)}return t}
 function edPinta(m,I,tris,op){const mt=m.material,o=mt.userData.pOwn;if(!o||!o.uTile.value.x)return;const uv=m.geometry.attributes.uv,pa=m.geometry.attributes.position;if(!uv)return;
  const tl=o.uTile.value,cols=tl.x,T=ED.cv.width/cols,ox=Math.round(tl.y*T),oy=Math.round(tl.z*T),Ti=Math.round(T);
