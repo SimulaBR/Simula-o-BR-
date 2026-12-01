@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 52 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 53 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1163,6 +1163,21 @@ const texLant={};
 function texturasLant(des){if(texLant[des])return texLant[des];const tl=new THREE.TextureLoader(),t={};
  if(LDES[des]&&LDES[des].tampa){const c=cnv(256,160),g=c.getContext('2d'),gr=g.createRadialGradient(128,80,40,128,80,128);g.fillStyle='#fff';g.beginPath();g.moveTo(24,0);g.arcTo(256,0,256,160,24);g.arcTo(256,160,0,160,24);g.arcTo(0,160,0,0,24);g.arcTo(0,0,256,0,24);g.fill();t.base=new THREE.CanvasTexture(c);return texLant[des]=t}
  for(const k of ['base',...LDES[des].c]){t[k]=tl.load(PASTA_LANT+des+'_'+k+'.webp');t[k].anisotropy=4}return texLant[des]=t}
+function semSalientes(out,root){if(!out.length)return out;let W0=root.userData.__W0;
+ if(W0==null){const xs=[];root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),mm=new THREE.Matrix4(),a=new THREE.Vector3();
+  root.traverse(o=>{if(!o.isMesh||(o.userData.corpo!==true&&o.userData.corpoPrev!==true))return;mm.multiplyMatrices(inv,o.matrixWorld);const p=o.geometry.attributes.position;const st=Math.max(1,Math.floor(p.count/20000));for(let k=0;k<p.count;k+=st)xs.push(Math.abs(a.fromBufferAttribute(p,k).applyMatrix4(mm).x))});
+  xs.sort((p,q)=>p-q);W0=root.userData.__W0=xs.length?xs[Math.floor(xs.length*.95)]:99}
+ const nv=out.length/3,id=new Int32Array(nv),pai=new Int32Array(nv),M=new Map();let c=0;
+ for(let k=0;k<nv;k++){const key=(Math.round(out[k*3]*500)+16384)+32768*((Math.round(out[k*3+1]*500)+16384)+32768*(Math.round(out[k*3+2]*500)+16384));let v=M.get(key);if(v===undefined){v=c++;M.set(key,v);pai[v]=v}id[k]=v}
+ const ach=x=>{while(pai[x]!==x){pai[x]=pai[pai[x]];x=pai[x]}return x},un=(a,b)=>{a=ach(a);b=ach(b);if(a!==b)pai[a]=b};
+ for(let t=0;t<nv;t+=3){un(id[t],id[t+1]);un(id[t],id[t+2])}
+ const mx=new Map(),nt=new Map(),bb=new Map();for(let t=0;t<nv;t+=3){const r=ach(id[t]);let b=bb.get(r);if(!b)bb.set(r,b=[1e9,1e9,1e9,-1e9,-1e9,-1e9]);
+  for(let q=0;q<3;q++){const x=out[t*3+q*3],y=out[t*3+q*3+1],z=out[t*3+q*3+2];if(x<b[0])b[0]=x;if(y<b[1])b[1]=y;if(z<b[2])b[2]=z;if(x>b[3])b[3]=x;if(y>b[4])b[4]=y;if(z>b[5])b[5]=z}
+  const m=Math.max(Math.abs(out[t*3]),Math.abs(out[t*3+3]),Math.abs(out[t*3+6]));mx.set(r,Math.max(mx.get(r)||0,m));nt.set(r,(nt.get(r)||0)+1)}
+ const T=nv/3,fora=new Set();for(const [r,m] of mx)if(m>W0+.1&&nt.get(r)<T*.05)fora.add(r);if(!fora.size)return out;
+ const enc=(a,b)=>a[0]<b[3]+.03&&b[0]<a[3]+.03&&a[1]<b[4]+.03&&b[1]<a[4]+.03&&a[2]<b[5]+.03&&b[2]<a[5]+.03;
+ for(let it=0;it<6;it++){let mud=false;for(const [r,b] of bb){if(fora.has(r)||nt.get(r)>=T*.05)continue;for(const f of fora)if(enc(b,bb.get(f))){fora.add(r);mud=true;break}}if(!mud)break}
+ const o2=[];for(let t=0;t<nv;t+=3)if(!fora.has(ach(id[t])))for(let q=0;q<9;q++)o2.push(out[t*3+q]);return o2}
 function lataTraseira(root){const out=[];let zs=[];const tris=[];root.updateMatrixWorld(true);const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
  const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),mm=new THREE.Matrix4();
  root.traverse(o=>{if(!o.isMesh||(o.userData.corpo!==true&&o.userData.lata!==true&&o.userData.corpoPrev!==true))return;mm.multiplyMatrices(inv,o.matrixWorld);const pos=o.geometry.attributes.position,idx=o.geometry.index,n=idx?idx.count:pos.count;
@@ -1171,7 +1186,7 @@ function lataTraseira(root){const out=[];let zs=[];const tris=[];root.updateMatr
    const zc=(a.z+b.z+c.z)/3;tris.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z,zc);zs.push(zc)}});
  zs.sort((p,q)=>p-q);const zmin=zs[Math.floor(zs.length*.02)]||0;
  for(let k=0;k<tris.length;k+=10)if(tris[k+9]<zmin+3)for(let q=0;q<9;q++)out.push(tris[k+q]);
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(semSalientes(out,root),3));
  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));m.updateMatrixWorld(true);return m}
 function lataFrente(root){const out=[];const zs=[];const tris=[];root.updateMatrixWorld(true);const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
  const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),mm=new THREE.Matrix4();
@@ -1181,7 +1196,7 @@ function lataFrente(root){const out=[];const zs=[];const tris=[];root.updateMatr
    const zc=(a.z+b.z+c.z)/3;tris.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z,zc);zs.push(zc)}});
  zs.sort((p,q)=>p-q);const zmax=zs[Math.floor(zs.length*.98)]||0;
  for(let k=0;k<tris.length;k+=10)if(tris[k+9]>zmax-3)for(let q=0;q<9;q++)out.push(tris[k+q]);
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(semSalientes(out,root),3));
  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));m.updateMatrixWorld(true);return m}
 function pertoLant(alvo,C,sg,W){const pa=alvo.geometry.attributes.position.array,o=[],xa=sg*C.x,RR=Math.max(W,C.h),mg=RR+.5,ya=C.y+C.h/2-RR/2-.5,yb=C.y+C.h/2+RR/2+.5,za=C.lat?C.z-RR/2-1:C.z-(C.fr?1.6:1.2),zb=C.lat?C.z+RR/2+1:C.z+(C.fr?1.2:1.6);
  for(let i=0;i<pa.length;i+=9){const cx=(pa[i]+pa[i+3]+pa[i+6])/3,cy=(pa[i+1]+pa[i+4]+pa[i+7])/3,cz=(pa[i+2]+pa[i+5]+pa[i+8])/3;
@@ -1224,7 +1239,7 @@ const GEOC=new Map();const ALVO={},ALVOF={},ALVOL={};
 function lataToda(root){const out=[];root.updateMatrixWorld(true);const a=new THREE.Vector3(),inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),mm=new THREE.Matrix4();
  root.traverse(o=>{if(!o.isMesh||(o.userData.corpo!==true&&o.userData.corpoPrev!==true))return;mm.multiplyMatrices(inv,o.matrixWorld);const pos=o.geometry.attributes.position,idx=o.geometry.index,n=idx?idx.count:pos.count;
   for(let k=0;k<n;k++){a.fromBufferAttribute(pos,idx?idx.getX(k):k).applyMatrix4(mm);out.push(a.x,a.y,a.z)}});
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(out,3));const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));m.updateMatrixWorld(true);return m}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(semSalientes(out,root),3));const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));m.updateMatrixWorld(true);return m}
 function montarLant(root,cfg,id){const pecas=(cfg.pecas||[cfg]).filter(p=>LDES[p.des]);if(!pecas.length)return null;const lg=new THREE.Group();lg.name='lantDes';root.add(lg);
  const L={led:[],re:[],E:[],D:[],farol:[],tampa:[],g:lg};
  const brilho=t=>new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,opacity:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
