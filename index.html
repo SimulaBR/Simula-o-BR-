@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 43 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 44 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1683,7 +1683,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 43) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 44) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -2214,6 +2214,11 @@ function edPintaLargo(m,I,tris,op){ED.tc=null;if(tris.length<=400&&!op._g){for(c
    if(op.cor&&img){const sx=Math.min(img.W-1,(cx/Ti)*img.W|0),sy=Math.min(img.H-1,(cy/Ti)*img.H|0),so=(sy*img.W+sx)*4;if(Math.abs(img.d[so]/255-op.cor[0])+Math.abs(img.d[so+1]/255-op.cor[1])+Math.abs(img.d[so+2]/255-op.cor[2])>tol3)continue}
    const k=((py-y0)*bw+(px-x0))*4;if(apaga){D[k+3]=0}else{D[k]=cr[0];D[k+1]=cr[1];D[k+2]=cr[2];D[k+3]=255}}}
  if(!apaga)edDilata(D,bw,bh,3);ED.g.putImageData(id,ox+x0,oy+y0);ED.tex.needsUpdate=true}
+/* manda para a placa de vídeo só o pedacinho que mudou (antes ia a imagem inteira a cada toque e travava) */
+function edSubir(x,y,w,h){try{const p=renderer.properties.get(ED.tex),t=p&&p.__webglTexture;if(!t||ED.tex.needsUpdate||ED.tex.version===0){ED.tex.needsUpdate=true;return}
+ const gl=renderer.getContext(),id=ED.g.getImageData(x,y,w,h);renderer.state.activeTexture(gl.TEXTURE0);renderer.state.bindTexture(gl.TEXTURE_2D,t);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+ gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,id)}catch(e){ED.tex.needsUpdate=true}}
 function edTile(ox,oy,Ti){if(!ED.tc)ED.tc=new Map();const k=ox+','+oy;let t=ED.tc.get(k);if(!t){edGuarda(ox,oy,Ti);t={id:ED.g.getImageData(ox,oy,Ti,Ti),ox,oy,Ti};ED.tc.set(k,t)}return t}
 function edPinta(m,I,tris,op){const mt=m.material,o=mt.userData.pOwn;if(!o||!o.uTile.value.x)return;const uv=m.geometry.attributes.uv,pa=m.geometry.attributes.position;if(!uv)return;
  const tl=o.uTile.value,cols=tl.x,T=ED.cv.width/cols,ox=Math.round(tl.y*T),oy=Math.round(tl.z*T),Ti=Math.round(T);
@@ -2235,7 +2240,7 @@ function edPinta(m,I,tris,op){const mt=m.material,o=mt.userData.pOwn;if(!o||!o.u
    if(!ch.length)break;for(const [i,f] of ch){D[i*4]=D[f*4];D[i*4+1]=D[f*4+1];D[i*4+2]=D[f*4+2];D[i*4+3]=D[f*4+3];const x=i%Ti,y=(i/Ti)|0;if(x<X0)X0=x;if(x>X1)X1=x;if(y<Y0)Y0=y;if(y>Y1)Y1=y}}op.ponto=null;NV.length=0}
  if(op.ponto)put(Math.min(Ti-1,op.ponto[0]*Ti|0),Math.min(Ti-1,op.ponto[1]*Ti|0));
  if(!apaga&&NV.length&&!(ED.preciso&&(op.centro||op.proj))){let f=NV;for(let it=0;it<2&&f.length;it++){const nx=[];for(const i of f){const x=i%Ti,y=(i/Ti)|0;for(const j of [x>0?i-1:-1,x<Ti-1?i+1:-1,y>0?i-Ti:-1,y<Ti-1?i+Ti:-1]){if(j<0||D[j*4+3])continue;D[j*4]=D[i*4];D[j*4+1]=D[i*4+1];D[j*4+2]=D[i*4+2];D[j*4+3]=D[i*4+3];nx.push(j);const jx=j%Ti,jy=(j/Ti)|0;if(jx<X0)X0=jx;if(jx>X1)X1=jx;if(jy<Y0)Y0=jy;if(jy>Y1)Y1=jy}}f=nx}}
- if(X1>=X0){ED.g.putImageData(TT.id,ox,oy,X0,Y0,X1-X0+1,Y1-Y0+1);ED.tex.needsUpdate=true}}
+ if(X1>=X0){ED.g.putImageData(TT.id,ox,oy,X0,Y0,X1-X0+1,Y1-Y0+1);edSubir(ox+X0,oy+Y0,X1-X0+1,Y1-Y0+1)}}
 /* desfazer: cada ação guarda só os pedaços do molde que mudou */
 function edPasso(full){ED.tc=null;if(!ED.desf)ED.desf=[];const p={tiles:new Map(),b:0};if(full){const c=cnv(ED.cv.width,ED.cv.height);c.getContext('2d').drawImage(ED.cv,0,0);p.full=c;p.b=ED.cv.width*ED.cv.height*4}ED.desf.push(p);ED.passo=p;
  let tot=0;for(const q of ED.desf)tot+=q.b;while(ED.desf.length>1&&(ED.desf.length>15||tot>160e6)){tot-=ED.desf.shift().b}}
@@ -2386,7 +2391,7 @@ if(uPOn>.5){vec3 pc=diffuseColor.rgb;float pV=max(pc.r,max(pc.g,pc.b)),pMn=min(p
   hull=max(lado,max(teto,pontas));pm*=hull;
   psh=clamp(pV/max(uVref,.2),0.,1.12);}
  #endif
- if(uDetOn>.5){float pGr=step(.8,pdm.g)*step(pdm.r,.2)*step(pdm.b,.2),pA=step(.5,pdm.a);pm=max(max(pPrata,pA*(1.-pVidM)*(1.-pGr)),(1.-pA)*hull*max(pCor,smoothstep(max(.3,uVref*.5),max(.4,uVref*.64),pV)));psh=clamp(.84+.16*pV/max(uVref,.2),.84,1.06);}
+ if(uDetOn>.5){float pGr=step(.8,pdm.g)*step(pdm.r,.2)*step(pdm.b,.2),pA=step(.5,pdm.a);pm=uEdit>.5?pPrata:max(max(pPrata,pA*(1.-pVidM)*(1.-pGr)),(1.-pA)*hull*max(pCor,smoothstep(max(.3,uVref*.5),max(.4,uVref*.64),pV)));psh=clamp(.84+.16*pV/max(uVref,.2),.84,1.06);}
  float pf=0.;if(uEsc>.5&&uDetOn<.5&&zn>uBox.x&&zn<uBox.y&&yn>uBox.z&&yn<uBox.w&&abs(nn.x)>.55)pf=1.;pm=max(pm,pf);psh=max(psh,pf*.92);
  vec3 col=uC1;
  if(uPat>.5&&uPat<1.5)col=yn<uH?uC1:uC2;
@@ -2407,7 +2412,7 @@ function patchPintura(mt,SU,own){const prev=mt.onBeforeCompile,pk=mt.customProgr
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;attribute vec3 aVP;attribute vec3 aVN;varying vec3 vVP;varying vec3 vVN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPL=position;vPN=objectNormal;vVP=aVP;vVN=aVN;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY,uEdit;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;uniform float uSkOn,uSkSo;uniform sampler2D uSkMap;'+PV_GLSL)
    .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n'+PINT_GLSL)};
- mt.customProgramCacheKey=()=>pk+'|pint14';mt.needsUpdate=true}
+ mt.customProgramCacheKey=()=>pk+'|pint15';mt.needsUpdate=true}
 function novoSU(){return{uAjL:{value:new THREE.Vector4(0,0,1,1)},uAjR:{value:new THREE.Vector4(0,0,1,1)},uAjF:{value:new THREE.Vector4(0,0,1,1)},uAjT:{value:new THREE.Vector4(0,0,1,1)},uAjC:{value:new THREE.Vector4(0,0,1,1)},uDvOn:{value:0},uDvMap:{value:TEX1},uLay0:{value:new THREE.Vector4()},uLay1:{value:new THREE.Vector4(1,1,1,.35)},uLay2:{value:new THREE.Vector2(1,1)},uSkOn:{value:0},uSkSo:{value:0},uSkMap:{value:TEX1},uEdit:{value:0},uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
 /* troca os materiais da lataria (uma vez por modelo montado) pelos que aceitam pintura e detalhes */
 /* molde de pintura: todas as texturas da lataria lado a lado numa grade (ordem pelo nome do material) */
