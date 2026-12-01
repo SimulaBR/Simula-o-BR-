@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 37 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 38 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1635,7 +1635,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 37) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 38) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -1701,7 +1701,7 @@ async function netTrocar(r){if(G.carregando)return;const def=busDef(r.modelo);if
 /* ---- ajustes do administrador (valem para todos) ---- */
 G.farolArq={};G.farolLocal=(()=>{try{return JSON.parse(localStorage.getItem('sb_farol_aj')||'{}')}catch(e){return{}}})();
 async function netAjustes(){if(!NET.sb)return;const {data,error}=await NET.sb.from('ajustes').select('*');if(error||!data)return;
- for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}}}
+ for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
 async function netSalvarAjuste(modelo,tipo,dados){if(!NET.user||!ehAdm())return false;
  const {error}=await NET.sb.from('ajustes').upsert({modelo,tipo,dados,atualizado_em:new Date().toISOString(),atualizado_por:NET.user.id});if(error){toast('Não salvei no servidor: '+netErro(error),4000);return false}return true}
 
@@ -2305,11 +2305,12 @@ function vRef(mt){if(mt.userData.vref)return mt.userData.vref;let r=Math.max(mt.
  try{const im=mt.map&&mt.map.image;if(im&&(im.width||im.naturalWidth)){const c=cnv(64,64),g=c.getContext('2d');g.drawImage(im,0,0,64,64);const a=g.getImageData(0,0,64,64).data,H=new Array(32).fill(0);
   for(let k=0;k<a.length;k+=4){const V=Math.max(a[k],a[k+1],a[k+2])/255;if(V>.25)H[Math.min(31,V*32|0)]++}let b=0;for(let k=1;k<32;k++)if(H[k]>H[b])b=k;if(H[b])r*=(b+.5)/32}}catch(e){}
  return mt.userData.vref=Math.max(.2,r)}
-const PV_GLSL=`varying vec3 vVP;varying vec3 vVN;uniform float uDvOn;uniform sampler2D uDvMap;uniform vec4 uLay0,uLay1;uniform vec2 uLay2;
+const PV_GLSL=`varying vec3 vVP;varying vec3 vVN;uniform float uDvOn;uniform sampler2D uDvMap;uniform vec4 uLay0,uLay1,uAjL,uAjR,uAjF,uAjT,uAjC;uniform vec2 uLay2;
+vec2 pvA(vec2 c,float h,float v,vec4 a){h=(h-a.x)/max(a.z,.05);v=(v-a.y)/max(a.w,.05);return vec2(c.x+h,c.y-v);}
 vec3 pvUV(vec3 p,vec3 n){vec3 a=abs(n);float cx=uLay0.x,cy=uLay0.y,cz=uLay0.z,mg=uLay1.w,Lz=uLay1.x,Wx=uLay1.y,Hy=uLay1.z;vec2 q=vec2(0.);float ok=1.;
- if(n.y>a.x&&n.y>a.z){q=vec2(mg+Lz*.5+(p.z-cz),3.*mg+2.*Hy+Wx*.5-(p.x-cx));ok=step(cy,p.y);}
- else if(a.x>=a.z&&a.x>=a.y){if(n.x>0.){q=vec2(mg+Lz*.5-(p.z-cz),mg+Hy*.5-(p.y-cy));ok=step(0.,p.x-cx);}else{q=vec2(mg+Lz*.5+(p.z-cz),2.*mg+1.5*Hy-(p.y-cy));ok=step(p.x-cx,0.);}}
- else if(a.z>a.y){if(n.z>0.){q=vec2(2.*mg+Lz+Wx*.5+(p.x-cx),mg+Hy*.5-(p.y-cy));ok=step(0.,p.z-cz);}else{q=vec2(2.*mg+Lz+Wx*.5-(p.x-cx),2.*mg+1.5*Hy-(p.y-cy));ok=step(p.z-cz,0.);}}
+ if(n.y>a.x&&n.y>a.z){q=pvA(vec2(mg+Lz*.5,3.*mg+2.*Hy+Wx*.5),p.z-cz,p.x-cx,uAjC);ok=step(cy,p.y);}
+ else if(a.x>=a.z&&a.x>=a.y){if(n.x>0.){q=pvA(vec2(mg+Lz*.5,mg+Hy*.5),cz-p.z,p.y-cy,uAjL);ok=step(0.,p.x-cx);}else{q=pvA(vec2(mg+Lz*.5,2.*mg+1.5*Hy),p.z-cz,p.y-cy,uAjR);ok=step(p.x-cx,0.);}}
+ else if(a.z>a.y){if(n.z>0.){q=pvA(vec2(2.*mg+Lz+Wx*.5,mg+Hy*.5),p.x-cx,p.y-cy,uAjF);ok=step(0.,p.z-cz);}else{q=pvA(vec2(2.*mg+Lz+Wx*.5,2.*mg+1.5*Hy),cx-p.x,p.y-cy,uAjT);ok=step(p.z-cz,0.);}}
  else ok=0.;
  return vec3(q*uLay0.w/uLay2,ok);}
 `;
@@ -2358,8 +2359,8 @@ function patchPintura(mt,SU,own){const prev=mt.onBeforeCompile,pk=mt.customProgr
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;attribute vec3 aVP;attribute vec3 aVN;varying vec3 vVP;varying vec3 vVN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPL=position;vPN=objectNormal;vVP=aVP;vVN=aVN;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY,uEdit;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;uniform float uSkOn,uSkSo;uniform sampler2D uSkMap;'+PV_GLSL)
    .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n'+PINT_GLSL)};
- mt.customProgramCacheKey=()=>pk+'|pint11';mt.needsUpdate=true}
-function novoSU(){return{uDvOn:{value:0},uDvMap:{value:TEX1},uLay0:{value:new THREE.Vector4()},uLay1:{value:new THREE.Vector4(1,1,1,.35)},uLay2:{value:new THREE.Vector2(1,1)},uSkOn:{value:0},uSkSo:{value:0},uSkMap:{value:TEX1},uEdit:{value:0},uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
+ mt.customProgramCacheKey=()=>pk+'|pint12';mt.needsUpdate=true}
+function novoSU(){return{uAjL:{value:new THREE.Vector4(0,0,1,1)},uAjR:{value:new THREE.Vector4(0,0,1,1)},uAjF:{value:new THREE.Vector4(0,0,1,1)},uAjT:{value:new THREE.Vector4(0,0,1,1)},uAjC:{value:new THREE.Vector4(0,0,1,1)},uDvOn:{value:0},uDvMap:{value:TEX1},uLay0:{value:new THREE.Vector4()},uLay1:{value:new THREE.Vector4(1,1,1,.35)},uLay2:{value:new THREE.Vector2(1,1)},uSkOn:{value:0},uSkSo:{value:0},uSkMap:{value:TEX1},uEdit:{value:0},uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
 /* troca os materiais da lataria (uma vez por modelo montado) pelos que aceitam pintura e detalhes */
 /* molde de pintura: todas as texturas da lataria lado a lado numa grade (ordem pelo nome do material) */
 function layoutMolde(mats){const nomes=[...new Set(mats.filter(m=>m&&m.map&&m.map.image&&!(m.transparent&&m.opacity<.9)).map(m=>m.name||''))].sort(),n=nomes.length,cols=Math.max(1,Math.ceil(Math.sqrt(n)));
@@ -2384,12 +2385,15 @@ function layVistas(id,ms,root){root.updateMatrixWorld(true);const inv=new THREE.
  if(!LAYV[id]&&!bb.isEmpty()){const mg=.35,Lz=bb.max.z-bb.min.z,Wx=bb.max.x-bb.min.x,Hy=bb.max.y-bb.min.y,s=Math.max(60,Math.min(320,3600/(Lz+Wx+3*mg)));
   LAYV[id]={cx:(bb.min.x+bb.max.x)/2,cy:(bb.min.y+bb.max.y)/2,cz:(bb.min.z+bb.max.z)/2,Lz,Wx,Hy,mg,s,RW:Math.round((3*mg+Lz+Wx)*s),RH:Math.round((4*mg+2*Hy+Wx)*s)}}
  return LAYV[id]}
-function setLay(SU,Y){if(!Y)return;SU.uLay0.value.set(Y.cx,Y.cy,Y.cz,Y.s);SU.uLay1.value.set(Y.Lz,Y.Wx,Y.Hy,Y.mg);SU.uLay2.value.set(Y.RW,Y.RH)}
+const AJV=['L','R','F','T','C'];
+const ajMoldeDe=id=>{const a=(G.moldeAj||{})[id]||{},o={};for(const k of AJV)o[k]=Object.assign({x:0,y:0,sx:1,sy:1},a[k]||{});return o};
+function setAj(SU,A){for(const k of AJV)SU['uAj'+k].value.set(A[k].x,A[k].y,A[k].sx,A[k].sy)}
+function setLay(SU,Y,id){if(id)setAj(SU,ajMoldeDe(id));if(!Y)return;SU.uLay0.value.set(Y.cx,Y.cy,Y.cz,Y.s);SU.uLay1.value.set(Y.Lz,Y.Wx,Y.Hy,Y.mg);SU.uLay2.value.set(Y.RW,Y.RH)}
 const TEXV={};function texVis(im){const t=new THREE.Texture(im);t.flipY=false;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t}
 async function texVistasDe(s){const k=s.id+'|'+(s.url||'').length;if(TEXV[k])return TEXV[k];const im=await imgDeBlob(await blobSkin(s));return TEXV[k]=texVis(im)}
 const detvDe=id=>(G.dvTeste&&G.dvTeste[id])||Object.values(NET.skins||{}).find(s=>s.modelo===id&&s.tipo==='detv'&&s.padrao&&(s.status==='publico'||ehAdm()))||null;
 /* liga skin (do jogador) e detalhes (oficiais) projetados num veículo */
-async function aplicarVistas(SU,id,ms,root,f,txSkin,txDet){const Y=layVistas(id,ms,root);setLay(SU,Y);
+async function aplicarVistas(SU,id,ms,root,f,txSkin,txDet){const Y=layVistas(id,ms,root);setLay(SU,Y,id);
  const dv=txDet?null:detvDe(id);if(txDet){SU.uDvMap.value=txDet;SU.uDvOn.value=1}else if(dv){try{SU.uDvMap.value=await texVistasDe(dv);SU.uDvOn.value=1}catch(e){SU.uDvOn.value=0}}else SU.uDvOn.value=0;
  SU.uSkSo.value=0;let t=txSkin||null;
  if(!t){const sid=f&&f.skin;let s=sid&&NET.skins&&NET.skins[sid];
@@ -2404,6 +2408,34 @@ async function imgVistas(id,arq,tudo){const im=await blobImg(arq);toast('Montand
  /* borda: estica a cor alguns pixels para fora do contorno do veículo (sem fresta na beirada) */
  if(tudo){let f=[];for(let i=0;i<W*H;i++)if(u[i*4+3])f.push(i);for(let it=0;it<6&&f.length;it++){const nx=[];for(const i of f){const x=i%W;for(const j of [x>0?i-1:-1,x<W-1?i+1:-1,i-W,i+W]){if(j<0||j>=W*H||u[j*4+3])continue;const k=j*4,o=i*4;u[k]=u[o];u[k+1]=u[o+1];u[k+2]=u[o+2];u[k+3]=255;nx.push(j)}}f=nx}}
  g.putImageData(id2,0,0);return c}
+/* painel do administrador: encaixe do molde (vale para todas as skins e detalhes deste veículo) */
+async function ajusteMolde(id){const def=busDef(id),itens=Object.values(NET.skins||{}).filter(s=>s.modelo===id&&(ehSkin(s)||s.tipo==='detv'));
+ if(!itens.length){toast('Envie primeiro uma skin ou detalhes deste veículo para ter o que ver no ajuste',4000);return}
+ const A=ajMoldeDe(id),NOM={L:'Lado esquerdo',R:'Lado direito',F:'Frente',T:'Traseira',C:'Teto'},CAMV={L:[Math.PI/2,.08],R:[-Math.PI/2,.08],F:[0,.1],T:[Math.PI,.1],C:[Math.PI/2,1.25]};
+ let vis='L',passo=.05,esp=true,SUp=null,cur=itens[0],txt=()=>{};
+ const aplicar=()=>{if(SUp)setAj(SUp,A);const v=G.active;if(v&&v.busId===id&&v.pintU)setAj(v.pintU,A)};
+ const mexe=(k,dv)=>{const a=A[vis];if(k==='sx'||k==='sy')a[k]=Math.max(.5,Math.min(1.6,+(a[k]+dv).toFixed(3)));else a[k]=+(a[k]+dv).toFixed(3);
+  if(esp&&(vis==='L'||vis==='R')){const o=A[vis==='L'?'R':'L'];o.x=-a.x;o.y=a.y;o.sx=a.sx;o.sy=a.sy}aplicar();txt()};
+ const usar=async s=>{cur=s;if(!SUp)return;try{const t=await texVistasDe(s);if(ehSkin(s)){SUp.uSkMap.value=t;SUp.uSkOn.value=1;SUp.uPOn.value=1;SUp.uSkSo.value=1;SUp.uDvOn.value=0}else{SUp.uDvMap.value=t;SUp.uDvOn.value=1;SUp.uSkOn.value=0}}catch(e){toast(netErro(e),3000)}};
+ const ok=await previa3D(id,{titulo:'Encaixe do molde · '+def.nome,sub:'vale para todas as skins e detalhes deste veículo · arraste para girar',f:{},parado:true,z:45,sim:'💾 Salvar para todos',nao:'Sair sem salvar',
+  painel:(SU,d,cam)=>{SUp=SU;setAj(SU,A);usar(cur);const p=document.createElement('div');p.style.cssText='position:absolute;left:8px;right:8px;top:44px;display:flex;flex-direction:column;gap:4px;font:600 13px Rajdhani,Arial';
+   const B=(k,t)=>`<button class="btn" data-a="${k}" style="padding:4px 9px;min-height:0;font-size:13px">${t}</button>`;
+   p.innerHTML=`<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;background:rgba(10,12,16,.85);padding:4px;border-radius:10px">${Object.keys(NOM).map(k=>B('v'+k,NOM[k])).join('')}
+     <select data-a="skin" style="max-width:200px">${itens.map(s=>`<option value="${s.id}">${ehSkin(s)?'Skin':'Detalhes'}: ${esc(s.nome)}</option>`).join('')}</select></div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;background:rgba(10,12,16,.85);padding:4px;border-radius:10px">Mover ${B('esq','◀')}${B('dir','▶')}${B('cim','▲')}${B('bai','▼')} · Largura ${B('l-','➖')}${B('l+','➕')} · Altura ${B('a-','➖')}${B('a+','➕')}
+     · Passo <select data-a="passo"><option value=".01">1 cm</option><option value=".05" selected>5 cm</option><option value=".2">20 cm</option></select>
+     <label><input type="checkbox" data-a="esp" checked> Lados iguais</label>${B('zera','↺ Zerar esta vista')}</div>
+    <div data-a="info" style="background:rgba(10,12,16,.85);padding:4px 8px;border-radius:10px;align-self:flex-start;color:#ffc233"></div>`;
+   d.appendChild(p);txt=()=>{const a=A[vis];p.querySelector('[data-a=info]').textContent=`${NOM[vis]}: ${Math.round(a.x*100)} cm ↔ · ${Math.round(a.y*100)} cm ↕ · largura ${Math.round(a.sx*100)}% · altura ${Math.round(a.sy*100)}%`;p.querySelectorAll('button[data-a^=v]').forEach(b=>b.classList.toggle('pri',b.dataset.a==='v'+vis))};
+   const vistaCam=()=>{const c=CAMV[vis];cam(c[0],c[1])};
+   p.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a[0]==='v'&&a.length===2){vis=a[1];vistaCam();txt();return}
+    const ps=passo,sc=passo*.4;if(a==='esq')mexe('x',-ps);else if(a==='dir')mexe('x',ps);else if(a==='cim')mexe('y',ps);else if(a==='bai')mexe('y',-ps);else if(a==='l-')mexe('sx',-sc);else if(a==='l+')mexe('sx',sc);else if(a==='a-')mexe('sy',-sc);else if(a==='a+')mexe('sy',sc);
+    else if(a==='zera'){A[vis]={x:0,y:0,sx:1,sy:1};if(esp&&(vis==='L'||vis==='R'))A[vis==='L'?'R':'L']={x:0,y:0,sx:1,sy:1};aplicar();txt()}});
+   p.querySelector('[data-a=passo]').onchange=e=>passo=+e.target.value;p.querySelector('[data-a=esp]').onchange=e=>esp=e.target.checked;
+   p.querySelector('[data-a=skin]').onchange=e=>usar(NET.skins[e.target.value]);vistaCam();txt()}});
+ G.moldeAj=G.moldeAj||{};
+ if(ok){G.moldeAj[id]=A;const v=G.active;if(v&&v.busId===id&&v.pintU)setAj(v.pintU,A);const sv=await netSalvarAjuste(id,'molde',A);toast(sv?'Encaixe salvo para todos':'Não salvei no servidor',2500)}
+ else{const v=G.active;if(v&&v.busId===id&&v.pintU)setAj(v.pintU,ajMoldeDe(id))}}
 /* ---------- skins (pintura completa): oficiais (todos usam) e dos jogadores (só o dono usa, todos veem) ---------- */
 const ehSkin=s=>!!s&&s.tipo==='skin';
 const skinsUso=id=>Object.values(NET.skins||{}).filter(s=>ehSkin(s)&&s.modelo===id&&s.status!=='oculto'&&(s.oficial!==false||(NET.user&&s.autor===NET.user.id))).sort((a,b)=>((b.oficial!==false)-(a.oficial!==false))||String(a.nome).localeCompare(String(b.nome)));
@@ -2416,23 +2448,23 @@ async function aplicarSkinV(SU,f,id,tx){SU.uSkSo.value=0;let t=tx||null;
  SU.uSkMap.value=t;SU.uSkOn.value=1;if(!f||!f.c1){SU.uPOn.value=1;SU.uSkSo.value=1}}
 /* prévia 3D: o veículo girando com a pintura, detalhes e skin; devolve true (confirmou) ou false */
 function previa3D(id,o){return new Promise(async res=>{const def=busDef(id),P=def.prof,d=document.createElement('div');d.id='prev3d';
- d.style.cssText='position:fixed;inset:0;z-index:40;background:#14181e;display:flex;flex-direction:column;color:#fff;font:600 14px Rajdhani,Arial';
+ d.style.cssText='position:fixed;inset:0;z-index:'+(o.z||40)+';background:#14181e;display:flex;flex-direction:column;color:#fff;font:600 14px Rajdhani,Arial';
  d.innerHTML=`<div style="padding:8px 12px;display:flex;gap:8px;align-items:center"><b style="color:#ffc233">${esc(o.titulo||'Prévia')}</b><span style="opacity:.75">${esc(o.sub||'arraste para girar')}</span></div>
   <canvas style="flex:1;width:100%;min-height:0;touch-action:none"></canvas><div id="p3Load" style="position:absolute;top:45%;width:100%;text-align:center;opacity:.8">Montando a prévia…</div>
   <div style="padding:8px 12px;display:flex;gap:8px;justify-content:flex-end">${o.nao!==null?`<button class="btn" data-r="0">${esc(o.nao||'Voltar')}</button>`:''}${o.sim?`<button class="btn pri" data-r="1">${esc(o.sim)}</button>`:''}</div>`;
  document.body.appendChild(d);const cv=d.querySelector('canvas'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));
  const sc=new THREE.Scene();sc.background=new THREE.Color(0x8d99a6);sc.add(new THREE.HemisphereLight(0xffffff,0x555a60,.85));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(8,14,10);sc.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,.35);dl2.position.set(-10,6,-8);sc.add(dl2);
  const cam=new THREE.PerspectiveCamera(32,1,.1,400),pl=new THREE.Group();sc.add(pl);let ang=.6,pit=.18,dist=20,vivo=true,drag=null,ctr=new THREE.Vector3(0,1.6,0);
- const fim=r=>{vivo=false;d.remove();ren.dispose();res(r)};d.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>fim(b.dataset.r==='1'));
+ const fim=r=>{vivo=false;d.remove();ren.dispose();res(r)};let parado=!!o.parado;d.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>fim(b.dataset.r==='1'));
  cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;ang+=(e.clientX-drag[0])*.01;pit=clamp(pit+(e.clientY-drag[1])*.006,-.1,1.2);drag=[e.clientX,e.clientY]});
  cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('wheel',e=>{dist=clamp(dist*(e.deltaY>0?1.1:.9),5,60);e.preventDefault()},{passive:false});
- const loop=()=>{if(!vivo)return;requestAnimationFrame(loop);if(!drag)ang+=.003;const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight*.7;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const loop=()=>{if(!vivo)return;requestAnimationFrame(loop);if(!drag&&!parado)ang+=.003;const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight*.7;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   cam.position.set(ctr.x+Math.sin(ang)*Math.cos(pit)*dist,ctr.y+Math.sin(pit)*dist,ctr.z+Math.cos(ang)*Math.cos(pit)*dist);cam.lookAt(ctr);ren.render(sc,cam)};loop();
  try{const M=await getModel(id),g=shGrupo(M);try{await getRoda();montarRodas(g,{wheels:[],front:[]},P)}catch(e){}
   const ms=[];g.traverse(m=>{if(m.isMesh&&m.userData.corpoPrev)ms.push(m)});const SU=novoSU(),mats=prepPintura(ms,SU,def,null),f=o.f||{};
   aplicarZonas(SU,P,f,[(P.cz||0)-(P.hl||6),(P.cz||0)+(P.hl||6)],false);await aplicarDetalhe(mats,id);
   await aplicarVistas(SU,id,ms,g,f,o.tex||null,o.dtex||null);
-  pl.add(g);const bb=new THREE.Box3().setFromObject(g);bb.getCenter(ctr);dist=Math.max(bb.max.z-bb.min.z,bb.max.x-bb.min.x)*1.35+4;const l=d.querySelector('#p3Load');if(l)l.remove()}
+  pl.add(g);const bb=new THREE.Box3().setFromObject(g);bb.getCenter(ctr);dist=Math.max(bb.max.z-bb.min.z,bb.max.x-bb.min.x)*1.35+4;if(o.painel)try{o.painel(SU,d,(a,p)=>{ang=a;pit=p;parado=true})}catch(e){console.warn(e)}const l=d.querySelector('#p3Load');if(l)l.remove()}
  catch(e){const l=d.querySelector('#p3Load');if(l)l.textContent='Não consegui montar a prévia: '+netErro(e)}})}
 /* envia uma skin: projeta o desenho das vistas, mostra a prévia e só então sobe */
 async function enviarSkin(id,arq,oficial){if(!NET.user){toast('Entre na sua conta para enviar skins',3000);return null}
@@ -2615,7 +2647,7 @@ function desenharAdmSkins(el){G.admSk=G.admSk||(G.active&&G.active.busId)||FROTA
  let h=`<h4>Detalhes da lataria</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><select id="admSkM" class="admSel">${ops}</select><button class="btn pri" data-s="area3d">🖌 Marcar área de pintura no 3D</button><button class="btn" data-s="molde2">⬇ Baixar molde</button><label class="btn" style="cursor:pointer">📤 Enviar detalhes<input id="admSkF" type="file" accept="image/png,image/jpeg" style="display:none"></label></div>
   <p class="note" style="margin:4px 0 6px">Entre no veículo escolhido, pare e toque em <b>Marcar área de pintura no 3D</b>. Toque nas peças da lataria com o balde (ele pega a peça inteira pela cor), acerte as bordas com o pincel e a borracha e salve: vale para todos os jogadores e aparece na garagem.<br><b>Detalhes desenhados:</b> toque em <b>⬇ Baixar molde</b>, desenhe por cima no seu editor de imagem (sem mudar o tamanho) e envie em <b>📤 Enviar detalhes</b>. O jogo pega só o que você desenhou e junta com a marcação do 3D.</p>`;
  h+=L.map(s=>`<div class="admV" data-sid="${s.id}"><span class="note">${s.tipo==='detv'?'🎨 detalhes':'🖌 marcação'}</span><img src="${s.url}" style="width:86px;height:86px;object-fit:cover;border-radius:6px"><input data-k="nome" value="${s.nome.replace(/"/g,'&quot;')}" style="width:130px"><select data-k="status">${Object.entries(st).map(([k,n])=>`<option value="${k}"${k===s.status?' selected':''}>${n}</option>`).join('')}</select><label style="font-size:13px"><input data-k="padrao" type="checkbox"${s.padrao?' checked':''}> Ativo</label><button class="btn" data-s="salvar">Salvar</button><button class="btn" data-s="testar">Testar</button><button class="btn" data-s="apagar">🗑</button></div>`).join('')||'<p class="note">Nenhum detalhe para este veículo ainda.</p>';
- h+=`<h4 style="margin-top:14px">Skins deste veículo</h4><div class="row" style="justify-content:flex-start;gap:6px"><button class="btn" data-s="molde2">⬇ Baixar molde</button><label class="btn" style="cursor:pointer">📤 Enviar skin oficial<input id="admSkS" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label></div><p class="note" style="margin:4px 0 6px">⭐ oficial: todos podem usar. 👤 de jogador: só o dono usa, todos veem. Você pode ver, ocultar ou apagar qualquer uma.</p>`+(LS.map(k=>`<div class="admV" data-kid="${k.id}"><b>${k.oficial!==false?'⭐':'👤'} ${esc(k.nome)}</b><span class="note">${k.status==='oculto'?'oculta':''}</span><button class="btn" data-k2="ver">👁 Ver</button><button class="btn" data-k2="ocultar">${k.status==='oculto'?'Mostrar':'Ocultar'}</button><button class="btn" data-k2="apagar">🗑</button></div>`).join('')||'<p class="note">Nenhuma skin ainda.</p>');
+ h+=`<h4 style="margin-top:14px">Skins deste veículo</h4><div class="row" style="justify-content:flex-start;gap:6px"><button class="btn pri" data-s="ajmolde">📐 Ajustar encaixe (com prévia)</button><button class="btn" data-s="molde2">⬇ Baixar molde</button><label class="btn" style="cursor:pointer">📤 Enviar skin oficial<input id="admSkS" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label></div><p class="note" style="margin:4px 0 6px">⭐ oficial: todos podem usar. 👤 de jogador: só o dono usa, todos veem. Você pode ver, ocultar ou apagar qualquer uma.</p>`+(LS.map(k=>`<div class="admV" data-kid="${k.id}"><b>${k.oficial!==false?'⭐':'👤'} ${esc(k.nome)}</b><span class="note">${k.status==='oculto'?'oculta':''}</span><button class="btn" data-k2="ver">👁 Ver</button><button class="btn" data-k2="ocultar">${k.status==='oculto'?'Mostrar':'Ocultar'}</button><button class="btn" data-k2="apagar">🗑</button></div>`).join('')||'<p class="note">Nenhuma skin ainda.</p>');
  el.innerHTML=h;
  $('admSkS').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;if(await enviarSkin(G.admSk,fl,true))desenharAdm()};
  el.querySelectorAll('[data-k2]').forEach(b=>b.onclick=async()=>{const k=NET.skins[b.closest('[data-kid]').dataset.kid],a=b.dataset.k2;if(!k)return;
@@ -2634,6 +2666,7 @@ function desenharAdmSkins(el){G.admSk=G.admSk||(G.active&&G.active.busId)||FROTA
    await netSkins();toast('Detalhes enviados (Beta). Marque Ativo e Salvar para todos verem.',4500);desenharAdm()}catch(err){toast('Não enviei: '+netErro(err),4000)}};
  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const a=b.dataset.s;
   if(a==='area3d'){edAbrir();return}
+  if(a==='ajmolde'){ajusteMolde(G.admSk);return}
   if(a==='molde2'){try{toast('Montando o molde (vistas do veículo)…',3000);const M=await moldeVistas(G.admSk);M.ref.toBlob(bl=>{const aEl=document.createElement('a');aEl.href=URL.createObjectURL(bl);aEl.download='molde_'+G.admSk+'.png';document.body.appendChild(aEl);aEl.click();setTimeout(()=>aEl.remove(),1000)},'image/png');
     toast('Molde baixado ('+M.ref.width+' x '+M.ref.height+'). Desenhe por cima das vistas sem mudar o tamanho e envie em 📤 Enviar detalhes.',6000)}catch(e){toast('Não consegui o molde: '+netErro(e),3500)}return}
   if(a==='molde'){try{toast('Preparando o molde…',1500);const M=await getModel(G.admSk),ms=[];
