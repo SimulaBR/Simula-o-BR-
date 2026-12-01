@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 45 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 46 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1683,7 +1683,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 45) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 46) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -2079,7 +2079,9 @@ async function edAbrir(){const id=G.admSk,def=busDef(id);if(!def){toast('Escolha
  for(const m of ED.mats){const o=m.userData.pOwn;if(o&&o.uTile.value.x>0){o.uDetMap.value=ED.tex;o.uDetOn.value=1}}
  v.pintU.uEdit.value=1;ED.cor=v.pintU.uC1.value.clone();ED.on0=v.pintU.uPOn.value;v.pintU.uPOn.value=1;v.pintU.uPat.value=0;v.pintU.uC1.value.set('#ff2bd6');
  ED.luz=[new THREE.AmbientLight(0xffffff,.18),new THREE.DirectionalLight(0xffffff,.3)];for(const l of ED.luz)scene.add(l);ED.desf=[];ED.passo=null;ED.pan=[0,0];ED.tgt=null;
- ED.on=true;G.menu&&toggleMenu(false);$('adm')&&$('adm').classList.remove('on');edUI()}
+ ED.mode='pincel';ED.pinta=true;ED.preciso=true;ED.soCor=false;ED.desl=0;ED.lupa=false;ED.alvo='lat';
+ ED.on=true;G.menu&&toggleMenu(false);$('adm')&&$('adm').classList.remove('on');edUI();
+ if(!s){toast('Pintei a lataria automaticamente. Agora é só corrigir com o pincel.',4000);setTimeout(()=>{if(!ED.on)return;try{edAuto()}catch(e){}ED.desf=[];ED.passo=null;ED.tc=null},120)}}
 function edFechar(){ED.on=false;if(ED.luz){for(const l of ED.luz)scene.remove(l);ED.luz=null}document.body.classList.remove('editando');camera.near=.1;camera.updateProjectionMatrix();const d=$('pintEd');if(d)d.remove();if(ED.vt){scene.remove(ED.vt.g);ED.vt=null}ED.v=null;ED.info.clear();if(G.active&&G.active.busId){G.active.pintRoot=null;pinturaSimples(G.active)}for(const a of AI)if(a.v.busId===G.admSk){a.v.pintRoot=null;pinturaSimples(a.v)}}
 function noPoli(x,y,P){let d=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])d=!d}return d}
 function edUI(){document.body.classList.add('editando');const d=document.createElement('div');d.id='pintEd';d.style.cssText='position:fixed;inset:0;z-index:20;touch-action:none';
@@ -2087,13 +2089,10 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
  d.innerHTML=`<style>#pintEd .edb{padding:4px 8px;font-size:13px;min-height:0;white-space:nowrap;flex-shrink:0}#pintEd .edg>*{flex-shrink:0}#pintEd .edg{display:flex;gap:4px;align-items:center;background:rgba(10,12,16,.86);padding:4px 6px;border-radius:10px;color:#fff;font:600 12px Rajdhani,Arial;overflow-x:auto;max-width:100%}#pintEd input[type=range]{width:80px}</style>
  <canvas id="edOv" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><canvas id="edCur" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><canvas id="edLupa" style="display:none"></canvas>
  <div id="edBar" style="position:absolute;top:4px;left:4px;right:4px;display:flex;flex-direction:column;gap:3px">
-  <div class="edg"><b style="color:#ffc233">${esc(busDef(ED.v.busId).nome)}</b> · Marcar: ${B('alvo_lat','🩷 Lataria')}${B('alvo_vidro','🔷 Vidro')}${B('alvo_real','💚 Realce')}${B('alvo_apagar','🚫 Proteger/apagar')}
-   · ${B('desfaz','↶ Desfazer')}${B('salvar','💾 Salvar')}${B('sair','Sair')}</div>
-  <div class="edg">${B('balde','🪣 Peça')}${B('pincel','🖌 Pincel')}${B('f_ret','▭ Retângulo')}${B('f_circ','◯ Círculo')}${B('f_tri','△ Triângulo')}${B('f_faixa','▬ Faixa')}${B('f_laco','⬠ Laço')}${B('racha','🩹 Tinta p/ rachaduras')}${B('auto','✨ Auto')}${B('limpar','Limpar')}</div>
-  <div class="edg"><label>Tam. <input type="range" id="edR" min=".01" max="1" step=".005" value="${ED.r}"> <span id="edRv">${Math.round(ED.r*100)}</span></label><label>Desloc. <input type="range" id="edD" min="0" max="140" step="1" value="${ED.desl}"> <span id="edDv">${ED.desl}</span></label><label><input type="checkbox" id="edEsp"${ED.espelho?' checked':''}> ↔ Espelhar lados</label><label><input type="checkbox" id="edPr"${ED.preciso?' checked':''}> 🎯 Preciso</label><label><input type="checkbox" id="edLp"${ED.lupa?' checked':''}> 🔍 Lupa</label><label><input type="checkbox" id="edCor"${ED.soCor?' checked':''}> Mesma cor</label><label>Tol. <input type="range" id="edT" min=".04" max=".4" step=".01" value="${ED.tol}"></label>
-   </div>
-  <div class="edg" id="edLacoBar" style="display:none">Laço: toque ponto por ponto · ${B('laco_ok','✔ Fechar e marcar')}${B('laco_volta','↶ Tirar ponto')}${B('laco_cancela','✖ Cancelar')}<label><input type="checkbox" id="edEsq"${ED.esq?' checked':''}> Esquadro (retas a 90°/45°)</label></div></div>
- <div id="edLado" class="edg" style="position:absolute;right:4px;bottom:4px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw">${B('mover','✋ Mover')}${B('marcar','✏️ Marcar')}${B('v_fr','Frente')}${B('v_tr','Trás')}${B('v_es','Esq.')}${B('v_di','Dir.')}${B('v_ci','Cima')}${B('z_mais','➕')}${B('z_menos','➖')}${B('centro','⌖ Centro')}</div>
+  <div class="edg"><b style="color:#ffc233">${esc(busDef(ED.v.busId).nome)}</b> · ${B('alvo_lat','🩷 Lataria')}${B('alvo_vidro','🔷 Vidro')} · <label>Pincel <input type="range" id="edR" min=".01" max="1" step=".005" value="${ED.r}"> <span id="edRv">${Math.round(ED.r*100)}</span></label>${B('espelho','↔ Espelhar'+(ED.espelho?' ✓':''))}
+   · ${B('desfaz','↶ Desfazer')}${B('limpar','🧹 Limpar tudo')}${B('salvar','💾 Salvar')}${B('sair','Sair')}</div>
+  <div style="display:none"><input id="edD" type="range" value="0"><span id="edDv"></span><input type="checkbox" id="edEsp"><input type="checkbox" id="edPr" checked><input type="checkbox" id="edLp"><input type="checkbox" id="edCor"><input id="edT" type="range"><div id="edLacoBar"></div><input type="checkbox" id="edEsq"></div></div>
+ <div id="edLado" class="edg" style="position:absolute;right:4px;bottom:4px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw">${B('mover','✋ Girar a visão')}${B('marcar','🖌 Pincel')}${B('v_fr','Frente')}${B('v_tr','Trás')}${B('v_es','Esq.')}${B('v_di','Dir.')}${B('v_ci','Cima')}${B('centro','⌖ Centro')}</div>
  <button class="btn edb" id="edMin" style="position:absolute;left:4px;bottom:4px">▾ Esconder</button>`;
  for(const ev of ['pointerdown','pointerup','pointermove','touchstart','touchmove','click','wheel'])d.addEventListener(ev,e=>e.stopPropagation());
  document.body.appendChild(d);const ov=$('edOv'),oc=ov.getContext('2d');const ajOv=()=>{ov.width=innerWidth;ov.height=innerHeight};ajOv();
@@ -2108,7 +2107,8 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
   if(k==='f_faixa'){const L=Math.hypot(x1-x0,y1-y0)||1,w=Math.max(3,ED.r*90)/2,nx=-(y1-y0)/L*w,ny=(x1-x0)/L*w;return[[x0+nx,y0+ny],[x1+nx,y1+ny],[x1-nx,y1-ny],[x0-nx,y0-ny]]}return null};
  const esq=(p)=>{if(!ED.esq||!ED.laco.length)return p;const q=ED.laco[ED.laco.length-1],dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy),a=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4);return[q[0]+Math.cos(a)*L,q[1]+Math.sin(a)*L]};
  d.querySelectorAll('[data-e]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.e;
-  if(a==='sair')edFechar();else if(a==='salvar')edSalvar();else if(a==='desfaz')edDesfaz();else if(a==='limpar'){if(confirm('Apagar toda a marcação?')){edPasso(true);ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}}
+  if(a==='espelho'){ED.espelho=!ED.espelho;b.textContent='↔ Espelhar'+(ED.espelho?' ✓':'');toast(ED.espelho?'Espelho ligado: o que marcar de um lado sai igual do outro':'Espelho desligado',1800)}
+  else if(a==='sair')edFechar();else if(a==='salvar')edSalvar();else if(a==='desfaz')edDesfaz();else if(a==='limpar'){if(confirm('Apagar toda a marcação?')){edPasso(true);ED.g.clearRect(0,0,ED.cv.width,ED.cv.height);ED.tex.needsUpdate=true}}
   else if(a==='auto'){toast('Marcando a lataria… (alguns segundos)',2500);setTimeout(()=>{const al=ED.alvo;ED.alvo='lat';edPasso(true);try{edAuto();ED.alvo=al;toast('Pronto: confira e corrija com 🚫 e 🔷',3500)}catch(e){toast('Erro: '+e.message,3000)}},60)}
   else if(a==='fechar'){toast('Fechando rachaduras…',1200);setTimeout(()=>{edPasso(true);const W=ED.cv.width,H=ED.cv.height,c=ED.LY.cols,T=W/c;for(let r=0;r*T<H;r++)for(let q=0;q<c;q++){const id=ED.g.getImageData(q*T,r*T,T,T);edDilata(id.data,T,T,4);ED.g.putImageData(id,q*T,r*T)}ED.tex.needsUpdate=true;toast('Pronto',1000)},50)}
   else if(a==='mover')ED.pinta=false;else if(a==='marcar')ED.pinta=true;else if(a.startsWith('alvo_'))ED.alvo=a.slice(5);
