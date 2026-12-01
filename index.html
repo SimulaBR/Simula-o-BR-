@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 32 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 33 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1635,7 +1635,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 32) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 33) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -2042,7 +2042,7 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
   <div class="edg"><b style="color:#ffc233">${esc(busDef(ED.v.busId).nome)}</b> · Marcar: ${B('alvo_lat','🩷 Lataria')}${B('alvo_vidro','🔷 Vidro')}${B('alvo_real','💚 Realce')}${B('alvo_apagar','🚫 Proteger/apagar')}
    · ${B('desfaz','↶ Desfazer')}${B('salvar','💾 Salvar')}${B('sair','Sair')}</div>
   <div class="edg">${B('balde','🪣 Peça')}${B('pincel','🖌 Pincel')}${B('f_ret','▭ Retângulo')}${B('f_circ','◯ Círculo')}${B('f_tri','△ Triângulo')}${B('f_faixa','▬ Faixa')}${B('f_laco','⬠ Laço')}${B('racha','🩹 Tinta p/ rachaduras')}${B('auto','✨ Auto')}${B('limpar','Limpar')}</div>
-  <div class="edg"><label>Tam. <input type="range" id="edR" min=".01" max="1" step=".005" value="${ED.r}"> <span id="edRv">${Math.round(ED.r*100)}</span></label><label>Desloc. <input type="range" id="edD" min="0" max="140" step="1" value="${ED.desl}"> <span id="edDv">${ED.desl}</span></label><label><input type="checkbox" id="edPr"${ED.preciso?' checked':''}> 🎯 Preciso</label><label><input type="checkbox" id="edLp"${ED.lupa?' checked':''}> 🔍 Lupa</label><label><input type="checkbox" id="edCor"${ED.soCor?' checked':''}> Mesma cor</label><label>Tol. <input type="range" id="edT" min=".04" max=".4" step=".01" value="${ED.tol}"></label>
+  <div class="edg"><label>Tam. <input type="range" id="edR" min=".01" max="1" step=".005" value="${ED.r}"> <span id="edRv">${Math.round(ED.r*100)}</span></label><label>Desloc. <input type="range" id="edD" min="0" max="140" step="1" value="${ED.desl}"> <span id="edDv">${ED.desl}</span></label><label><input type="checkbox" id="edEsp"${ED.espelho?' checked':''}> ↔ Espelhar lados</label><label><input type="checkbox" id="edPr"${ED.preciso?' checked':''}> 🎯 Preciso</label><label><input type="checkbox" id="edLp"${ED.lupa?' checked':''}> 🔍 Lupa</label><label><input type="checkbox" id="edCor"${ED.soCor?' checked':''}> Mesma cor</label><label>Tol. <input type="range" id="edT" min=".04" max=".4" step=".01" value="${ED.tol}"></label>
    </div>
   <div class="edg" id="edLacoBar" style="display:none">Laço: toque ponto por ponto · ${B('laco_ok','✔ Fechar e marcar')}${B('laco_volta','↶ Tirar ponto')}${B('laco_cancela','✖ Cancelar')}<label><input type="checkbox" id="edEsq"${ED.esq?' checked':''}> Esquadro (retas a 90°/45°)</label></div></div>
  <div id="edLado" class="edg" style="position:absolute;right:4px;bottom:4px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw">${B('mover','✋ Mover')}${B('marcar','✏️ Marcar')}${B('v_fr','Frente')}${B('v_tr','Trás')}${B('v_es','Esq.')}${B('v_di','Dir.')}${B('v_ci','Cima')}${B('z_mais','➕')}${B('z_menos','➖')}${B('centro','⌖ Centro')}</div>
@@ -2068,7 +2068,7 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
   else if(a==='z_mais')ED.dist=clamp(ED.dist*.75,1.2,40);else if(a==='z_menos')ED.dist=clamp(ED.dist/.75,1.2,40);else if(a==='centro'){ED.tgt=null;ED.pan=[0,0]}
   else if(a==='laco_ok'){if(ED.laco.length>=3)edForma(ED.laco.slice());ED.laco=[];desenha(null)}else if(a==='laco_volta'){ED.laco.pop();desenha(ED.laco)}else if(a==='laco_cancela'){ED.laco=[];desenha(null)}
   else{ED.mode=a;ED.pinta=true;ED.laco=[];desenha(null)}marca()});
- $('edR').oninput=e=>{ED.r=+e.target.value;ED.verTam=performance.now();ED.ultD=0;$('edRv').textContent=Math.round(ED.r*100)};$('edD').oninput=e=>{ED.desl=+e.target.value;$('edDv').textContent=ED.desl};$('edLp').onchange=e=>ED.lupa=e.target.checked;$('edPr').onchange=e=>ED.preciso=e.target.checked;$('edT').oninput=e=>ED.tol=+e.target.value;$('edCor').onchange=e=>ED.soCor=e.target.checked;$('edEsq').onchange=e=>ED.esq=e.target.checked;
+ $('edR').oninput=e=>{ED.r=+e.target.value;ED.verTam=performance.now();ED.ultD=0;$('edRv').textContent=Math.round(ED.r*100)};$('edD').oninput=e=>{ED.desl=+e.target.value;$('edDv').textContent=ED.desl};$('edLp').onchange=e=>ED.lupa=e.target.checked;$('edPr').onchange=e=>ED.preciso=e.target.checked;$('edEsp').onchange=e=>{ED.espelho=e.target.checked;toast(ED.espelho?'Espelho ligado: o que marcar de um lado sai igual do outro':'Espelho desligado',2000)};$('edT').oninput=e=>ED.tol=+e.target.value;$('edCor').onchange=e=>ED.soCor=e.target.checked;$('edEsq').onchange=e=>ED.esq=e.target.checked;
  $('edMin').onclick=ev=>{ev.stopPropagation();ED.min=!ED.min;for(const k of ['edBar','edLado'])$(k).style.display=ED.min?'none':'';$('edMin').textContent=ED.min?'▴ Ferramentas':'▾ Esconder'};
  const pts=new Map();let pinch=0,mid=null,ultT=0,ultToque=0,arrastou=false,ini=null,dois=false;const bp=e=>[e.clientX,e.clientY-ED.desl];
  d.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label,.edg'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});d.setPointerCapture(e.pointerId);arrastou=false;
@@ -2096,7 +2096,14 @@ function edUI(){document.body.classList.add('editando');const d=document.createE
  d.addEventListener('wheel',e=>{ED.dist=clamp(ED.dist*(e.deltaY>0?1.1:.9),1.2,40);e.preventDefault()},{passive:false});
  addEventListener('resize',ajOv)}
 /* forma desenhada na tela vira marcação na lataria (só o que está virado para a câmera) */
-function edForma(poly){edPasso();const r=renderer.domElement.getBoundingClientRect();camera.updateMatrixWorld();const pv=new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),cp=camera.position;
+/* espelho: reflete de um lado do veículo para o outro (eixo do meio da lataria) */
+function edMir(){const v=ED.v;v.g.updateMatrixWorld(true);if(ED.mirC===undefined||ED.mirV!==v){const inv=new THREE.Matrix4().copy(v.g.matrixWorld).invert(),bb=new THREE.Box3(),q=new THREE.Vector3();
+  for(const m of ED.ms){m.updateMatrixWorld(true);if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;for(let i=0;i<8;i++){q.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).applyMatrix4(inv);bb.expandByPoint(q)}}
+  ED.mirC=(bb.min.x+bb.max.x)/2;ED.mirV=v}
+ const G=v.g.matrixWorld,Gi=new THREE.Matrix4().copy(G).invert(),c=ED.mirC;
+ return new THREE.Matrix4().multiplyMatrices(G,new THREE.Matrix4().makeTranslation(c,0,0)).multiply(new THREE.Matrix4().makeScale(-1,1,1)).multiply(new THREE.Matrix4().makeTranslation(-c,0,0)).multiply(Gi)}
+function edForma(poly){edPasso();edFormaUm(poly,null);if(ED.espelho)edFormaUm(poly,edMir(),true)}
+function edFormaUm(poly,MIR,quieto){const r=renderer.domElement.getBoundingClientRect();camera.updateMatrixWorld();const pv=new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),cp=camera.position.clone();if(MIR){pv.multiply(MIR);cp.applyMatrix4(MIR)}
  let bx0=1e9,by0=1e9,bx1=-1e9,by1=-1e9;for(const p of poly){bx0=Math.min(bx0,p[0]);by0=Math.min(by0,p[1]);bx1=Math.max(bx1,p[0]);by1=Math.max(by1,p[1])}
  const v=new THREE.Vector3(),n=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3(),w0=new THREE.Vector3(),w1=new THREE.Vector3(),w2=new THREE.Vector3();let tot=0;
  for(const m of ED.ms){const I=edLeve(m),pa=m.geometry.attributes.position,M=new THREE.Matrix4().multiplyMatrices(pv,m.matrixWorld),mw=m.matrixWorld,sel=[];
@@ -2107,7 +2114,7 @@ function edForma(poly){edPasso();const r=renderer.domElement.getBoundingClientRe
    w0.set(pa.getX(ia),pa.getY(ia),pa.getZ(ia)).applyMatrix4(mw);w1.set(pa.getX(ib),pa.getY(ib),pa.getZ(ib)).applyMatrix4(mw);w2.set(pa.getX(ic),pa.getY(ic),pa.getZ(ic)).applyMatrix4(mw);
    n.crossVectors(e1.subVectors(w1,w0),e2.subVectors(w2,w0));if(n.dot(e1.subVectors(cp,w0))<=0)continue;sel.push(t)}
   if(sel.length){tot+=sel.length;edPinta(m,I,sel,{proj:M,poly,rx:r.left,ry:r.top,rw:r.width,rh:r.height,_g:1,cor:null})}}
- if(!tot)toast('A forma não pegou nenhuma parte do veículo',1500)}
+ if(!tot&&!quieto)toast('A forma não pegou nenhuma parte do veículo',1500)}
 function edRaio(x,y){const r=renderer.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1),camera);return rc.intersectObjects(ED.ms,false)[0]}
 function edAuto(){const v=ED.v,P=busDef(v.busId).prof,hw=P.hw||1.25,top=P.top||3.4,z0=(P.cz||0)-(P.hl||6),z1=(P.cz||0)+(P.hl||6);
  for(const m of ED.ms){const I=edLeve(m),pa=m.geometry.attributes.position,o=m.material.userData.pOwn;if(!o||!o.uTile.value.x)continue;const sel=[];
@@ -2126,7 +2133,9 @@ function edLeve(m){let I=ED.info.get(m);if(I)return I;const g=m.geometry,pa=g.at
 function edInfo(m){const I=edLeve(m);if(I.vt)return I;const g=m.geometry,pa=g.attributes.position,key=new Map(),wv=new Int32Array(pa.count);let nw=0;
  for(let i=0;i<pa.count;i++){const k=Math.round(pa.getX(i)*500)+','+Math.round(pa.getY(i)*500)+','+Math.round(pa.getZ(i)*500);let w=key.get(k);if(w===undefined){w=nw++;key.set(k,w)}wv[i]=w}
  const vt=Array.from({length:nw},()=>[]);for(let t=0;t<I.nt;t++)for(let j=0;j<3;j++)vt[wv[I.vid(t*3+j)]].push(t);I.wv=wv;I.vt=vt;return I}
-function edToque(x,y){const hit=edRaio(x,y);if(hit)ED.ultD=hit.distance;if(!hit){if(ED.mode==='balde')toast('Toque em cima do veículo',1200);return}
+function edToque(x,y){const hit=edRaio(x,y);if(hit)ED.ultD=hit.distance;edToqueHit(hit);
+ if(ED.espelho&&hit){const r=renderer.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1),camera);const M=edMir(),o=rc.ray.origin.clone(),e=o.clone().add(rc.ray.direction);o.applyMatrix4(M);e.applyMatrix4(M);rc.set(o,e.sub(o).normalize());const h2=rc.intersectObjects(ED.ms,false)[0];if(h2&&h2.point.distanceTo(hit.point)>.05)edToqueHit(h2,true)}}
+function edToqueHit(hit,quieto){if(!hit){if(ED.mode==='balde'&&!quieto)toast('Toque em cima do veículo',1200);return}
  const m=hit.object,I=ED.mode==='balde'?edInfo(m):edLeve(m);
  if(ED.mode==='balde'&&I.col&&hit.faceIndex!==undefined){const s0=hit.faceIndex,c0=edCorUV(m,I,hit),vis=new Uint8Array(I.nt),fila=[s0],sel=[];vis[s0]=1;
   const ct=[I.col[s0*3],I.col[s0*3+1],I.col[s0*3+2]];
