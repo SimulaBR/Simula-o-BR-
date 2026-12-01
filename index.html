@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 50 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 51 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1188,6 +1188,15 @@ function pertoLant(alvo,C,sg,W){const pa=alvo.geometry.attributes.position.array
   if(Math.abs(cx-xa)<mg&&cy>ya&&cy<yb&&cz>za&&cz<zb)for(let q=0;q<9;q++)o.push(pa[i+q])}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o,3));g.computeBoundingSphere();
  const m=new THREE.Mesh(g,alvo.material);m.updateMatrixWorld(true);return m}
+function acelRaio(pa,dir){const n=dir.clone().normalize(),e1=(Math.abs(n.y)<.9?new THREE.Vector3(0,1,0):new THREE.Vector3(1,0,0)).cross(n).normalize(),e2=n.clone().cross(e1),cs=.12,M=new Map(),T=pa.length/9;
+ const p1=i=>pa[i]*e1.x+pa[i+1]*e1.y+pa[i+2]*e1.z,p2=i=>pa[i]*e2.x+pa[i+1]*e2.y+pa[i+2]*e2.z;
+ for(let t=0;t<T;t++){const i=t*9,a1=p1(i),b1=p1(i+3),c1=p1(i+6),a2=p2(i),b2=p2(i+3),c2=p2(i+6),x0=Math.floor(Math.min(a1,b1,c1)/cs),x1=Math.floor(Math.max(a1,b1,c1)/cs),y0=Math.floor(Math.min(a2,b2,c2)/cs),y1=Math.floor(Math.max(a2,b2,c2)/cs);
+  if((x1-x0+1)*(y1-y0+1)>900)continue;for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const k=x*100003+y;let l=M.get(k);if(!l)M.set(k,l=[]);l.push(i)}}
+ return (o,far)=>{const l=M.get(Math.floor((o.x*e1.x+o.y*e1.y+o.z*e1.z)/cs)*100003+Math.floor((o.x*e2.x+o.y*e2.y+o.z*e2.z)/cs));if(!l)return null;let bt=far,hit=null;
+  for(const i of l){const ax=pa[i],ay=pa[i+1],az=pa[i+2],ux=pa[i+3]-ax,uy=pa[i+4]-ay,uz=pa[i+5]-az,vx=pa[i+6]-ax,vy=pa[i+7]-ay,vz=pa[i+8]-az,
+   px=n.y*vz-n.z*vy,py=n.z*vx-n.x*vz,pz=n.x*vy-n.y*vx,det=ux*px+uy*py+uz*pz;if(Math.abs(det)<1e-12)continue;const id=1/det,sx=o.x-ax,sy=o.y-ay,sz=o.z-az,uu=(sx*px+sy*py+sz*pz)*id;if(uu<0||uu>1)continue;
+   const qx=sy*uz-sz*uy,qy=sz*ux-sx*uz,qz=sx*uy-sy*ux,vv=(n.x*qx+n.y*qy+n.z*qz)*id;if(vv<0||uu+vv>1)continue;const t=(vx*qx+vy*qy+vz*qz)*id;if(t>0&&t<bt){bt=t;hit=1}}
+  return hit?{point:o.clone().addScaledVector(n,bt),distance:bt}:null}}
 function geoLant(alvo0,C0,sg){const TRI=[];let triPa=null;
  const grudar=(p,off)=>{if(!triPa){triPa=alvo0.__perto||null}const pa=alvoTri.pa;let best=1e9,bx=0,by=0,bz=0,nx=0,ny=0,nz=0;const t=new THREE.Triangle(),c=new THREE.Vector3();
   for(let i=0;i<pa.length;i+=9){const cx=(pa[i]+pa[i+3]+pa[i+6])/3-p.x,cy=(pa[i+1]+pa[i+4]+pa[i+7])/3-p.y,cz=(pa[i+2]+pa[i+5]+pa[i+8])/3-p.z;if(cx*cx+cy*cy+cz*cz>best+1.5)continue;
@@ -1197,14 +1206,14 @@ function geoLant(alvo0,C0,sg){const TRI=[];let triPa=null;
  const alvo=pertoLant(alvo0,C,sg,W);alvoTri.pa=alvo.geometry.attributes.position.array;const LH=[],BAIXO=new THREE.Vector3(0,-1,0);
  const d=FR?new THREE.Vector3(Math.sin(th)*sg,0,Math.cos(th)):new THREE.Vector3(Math.sin(th)*sg,0,-Math.cos(th)),lado=FR?new THREE.Vector3(Math.cos(th)*sg,0,-Math.sin(th)):new THREE.Vector3(Math.cos(th)*sg,0,Math.sin(th)),dn=d.clone().negate(),rc=new THREE.Raycaster(),pos=[],uv=[],idx=[];rc.far=6;
  const rr=(+C.rot||0)*Math.PI/180*sg,cr=Math.cos(rr),sr=Math.sin(rr);
- const off=D.tampa?.014:D.fundo?.012:.025,HP=[],OR=[];
+ const off=D.tampa?.014:D.fundo?.012:.025,HP=[],OR=[],AC={},raio=(o,dir,far)=>{const k=dir.x.toFixed(3)+','+dir.y.toFixed(3)+','+dir.z.toFixed(3);return (AC[k]||(AC[k]=acelRaio(alvoTri.pa,dir)))(o,far)};
  for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const u=i/NU,v=j/NV,a0=(u-.5)*W,b0=(v-.5)*C.h,o=new THREE.Vector3(sg*C.x,C.y+C.h/2+a0*sr+b0*cr,C.z).addScaledVector(lado,a0*cr-b0*sr).addScaledVector(d,3);
-  rc.set(o,dn);const h=rc.intersectObject(alvo,false)[0];HP.push(h&&h.distance<3.9?h.point.clone():null);OR.push(o)}
+  const h=raio(o,dn,3.9);HP.push(h?h.point:null);OR.push(o)}
  const em=(j,i)=>HP[j*(NU+1)+i];
- const subir=(j,i)=>{let jj=j-1;while(jj>=0&&!em(jj,i))jj--;if(jj<0)return null;const s2=(j-jj)/NV*C.h,or=em(jj,i).clone().addScaledVector(d,-s2);or.y+=3;rc.set(or,BAIXO);const h2=rc.intersectObject(alvo,false)[0];return h2&&h2.distance<4?{q:h2.point.clone().add(new THREE.Vector3(0,off,0)),g:s2}:null};
+ const subir=(j,i)=>{let jj=j-1;while(jj>=0&&!em(jj,i))jj--;if(jj<0)return null;const s2=(j-jj)/NV*C.h,or=em(jj,i).clone().addScaledVector(d,-s2);or.y+=3;const h2=raio(or,BAIXO,4);return h2?{q:h2.point.clone().add(new THREE.Vector3(0,off,0)),g:s2}:null};
  const dobrar=(j,i)=>{let r=null;for(const st of [-1,1]){let ii=i+st;while(ii>=0&&ii<=NU&&!em(j,ii))ii+=st;if(ii<0||ii>NU)continue;const sgn=-st,s2=Math.abs(i-ii)/NU*W;if(r&&r.g<=s2)continue;
-   const P=em(j,ii),t=lado.clone().multiplyScalar(sgn),or=P.clone().addScaledVector(d,-s2).addScaledVector(t,3);rc.set(or,t.clone().negate());const h2=rc.intersectObject(alvo,false)[0];
-   if(h2&&h2.distance<4)r={q:h2.point.clone().addScaledVector(t,off),g:s2}}return r};
+   const P=em(j,ii),t=lado.clone().multiplyScalar(sgn),or=P.clone().addScaledVector(d,-s2).addScaledVector(t,3);const h2=raio(or,t.clone().negate(),4);
+   if(h2)r={q:h2.point.clone().addScaledVector(t,off),g:s2}}return r};
  for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const u=i/NU,v=j/NV,P=em(j,i);let q;
   if(P)q=P.clone().addScaledVector(d,off);
   else{const A=subir(j,i),B=dobrar(j,i),E=A&&B?(A.g<=B.g?A:B):A||B;q=E?E.q:grudar(OR[j*(NU+1)+i].clone().addScaledVector(d,-3),off)}
