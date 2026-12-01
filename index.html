@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 44 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 45 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1033,7 +1033,7 @@ function sanfona(v){const t=v.trailer;if(!t||!t.artic||!v.busId){if(v.sanf){scen
  pa.needsUpdate=true;v.sanf.geometry.computeVertexNormals();v.sanf.visible=v.g.visible&&!(G.cam===1&&G.active===v&&G.mode==='drive'&&false)}
 const cabecaDe=t=>{let p=t.attached,n=0;while(p&&!p.busId&&n++<4)p=p.attached;return p&&p.busId?p:null};
 function lantCarreta(t){const c=cabecaDe(t),id=c?c.busId:null,key=(id||'-')+'|'+(G.lantRev||0);if(t.lantKey===key)return;t.lantKey=key;
- if(t.lant&&t.lant.g){if(t.lant.g.parent)t.lant.g.parent.remove(t.lant.g);t.lant.g.traverse(m=>{if(m.isMesh)m.geometry.dispose()})}t.lant=null;
+ if(t.lant&&t.lant.g){if(t.lant.g.parent)t.lant.g.parent.remove(t.lant.g);t.lant.g.traverse(m=>{if(m.isMesh&&!m.geometry.userData.cache)m.geometry.dispose()})}t.lant=null;
  const cf=id&&lantCfg(busDef(id));if(!cf)return;const p0=(cf.pecas||[cf]).find(p=>LDES[p.des]);if(!p0)return;const D=CARR_DADOS[t.modelo],q=D.tail[0];
  const C={des:p0.des,h:p0.h,w:p0.w,ang:0,esp:p0.esp,x:Math.abs(q[0]),y:q[1]-p0.h/2,z:q[2]-.02};
  try{t.lant=montarLant(t.g,C,'car_'+t.modelo);for(const m of t.g.children)if(m.isMesh&&m.material===t.mBrake)m.visible=false}catch(e){console.warn('lanterna carreta',e)}}
@@ -1187,7 +1187,7 @@ function pertoLant(alvo,C,sg,W){const pa=alvo.geometry.attributes.position.array
   if(Math.abs(cx-xa)<mg&&cy>ya&&cy<yb&&cz>za&&cz<zb)for(let q=0;q<9;q++)o.push(pa[i+q])}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o,3));g.computeBoundingSphere();
  const m=new THREE.Mesh(g,alvo.material);m.updateMatrixWorld(true);return m}
-function geoLant(alvo0,C0,sg){const C={...C0,...(C0.lados&&C0.lados[sg>0?'E':'D']||{})},D=LDES[C.des],W=C.w!=null&&C.w>0?C.w:C.h*D.p,NU=Math.max(8,Math.min(40,Math.round(W*12))),NV=Math.max(12,Math.min(30,Math.round(C.h*14))),th=(C.ang!=null?C.ang:30)*Math.PI/180,FR=!!C.fr,inv=!FR&&!!C.uni;
+function geoLant(alvo0,C0,sg){const C={...C0,...(C0.lados&&C0.lados[sg>0?'E':'D']||{})},D=LDES[C.des],W=C.w!=null&&C.w>0?C.w:C.h*D.p,NU=Math.max(8,Math.min(24,Math.round(W*10))),NV=Math.max(10,Math.min(18,Math.round(C.h*12))),th=(C.ang!=null?C.ang:30)*Math.PI/180,FR=!!C.fr,inv=!FR&&!!C.uni;
  const alvo=pertoLant(alvo0,C,sg,W);
  const d=FR?new THREE.Vector3(Math.sin(th)*sg,0,Math.cos(th)):new THREE.Vector3(Math.sin(th)*sg,0,-Math.cos(th)),lado=FR?new THREE.Vector3(Math.cos(th)*sg,0,-Math.sin(th)):new THREE.Vector3(Math.cos(th)*sg,0,Math.sin(th)),dn=d.clone().negate(),rc=new THREE.Raycaster(),pos=[],uv=[],idx=[];rc.far=6;
  const rr=(+C.rot||0)*Math.PI/180*sg,cr=Math.cos(rr),sr=Math.sin(rr);
@@ -1195,14 +1195,14 @@ function geoLant(alvo0,C0,sg){const C={...C0,...(C0.lados&&C0.lados[sg>0?'E':'D'
   rc.set(o,dn);const h=rc.intersectObject(alvo,false)[0];const q=h?h.point.clone().addScaledVector(d,D.tampa?.014:D.fundo?.012:.025):o.addScaledVector(d,-3);pos.push(q.x,q.y,q.z);uv.push((!!C.esp)!==inv?1-u:u,v)}
  for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const a=j*(NU+1)+i,b=a+1,c=a+NU+1,e=c+1;if((sg>0)!==FR)idx.push(a,b,c,b,e,c);else idx.push(a,c,b,b,c,e)}
  alvo.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
-const ALVO={},ALVOF={};function montarLant(root,cfg,id){const pecas=(cfg.pecas||[cfg]).filter(p=>LDES[p.des]);if(!pecas.length)return null;const lg=new THREE.Group();lg.name='lantDes';root.add(lg);
+const GEOC=new Map();const ALVO={},ALVOF={};function montarLant(root,cfg,id){const pecas=(cfg.pecas||[cfg]).filter(p=>LDES[p.des]);if(!pecas.length)return null;const lg=new THREE.Group();lg.name='lantDes';root.add(lg);
  const L={led:[],re:[],E:[],D:[],farol:[],tampa:[],g:lg};
  const brilho=t=>new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,opacity:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
  for(const C of pecas){const T=texturasLant(C.des),D=LDES[C.des],fr=!!(C.fr!=null?C.fr:D.fr),uni=!!(C.uni!=null?C.uni:D.uni),P={...C,fr,uni};
   const alvo=fr?(ALVOF[id]||(ALVOF[id]=lataFrente(root))):(ALVO[id]||(ALVO[id]=lataTraseira(root)));
   const base=D.tampa?new THREE.MeshLambertMaterial({map:T.base,color:0xeeeeee,transparent:true,alphaTest:.3,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}):new THREE.MeshLambertMaterial({map:T.base,transparent:true,alphaTest:.3,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
   if(D.tampa)L.tampa.push(base);
-  for(const sg of uni?[1]:[1,-1]){const g=geoLant(alvo,P,sg),lado=sg>0?'E':'D';const add=m=>{const e=new THREE.Mesh(g,m);e.renderOrder=D.tampa?1:2;lg.add(e)};add(base);
+  for(const sg of uni?[1]:[1,-1]){const gk=id+'|'+sg+'|'+JSON.stringify(P);let g=GEOC.get(gk);if(g){GEOC.delete(gk);GEOC.set(gk,g)}else{g=geoLant(alvo,P,sg);g.userData.cache=true;GEOC.set(gk,g);if(GEOC.size>300){const [k0,g0]=GEOC.entries().next().value;GEOC.delete(k0);g0.dispose()}}const lado=sg>0?'E':'D';const add=m=>{const e=new THREE.Mesh(g,m);e.renderOrder=D.tampa?1:2;lg.add(e)};add(base);
    for(const c of D.c){const m=brilho(T[c]);add(m);if(c==='seta')L[lado].push(m);else if(L[c])L[c].push(m)}}}
  return L}
 /* cor da tampa lisa = cor da lataria do veículo (pintura do jogador ou a cor da textura original) */
@@ -1541,7 +1541,7 @@ try{G.lantLocal=JSON.parse(localStorage.getItem('sb_lant_aj')||'{}')||{}}catch(e
 const lantOk=(c,def)=>c&&!c.off&&(c.ver||1)===(def.prof.lantVer||1);
 const lantCfg=def=>(G.lantPrev&&G.lantPrev.id===def.id?G.lantPrev.cfg:null)||(lantOk(G.lantLocal[def.id],def)?G.lantLocal[def.id]:null)||(lantOk(G.lantArq[def.id],def)?G.lantArq[def.id]:null)||null;
 function refazLant(v){if(!v||!v.glbRoot||!v.busId)return;const def=busDef(v.busId),cfg=lantCfgV(v,def);
- if(v.lant&&v.lant.g){if(v.lant.g.parent)v.lant.g.parent.remove(v.lant.g);v.lant.g.traverse(m=>{if(m.isMesh)m.geometry.dispose()})}
+ if(v.lant&&v.lant.g){if(v.lant.g.parent)v.lant.g.parent.remove(v.lant.g);v.lant.g.traverse(m=>{if(m.isMesh&&!m.geometry.userData.cache)m.geometry.dispose()})}
  v.lant=null;if(cfg){try{v.lant=montarLant(v.glbRoot.userData.susp||v.glbRoot,cfg,def.id)}catch(e){console.warn('lanterna',e)}}if(v.setGLB)v.setGLB.lant=v.lant;try{tingirTampa(v)}catch(e){}}
 const refazLantId=id=>{G.lantRev=(G.lantRev||0)+1;for(const v of [...new Set([BUS,BUS2,TRUCK,...PV,...AI.map(a=>a.v)])])if(v.busId===id)refazLant(v)};
 false&&fetch('modelos/lanternas/ajustes.json?v='+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{G.lantArq=j&&typeof j==='object'?j:{};
@@ -1557,7 +1557,7 @@ function trocarAjLant(id){const A=G.aj,def=busDef(id);G.lantPrev=null;A.id=id;A.
  clearInterval(A.tm);A.tm=setInterval(()=>{const v=busOf(def.tipo);if(!G.aj||G.aj.id!==id){clearInterval(A.tm);return}
   if(v.busId===id&&G.mode==='drive'&&G.active===v){clearInterval(A.tm);A.v=v;v.hb=true;v.speed=0;A.cfg=JSON.parse(JSON.stringify(lantCfg(def)||{pecas:[]}));if(!A.cfg.pecas)A.cfg={pecas:A.cfg.off?[]:[A.cfg]};A.hist=[];A.vista='tras';
    CAM.yaw=.42;CAM.pitch=-.05;CAM.zoom=.62;desenharAjLant()}},200)}
-function aplicarAjLant(){const A=G.aj;desenharAjLant();clearTimeout(A.tRef);A.tRef=setTimeout(()=>{if(G.aj!==A)return;G.lantPrev={id:A.id,cfg:A.cfg};refazLantId(A.id)},160);return;G.lantPrev={id:A.id,cfg:A.cfg};refazLantId(A.id);desenharAjLant()}
+function aplicarAjLant(){const A=G.aj;desenharAjLant();clearTimeout(A.tRef);A.tRef=setTimeout(()=>{if(G.aj!==A)return;G.lantPrev={id:A.id,cfg:A.cfg};if(A.v&&A.v.busId===A.id)refazLant(A.v);else refazLantId(A.id)},120);return;G.lantPrev={id:A.id,cfg:A.cfg};refazLantId(A.id);desenharAjLant()}
 const alvoAjLant=()=>{const C=G.aj.cfg;return C.pecas?(G.aj.peca>=0&&C.pecas[G.aj.peca]?[C.pecas[G.aj.peca]]:C.pecas):[C]};
 function fecharAjLant(){const A=G.aj;if(!A)return;clearInterval(A.tm);G.lantPrev=null;if(A.id)refazLantId(A.id);A.el.remove();G.time=A.t0;G.aj=null;CAM.idle=9;document.body.classList.remove('aj')}
 function exportarLant(){const tudo={...G.lantArq,...G.lantLocal},txt=JSON.stringify(tudo,null,1);
@@ -1683,7 +1683,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 44) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 45) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
