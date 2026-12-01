@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 38 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 39 · 01/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1294,7 +1294,7 @@ function fecharShowroom(){SH.on=false;const el=$('show');if(el)el.classList.remo
 function shTamanho(){const cv=$('shCv');if(!cv||!SH.ren)return;const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight*.6;SH.ren.setSize(w,h,false);SH.cam.aspect=w/h;SH.cam.updateProjectionMatrix()}
 function shLoop(){if(!SH.on)return;requestAnimationFrame(shLoop);if(SH.drag===null)SH.ang+=.004;SH.plat.rotation.y=SH.ang;shTamanho();SH.ren.render(SH.scene,SH.cam)}
 function shGrupo(M,pular){const g=new THREE.Group();for(const n of M.nodes){if(n.name==='interior')continue;const piv=new THREE.Group();piv.position.fromArray(n.t);g.add(piv);
- for(const p of n.prims){const m=new THREE.Mesh(p.g,M.mats[p.mi]||M.mats[0]);if(/^(carroceria|porta)/.test(n.name))m.userData.corpoPrev=true;piv.add(m)}}return g}
+ for(const p of n.prims){const m=new THREE.Mesh(p.g,M.mats[p.mi]||M.mats[0]);if(n.name==='carroceria'||n.name==='carroceria_dentro'||n.name.startsWith('porta'))m.userData.corpoPrev=true;piv.add(m)}}return g}
 async function shRodasSkin(g,d,id){if(d.prof.rodas){try{await getRoda();montarRodas(g,{wheels:[],front:[]},d.prof)}catch(e){}}
  try{await detalheVitrine(g,id)}catch(e){}}
 async function shModelo(it){if(it.car){const T=CARR_TIPOS[it.k];if(!T||!T.arq)return null;await carregarCarretas().catch(()=>{});const gs=T.arq.map(a=>MODELS[a]).filter(Boolean);if(!gs.length)return null;
@@ -1635,7 +1635,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 38) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 39) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -2338,7 +2338,7 @@ if(uPOn>.5){vec3 pc=diffuseColor.rgb;float pV=max(pc.r,max(pc.g,pc.b)),pMn=min(p
   pm*=max(lado,max(teto,pontas));
   psh=clamp(pV/max(uVref,.2),0.,1.12);}
  #endif
- if(uDetOn>.5){pm=pPrata;psh=clamp(.84+.16*pV/max(uVref,.2),.84,1.06);}
+ if(uDetOn>.5){pm=pPrata;psh=clamp(.84+.16*pV/max(uVref,.2),.84,1.06);if(skA>.5){float br=smoothstep(max(.3,uVref*.5),max(.4,uVref*.64),pV);pm=max(pm,(1.-step(.5,pdm.a))*br);}}
  float pf=0.;if(uEsc>.5&&uDetOn<.5&&zn>uBox.x&&zn<uBox.y&&yn>uBox.z&&yn<uBox.w&&abs(nn.x)>.55)pf=1.;pm=max(pm,pf);psh=max(psh,pf*.92);
  vec3 col=uC1;
  if(uPat>.5&&uPat<1.5)col=yn<uH?uC1:uC2;
@@ -2359,7 +2359,7 @@ function patchPintura(mt,SU,own){const prev=mt.onBeforeCompile,pk=mt.customProgr
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;attribute vec3 aVP;attribute vec3 aVN;varying vec3 vVP;varying vec3 vVN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPL=position;vPN=objectNormal;vVP=aVP;vVN=aVN;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY,uEdit;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;uniform float uSkOn,uSkSo;uniform sampler2D uSkMap;'+PV_GLSL)
    .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n'+PINT_GLSL)};
- mt.customProgramCacheKey=()=>pk+'|pint12';mt.needsUpdate=true}
+ mt.customProgramCacheKey=()=>pk+'|pint13';mt.needsUpdate=true}
 function novoSU(){return{uAjL:{value:new THREE.Vector4(0,0,1,1)},uAjR:{value:new THREE.Vector4(0,0,1,1)},uAjF:{value:new THREE.Vector4(0,0,1,1)},uAjT:{value:new THREE.Vector4(0,0,1,1)},uAjC:{value:new THREE.Vector4(0,0,1,1)},uDvOn:{value:0},uDvMap:{value:TEX1},uLay0:{value:new THREE.Vector4()},uLay1:{value:new THREE.Vector4(1,1,1,.35)},uLay2:{value:new THREE.Vector2(1,1)},uSkOn:{value:0},uSkSo:{value:0},uSkMap:{value:TEX1},uEdit:{value:0},uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
 /* troca os materiais da lataria (uma vez por modelo montado) pelos que aceitam pintura e detalhes */
 /* molde de pintura: todas as texturas da lataria lado a lado numa grade (ordem pelo nome do material) */
