@@ -221,7 +221,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 69 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 70 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -231,7 +231,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-02y';
+const VERSAO='2026-12-02z';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1926,7 +1926,7 @@ async function netTrocar(r){if(G.carregando)return;const def=busDef(r.modelo);if
 /* ---- ajustes do administrador (valem para todos) ---- */
 G.farolArq={};G.farolLocal=(()=>{try{return JSON.parse(localStorage.getItem('sb_farol_aj')||'{}')}catch(e){return{}}})();
 async function netAjustes(){if(!NET.sb)return;const {data,error}=await NET.sb.from('ajustes').select('*');if(error||!data)return;
- for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
+ for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
 async function netSalvarAjuste(modelo,tipo,dados){if(!NET.user||!ehAdm())return false;
  const {error}=await NET.sb.from('ajustes').upsert({modelo,tipo,dados,atualizado_em:new Date().toISOString(),atualizado_por:NET.user.id});if(error){toast('Não salvei no servidor: '+netErro(error),4000);return false}return true}
 
@@ -1965,7 +1965,7 @@ function abrirAdm(){if(!ehAdm())return;if(G.menu)toggleMenu(false);let el=$('adm
 function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).map(b=>({id:b.id,tipo:CAT_TIPO[b.tipo],nome:b.nome})),...Object.keys(CARR_TIPOS).map(k=>({id:'carreta_'+k,tipo:'carreta',nome:'Carreta '+CARR_TIPOS[k].n}))];
  const st={beta:'🧪 Beta (só você)',publico:'✅ Público',oculto:'🚫 Fora da loja'};
  let h=`<div class="card"><div class="row"><h2 style="font-size:22px">🛠 Administrador</h2><button class="btn" data-a="x">Fechar</button></div>
-  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button></div>
+  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button><button class="btn" data-a="sons">🔊 Sons dos veículos</button></div>
   <div id="admSu"></div><div id="admSk"></div>
   <h4>Veículos</h4><p class="note" style="margin:0 0 6px">Veículo novo entra como <b>Beta</b>: só você vê e testa. Aprovou? Mude para <b>Público</b>, defina o preço e salve. <b>🗑 Lixeira</b>: o veículo some para todos os jogadores (da loja, da garagem e de quem já tem); só você continua vendo. Dá para tirar da lixeira quando quiser.</p>`;
  for(const t of ['onibus','caminhao','carreta']){h+=`<div class="bsT">${{onibus:'🚌 Ônibus',caminhao:'🚛 Caminhões',carreta:'🔗 Carretas'}[t]}</div>`;
@@ -1975,6 +1975,7 @@ function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).ma
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,row=b.closest('.admV');
   if(a==='x'){el.className='';return}
   if(a==='placas'){el.className='';abrirEditorPlacas();return}
+  if(a==='sons'){desenharSons(el);return}
   if(a==='luzes'){el.className='';abrirLuzes();return}
   if(a==='lantpc'){el.className='';abrirAjLant();return}
   const id=row.dataset.id,v=todos.find(x=>x.id===id);
@@ -1985,6 +1986,40 @@ function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).ma
    const {error}=await NET.sb.from('veiculos_catalogo').upsert(d);if(error){toast(netErro(error),3500);return}NET.cat[id]=d;toast('Salvo: '+d.nome+' · '+st[d.status]+(d.status==='publico'?' · '+brl(d.preco):''),2500);desenharAdm();return}
   if(a==='testar'){if(!NET.cat[id]){const {error}=await NET.sb.from('veiculos_catalogo').upsert({id,tipo:v.tipo,nome:v.nome,status:'beta',preco:0});if(error){toast(netErro(error));return}await netRecarregar()}
    el.className='';const r=NET.meus.find(x=>x.modelo===id);if(r)netTrocar(r);else netComprar(NET.cat[id])}})}
+/* ---------- editor de sons (administrador): cada parte do som de cada veículo, com ouvir e enviar arquivo; vale para todos ---------- */
+let SOMPV=null;
+function somOuvir(n,loop){initAudio();if(AC&&AC.state==='suspended')AC.resume();if(SOMPV){try{SOMPV.s.stop()}catch(e){}SOMPV=null}if(!n)return;
+ loadSnd(n).then(b=>{if(!b){toast('Não consegui tocar esse arquivo',2000);return}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=!!loop;g.gain.value=.8;s.connect(g);g.connect(master);s.start();if(loop)s.stop(AC.currentTime+4);SOMPV={s}})}
+function desenharSons(el){G.admSom=G.admSom||(G.active&&G.active.busId)||FROTA[0].id;const id=G.admSom,def=busDef(id),C=G.somCfg[id]=G.somCfg[id]||{},P=C.partes=C.partes||{},NM=C.nomes=C.nomes||{},N=somNomes(def),pad=SOM_MOTOR||def.som||'onibusN';
+ const ops=FROTA.map(b=>`<option value="${b.id}"${b.id===id?' selected':''}>${b.nome}</option>`).join('');
+ const nomeDe=v=>v==='-'?'(sem som)':/^https?:/.test(v)?'📁 '+(NM[v]||'arquivo enviado'):v;
+ let h=`<div class="card"><div class="row"><h2 style="font-size:22px">🔊 Sons dos veículos</h2><button class="btn" data-s="voltar">Voltar</button></div>
+  <p class="note">Escolha o veículo e, em cada parte, um som pronto ou envie um arquivo (mp3, wav ou ogg). Toque ▶ para ouvir. <b>Salvar para todos</b> vale para todos os jogadores.</p>
+  <select data-s="veic" style="width:100%;font-size:16px;margin:4px 0 10px">${ops}</select>`;
+ for(const [k,nome] of SOM_PARTES){const at=P[k]||'',lst=[...new Set([...SONS_PRONTOS,...Object.keys(NM),...(at&&at!=='-'?[at]:[])])];
+  const padN=k==='troca'?'(efeito do jogo)':k==='buzina'?'buzina_forte.wav':SONS_PRONTOS.includes(pad+'_'+k)?pad+'_'+k:'(nenhum)';
+  h+=`<div class="admV" data-k="${k}"><b style="min-width:190px">${nome}</b><select data-s="sel"><option value=""${!at?' selected':''}>Padrão: ${padN}</option><option value="-"${at==='-'?' selected':''}>(sem som)</option>${lst.map(x=>`<option value="${esc(x)}"${x===at?' selected':''}>${esc(nomeDe(x))}</option>`).join('')}</select>
+   <button class="btn" data-s="ouvir">▶</button><label class="btn" style="cursor:pointer">📁 Enviar<input type="file" accept="audio/*,.mp3,.wav,.ogg" data-s="arq" style="display:none"></label></div>`}
+ const gv=Math.round((C.giro==null?.5:C.giro)*100);
+ h+=`<div class="admV"><b style="min-width:190px">Giro alto na troca</b><input type="range" min="0" max="100" value="${gv}" data-s="giro" style="flex:1"><span data-s="gv">${gv}%</span></div>
+  <p class="note" style="margin:2px 0 8px">Quando troca a marcha com o motor muito acelerado, o giro dá um pico rápido antes de cair. 0% desliga o efeito.</p>
+  <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn pri" data-s="salvar">💾 Salvar para todos</button><button class="btn" data-s="padrao">↺ Voltar ao padrão deste veículo</button><button class="btn" data-s="parar">⏹ Parar som</button></div></div>`;
+ el.innerHTML=h;const aplicar=()=>{MOT.set=null};
+ el.querySelector('[data-s=voltar]').onclick=()=>{somOuvir(null);desenharAdm()};
+ el.querySelector('[data-s=veic]').onchange=e=>{G.admSom=e.target.value;desenharSons(el)};
+ el.querySelector('[data-s=parar]').onclick=()=>somOuvir(null);
+ const gi=el.querySelector('[data-s=giro]');gi.oninput=()=>{C.giro=+gi.value/100;el.querySelector('[data-s=gv]').textContent=gi.value+'%';aplicar()};
+ el.querySelectorAll('.admV[data-k]').forEach(row=>{const k=row.dataset.k,sel=row.querySelector('[data-s=sel]');
+  sel.onchange=()=>{P[k]=sel.value;if(!sel.value)delete P[k];aplicar();somOuvir(somNomes(def)[k],k==='lenta'||k==='alto')};
+  row.querySelector('[data-s=ouvir]').onclick=()=>somOuvir(somNomes(def)[k],k==='lenta'||k==='alto');
+  row.querySelector('[data-s=arq]').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>4e6){toast('Arquivo muito grande (máximo 4 MB)',3000);return}
+   if(!NET.user||!ehAdm()){toast('Entre como administrador para enviar',2500);return}
+   try{toast('Enviando '+f.name+'…',2000);const ext=(f.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,''),path=`oficial/sons/${id}/${k}_${Date.now()}.${ext}`;
+    const up=await NET.sb.storage.from('skins').upload(path,f,{upsert:true,contentType:f.type||'audio/mpeg'});if(up.error)throw up.error;
+    const url=NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl;NM[url]=f.name;P[k]=url;aplicar();toast('Enviado: '+f.name+' (falta Salvar para todos)',2500);desenharSons(el);somOuvir(url,k==='lenta'||k==='alto')}
+   catch(err){toast('Não enviei: '+netErro(err),3500)}}});
+ el.querySelector('[data-s=padrao]').onclick=()=>{if(!confirm('Voltar todos os sons de '+def.nome+' ao padrão?'))return;G.somCfg[id]={};aplicar();desenharSons(el)};
+ el.querySelector('[data-s=salvar]').onclick=async()=>{const d=G.somCfg[id]||{};if(await netSalvarAjuste('_som_'+id,'molde',d))toast('🔊 Sons de '+def.nome+' salvos para todos',2500)}}
 /* ---------- luzes: pontos de brilho configuráveis (substituem as lanternas montadas) ---------- */
 const TIPOS_LUZ={farol:'Farol baixo',alto:'Farol alto',lanterna:'Lanterna/freio',re:'Ré',seta:'Seta'};
 G.luzArq={};G.luzLocal=(()=>{try{return JSON.parse(localStorage.getItem('sb_luzes')||'{}')}catch(e){return{}}})();
@@ -3563,29 +3598,35 @@ function hud(F,tgt){const now=performance.now();if(now-miniT>90){miniT=now;drawM
    partida ao ligar; marcha lenta e rotação alta tocam juntas e trocam conforme o giro; na troca de marcha o giro cai
    com um "respiro" e um estalo do câmbio com o ar; ré com o bipe */
 const SND={},SNDp={};
-function loadSnd(n){if(SND[n]||SNDp[n])return SNDp[n]||Promise.resolve(SND[n]);
- return SNDp[n]=fetch('sons/'+n+(n.includes('.')?'':'.mp3')).then(r=>{if(!r.ok)throw new Error(n);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej)))
+function loadSnd(n){if(!n)return Promise.resolve(null);if(SNDp[n])return SNDp[n];if(n in SND)return Promise.resolve(SND[n]);
+ return SNDp[n]=fetch(/^(https?:|blob:)/.test(n)?n:'sons/'+n+(n.includes('.')?'':'.mp3')).then(r=>{if(!r.ok)throw new Error(n);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej)))
   .then(b=>{SND[n]=b;delete SNDp[n];return b}).catch(e=>{delete SNDp[n];SND[n]=null;console.warn('som não carregou:',n);return null})}
 const MOT={set:null,lenta:null,alto:null,freio:null,gl:null,ga:null,gf:null,re:null,gr:null,on:false,tOn:-9,gear:0,tTroca:-9,ac:null,tAc:-9,rd:null,tRd:-9,thr0:0};
-const SOM_MOTOR=null;  /* null = som de cada veículo (o antigo, onibusN) */
+const SOM_MOTOR=null;
+/* sons configuráveis pelo administrador (por veículo): cada parte usa um arquivo da pasta sons/ ou um enviado */
+G.somCfg={};const SOM_PARTES=[['partida','Ligar o motor'],['lenta','Parado ligado (marcha lenta)'],['acelera','Parado: acelerar e soltar'],['alto','Acelerando (giro alto)'],['reducao','Soltar o acelerador andando'],['troca','Troca de marcha'],['desliga','Desligar o motor'],['buzina','Buzina']];
+const SONS_PRONTOS=['onibusN_partida','onibusN_lenta','onibusN_alto','onibus_partida','onibus_lenta','onibus_alto','scania_partida','scania_lenta','scania_alto','scania_acelera','scania_reducao','scania_desliga','buzina_forte.wav','buzina_carro.wav','freio_tambor','marcha_re'];
+function somNomes(def){const c=(G.somCfg[def.id]||{}).partes||{},p=SOM_MOTOR||def.som||'onibusN',o={};
+ for(const [k] of SOM_PARTES)o[k]=c[k]!==undefined&&c[k]!==''?(c[k]==='-'?null:c[k]):(k==='troca'?null:k==='buzina'?'buzina_forte.wav':p+'_'+k);
+ o.giro=(G.somCfg[def.id]||{}).giro;if(o.giro==null)o.giro=.5;o.key=def.id+'|'+JSON.stringify(c);return o}  /* null = som de cada veículo (o antigo, onibusN) */
 function loopSrc(buf,g,margem){const s=AC.createBufferSource();s.buffer=buf;s.loop=true;if(margem){s.loopStart=.1;s.loopEnd=buf.duration-.1}s.connect(g);s.start(0,margem?.1:0);return s}
-function motorSet(p){if(MOT.set===p)return;motorStop();MOT.set=p;
+function motorSet(p,N){if(MOT.set===p)return;motorStop();MOT.set=p;N=N||{lenta:p+'_lenta',alto:p+'_alto',partida:p+'_partida'};
  if(!MOT.gl){MOT.gl=AC.createGain();MOT.ga=AC.createGain();MOT.gr=AC.createGain();MOT.gf=AC.createGain();for(const g of [MOT.gl,MOT.ga,MOT.gr,MOT.gf]){g.gain.value=0;g.connect(master)}}
- Promise.all([loadSnd(p+'_lenta'),loadSnd(p+'_alto'),loadSnd('marcha_re'),loadSnd('freio_tambor')]).then(([l,a,r,f])=>{if(MOT.set!==p)return;
+ Promise.all([N.lenta?loadSnd(N.lenta):null,N.alto?loadSnd(N.alto):null,loadSnd('marcha_re'),loadSnd('freio_tambor')]).then(([l,a,r,f])=>{if(MOT.set!==p)return;
   if(l)MOT.lenta=loopSrc(l,MOT.gl,true);if(a)MOT.alto=loopSrc(a,MOT.ga,true);if(r&&!MOT.re)MOT.re=loopSrc(r,MOT.gr);if(f&&!MOT.freio)MOT.freio=loopSrc(f,MOT.gf,true)});
- loadSnd(p+'_partida')}
+ for(const k of ['partida','acelera','reducao','desliga','troca','buzina'])if(N[k])loadSnd(N[k])}
 function motorStop(){for(const k of ['lenta','alto']){if(MOT[k]){try{MOT[k].stop()}catch(e){}MOT[k]=null}}MOT.set=null}
 function pararSom(o){if(o){try{o.g.gain.setTargetAtTime(0,AC.currentTime,.08);o.s.stop(AC.currentTime+.5)}catch(e){}}}
 /* buzina com som gravado: a mesma buzina grande em todos os veículos. Toque rápido = buzinada curta; segurando = continua até soltar */
 const BUZ_ARQ={forte:{n:'buzina_forte.wav',a:.22,min:.42,vol:.6},carro:{n:'buzina_carro.wav',a:.08,min:.3,vol:.55}},BUZ={on:false,s:null,g:null,t0:0,k:null,sint:false};
-function buzinaTipo(){return 'forte'}
+function buzinaTipo(){const v=G.active,d=v&&v.busId&&busDef(v.busId);if(d){const N=somNomes(d);if(N.buzina&&N.buzina!=='buzina_forte.wav'){const k='x:'+N.buzina;if(!BUZ_ARQ[k])BUZ_ARQ[k]={n:N.buzina,a:.05,min:.3,vol:.6};return k}}return 'forte'}
 function buzina(on){BUZ.on=on;if(!AC)return;const t=AC.currentTime;
  if(on){if(BUZ.s){try{BUZ.g.gain.cancelScheduledValues(t);BUZ.g.gain.setTargetAtTime(0,t,.01);BUZ.s.stop(t+.05)}catch(e){}}
   const k=buzinaTipo(),A=BUZ_ARQ[k],b=SND[A.n];if(!b){loadSnd(A.n);BUZ.sint=true;BUZ.s=null;return}BUZ.sint=false;
   const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;s.loopStart=A.a;s.loopEnd=b.duration;g.gain.value=A.vol;s.connect(g);g.connect(master);s.start(t);Object.assign(BUZ,{s,g,t0:t,k})}
  else{BUZ.sint=false;if(!BUZ.s)return;const A=BUZ_ARQ[BUZ.k],te=Math.max(t,BUZ.t0+A.min);BUZ.g.gain.setTargetAtTime(0,te,.045);BUZ.s.stop(te+.4);BUZ.s=null}}
 function tocar(n,vol=.7,rate=1){const b=SND[n];if(!b){loadSnd(n);return null}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(master);s.start();return {s,g,fim:AC.currentTime+b.duration/rate}}
-function somTroca(){if(!AC||!G.noise)return;const t=AC.currentTime;
+function somTroca(N){if(!AC)return;if(N&&N.troca){tocar(N.troca,.7);return}if(!G.noise)return;const t=AC.currentTime;
  try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=G.noise;f.type='bandpass';f.frequency.value=900;f.Q.value=2;g.gain.value=.12;s.connect(f);f.connect(g);g.connect(master);s.start(t);g.gain.setTargetAtTime(0,t+.02,.02);s.stop(t+.2);
   const a=AC.createBufferSource(),fa=AC.createBiquadFilter(),ga=AC.createGain();a.buffer=G.noise;fa.type='highpass';fa.frequency.value=2500;ga.gain.value=0;a.connect(fa);fa.connect(ga);ga.connect(master);
   a.start(t+.06,Math.random());ga.gain.setTargetAtTime(.05,t+.06,.02);ga.gain.setTargetAtTime(0,t+.16,.07);a.stop(t+.6)}catch(e){}}
@@ -3594,26 +3635,26 @@ function somPorta(){if(!AC||!G.noise)return;const t=AC.currentTime;
   a.start(t,Math.random());ga.gain.setTargetAtTime(.09,t,.03);ga.gain.setTargetAtTime(0,t+.35,.15);a.stop(t+1.2)}catch(e){}}
 function audioOnibus(t){const v=G.mode==='drive'?G.active:null,bus=v&&(v.type==='bus'||v.type==='truck')&&G.model==='glb'&&v.busId,def=bus&&busDef(v.busId);
  if(!def){if(MOT.gl){for(const g of [MOT.gl,MOT.ga,MOT.gr,MOT.gf])g.gain.setTargetAtTime(0,t,.1)}MOT.on=false;return false}
- const p=SOM_MOTOR||def.som||'onibusN',tom=def.tom||1;motorSet(p);
- if(v.on&&!MOT.on){MOT.tOn=t;tocar(p+'_partida',.8,tom)}
- if(!v.on&&MOT.on){if(SND[p+'_desliga'])tocar(p+'_desliga',.8,tom);pararSom(MOT.ac);pararSom(MOT.rd);MOT.ac=MOT.rd=null}
+ const N=somNomes(def),tom=def.tom||1;MOT.N=N;motorSet(N.key,N);
+ if(v.on&&!MOT.on){MOT.tOn=t;if(N.partida)tocar(N.partida,.8,tom)}
+ if(!v.on&&MOT.on){if(N.desliga&&SND[N.desliga])tocar(N.desliga,.8,tom);pararSom(MOT.ac);pararSom(MOT.rd);MOT.ac=MOT.rd=null}
  MOT.on=v.on;
- if(v.gear!==MOT.gear){if(v.gear>0&&MOT.gear>0&&v.on){MOT.tTroca=t;somTroca()}MOT.gear=v.gear}
- const liga=v.on?Math.min(1,Math.max(0,(t-MOT.tOn-(SND[p+'_acelera']?2.6:.9))/(SND[p+'_acelera']?.9:.6))):0;
+ if(v.gear!==MOT.gear){if(v.gear>0&&MOT.gear>0&&v.on){MOT.tTroca=t;MOT.rTroca=clamp((v.rpm-750)/Math.max(1,v.redline-750),0,1);somTroca(N)}MOT.gear=v.gear}
+ const liga=v.on?Math.min(1,Math.max(0,(t-MOT.tOn-((N.acelera&&SND[N.acelera])?2.6:.9))/((N.acelera&&SND[N.acelera])?.9:.6))):0;
  const r=clamp((v.rpm-750)/Math.max(1,v.redline-750),0,1),parado=1-Math.min(1,Math.max(0,(r-.02)/.12)),vel=Math.abs(v.speed);
  /* parado: pisou e soltou = ronco de acelerar; andando em giro alto e soltou = redução */
  const pisou=v.thr>.55&&MOT.thr0<=.55,soltou=v.thr<.1&&MOT.thr0>=.4;MOT.thr0=v.thr;
- if(SND[p+'_acelera']&&v.on&&liga>=1&&pisou&&vel<.6&&t-MOT.tAc>3){pararSom(MOT.ac);MOT.ac=tocar(p+'_acelera',.85,tom);MOT.tAc=t}
+ if((N.acelera&&SND[N.acelera])&&v.on&&liga>=1&&pisou&&vel<.6&&t-MOT.tAc>3){pararSom(MOT.ac);MOT.ac=tocar(N.acelera,.85,tom);MOT.tAc=t}
  if(MOT.ac&&(t>MOT.ac.fim||vel>2)){if(vel>2)pararSom(MOT.ac);MOT.ac=null}
- if(SND[p+'_reducao']&&v.on&&soltou&&vel>5&&r>.4&&t-MOT.tRd>5){pararSom(MOT.rd);MOT.rd=tocar(p+'_reducao',.8,tom*(.85+.25*r));MOT.tRd=t}
+ if((N.reducao&&SND[N.reducao])&&v.on&&soltou&&vel>5&&r>.4&&t-MOT.tRd>5){pararSom(MOT.rd);MOT.rd=tocar(N.reducao,.8,tom*(.85+.25*r));MOT.tRd=t}
  if(MOT.rd&&(t>MOT.rd.fim||v.thr>.35)){if(v.thr>.35)pararSom(MOT.rd);MOT.rd=null}
  /* ronco: parado e pisou (freio, freio de mão ou neutro) o giro sobe e cai ao soltar */
  const segura=vel<.6&&(v.hb||v.brk||v.gear===0||(G.auto&&v.sel==='N'));const alvoR=v.on&&liga>=1&&segura?v.thr:0;{const dtr=Math.min(.2,Math.max(0,t-(MOT.tR||t)));MOT.tR=t;const k=1-Math.exp(-dtr/(alvoR>(MOT.rev||0)?.3:.7));MOT.rev=(MOT.rev||0)+(alvoR-(MOT.rev||0))*k}const rv=MOT.rev;
- const umSo=MOT.ac||MOT.rd?1:0,dT=t-MOT.tTroca,resp=dT<.22?.55+.45*dT/.22:1,rr=Math.max(r,rv),pr=1-Math.min(1,Math.max(0,(rr-.02)/.12));
+ const umSo=MOT.ac||MOT.rd?1:0,dT=t-MOT.tTroca,pico=(MOT.rTroca||0)>.55&&dT<.12?N.giro*(1-dT/.12)*((MOT.rTroca-.55)/.45):0,resp=dT<.12?1+pico*.6:dT<.34?.55+.45*(dT-.12)/.22:1,rr=Math.max(r,rv),pr=1-Math.min(1,Math.max(0,(rr-.02)/.12));
  MOT.gl.gain.setTargetAtTime(liga*.5*pr*(MOT.ac?.15:1),t,.06);
  MOT.ga.gain.setTargetAtTime(liga*(.22+.38*rr+.15*Math.max(v.thr,rv))*(1-pr)*resp*(umSo?.12:1),t,.05);
  if(MOT.lenta)MOT.lenta.playbackRate.setTargetAtTime((1+.12*v.thr*pr)*tom,t,.1);
- if(MOT.alto)MOT.alto.playbackRate.setTargetAtTime((.74+.5*rr+.035*Math.max(0,v.gear))*tom,t,.05);
+ if(MOT.alto)MOT.alto.playbackRate.setTargetAtTime((.74+.5*rr+.035*Math.max(0,v.gear)+.35*pico)*tom,t,pico?.015:.05);
  const re=v.on&&(v.gear<0||(G.auto&&v.sel==='R'));MOT.gr.gain.setTargetAtTime(re?.22:0,t,.03);
  /* freio: o "tambor" só quando freia andando */
  const fr=v.brk&&vel>1.2?Math.min(1,vel/14):0;MOT.gf.gain.setTargetAtTime(fr*.22,t,.12);if(MOT.freio)MOT.freio.playbackRate.setTargetAtTime(.8+.4*Math.min(1,vel/20),t,.2);
