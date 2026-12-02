@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 62 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 63 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -2451,6 +2451,7 @@ float skA=0.;vec3 skC=vec3(0.);vec3 pvq=vec3(0.);if(uSkOn>.5||uDvOn>.5)pvq=pvUV(
 if(uSkOn>.5&&pvq.z>.5){vec4 sk=texture2D(uSkMap,pvq.xy);skA=step(.5,sk.a);skC=sk.rgb;}
 if(uPOn>.5){vec3 pc=diffuseColor.rgb;float pV=max(pc.r,max(pc.g,pc.b)),pMn=min(pc.r,min(pc.g,pc.b)),pS=pV>.001?(pV-pMn)/pV:0.;
  float zn=clamp((vPL.z-uZr.x)/(uZr.y-uZr.x),0.,1.),yn=clamp(vPL.y/uTop,0.,1.);vec3 nn=normalize(vPN);
+ float pFora=1.-uCamIn;
  float pm,psh,hull=1.;float pCor=step(.3,pS)*step(.28,pV);
  #ifdef PINT_CORPO
  pm=1.0-smoothstep(.15,.5,skVid);psh=1.0;
@@ -2465,6 +2466,7 @@ if(uPOn>.5){vec3 pc=diffuseColor.rgb;float pV=max(pc.r,max(pc.g,pc.b)),pMn=min(p
   hull=max(lado,max(teto,pontas));pm=1.;psh=clamp(.86+.14*pV/max(uVref,.2),.86,1.05);
   if(uSoY.y>0.){pm=step(uSoY.x,vPL.y)*step(vPL.y,uSoY.y)*step(.25,nn.z*sign(zn-.5))*step(.8,abs(zn-.5)*2.)*(1.-smoothstep(.22,.34,pV))*(1.-step(abs(vPL.x),uSoY.z)*step(vPL.y,uSoY.w));psh=.9;}}
  #endif
+ pm*=pFora;
  if(uDetOn>.5&&uEdit>.5){pm=pPrata;}
  float pf=0.;if(uEsc>.5&&uDetOn<.5&&zn>uBox.x&&zn<uBox.y&&yn>uBox.z&&yn<uBox.w&&abs(nn.x)>.55)pf=1.;pm=max(pm,pf);psh=max(psh,pf*.92);
  vec3 col=uC1;
@@ -2484,10 +2486,12 @@ if(uDvOn>.5&&pvq.z>.5){vec4 dv=texture2D(uDvMap,pvq.xy);diffuseColor.rgb=mix(dif
 function patchPintura(mt,SU,own){const prev=mt.onBeforeCompile,pk=mt.customProgramCacheKey?mt.customProgramCacheKey():'';
  mt.onBeforeCompile=(sh,r)=>{if(prev)prev.call(mt,sh,r);Object.assign(sh.uniforms,SU,own);if(own.uCorpoM.value>.5)sh.fragmentShader='#define PINT_CORPO\n'+sh.fragmentShader;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;attribute vec3 aVP;attribute vec3 aVN;varying vec3 vVP;varying vec3 vVN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPL=position;vPN=objectNormal;vVP=aVP;vVN=aVN;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY,uEdit;uniform vec4 uSoY;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;uniform float uSkOn,uSkSo;uniform sampler2D uSkMap;'+PV_GLSL)
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY,uEdit,uCamIn;uniform vec4 uSoY;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;uniform float uSkOn,uSkSo;uniform sampler2D uSkMap;'+PV_GLSL)
    .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n'+PINT_GLSL)};
- mt.customProgramCacheKey=()=>pk+'|pint17';mt.needsUpdate=true}
-function novoSU(){return{uAjL:{value:new THREE.Vector4(0,0,1,1)},uAjR:{value:new THREE.Vector4(0,0,1,1)},uAjF:{value:new THREE.Vector4(0,0,1,1)},uAjT:{value:new THREE.Vector4(0,0,1,1)},uAjC:{value:new THREE.Vector4(0,0,1,1)},uDvOn:{value:0},uDvMap:{value:TEX1},uLay0:{value:new THREE.Vector4()},uLay1:{value:new THREE.Vector4(1,1,1,.35)},uLay2:{value:new THREE.Vector2(1,1)},uSkOn:{value:0},uSkSo:{value:0},uSkMap:{value:TEX1},uEdit:{value:0},uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
+ mt.customProgramCacheKey=()=>pk+'|pint18';mt.needsUpdate=true}
+/* câmera dentro do próprio ônibus: a pintura de fora não aparece por dentro */
+const _cdV=new THREE.Vector3();function camDentro(){for(const v of PV){const U=v&&v.pintU;if(!U||!U.uCamIn||!v.g)continue;const P=busDef(v.busId).prof||{};v.g.updateMatrixWorld();const lp=v.g.worldToLocal(_cdV.copy(camera.position));U.uCamIn.value=(Math.abs(lp.x)<(P.hw||1.25)-.02&&lp.y>.15&&lp.y<(P.top||3.5)-.05&&Math.abs(lp.z-(P.cz||0))<(P.hl||6)-.05)?1:0}}
+function novoSU(){return{uCamIn:{value:0},uAjL:{value:new THREE.Vector4(0,0,1,1)},uAjR:{value:new THREE.Vector4(0,0,1,1)},uAjF:{value:new THREE.Vector4(0,0,1,1)},uAjT:{value:new THREE.Vector4(0,0,1,1)},uAjC:{value:new THREE.Vector4(0,0,1,1)},uDvOn:{value:0},uDvMap:{value:TEX1},uLay0:{value:new THREE.Vector4()},uLay1:{value:new THREE.Vector4(1,1,1,.35)},uLay2:{value:new THREE.Vector2(1,1)},uSkOn:{value:0},uSkSo:{value:0},uSkMap:{value:TEX1},uEdit:{value:0},uHw:{value:1.25},uPOn:{value:0},uPat:{value:0},uH:{value:.42},uTop:{value:3},uZr:{value:new THREE.Vector2(-6,6)},uC1:{value:new THREE.Color(1,1,1)},uC2:{value:new THREE.Color(1,1,1)},uC3:{value:new THREE.Color(1,1,1)},uEsc:{value:0},uBox:{value:new THREE.Vector4()}}}
 /* troca os materiais da lataria (uma vez por modelo montado) pelos que aceitam pintura e detalhes */
 /* molde de pintura: todas as texturas da lataria lado a lado numa grade (ordem pelo nome do material) */
 function layoutMolde(mats){const nomes=[...new Set(mats.filter(m=>m&&m.map&&m.map.image&&!(m.transparent&&m.opacity<.9)).map(m=>m.name||''))].sort(),n=nomes.length,cols=Math.max(1,Math.ceil(Math.sqrt(n)));
@@ -3477,7 +3481,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
  arrow.visible=!!tgt&&(!tgt||dist(F,tgt)>14)&&G.cam!==1;if(arrow.visible){arrow.position.set(F.x,(G.mode==='drive'?F.top:2)+2.2+Math.sin(now/300)*.2,F.z);arrow.rotation.y=Math.atan2(tgt.x-F.x,tgt.z-F.z)}
  lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
- if(ED.on)edCam();renderer.render(scene,camera);if(ED.on)edLupa()}
+ if(ED.on)edCam();camDentro();renderer.render(scene,camera);if(ED.on)edLupa()}
 requestAnimationFrame(frame);
 }
 </script>
