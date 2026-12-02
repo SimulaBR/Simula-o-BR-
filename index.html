@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 65 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 66 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -230,7 +230,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-02u';
+const VERSAO='2026-12-02v';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -861,6 +861,48 @@ function pedagioUpd(dt){if(!PEDAG.length)return;const v=G.mode==='drive'?G.activ
   P.LZ.forEach((z,i)=>{const perto=lp&&Math.abs(lp.z-z)<2.6&&lp.x>-30&&lp.x<22,alvo=perto?1.35:0;P.ang[i]+=clamp(alvo-P.ang[i],-dt*1.8,dt*1.8);const b=P.bracos[i];if(b)b.rotation.x=-P.ang[i]});
   if(lp&&Math.abs(lp.z)<17){const lado=lp.x<14.8?-1:1;if(P.lado!==null&&lado!==P.lado&&Math.abs(lp.x-14.8)<6){const def=busDef(v.busId)||{},ex=((def.prof||{}).rodas||{}).eixos,n=ex&&ex.length?ex.length:2,val=Math.round(n*7.9*100)/100;
     G.money-=val;try{netGasto(val,'Pedágio')}catch(e){}toast('Pedágio ('+n+' eixos): −R$ '+val.toFixed(2).replace('.',','),2600);try{save()}catch(e){}}P.lado=lado}else P.lado=null}}
+/* ---------- pedestres: andam em volta dos quarteirões pelas calçadas e atravessam na faixa; gente parada nos pontos e rodoviárias ---------- */
+const AMB={L:[],B:[],crowd:[],max:14,t:0};
+(function(){const add=(cx,cz,hb,bh,y,P,mapa,id)=>{const b={cx,cz,hb,bh,y,P,mapa};mapa.set(id,b);AMB.B.push(b);return b};
+ const mm=new Map();for(const bx of BC)for(const bz of BC)add(bx,bz,50,53,.014,120,mm,bx+','+bz);
+ for(const c of CIT){const m=new Map();for(const k of c.blocks||[])add(k.bx,k.bz,CIDB/2-2,CIDB/2,CALC,CIDP,m,Math.round(k.bx)+','+Math.round(k.bz))}
+ for(const b of AMB.B)b.viz=(dx,dz)=>b.mapa.get(Math.round(b.cx+dx*b.P)+','+Math.round(b.cz+dz*b.P))||null;
+ // faixas de pedestre onde eles atravessam
+ const Z=[];for(const b of AMB.B){for(const sz of [-1,1])if(b.viz(1,0))Z.push([b.cx+b.P/2,b.cz+sz*b.hb,0,b.P-2*b.bh]);for(const sx of [-1,1])if(b.viz(0,1))Z.push([b.cx+sx*b.hb,b.cz+b.P/2,1,b.P-2*b.bh])}
+ const st=[];for(const [x,z,ax,W] of Z){const n=Math.floor(W/1.1);for(let k=0;k<n;k++){const u=-W/2+.55+k*1.1;st.push(ax?[x,z+u,ax]:[x+u,z,ax])}}
+ const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(.55,3).rotateX(-Math.PI/2),offM(new THREE.MeshLambertMaterial({color:0xf2f2ee}),-4),st.length),M4=new THREE.Matrix4(),E=new THREE.Euler(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),S1=new THREE.Vector3(1,1,1);
+ st.forEach((p,i)=>{E.set(0,p[2]?Math.PI/2:0,0);Q.setFromEuler(E);V.set(p[0],.034,p[1]);M4.compose(V,Q,S1);im.setMatrixAt(i,M4)});im.receiveShadow=true;im.frustumCulled=false;scene.add(im)})();
+const CANTO=[[-1,-1],[1,-1],[1,1],[-1,1]];
+function ambPos(b,s){const L=2*b.hb,k=((Math.floor(s/L)%4)+4)%4,u=((s%L)+L)%L,a=CANTO[k],c=CANTO[(k+1)%4];return{x:b.cx+(a[0]+(c[0]-a[0])*u/L)*b.hb,z:b.cz+(a[1]+(c[1]-a[1])*u/L)*b.hb}}
+function ambSai(p){scene.remove(p.m);AMB.L.splice(AMB.L.indexOf(p),1)}
+function ambNovo(F){const perto=AMB.B.filter(b=>{const d=Math.hypot(b.cx-F.x,b.cz-F.z);return d<150});if(!perto.length)return;const b=perto[(Math.random()*perto.length)|0],s=Math.random()*8*b.hb,q=ambPos(b,s);
+ if(Math.hypot(q.x-F.x,q.z-F.z)<18)return;const m=npcNovo((Math.random()*997)|0);scene.add(m);AMB.L.push({m,b,s,dir:Math.random()<.5?1:-1,sp:1.05+Math.random()*.45,mode:'anel',life:70+Math.random()*120,x:q.x,z:q.z,h:0})}
+function ambUpd(dt,F){if(!NPCT.tpl.length)return;AMB.t-=dt;const naCid=AMB.B.some(b=>Math.hypot(b.cx-F.x,b.cz-F.z)<170);
+ if(AMB.t<=0){AMB.t=.6;if(naCid&&AMB.L.length<AMB.max)ambNovo(F)}
+ const v=G.mode==='drive'?G.active:null;
+ for(const p of AMB.L.slice()){const d0=Math.hypot(p.x-F.x,p.z-F.z);p.life-=dt;if(d0>190||(p.life<0&&d0>45)){ambSai(p);continue}
+  let px=p.x,pz=p.z,vel=p.sp,y=p.b.y;
+  if(p.mode==='anel'){const L=2*p.b.hb,k0=Math.floor(p.s/L);p.s+=p.dir*p.sp*dt;const k1=Math.floor(p.s/L);
+   if(k1!==k0&&Math.random()<.4){const ci=(((p.dir>0?k1:k0)%4)+4)%4,[sx,sz]=CANTO[ci],op=[];if(p.b.viz(sx,0))op.push([sx,0]);if(p.b.viz(0,sz))op.push([0,sz]);
+    if(op.length){const [dx,dz]=op[(Math.random()*op.length)|0],nb=p.b.viz(dx,dz),tc=CANTO.findIndex(c=>c[0]===(dx?-sx:sx)&&c[1]===(dz?-sz:sz)),a=ambPos(p.b,ci*L),bq=ambPos(nb,tc*L);
+     Object.assign(p,{mode:'cruza',ax:a.x,az:a.z,bx:bq.x,bz:bq.z,u:0,nb,ns:tc*L,len:Math.hypot(bq.x-a.x,bq.z-a.z)})}}
+   if(p.mode==='anel'){const q=ambPos(p.b,p.s);px=q.x;pz=q.z}}
+  if(p.mode==='cruza'){let espera=false;if(v&&p.u<.05&&Math.abs(v.speed)>1){const mx=(p.ax+p.bx)/2,mz=(p.az+p.bz)/2;if(Math.hypot(v.x-mx,v.z-mz)<22)espera=true}
+   if(espera)vel=0;else p.u+=p.sp*dt/p.len;const u=Math.min(1,p.u);px=p.ax+(p.bx-p.ax)*u;pz=p.az+(p.bz-p.az)*u;const borda=Math.min(u,1-u)*p.len;y=borda<2.2?p.b.y:.02;
+   if(p.u>=1){p.b=p.nb;p.s=p.ns;p.mode='anel'}}
+  const dx=px-p.x,dz=pz-p.z;if(dx*dx+dz*dz>1e-6)p.h=Math.atan2(dx,dz);p.x=px;p.z=pz;
+  p.m.userData.longe=d0>80;p.m.visible=d0<150;p.m.position.set(px,y,pz);p.m.rotation.y=p.h;animPessoa(p.m,vel,dt)}
+ // gente parada nos pontos e nas rodoviárias perto do jogador
+ const alvo=[];for(const st of STATIONS){if(Math.hypot(st.ctr.x-F.x,st.ctr.z-F.z)<160)for(let k=0;k<9;k++)alvo.push({st,k,tipo:'rod'})}
+ for(const sp of STOPS){if(Math.hypot(sp.shx-F.x,sp.shz-F.z)<110)for(let k=0;k<3;k++)alvo.push({st:sp,k,tipo:'pto'})}
+ for(const c of AMB.crowd.slice())if(!alvo.some(a=>a.st===c.st&&a.k===c.k)){scene.remove(c.m);AMB.crowd.splice(AMB.crowd.indexOf(c),1)}
+ alvo.sort((p,q)=>{const dp=p.tipo==='rod'?Math.hypot(p.st.ctr.x-F.x,p.st.ctr.z-F.z):Math.hypot(p.st.shx-F.x,p.st.shz-F.z),dq=q.tipo==='rod'?Math.hypot(q.st.ctr.x-F.x,q.st.ctr.z-F.z):Math.hypot(q.st.shx-F.x,q.st.shz-F.z);return dp-dq});alvo.length=Math.min(alvo.length,18);
+ for(const c of AMB.crowd.slice())if(!alvo.some(a=>a.st===c.st&&a.k===c.k)){scene.remove(c.m);AMB.crowd.splice(AMB.crowd.indexOf(c),1)}
+ for(const a of alvo){if(AMB.crowd.some(c=>c.st===a.st&&c.k===a.k))continue;let x,z,y,h;
+  if(a.tipo==='rod'){const nb=(a.st.bays||[]).length||1,q=a.st.pax((Math.random()*nb)|0);x=q.x;z=q.z;y=a.st.onPlat&&a.st.onPlat(x,z)?.25:0}
+  else{x=a.st.shx+(Math.random()-.5)*4;z=a.st.shz+(Math.random()-.5)*1.6;const bq=AMB.B.find(b=>Math.abs(x-b.cx)<b.bh&&Math.abs(z-b.cz)<b.bh);y=bq?bq.y:.014}
+  h=Math.random()*6.28;const m=npcNovo((Math.random()*997)|0);scene.add(m);m.position.set(x,y,z);m.rotation.y=h;AMB.crowd.push({...a,m,h,ph:Math.random()*6})}
+ for(const c of AMB.crowd){c.ph+=dt;c.m.rotation.y=c.h+Math.sin(c.ph*.25)*.5;const d=Math.hypot(c.m.position.x-F.x,c.m.position.z-F.z);c.m.userData.longe=d>70;animPessoa(c.m,0,dt)}}
 scene.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false});
 /* árvores de verdade (pack escolhido) perto do jogador; as simples ficam só para longe */
 fetch('modelos/cenario/arvores.glb').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&parseGLB(b)).then(M=>{if(M&&M.nodes.length)ARVM=M}).catch(()=>{});
@@ -2870,9 +2912,41 @@ function desenharAdmSkins(el){G.admSk=G.admSk||(G.active&&G.active.busId)||FROTA
 /* pessoas */
 const PG={b:new THREE.BoxGeometry(.46,.62,.28),h:new THREE.SphereGeometry(.15,10,8),l:new THREE.BoxGeometry(.16,.78,.18)};PG.l.translate(0,-.39,0);
 const SHIRTS=[0xc8312e,0x2c6fb0,0x5fd38d,0xe0c341,0x8e5cc4,0xf2f2f2,0x2b2b2b,0xe07a3a];
-function person(shirt,pants=0x2d3340){const g=new THREE.Group();const b=new THREE.Mesh(PG.b,mat(shirt));b.position.y=1.11;const h=new THREE.Mesh(PG.h,mat(0xc99a74));h.position.y=1.6;
+function person(shirt,pants=0x2d3340){if(typeof NPCT!=='undefined'&&NPCT.tpl.length){const g=npcNovo((Math.random()*997)|0);scene.add(g);return g}const g=new THREE.Group();const b=new THREE.Mesh(PG.b,mat(shirt));b.position.y=1.11;const h=new THREE.Mesh(PG.h,mat(0xc99a74));h.position.y=1.6;
  const l1=new THREE.Mesh(PG.l,mat(pants)),l2=new THREE.Mesh(PG.l,mat(pants));l1.position.set(.11,.8,0);l2.position.set(-.11,.8,0);
  for(const m of [b,h,l1,l2]){m.castShadow=true;g.add(m)}g.userData.legs=[l1,l2];scene.add(g);return g}
+/* ---------- personagens (NPC): modelos com esqueleto e animação de andar ---------- */
+const NPCT={tpl:[],url:k=>'modelos/pessoas/npc_'+k+'.glb',N:10,ini:false};
+async function npcParse(ab){const dv=new DataView(ab);let o=12,J=null,B=null;while(o+8<=ab.byteLength){const len=dv.getUint32(o,true),ty=dv.getUint32(o+4,true),ch=ab.slice(o+8,o+8+len);if(ty===0x4E4F534A)J=JSON.parse(new TextDecoder().decode(ch));else if(ty===0x004E4942)B=ch;o+=8+len}
+ const CT={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16};
+ const acc=i=>{const a=J.accessors[i],bv=J.bufferViews[a.bufferView],T=CT[a.componentType],n=NC[a.type],off=(bv.byteOffset||0)+(a.byteOffset||0),st=bv.byteStride||0,es=T.BYTES_PER_ELEMENT*n;
+  if(st&&st!==es){const out=new T(a.count*n),u8=new Uint8Array(B);for(let k=0;k<a.count;k++){const src=new T(B.slice(off+k*st,off+k*st+es));out.set(src,k*n)}return out}return new T(B.slice(off,off+a.count*es))};
+ const pr=J.meshes[0].primitives[0],at=pr.attributes,g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(acc(at.POSITION),3));if(at.NORMAL!==undefined)g.setAttribute('normal',new THREE.BufferAttribute(acc(at.NORMAL),3));else g.computeVertexNormals();
+ if(at.TEXCOORD_0!==undefined)g.setAttribute('uv',new THREE.BufferAttribute(acc(at.TEXCOORD_0),2));
+ const ji=acc(at.JOINTS_0);g.setAttribute('skinIndex',new THREE.BufferAttribute(ji instanceof Float32Array?ji:new Uint16Array(ji),4));
+ let w=acc(at.WEIGHTS_0);if(!(w instanceof Float32Array)){const mx=w instanceof Uint8Array?255:65535;w=Float32Array.from(w,x=>x/mx)}g.setAttribute('skinWeight',new THREE.BufferAttribute(w,4));
+ g.setIndex(new THREE.BufferAttribute(acc(pr.indices),1));g.computeBoundingBox();
+ const im=J.images[0],bv=J.bufferViews[im.bufferView],blob=new Blob([B.slice(bv.byteOffset||0,(bv.byteOffset||0)+bv.byteLength)],{type:im.mimeType});
+ const img=await new Promise((res,rej)=>{const k=new Image();k.onload=()=>res(k);k.onerror=rej;k.src=URL.createObjectURL(blob)});const tx=new THREE.Texture(img);tx.flipY=false;tx.needsUpdate=true;
+ const mat=new THREE.MeshLambertMaterial({map:tx,skinning:true});
+ const sk=J.skins[0],ibm=acc(sk.inverseBindMatrices),inv=sk.joints.map((_,k)=>new THREE.Matrix4().fromArray(ibm,k*16));
+ const tracks=[];const an=J.animations[0];for(const ch of an.channels){const sm=an.samplers[ch.sampler],t=acc(sm.input),v=acc(sm.output),nm='n'+ch.target.node,p=ch.target.path;
+  if(p==='rotation')tracks.push(new THREE.QuaternionKeyframeTrack(nm+'.quaternion',t,v));else if(p==='translation')tracks.push(new THREE.VectorKeyframeTrack(nm+'.position',t,v));else if(p==='scale')tracks.push(new THREE.VectorKeyframeTrack(nm+'.scale',t,v))}
+ const clip=new THREE.AnimationClip('andar',-1,tracks);
+ return{J,g,mat,inv,joints:sk.joints,clip,meshNode:J.nodes.findIndex(n=>n.mesh!==undefined),pe:-g.boundingBox.min.y}}
+function npcCarregaTodos(){if(NPCT.ini)return;NPCT.ini=true;let k=0;const prox=()=>{if(k>=NPCT.N)return;const i=k++;fetch(NPCT.url(i)).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&npcParse(b)).then(T=>{if(T)NPCT.tpl.push(T)}).catch(()=>{}).finally(()=>setTimeout(prox,400))};prox()}
+function npcNovo(k){const T=NPCT.tpl[k%NPCT.tpl.length],J=T.J,objs=J.nodes.map((n,i)=>{const o=T.joints.includes(i)?new THREE.Bone():new THREE.Object3D();o.name='n'+i;
+  if(n.matrix){new THREE.Matrix4().fromArray(n.matrix).decompose(o.position,o.quaternion,o.scale)}else{if(n.translation)o.position.fromArray(n.translation);if(n.rotation)o.quaternion.fromArray(n.rotation);if(n.scale)o.scale.fromArray(n.scale)}return o});
+ J.nodes.forEach((n,i)=>{for(const c of n.children||[])objs[i].add(objs[c])});
+ const root=new THREE.Group(),corpo=new THREE.Group();root.add(corpo);for(const i of J.scenes[0].nodes)corpo.add(objs[i]);corpo.position.y=T.pe;
+ const mn=J.nodes[T.meshNode],sm=new THREE.SkinnedMesh(T.g,T.mat);sm.castShadow=true;sm.frustumCulled=false;const host=objs[T.meshNode];host.add(sm);
+ root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(T.joints.map(j=>objs[j]),T.inv),sm.matrixWorld);
+ const mix=new THREE.AnimationMixer(corpo),act=mix.clipAction(T.clip);act.play();act.time=Math.random()*T.clip.duration;mix.update(0);
+ root.userData.npc={mix,act,dur:T.clip.duration};return root}
+/* anima uma pessoa: andando (passo proporcional à velocidade) ou parada */
+function animPessoa(m,vel,dt){const N=m.userData.npc;if(N){if(m.userData.longe)return;N.act.timeScale=vel>.05?vel/1.25:0;if(vel<=.05)N.act.time=0;N.mix.update(dt);return}
+ const L=m.userData.legs;if(!L)return;m.userData.ph=(m.userData.ph||0)+dt*vel*4;const a=vel>.05?Math.sin(m.userData.ph)*.5:0;L[0].rotation.x=a;L[1].rotation.x=-a}
 const P={x:0,z:0,h:0,ph:0,g:person(0xff8a1f)};P.g.visible=false;
 const PAX=[];
 
@@ -3203,14 +3277,14 @@ function jobUpdate(dt){const j=G.job;
   ui(j.title,msg,(j.off/j.pax+(lug?j.lp2:0))/(lug?2:1));
   if(j.off>=j.pax&&(!lug||j.lp2>=1)){if(dst)soltaBaia(dst,j.dbay);const base=(j.tipo==='rod'?j.pax*26+j.d*1.05+(lug?200:0):j.pax*22+j.d*1.3)*(.6+.4*b.body/100);payOut(j,base,'Viagem concluída!')}}}
 function paxUpdate(dt){for(const p of PAX.slice()){let tx,tz,sp=1.7;
- if(p.mode==='wait'){p.ph+=dt;p.m.position.set(p.x,p.y,p.z);p.m.rotation.y=p.h+Math.sin(p.ph*.3)*.4;continue}
+ if(p.mode==='wait'){p.ph+=dt;p.m.position.set(p.x,p.y,p.z);p.m.rotation.y=p.h+Math.sin(p.ph*.3)*.4;animPessoa(p.m,0,dt);continue}
  if(p.mode==='board'){const bb=p.job.bus||BUS,dd=bb.door||[-1.9,5.2],q=toW(bb,dd[0],dd[1]);tx=q.x;tz=q.z}else{tx=p.tx;tz=p.tz;p.life-=dt}
  const dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz);
  if(d<.35){if(p.mode==='board'){p.job.boarded++;scene.remove(p.m);PAX.splice(PAX.indexOf(p),1);continue}}
  else{p.x+=dx/d*sp*dt;p.z+=dz/d*sp*dt;p.h=Math.atan2(dx,dz);p.ph+=dt*6}
  const on=p.st&&p.st.onPlat(p.x,p.z);p.y=on?.25:Math.max(0,p.y-dt);
  if(p.mode==='leave'&&p.life<=0){scene.remove(p.m);PAX.splice(PAX.indexOf(p),1);continue}
- const a=d>=.35?Math.sin(p.ph)*.5:0;p.m.userData.legs[0].rotation.x=a;p.m.userData.legs[1].rotation.x=-a;p.m.position.set(p.x,p.y,p.z);p.m.rotation.y=p.h}}
+ animPessoa(p.m,d>=.35?sp:0,dt);p.m.position.set(p.x,p.y,p.z);p.m.rotation.y=p.h}}
 
 /* ---------- GPS: grafo das ruas e rodovias, rota pela estrada (A*) ---------- */
 let GPS=null;
@@ -3530,7 +3604,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
  const F=G.mode==='drive'?G.active:P,tgt=jobTarget();
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
  arrow.visible=!!tgt&&(!tgt||dist(F,tgt)>14)&&G.cam!==1;if(arrow.visible){arrow.position.set(F.x,(G.mode==='drive'?F.top:2)+2.2+Math.sin(now/300)*.2,F.z);arrow.rotation.y=Math.atan2(tgt.x-F.x,tgt.z-F.z)}
- lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);try{tachaUpd(F)}catch(e){}try{pedagioUpd(Math.max(dt,.016))}catch(e){}camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
+ lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);try{tachaUpd(F)}catch(e){}try{pedagioUpd(Math.max(dt,.016))}catch(e){}if(G.started){npcCarregaTodos();try{ambUpd(Math.max(dt,.016),F)}catch(e){}}camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
  if(ED.on)edCam();camDentro();renderer.render(scene,camera);if(ED.on)edLupa()}
 requestAnimationFrame(frame);
 }
