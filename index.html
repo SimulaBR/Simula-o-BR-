@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 59 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 60 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -1260,15 +1260,17 @@ function geoLant(alvo0,C0,sg){const TRI=[];let triPa=null;
  if(alvo)alvo.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
 const GEOC=new Map();const ALVO={},ALVOF={},ALVOL={};
 function lataToda(root){return lataMalha(lataBase(root).pa)}
+/* peça sempre por cima da lataria: empurra o desenho uns cm na direção da câmera (não muda o formato nem a posição na tela) */
+function puxarPeca(m,d){m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vec4 mvPosition=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\nmvPosition=instanceMatrix*mvPosition;\n#endif\nmvPosition=modelViewMatrix*mvPosition;mvPosition.xyz-=normalize(mvPosition.xyz)*min('+d.toFixed(3)+',-mvPosition.z*.3);gl_Position=projectionMatrix*mvPosition;')};m.customProgramCacheKey=()=>'puxa'+d;return m}
 let LADO_VID=THREE.BackSide;
 function montarLant(root,cfg,id){const pecas=(cfg.pecas||[cfg]).filter(p=>LDES[p.des]);if(!pecas.length)return null;const lg=new THREE.Group();lg.name='lantDes';root.add(lg);
  const L={led:[],re:[],E:[],D:[],farol:[],tampa:[],g:lg};
- const brilho=t=>new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,opacity:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
+ const brilho=t=>puxarPeca(new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,opacity:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}),.07);
  for(const C of pecas){const T=texturasLant(C.des),D=LDES[C.des],fr=!!(C.fr!=null?C.fr:D.fr),uni=!!(C.uni!=null?C.uni:D.uni),P={...C,fr,uni};
   const lat=!!(C.lat!=null?C.lat:D.lat),so=C.so!=null?C.so:D.so;if(lat){P.lat=true;P.so=so}
   const alvo=lat?(ALVOL[id]||(ALVOL[id]=lataToda(root))):fr?(ALVOF[id]||(ALVOF[id]=lataFrente(root))):(ALVO[id]||(ALVO[id]=lataTraseira(root)));
   const VID=D.tipo==='vidro',base=D.tampa?new THREE.MeshLambertMaterial({map:T.base,color:0xeeeeee,transparent:true,alphaTest:.3,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}):new THREE.MeshLambertMaterial({map:T.base,transparent:true,alphaTest:.3,side:VID?LADO_VID:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
-  if(D.tampa)L.tampa.push(base);
+  puxarPeca(base,D.tampa?.04:.06);if(D.tampa)L.tampa.push(base);
   for(const sg of lat?[so||1]:uni?[1]:[1,-1]){const gk=id+'|'+sg+'|'+JSON.stringify(P);let g=GEOC.get(gk);if(g){GEOC.delete(gk);GEOC.set(gk,g)}else{g=geoLant(alvo,P,sg);g.userData.cache=true;GEOC.set(gk,g);if(GEOC.size>300){const [k0,g0]=GEOC.entries().next().value;GEOC.delete(k0);g0.dispose()}}const lado=sg>0?'E':'D';const add=m=>{const e=new THREE.Mesh(g,m);e.renderOrder=D.tampa?1:2;lg.add(e)};add(base);
    for(const c of D.c){const m=brilho(T[c]);add(m);if(c==='seta')L[lado].push(m);else if(L[c])L[c].push(m)}}}
  return L}
