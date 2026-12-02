@@ -220,7 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 64 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 65 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -230,7 +230,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-02t';
+const VERSAO='2026-12-02u';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -841,6 +841,26 @@ const TACHA={U:{uCamP:{value:new THREE.Vector3()},uFp:{value:new THREE.Vector2()
  im.frustumCulled=false;im.receiveShadow=false;im.castShadow=false;scene.add(im);TACHA.im=im;TACHA.n=n})();
 function tachaUpd(F){const U=TACHA.U;U.uCamP.value.copy(camera.position);U.uDia.value=G.day!=null?G.day:1;const v=G.mode==='drive'?G.active:null;
  if(v){U.uFp.value.set(v.x,v.z);U.uFd.value.set(Math.sin(v.h),Math.cos(v.h));U.uFon.value=v.lights?1:0}else U.uFon.value=0}
+/* ---------- pedágios: um no meio de cada rodovia de pista dupla; cancelas levantam quando o veículo chega; cobra por eixo ---------- */
+const PEDAG=[];let _pedPad=null;const PEDPAD=()=>_pedPad||(_pedPad=Object.assign(LOTM.clone(),{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+(function(){const LZ=[-12.6,-7.45,-2.3,2.8,7.8,12.9],IZ=[-15.2,-10,-4.75,.2,5.3,10.4,15.5];
+ for(const r of ROADS){if(r.w<=16||r.L<400)continue;let best=null;
+  for(let sv=r.L*.35;sv<=r.L*.65;sv+=10){const a=noPonto(r,sv-45),b=noPonto(r,sv+45),c=a.t.x*b.t.x+a.t.z*b.t.z;if(!best||c>best.c)best={sv,c}}
+  if(!best||best.c<.995)continue;const p=noPonto(r,best.sv),t=p.t,th=Math.atan2(-t.z,t.x),g=new THREE.Group();g.position.set(p.x,r.y,p.z);g.rotation.y=th;scene.add(g);
+  const pad=new THREE.Mesh(new THREE.PlaneGeometry(76,44),PEDPAD());pad.rotation.x=-Math.PI/2;pad.position.y=-.004;pad.receiveShadow=true;g.add(pad);
+  const hd=Math.atan2(t.x,t.z);for(const z of IZ){const wx=p.x+(-t.z)*z,wz=p.z+t.x*z;solidR(wx,wz,.75,15.3,hd)}
+  occC(p.x,p.z,40);PEDAG.push({g,r,sv:best.sv,LZ,bracos:[],ang:LZ.map(()=>0),lado:null})}
+ if(!PEDAG.length)return;
+ fetch('modelos/cenario/pedagio.glb').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&parseGLB(b)).then(M=>{if(!M)return;
+  for(const P of PEDAG){for(const n of M.nodes){const piv=new THREE.Group();piv.position.fromArray(n.t);P.g.add(piv);
+    for(const pr of n.prims){const m=new THREE.Mesh(pr.g,M.mats[pr.mi]||M.mats[0]);m.castShadow=n.name==='pedagio';m.receiveShadow=true;piv.add(m)}
+    if(n.name.startsWith('cancela_'))P.bracos[+n.name.split('_')[1]]=piv}}}).catch(()=>{})})();
+const _pv=new THREE.Vector3();
+function pedagioUpd(dt){if(!PEDAG.length)return;const v=G.mode==='drive'?G.active:null;
+ for(const P of PEDAG){let lp=null;if(v){P.g.updateMatrixWorld();lp=P.g.worldToLocal(_pv.set(v.x,0,v.z))}
+  P.LZ.forEach((z,i)=>{const perto=lp&&Math.abs(lp.z-z)<2.6&&lp.x>-30&&lp.x<22,alvo=perto?1.35:0;P.ang[i]+=clamp(alvo-P.ang[i],-dt*1.8,dt*1.8);const b=P.bracos[i];if(b)b.rotation.x=-P.ang[i]});
+  if(lp&&Math.abs(lp.z)<17){const lado=lp.x<14.8?-1:1;if(P.lado!==null&&lado!==P.lado&&Math.abs(lp.x-14.8)<6){const def=busDef(v.busId)||{},ex=((def.prof||{}).rodas||{}).eixos,n=ex&&ex.length?ex.length:2,val=Math.round(n*7.9*100)/100;
+    G.money-=val;try{netGasto(val,'Pedágio')}catch(e){}toast('Pedágio ('+n+' eixos): −R$ '+val.toFixed(2).replace('.',','),2600);try{save()}catch(e){}}P.lado=lado}else P.lado=null}}
 scene.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false});
 /* árvores de verdade (pack escolhido) perto do jogador; as simples ficam só para longe */
 fetch('modelos/cenario/arvores.glb').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&parseGLB(b)).then(M=>{if(M&&M.nodes.length)ARVM=M}).catch(()=>{});
@@ -3510,7 +3530,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
  const F=G.mode==='drive'?G.active:P,tgt=jobTarget();
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
  arrow.visible=!!tgt&&(!tgt||dist(F,tgt)>14)&&G.cam!==1;if(arrow.visible){arrow.position.set(F.x,(G.mode==='drive'?F.top:2)+2.2+Math.sin(now/300)*.2,F.z);arrow.rotation.y=Math.atan2(tgt.x-F.x,tgt.z-F.z)}
- lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);try{tachaUpd(F)}catch(e){}camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
+ lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);try{tachaUpd(F)}catch(e){}try{pedagioUpd(Math.max(dt,.016))}catch(e){}camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
  if(ED.on)edCam();camDentro();renderer.render(scene,camera);if(ED.on)edLupa()}
 requestAnimationFrame(frame);
 }
