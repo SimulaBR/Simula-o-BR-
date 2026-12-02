@@ -197,6 +197,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <h4>Fretes de caminhão — a carreta espera no pátio de origem</h4><div id="jt"></div>
   <h4>Linhas de ônibus — urbanas (até um ponto) e rodoviárias (entre cidades)</h4><div id="jb"></div>
   <h4 id="busSelH">Garagem — escolha o caminhão ou ônibus</h4><div id="busSel"></div>
+  <h4>Seu personagem (quando desce do veículo)</h4><div class="opts" id="persSel"></div>
   <h4>Ajustes</h4>
   <div class="opts">
     <button class="btn" id="oSteer">Direção: volante</button>
@@ -220,7 +221,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 66 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 67 · 02/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -230,7 +231,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-02v';
+const VERSAO='2026-12-02w';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2915,12 +2916,14 @@ const SHIRTS=[0xc8312e,0x2c6fb0,0x5fd38d,0xe0c341,0x8e5cc4,0xf2f2f2,0x2b2b2b,0xe
 function person(shirt,pants=0x2d3340){if(typeof NPCT!=='undefined'&&NPCT.tpl.length){const g=npcNovo((Math.random()*997)|0);scene.add(g);return g}const g=new THREE.Group();const b=new THREE.Mesh(PG.b,mat(shirt));b.position.y=1.11;const h=new THREE.Mesh(PG.h,mat(0xc99a74));h.position.y=1.6;
  const l1=new THREE.Mesh(PG.l,mat(pants)),l2=new THREE.Mesh(PG.l,mat(pants));l1.position.set(.11,.8,0);l2.position.set(-.11,.8,0);
  for(const m of [b,h,l1,l2]){m.castShadow=true;g.add(m)}g.userData.legs=[l1,l2];scene.add(g);return g}
-/* ---------- personagens (NPC): modelos com esqueleto e animação de andar ---------- */
-const NPCT={tpl:[],url:k=>'modelos/pessoas/npc_'+k+'.glb',N:10,ini:false};
+/* ---------- personagens (NPC e o jogador a pé): esqueleto + animações parado / andar / correr ---------- */
+const NPC_NOMES=['Operário','Jeff','Careca','Regata','Samy','Taty','Urbano','Smith','Favela','Xadrez','Protagonista'];
+const NPCT={tpl:[],K:{},url:k=>'modelos/pessoas/npc_'+k+'.glb',N:11,ini:false,idle:null};
+const npcSan=n=>THREE.PropertyBinding.sanitizeNodeName(n||'');
 async function npcParse(ab){const dv=new DataView(ab);let o=12,J=null,B=null;while(o+8<=ab.byteLength){const len=dv.getUint32(o,true),ty=dv.getUint32(o+4,true),ch=ab.slice(o+8,o+8+len);if(ty===0x4E4F534A)J=JSON.parse(new TextDecoder().decode(ch));else if(ty===0x004E4942)B=ch;o+=8+len}
  const CT={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16};
  const acc=i=>{const a=J.accessors[i],bv=J.bufferViews[a.bufferView],T=CT[a.componentType],n=NC[a.type],off=(bv.byteOffset||0)+(a.byteOffset||0),st=bv.byteStride||0,es=T.BYTES_PER_ELEMENT*n;
-  if(st&&st!==es){const out=new T(a.count*n),u8=new Uint8Array(B);for(let k=0;k<a.count;k++){const src=new T(B.slice(off+k*st,off+k*st+es));out.set(src,k*n)}return out}return new T(B.slice(off,off+a.count*es))};
+  if(st&&st!==es){const out=new T(a.count*n);for(let k=0;k<a.count;k++)out.set(new T(B.slice(off+k*st,off+k*st+es)),k*n);return out}return new T(B.slice(off,off+a.count*es))};
  const pr=J.meshes[0].primitives[0],at=pr.attributes,g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.BufferAttribute(acc(at.POSITION),3));if(at.NORMAL!==undefined)g.setAttribute('normal',new THREE.BufferAttribute(acc(at.NORMAL),3));else g.computeVertexNormals();
  if(at.TEXCOORD_0!==undefined)g.setAttribute('uv',new THREE.BufferAttribute(acc(at.TEXCOORD_0),2));
@@ -2930,23 +2933,43 @@ async function npcParse(ab){const dv=new DataView(ab);let o=12,J=null,B=null;whi
  const im=J.images[0],bv=J.bufferViews[im.bufferView],blob=new Blob([B.slice(bv.byteOffset||0,(bv.byteOffset||0)+bv.byteLength)],{type:im.mimeType});
  const img=await new Promise((res,rej)=>{const k=new Image();k.onload=()=>res(k);k.onerror=rej;k.src=URL.createObjectURL(blob)});const tx=new THREE.Texture(img);tx.flipY=false;tx.needsUpdate=true;
  const mat=new THREE.MeshLambertMaterial({map:tx,skinning:true});
- const sk=J.skins[0],ibm=acc(sk.inverseBindMatrices),inv=sk.joints.map((_,k)=>new THREE.Matrix4().fromArray(ibm,k*16));
- const tracks=[];const an=J.animations[0];for(const ch of an.channels){const sm=an.samplers[ch.sampler],t=acc(sm.input),v=acc(sm.output),nm='n'+ch.target.node,p=ch.target.path;
-  if(p==='rotation')tracks.push(new THREE.QuaternionKeyframeTrack(nm+'.quaternion',t,v));else if(p==='translation')tracks.push(new THREE.VectorKeyframeTrack(nm+'.position',t,v));else if(p==='scale')tracks.push(new THREE.VectorKeyframeTrack(nm+'.scale',t,v))}
- const clip=new THREE.AnimationClip('andar',-1,tracks);
- return{J,g,mat,inv,joints:sk.joints,clip,meshNode:J.nodes.findIndex(n=>n.mesh!==undefined),pe:-g.boundingBox.min.y}}
-function npcCarregaTodos(){if(NPCT.ini)return;NPCT.ini=true;let k=0;const prox=()=>{if(k>=NPCT.N)return;const i=k++;fetch(NPCT.url(i)).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&npcParse(b)).then(T=>{if(T)NPCT.tpl.push(T)}).catch(()=>{}).finally(()=>setTimeout(prox,400))};prox()}
-function npcNovo(k){const T=NPCT.tpl[k%NPCT.tpl.length],J=T.J,objs=J.nodes.map((n,i)=>{const o=T.joints.includes(i)?new THREE.Bone():new THREE.Object3D();o.name='n'+i;
+ const nomes=J.nodes.map((n,i)=>npcSan(n.name)||('n'+i)),sk=J.skins[0],ibm=acc(sk.inverseBindMatrices),inv=sk.joints.map((_,k)=>new THREE.Matrix4().fromArray(ibm,k*16));
+ const clips={};for(const an of J.animations||[]){const tr=[];for(const ch of an.channels){const sm=an.samplers[ch.sampler],t=acc(sm.input),v=acc(sm.output),nm=nomes[ch.target.node],p=ch.target.path;
+   if(p==='rotation')tr.push(new THREE.QuaternionKeyframeTrack(nm+'.quaternion',t,v));else if(p==='translation')tr.push(new THREE.VectorKeyframeTrack(nm+'.position',t,v));else if(p==='scale')tr.push(new THREE.VectorKeyframeTrack(nm+'.scale',t,v))}
+  clips[an.name]=new THREE.AnimationClip(an.name,-1,tr)}
+ if(!clips.Idle&&clips.Walking){// parado = o quadro do próprio andar em que os pés ficam mais juntos
+  const objs=J.nodes.map((n,i)=>{const q=new THREE.Object3D();q.name=nomes[i];if(n.matrix)new THREE.Matrix4().fromArray(n.matrix).decompose(q.position,q.quaternion,q.scale);else{if(n.translation)q.position.fromArray(n.translation);if(n.rotation)q.quaternion.fromArray(n.rotation);if(n.scale)q.scale.fromArray(n.scale)}return q});
+  J.nodes.forEach((n,i)=>{for(const c of n.children||[])objs[i].add(objs[c])});const rt=new THREE.Group();for(const i of J.scenes[0].nodes)rt.add(objs[i]);
+  const pe=objs.find(o=>/LeftFoot$/.test(o.name)),pd=objs.find(o=>/RightFoot$/.test(o.name)),c=clips.Walking,mx=new THREE.AnimationMixer(rt),a=mx.clipAction(c);a.play();let bt=0,bd=1e9;const va=new THREE.Vector3(),vb=new THREE.Vector3();
+  if(pe&&pd)for(let k=0;k<24;k++){const t=c.duration*k/24;a.time=t;mx.update(0);rt.updateMatrixWorld(true);pe.getWorldPosition(va);pd.getWorldPosition(vb);const d=Math.hypot(va.x-vb.x,va.z-vb.z);if(d<bd){bd=d;bt=t}}
+  clips.Idle=new THREE.AnimationClip('Idle',-1,c.tracks.map(tr=>{const v=tr.createInterpolant().evaluate(bt).slice();return new tr.constructor(tr.name,[0],v)}))}
+ return{J,g,mat,inv,nomes,joints:sk.joints,clips,meshNode:J.nodes.findIndex(n=>n.mesh!==undefined),pe:-g.boundingBox.min.y}}
+function npcCarregaTodos(){if(NPCT.ini)return;NPCT.ini=true;const ordem=[10,0,1,2,3,4,5,6,7,8,9];let k=0;
+ const prox=()=>{if(k>=ordem.length)return;const i=ordem[k++];fetch(NPCT.url(i)).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&npcParse(b)).then(T=>{if(!T)return;T.k=i;NPCT.K[i]=T;NPCT.tpl.push(T);
+   avatarAplica()}).catch(()=>{}).finally(()=>setTimeout(prox,350))};prox()}
+function npcDe(T){const J=T.J,objs=J.nodes.map((n,i)=>{const o=T.joints.includes(i)?new THREE.Bone():new THREE.Object3D();o.name=T.nomes[i];
   if(n.matrix){new THREE.Matrix4().fromArray(n.matrix).decompose(o.position,o.quaternion,o.scale)}else{if(n.translation)o.position.fromArray(n.translation);if(n.rotation)o.quaternion.fromArray(n.rotation);if(n.scale)o.scale.fromArray(n.scale)}return o});
  J.nodes.forEach((n,i)=>{for(const c of n.children||[])objs[i].add(objs[c])});
- const root=new THREE.Group(),corpo=new THREE.Group();root.add(corpo);for(const i of J.scenes[0].nodes)corpo.add(objs[i]);corpo.position.y=T.pe;
- const mn=J.nodes[T.meshNode],sm=new THREE.SkinnedMesh(T.g,T.mat);sm.castShadow=true;sm.frustumCulled=false;const host=objs[T.meshNode];host.add(sm);
- root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(T.joints.map(j=>objs[j]),T.inv),sm.matrixWorld);
- const mix=new THREE.AnimationMixer(corpo),act=mix.clipAction(T.clip);act.play();act.time=Math.random()*T.clip.duration;mix.update(0);
- root.userData.npc={mix,act,dur:T.clip.duration};return root}
-/* anima uma pessoa: andando (passo proporcional à velocidade) ou parada */
-function animPessoa(m,vel,dt){const N=m.userData.npc;if(N){if(m.userData.longe)return;N.act.timeScale=vel>.05?vel/1.25:0;if(vel<=.05)N.act.time=0;N.mix.update(dt);return}
+ const root=new THREE.Group(),corpo=new THREE.Group();root.add(corpo);for(const i of J.scenes[0].nodes)corpo.add(objs[i]);
+ const sm=new THREE.SkinnedMesh(T.g,T.mat);sm.castShadow=true;sm.frustumCulled=false;corpo.add(sm);
+ root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(T.joints.map(j=>objs[j]),T.inv),sm.matrixWorld);corpo.position.y=T.pe;
+ const mix=new THREE.AnimationMixer(corpo),A={};
+ for(const [k,c] of [['andar',T.clips.Walking],['correr',T.clips.Running],['parado',T.clips.Idle]]){if(!c)continue;const a=mix.clipAction(c);a.play();a.setEffectiveWeight(0);A[k]=a}
+ if(A.andar)A.andar.time=Math.random()*A.andar.getClip().duration;if(A.parado)A.parado.time=Math.random()*A.parado.getClip().duration;
+ root.userData.npc={mix,A,w:{andar:0,correr:0,parado:1},k:T.k};return root}
+function npcNovo(k){return npcDe(NPCT.tpl[k%NPCT.tpl.length])}
+/* anima uma pessoa: parada, andando ou correndo (o passo acompanha a velocidade), com transição suave */
+function animPessoa(m,vel,dt){const N=m.userData.npc;if(N){if(m.userData.longe)return;const A=N.A,W=N.w,alvo=vel<.05?'parado':vel<2.6||!A.correr?'andar':'correr';
+  for(const k of ['parado','andar','correr']){W[k]+=((k===alvo?1:0)-W[k])*Math.min(1,dt*8);if(A[k])A[k].setEffectiveWeight(W[k])}
+  if(!A.parado&&W.parado>.5&&A.andar){A.andar.time=0}
+  if(A.andar)A.andar.timeScale=Math.max(.6,vel/1.25);if(A.correr)A.correr.timeScale=Math.max(.7,vel/4.2);N.mix.update(dt);return}
  const L=m.userData.legs;if(!L)return;m.userData.ph=(m.userData.ph||0)+dt*vel*4;const a=vel>.05?Math.sin(m.userData.ph)*.5:0;L[0].rotation.x=a;L[1].rotation.x=-a}
+/* personagem do jogador a pé (o jogador escolhe no menu) */
+let PERS=(()=>{try{const v=localStorage.getItem('sb_pers');return v===null||isNaN(+v)?10:+v}catch(e){return 10}})();
+function avatarAplica(){if(typeof P==='undefined')return;const T=NPCT.K[PERS];if(!T||(P.g.userData.npc&&P.g.userData.npc.k===PERS))return;
+ const vis=P.g.visible,g=npcDe(T);scene.remove(P.g);P.g=g;g.visible=vis;scene.add(g);g.position.set(P.x,chaoAlt(P.x,P.z),P.z);g.rotation.y=P.h}
+function persMenu(){const el=$('persSel');if(!el)return;el.innerHTML=NPC_NOMES.map((n,i)=>`<button class="btn${i===PERS?' sel':''}" data-p="${i}" style="${i===PERS?'background:#2c6fb0':''}">${n}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{PERS=+b.dataset.p;try{localStorage.setItem('sb_pers',PERS)}catch(e){}npcCarregaTodos();avatarAplica();persMenu();toast('Personagem: '+NPC_NOMES[PERS]+(NPCT.K[PERS]?'':' (carregando…)'),1800)})}
 const P={x:0,z:0,h:0,ph:0,g:person(0xff8a1f)};P.g.visible=false;
 const PAX=[];
 
@@ -3085,7 +3108,7 @@ function settle(v,dt){v.speed*=Math.max(0,1-dt*4);if(Math.abs(v.speed)<.05)v.spe
 function walk(dt,I){const mv=TOUCH&&Math.abs(T.jy)>.12?-T.jy:((K.KeyW||K.ArrowUp)?1:0)-((K.KeyS||K.ArrowDown)?1:0);
  P.h-=I.st*2.6*dt;const run=K.ShiftLeft||K.ShiftRight||(TOUCH&&T.jy<-.92);const sp=(run?6.5:3.4)*mv,f=fwd(P.h);
  const nx=P.x+f.x*sp*dt,nz=P.z+f.z*sp*dt;if(!blockedP(nx,P.z))P.x=nx;if(!blockedP(P.x,nz))P.z=nz;
- P.ph+=Math.abs(sp)*dt*3;const a=Math.abs(mv)>.05?Math.sin(P.ph)*.6:0;P.g.userData.legs[0].rotation.x=a;P.g.userData.legs[1].rotation.x=-a;
+ P.ph+=Math.abs(sp)*dt*3;if(P.g.userData.npc)animPessoa(P.g,Math.abs(sp),dt);else{const a=Math.abs(mv)>.05?Math.sin(P.ph)*.6:0;P.g.userData.legs[0].rotation.x=a;P.g.userData.legs[1].rotation.x=-a}
  P.g.position.set(P.x,chaoAlt(P.x,P.z),P.z);P.g.rotation.y=P.h}
 const exitPt=v=>toW(v,v.exit[0],v.exit[1]);
 function nearVeh(r=3.6){let best=null,bd=r;for(const v of PV){const d=dist(P,exitPt(v));if(d<bd){bd=d;best=v}}return best}
@@ -3439,7 +3462,7 @@ document.body.classList.toggle('arr',G.steer==='arrows');
 const KEYS=TOUCH?[['Volante','gire para virar'],['Centro','buzina'],['◀ ▶','setas'],['⚠','alerta (pisca as duas setas)'],['Farol','baixo, alto, desliga'],['▲ ▼','marchas: D, N e R (ré)'],['⏻','liga/desliga o motor'],['P','freio de mão'],['ACEL. / FREIO','pedais'],['☰','atalhos: portas, engatar, trabalhos'],['Botões no meio','ações do momento (abastecer, abrir porta…)'],['Joystick','andar a pé']]
  :[['W / S','acelerar / frear'],['A / D','virar'],['R / Q','marcha acima / abaixo (D, N, R)'],['I','liga/desliga o motor'],['Espaço','freio de mão'],['E','entrar/sair'],['F','portas'],['T','portas da carreta'],['J','engatar/soltar carreta'],['G','abastecer / consertar'],['L','farol: baixo, alto, desliga'],['Z / X','setas'],['K','alerta'],['H','buzina'],['C','câmera'],['P','limpador'],['M','câmbio auto/manual'],['O','atalhos'],['B','trabalhos e ajustes'],['Shift','correr a pé']];
 for(const id of ['keys','keys2'])$(id).innerHTML=KEYS.map(k=>`<div><kbd>${k[0]}</kbd>${k[1]}</div>`).join('');
-function toggleMenu(f){G.menu=f===undefined?!G.menu:f;if(G.menu){onlRender();if(!ONL.sala)onlListar()}if(G.menu){$('panel').classList.remove('on');$('bPanel').classList.remove('on')}$('menu').classList.toggle('on',G.menu);if(G.menu){renderJobs();renderBusSel();T.acc=T.brk=0}}
+function toggleMenu(f){G.menu=f===undefined?!G.menu:f;if(G.menu){onlRender();if(!ONL.sala)onlListar();try{persMenu()}catch(e){}}if(G.menu){$('panel').classList.remove('on');$('bPanel').classList.remove('on')}$('menu').classList.toggle('on',G.menu);if(G.menu){renderJobs();renderBusSel();T.acc=T.brk=0}}
 $('mclose').onclick=()=>toggleMenu(false);
 $('oSteer').textContent='Direção: '+(G.steer==='wheel'?'volante':'setas');
 $('oModel').onclick=()=>{G.model=G.model==='glb'?'simple':'glb';try{localStorage.setItem('rb_model',G.model)}catch(e){}
