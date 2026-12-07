@@ -224,7 +224,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 81 · 07/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 82 · 07/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -234,7 +234,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-07c81';
+const VERSAO='2026-12-07c82';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -523,19 +523,22 @@ function trombeta(id,ramoCid,mu=1){const A=RT.find(r=>r.ate===id),outs=RT.filter
  const C=outs.find(r=>r.cid===cid(ramoCid))||outs[0],B=outs.find(r=>r!==C),J=A.P[A.P.length-1].slice(),Pp=A.P[A.P.length-2],dl=Math.hypot(J[0]-Pp[0],J[1]-Pp[1]),d=[(J[0]-Pp[0])/dl,(J[1]-Pp[1])/dl],n=[-d[1],d[0]];
  const tg=C.P[1],sg=Math.sign(n[0]*(tg[0]-J[0])+n[1]*(tg[1]-J[1]))||1,W=(u,v)=>[J[0]+d[0]*u*mu+n[0]*sg*v,J[1]+d[1]*u*mu+n[1]*sg*v];
  const V=150,R=66,D=170,hm=A.w/2,rw=11,lp=hm+rw/2+.2;
- if(mu>0){A.P[A.P.length-1]=W(60,0);B.P[0]=W(D,0);RT.push({n:A.n,w:A.w,y:A.y,P:[W(60,0),W(D,0)],meio:1})}
+ if(mu>0){A.P[A.P.length-1]=W(60,0);B.P[0]=W(D,0);B.P.splice(1,0,W(D+330,0));B.rad=Math.max(B.rad||0,160);RT.push({n:A.n,w:A.w,y:A.y,P:[W(60,0),W(D,0)],meio:1})}
  else{A.P[A.P.length-1]=W(D,0);B.P[0]=W(60,0);B.P.splice(1,0,[J[0]+d[0]*110,J[1]+d[1]*110]);RT.push({n:A.n,w:A.w,y:A.y,P:[W(D,0),W(60,0)],meio:1})}
  // o ramal chega em linha reta no ponto onde as duas alças se separam (sem quina)
  const E=W(0,V);C.P[0]=E;C.P.splice(1,0,W(0,V+120));C.rad=Math.max(C.rad||0,140);
  const bez=(p0,c1,c2,p1,N)=>{const o=[];for(let k=0;k<=N;k++){const t=k/N,a=(1-t)**3,b=3*(1-t)**2*t,c=3*(1-t)*t*t,e=t**3;o.push([p0[0]*a+c1[0]*b+c2[0]*c+p1[0]*e,p0[1]*a+c1[1]*b+c2[1]*c+p1[1]*e])}return o};
  // alça direta: sai do ramal na mesma direção, faz uma curva contínua e vira faixa encostada na pista (desaceleração/aceleração)
- const da=bez(E,W(0,V-70),W(D-150,lp),W(D-70,lp),30);da.push(W(D-20,lp),W(D+45,lp));
+ const da=bez(E,W(0,V-70),W(D-150,lp),W(D-70,lp),30);da.push(W(D-25,lp),W(D+5,lp-.4),W(D+35,(lp+hm-4)/2),W(D+62,hm-3.4),W(D+90,hm-4));
  RT.push({n:'Acesso '+C.n,w:rw,y:.0295,P:da,rad:4,alca:id});
  // laço ("retorno"): segue reto, sobe, passa por cima da principal, faz 270° e vira faixa encostada do outro lado
  const c0=-lp-R,lpP=[];for(let v=V;v>c0;v-=6)lpP.push(W(0,v));
  for(let k=0;k<=40;k++){const t=Math.PI+k/40*Math.PI*1.5;lpP.push(W(R+R*Math.cos(t),c0+R*Math.sin(t)))}
- lpP.push(W(R-40,-lp),W(-60,-lp));
+ lpP.push(W(R-40,-lp),W(-15,-lp+.4),W(-45,-(lp+hm-4)/2),W(-72,-(hm-3.4)),W(-100,-(hm-4)));
  RT.push({n:'Acesso '+C.n,w:rw,y:.0295,P:lpP,rad:4,alca:id,elevF:(s)=>s<V?6.6*ss01((s-25)/(V-37)):6.6*(1-ss01((s-V-lp-12)/230))});
+ if(mu>0){const u0=D+170,sR=sg,Y=(u,y)=>W(u,sR*y),rt=[Y(u0,hm-4),Y(u0+25,hm-1),Y(u0+45,hm+5.5)];const cu=u0+62,cy=hm+30,rr=22;
+  for(let k=0;k<=36;k++){const t=-Math.PI/2+k/36*Math.PI*1.5;rt.push(Y(cu+rr*Math.cos(t),cy+rr*Math.sin(t)))}rt.push(Y(cu-rr,hm+14),Y(cu-rr,hm+4));
+  RT.push({n:'Retorno',w:9,y:.0296,P:rt,rad:4,alca:id,retorno:1})}
  TIPO_J[id]='trom'}
 let RAMPM=null;
 function rampaMat(){if(RAMPM)return RAMPM;const m=offM(PH({color:0xd0d0d0}),-3);uvMundo(m,1/9);texRua('asfalto_liso',t=>{m.map=t;m.needsUpdate=true});ROADMS.push(m);return RAMPM=m}
@@ -1279,6 +1282,7 @@ function obrasB(){for(const r of ROADS)if(r.alca||r.meio)for(let i=0;i<r.pts.len
  for(const r of ELEV)try{deckObra(r)}catch(e){console.warn('viaduto',e)}
  try{rioEstaiada()}catch(e){console.warn('estaiada',e)}
  const r=PONTE_R;if(r){placa(r,22,'PONTE RIO-NITERÓI',1,'#1b6e3a');placa(r,r.L-180,'PONTE RIO-NITERÓI · RIO DE JANEIRO',-1,'#1b6e3a')}
+ for(const q of ROADS)if(q.retorno)placa(q,6,'RETORNO',1,'#0f4c81');
  for(const q of ELEV)if(q.serra){const I=q.serraI;placa(q,Math.max(15,I.s0-25),'SERRA · CURVAS PERIGOSAS · USE O FREIO MOTOR',1,'#b5892a');placa(q,Math.min(q.L-15,I.s1+25),'SERRA · CURVAS PERIGOSAS',-1,'#b5892a')}}
 
 /* ======================================================================================================
@@ -4220,7 +4224,7 @@ const inBox=(p,b,r=0)=>{const q=toL(b,p.x,p.z);return Math.abs(q.x)<b.hw+r&&Math
 const bRad=b=>Math.hypot(b.hw,b.hl)+Math.abs(b.cz||0);
 function dyn(){const a=PV.slice();for(const t of TR)a.push(t);for(const x of AI)a.push(x.v);for(const n of CNPC)a.push(n.v);for(const x of VIAG)a.push(x.v);for(const p of ONL.peers.values())if(p.ok&&p.v&&p.v.glbRoot)a.push(p.v);return a}
 function collide(o,ign){if(Math.abs(o.x)>WLIM||Math.abs(o.z)>WLIM)return true;const R=bRad(o),pts=samples(o);
- if(solQ(o.x,o.z,R,b=>{if(Math.abs(b.x-o.x)>b.r+R||Math.abs(b.z-o.z)>b.r+R)return false;if(b.ya!=null&&Math.abs((o._py||0)-b.ya)>2.6)return false;for(const p of pts)if(inBox(p,b))return true;
+ if(solQ(o.x,o.z,R,b=>{if(Math.abs(b.x-o.x)>b.r+R||Math.abs(b.z-o.z)>b.r+R)return false;if(b.ya!=null?Math.abs((o._py||0)-b.ya)>2.6:(o._py||0)>2.6)return false;for(const p of pts)if(inBox(p,b))return true;
   if(b.small){for(const sx of [-1,1])for(const sz of [-1,1])if(inBox({x:b.x+sx*b.hw,z:b.z+sz*b.hl},o))return true}return false}))return true;
  for(const b of dyn()){if(b===o||ign.includes(b)||Math.abs((b._py||0)-(o._py||0))>2.6)continue;if(Math.abs(b.x-o.x)>bRad(b)+R+6||Math.abs(b.z-o.z)>bRad(b)+R+6)continue;
   for(const p of pts)if(inBox(p,b))return true;for(const p of samples(b))if(inBox(p,o))return true}
