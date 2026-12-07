@@ -224,7 +224,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 76 · 07/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 77 · 07/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -234,7 +234,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-07c76';
+const VERSAO='2026-12-07c77';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1113,7 +1113,7 @@ function cidadeExtras3(c){const H=c.H,g=c.g;
 /* ---------- ilha de Niterói e a ponte (tabuleiro, barreiras, pilares, vão central, postes) ---------- */
 function ponteObra(){const r=PONTE_R,I=ILHA();if(!r||!I)return;
  const ilha=(x0,x1,z0,z1,y,cor,f)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),offM(PH({color:cor}),f));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,y,(z0+z1)/2);m.receiveShadow=true;scene.add(m)};
- ilha(I.x0-26,I.x1+26,I.z0-26,I.z1+26,.011,0xcdb27e,-2);ilha(I.x0,I.x1,I.z0,I.c.z+I.c.H+22,.013,0x6e8f45,-3);
+ {const A=0xcdb27e;ilha(I.x0-26,I.x1+26,I.z0-26,I.z0,.011,A,-1);ilha(I.x0-26,I.x1+26,I.z1,I.z1+26,.011,A,-1);ilha(I.x0-26,I.x0,I.z0,I.z1,.011,A,-1);ilha(I.x1,I.x1+26,I.z0,I.z1,.011,A,-1);ilha(I.x0,I.x1,I.c.z+I.c.H+22,I.z1,.011,A,-1)}
  for(let x=I.x0+10;x<I.x1;x+=40)for(let z=I.z0+10;z<I.z1;z+=40){if(CIT.some(q=>Math.abs(x-q.x)<q.H+15&&Math.abs(z-q.z)<q.H+15)||pertoPonte(x,z,22)||WR()<.6)continue;arvore(x+WR()*10,z+WR()*10,WR()<.5?'pal':'arv',1)}
  // borda da ilha (não dá para cair no mar), menos onde a ponte chega
  const E=24;for(let x=I.x0-E;x<=I.x1+E;x+=8)for(const z of [I.z0-E,I.z1+E])if(!pertoPonte(x,z,16))solidR(x,z,4.2,.6,0);
@@ -1307,7 +1307,9 @@ function mancha(x,z,w,d,cor,f=0,ry=0){const m=new THREE.Mesh(new THREE.PlaneGeom
  const tira=(f0,f1,y,cor,em)=>{const pos=[],idx=[];let n=0;for(let x=X0;x<=X1;x+=30){pos.push(x,y,f0(x),x,y,f1(x));if(n){const o=(n-1)*2;idx.push(o,o+1,o+2,o+1,o+3,o+2)}n++}
   const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();if(gg.attributes.normal.array[1]<0){for(let k=0;k<idx.length;k+=3){const t=idx[k];idx[k]=idx[k+1];idx[k+1]=t}gg.setIndex(idx);gg.computeVertexNormals()}
   const m=offM(PH({color:cor}),-1);if(em)m.emissive=new THREE.Color(em);const e=new THREE.Mesh(gg,m);e.receiveShadow=true;scene.add(e);return e};
- tira(x=>zCosta(x)-70,x=>zCosta(x),.007,0xcdb27e);tira(x=>zCosta(x),x=>zCosta(x)+6000,.009,0x2f7fb5,0x0b2a44);
+ tira(x=>zCosta(x)-70,x=>zCosta(x),.007,0xcdb27e);{const I=ILHA();if(!I)tira(x=>zCosta(x),x=>zCosta(x)+6000,.009,0x2f7fb5,0x0b2a44);else{const sh=new THREE.Shape();sh.moveTo(X0,-zCosta(X0));for(let x=X0+30;x<=X1;x+=30)sh.lineTo(x,-zCosta(x));sh.lineTo(X1,-(zCosta(X1)+6000));sh.lineTo(X0,-(zCosta(X0)+6000));sh.closePath();
+  const E=26,hb=new THREE.Path();hb.moveTo(I.x0-E,-(I.z0-E));hb.lineTo(I.x0-E,-(I.z1+E));hb.lineTo(I.x1+E,-(I.z1+E));hb.lineTo(I.x1+E,-(I.z0-E));hb.closePath();sh.holes.push(hb);
+  const gg=new THREE.ShapeGeometry(sh);gg.rotateX(-Math.PI/2);gg.translate(0,.009,0);gg.computeVertexNormals();const m=offM(PH({color:0x2f7fb5}),-1);m.emissive=new THREE.Color(0x0b2a44);const e=new THREE.Mesh(gg,m);e.receiveShadow=true;scene.add(e)}}
  for(let x=X0;x<=X1;x+=60){if(pertoPonte(x,zCosta(x)+8,46))continue;const hc=Math.atan2(2,zCosta(x+1)-zCosta(x-1));solidR(x,zCosta(x)+8,3,32,hc)}
  for(let x=X0;x<X1;x+=17)if(WR()<.6){const z=zCosta(x)-12-WR()*45;if(livre(x,z))arvore(x,z,'pal')}}
 /* agro: lavouras em volta das cidades do agro */
@@ -1387,18 +1389,34 @@ function vegAplica(){for(const im of VEG.ims)vegConta(im);try{localStorage.setIt
 
 
 const ARV_TIPOS=['arv','con','pin'],ARV_CEL=new Map(),ARV_CS=150;let ARVM=null;
+/* coqueiro: tronco levemente inclinado e folhas que caem (textura com folíolos) */
+const COQ=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=256;const g=cv.getContext('2d');g.clearRect(0,0,64,256);
+ for(let y=6;y<250;y+=5){const k=y/256,w=28*Math.sin(Math.PI*(.12+k*.85));g.lineWidth=2.6;g.strokeStyle=`rgb(${50+((y*7)%30)},${105+((y*13)%40)},${38+((y*5)%20)})`;
+  g.beginPath();g.moveTo(32,y);g.lineTo(32-w,y+12);g.moveTo(32,y);g.lineTo(32+w,y+12);g.stroke()}
+ g.lineWidth=3;g.strokeStyle='#6d7a3a';g.beginPath();g.moveTo(32,0);g.lineTo(32,256);g.stroke();
+ const tx=new THREE.CanvasTexture(cv);tx.anisotropy=4;
+ const pos=[],uv=[],idx=[],NF=9,top=[.55,7.3,0];
+ for(let f=0;f<NF;f++){const a=f/NF*Math.PI*2+(f%2)*.2,L=3.4+(f%3)*.35,ca=Math.cos(a),sa=Math.sin(a),o=pos.length/3,S=7;
+  for(let k=0;k<=S;k++){const t=k/S,r=L*t,y=top[1]+.7*t-2.4*t*t,w=1.05*Math.sin(Math.PI*(.08+t*.86)),cx=top[0]+ca*r,cz=top[2]+sa*r,px=-sa*w/2,pz=ca*w/2;
+   pos.push(cx+px,y-.18*w,cz+pz,cx-px,y-.18*w,cz-pz);uv.push(0,1-t,1,1-t);if(k){const b=o+(k-1)*2;idx.push(b,b+1,b+2,b+1,b+3,b+2)}}}
+ const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));cg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));cg.setIndex(idx);cg.computeVertexNormals();
+ const curva=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,0,0),new THREE.Vector3(.05,4,0),new THREE.Vector3(.55,7.4,0)),tg=new THREE.TubeGeometry(curva,8,.19,6,false);
+ return{t:tg,c:cg,cm:new THREE.MeshLambertMaterial({map:tx,alphaTest:.45,side:THREE.DoubleSide}),tc:0x8b6d4a}})();
+const COPA=(()=>{const parts=[[0,4.4,0,2.3],[1.1,3.9,.5,1.7],[-1,4,-.6,1.8],[.2,5.5,-.3,1.6]],pos=[];
+ for(const [x,y,z,r] of parts){const g=new THREE.IcosahedronGeometry(r,1).toNonIndexed(),a=g.attributes.position;for(let i=0;i<a.count;i++){const j=1+.12*Math.sin(a.getX(i)*3.1+a.getY(i)*2.3+a.getZ(i)*4.7);pos.push(a.getX(i)*j+x,a.getY(i)*j+y,a.getZ(i)*j+z)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g})();
 /* monta as árvores (instanciadas por pedaço) */
 {const T=(tg,tc,ty,cg,cc,cy)=>({t:tg.translate(0,ty,0),tc,c:cg.translate(0,cy,0),cc});
- const TT={arv:T(new THREE.CylinderGeometry(.24,.32,3,6),0x6b4a2e,1.5,new THREE.IcosahedronGeometry(2.6,0),0x3f6b33,4.4),
+ const TT={arv:{t:new THREE.CylinderGeometry(.24,.32,3,6).translate(0,1.5,0),tc:0x6b4a2e,c:COPA,cc:0x4a7a38},
   con:T(new THREE.CylinderGeometry(.22,.3,2.4,6),0x6b4a2e,1.2,new THREE.ConeGeometry(2.2,5.2,8),0x3f6b33,4.8),
   pin:T(new THREE.CylinderGeometry(.2,.28,2.2,6),0x5a3d26,1.1,new THREE.ConeGeometry(1.7,8.5,8),0x2b4a2a,6.2),
-  pal:T(new THREE.CylinderGeometry(.16,.26,7.4,6),0x8b6d4a,3.7,new THREE.ConeGeometry(3.3,1.4,7),0x4f8a3a,7.6),
+  pal:COQ,
   cac:T(new THREE.CylinderGeometry(.34,.38,3.4,7),0x4f7f3a,1.7,new THREE.CylinderGeometry(.22,.22,1.6,6).rotateZ(Math.PI/2),0x4f7f3a,2.1),
   sec:T(new THREE.CylinderGeometry(.1,.14,1.2,5),0x6b5a3e,.6,new THREE.IcosahedronGeometry(1.4,0),0x8a8a4a,1.7)};
  const o=new THREE.Object3D();
- const proc=(L,k,par)=>{const D=TT[k],ti=new THREE.InstancedMesh(D.t,mat(D.tc),L.length),ci=new THREE.InstancedMesh(D.c,mat(D.cc),L.length);
-  L.forEach((p,i)=>{o.position.set(p[0],0,p[1]);o.rotation.set(0,p[3],0);o.scale.setScalar(p[2]);o.updateMatrix();ti.setMatrixAt(i,o.matrix);ci.setMatrixAt(i,o.matrix)});
-  ti.castShadow=ci.castShadow=true;ti.frustumCulled=ci.frustumCulled=false;par.add(ti,ci)};
+ const cv=new THREE.Color();const proc=(L,k,par)=>{const D=TT[k],ti=new THREE.InstancedMesh(D.t,mat(D.tc),L.length),ci=new THREE.InstancedMesh(D.c,D.cm||mat(D.cc),L.length);
+  L.forEach((p,i)=>{o.position.set(p[0],0,p[1]);o.rotation.set(0,p[3],0);o.scale.setScalar(p[2]);o.updateMatrix();ti.setMatrixAt(i,o.matrix);ci.setMatrixAt(i,o.matrix);const v=.8+((Math.abs(p[0]*13.7+p[1]*7.1)|0)%40)/100;cv.setRGB(v,v*(.96+((p[1]|0)&7)/90),v*.92);ci.setColorAt(i,cv)});
+  ti.castShadow=true;ci.castShadow=!D.cm;ti.frustumCulled=ci.frustumCulled=false;par.add(ti,ci)};
  for(const ch of CHK.values())for(const k in ch.tr){const L=ch.tr[k];
   if(ARV_TIPOS.includes(k)){for(const p of L){const key=Math.floor(p[0]/ARV_CS)+'_'+Math.floor(p[1]/ARV_CS);let c=ARV_CEL.get(key);if(!c){c={x:(Math.floor(p[0]/ARV_CS)+.5)*ARV_CS,z:(Math.floor(p[1]/ARV_CS)+.5)*ARV_CS,L:{},proc:new THREE.Group(),mod:null};scene.add(c.proc);ARV_CEL.set(key,c)}(c.L[k]||(c.L[k]=[])).push(p)}}
   else proc(L,k,ch.g)}
@@ -1508,7 +1526,7 @@ function arvModelo(c){const g=new THREE.Group(),o=new THREE.Object3D();
 let lodT=0;function lodUpd(F,dt){lodT-=dt;if(lodT>0)return;lodT=.4;
  for(const c of CHK.values())c.g.visible=Math.abs(c.x-F.x)<CHS/2+520&&Math.abs(c.z-F.z)<CHS/2+520;
  for(const c of CIT)c.g.visible=Math.abs(c.x-F.x)<c.H+560&&Math.abs(c.z-F.z)<c.H+560;
- for(const c of ARV_CEL.values()){const d=Math.max(Math.abs(c.x-F.x),Math.abs(c.z-F.z)),perto=ARVM&&d<ARV_CS/2+170;
+ for(const c of ARV_CEL.values()){const d=Math.max(Math.abs(c.x-F.x),Math.abs(c.z-F.z)),perto=ARVM&&d<ARV_CS/2+250;
   if(perto&&!c.mod)c.mod=arvModelo(c);if(c.mod)c.mod.visible=perto;c.proc.visible=!perto&&d<ARV_CS/2+540}}
 /* ---------- baias: livres ou ocupadas ---------- */
 function inPose(v,p){const q=toL(p,v.x,v.z);return Math.abs(q.x)<1.7&&Math.abs(q.z)<2.6&&Math.abs(angN(v.h-p.h))<.3}
