@@ -207,6 +207,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
     <button class="btn" id="oGear">Câmbio: automático</button>
     <button class="btn" id="oRain">Chuva: desligada</button>
     <button class="btn" id="oVeg">Vegetação: completa</button>
+    <button class="btn" id="oGraf">Gráfico: alto</button>
     <button class="btn" id="oTime">Avançar 3 horas</button>
     <button class="btn" id="oSound">Som: ligado</button>
     <button class="btn" id="oInstall" style="display:none">📲 Instalar no celular</button>
@@ -224,7 +225,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 84 · 07/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 85 · 07/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -234,7 +235,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-07c84';
+const VERSAO='2026-12-07c85';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -382,7 +383,7 @@ const livre=(x,z,r=0)=>{if(z>zCosta(x)-14-r)return false;if(Math.abs(x)<340&&Mat
 /* pedaços do mapa (cada um some quando o jogador está longe) */
 const CHK=new Map(),CHS=600;
 function chunk(x,z){const i=Math.floor(x/CHS),j=Math.floor(z/CHS),k=(i+50)*1000+j+50;let c=CHK.get(k);if(!c){c={g:new THREE.Group(),x:(i+.5)*CHS,z:(j+.5)*CHS,tr:{}};scene.add(c.g);CHK.set(k,c)}return c}
-function arvore(x,z,tipo,s){const c=chunk(x,z);(c.tr[tipo]||(c.tr[tipo]=[])).push([x,z,s||(.8+WR()*.6),WR()*6.3]);solidR(x,z,.45,.45,0,true)}
+function arvore(x,z,tipo,s,y){const c=chunk(x,z);(c.tr[tipo]||(c.tr[tipo]=[])).push([x,z,s||(.8+WR()*.6),WR()*6.3,y||0]);solidR(x,z,.45,.45,0,true)}
 /* geometria juntada (milhares de casas viram poucas malhas) */
 const UB=new THREE.BoxGeometry(1,1,1).toNonIndexed(),UPL=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2).toNonIndexed();
 const PRISMA=(()=>{const p=[-.5,0,.5, .5,0,.5, .5,1,0, -.5,0,.5, .5,1,0, -.5,1,0,  .5,0,-.5, -.5,0,-.5, -.5,1,0, .5,0,-.5, -.5,1,0, .5,1,0,  -.5,0,-.5, -.5,0,.5, -.5,1,0,  .5,0,.5, .5,0,-.5, .5,1,0];
@@ -425,6 +426,77 @@ const TEXL=new THREE.TextureLoader(),texRua=(f,cb)=>TEXL.load('modelos/texturas/
 texRua('asfalto_rod2',t=>{t.repeat.set(1,16/27.2);RMAT2.map=t;RMAT2.needsUpdate=true});texRua('asfalto_rod4',t=>{t.repeat.set(1,16/19.4);RMAT4.map=t;RMAT4.needsUpdate=true});
 texRua('asfalto_liso',t=>{ROADM.map=t;ROADM.needsUpdate=true;const t2=t.clone();t2.needsUpdate=true;LOTM.map=t2;LOTM.needsUpdate=true});
 function uvMundo(m,esc){m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <uv_vertex>','#ifdef USE_UV\n vUv=(modelMatrix*vec4(position,1.)).xz*'+esc.toFixed(4)+';\n#endif')};m.needsUpdate=true}ROADMS.push(RMAT4,RMAT2);
+/* ======================================================================================================
+   GRÁFICO: céu com sol, chão com textura, mar com ondas, montanhas com textura e árvores 3D também de longe
+   (de longe as árvores viram "fotos" tiradas dos próprios modelos 3D). Opção alto/leve no menu.
+   ====================================================================================================== */
+const GFX={alto:true,T:0};try{GFX.alto=localStorage.getItem('sb_graf')!=='leve'}catch(e){}
+function gfxTex(N,base,pts,cores,tam,risco){const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,N,N);
+ for(let i=0;i<pts;i++){const s=tam[0]+Math.random()*(tam[1]-tam[0]),x=Math.random()*N,y=Math.random()*N,lin=Math.random()<risco;g.fillStyle=cores[(Math.random()*cores.length)|0];g.globalAlpha=.25+Math.random()*.55;
+  for(const ox of [0,-N,N])for(const oy of [0,-N,N]){if((ox&&x>8&&x<N-8)||(oy&&y>8&&y<N-8))continue;if(lin){g.save();g.translate(x+ox,y+oy);g.rotate((Math.random()-.5)*.6);g.fillRect(0,0,s*.3,s*2.6);g.restore()}else g.fillRect(x+ox,y+oy,s,s)}}
+ g.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t}
+function gfxManchas(N=256){const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,N,N);
+ for(let i=0;i<90;i++){const x=Math.random()*N,y=Math.random()*N,r=10+Math.random()*50,cl=Math.random()<.5?'255,255,255':'0,0,0';for(const ox of [0,-N,N])for(const oy of [0,-N,N]){const gr=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r);gr.addColorStop(0,`rgba(${cl},.22)`);gr.addColorStop(1,`rgba(${cl},0)`);g.fillStyle=gr;g.fillRect(x+ox-r,y+oy-r,r*2,r*2)}}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const GFX_GRAMA=gfxTex(512,'#6b8848',30000,['#5a7a3b','#7f9b55','#4d6b33','#8aa35d','#6e7d43','#93a866','#56703a'],[1,3],.55);
+const GFX_CASC=gfxTex(256,'#8d8270',9000,['#a39886','#6f6656','#bdb2a0','#7d725f','#958a74','#5e574b'],[1,2.6],0);
+const GFX_DET=gfxTex(256,'#9e9e9e',9000,['#b5b5b5','#878787','#c4c4c4','#767676','#a8a8a8'],[1,3],.3);
+const GFX_MAN=gfxManchas();
+const GFX_U={uMan:{value:GFX_MAN},uOn:{value:GFX.alto?1:0},uT:{value:0}};
+/* chão com grama de verdade e manchas grandes de cor (ladeira de luz e sombra) */
+function gfxChao(m,esc,man=1){m.map=GFX_GRAMA;m.color.setHex(0xe6ead8);m.onBeforeCompile=sh=>{sh.uniforms.uMan=GFX_U.uMan;sh.uniforms.uOn=GFX_U.uOn;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vWp;').replace('#include <uv_vertex>','#ifdef USE_UV\n vUv=(modelMatrix*vec4(position,1.)).xz*'+esc.toFixed(4)+';\n#endif\n vWp=(modelMatrix*vec4(position,1.)).xz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uMan;uniform float uOn;varying vec2 vWp;').replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=mix(1.,mix(.78,1.22,texture2D(uMan,vWp*.0042).r)*mix(.92,1.08,texture2D(uMan,vWp*.021+.3).g),uOn*'+man.toFixed(2)+');')};m.needsUpdate=true}
+/* acostamento de terra e cascalho */
+function gfxCasc(m,cor){m.map=GFX_CASC;m.color.setHex(cor);uvMundo(m,1/4);m.needsUpdate=true}
+/* morros e serras: textura de detalhe por cima da cor */
+function gfxRelevo(m){m.onBeforeCompile=sh=>{sh.uniforms.uDet={value:GFX_DET};sh.uniforms.uMan=GFX_U.uMan;sh.uniforms.uOn=GFX_U.uOn;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp3;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vWp3=(modelMatrix*vec4(transformed,1.)).xyz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uDet,uMan;uniform float uOn;varying vec3 vWp3;').replace('#include <color_fragment>','#include <color_fragment>\n {float d=texture2D(uDet,vWp3.xz*.16+vWp3.y*.05).r*1.45;float m2=mix(.85,1.15,texture2D(uMan,vWp3.xz*.006).r);diffuseColor.rgb*=mix(1.,d*m2,.35+.65*uOn);}')};m.needsUpdate=true}
+/* mar com ondas pequenas e brilho do sol */
+function gfxMar(m){m.shininess=70;m.specular=new THREE.Color(0x8fb0c4);m.onBeforeCompile=sh=>{sh.uniforms.uT=GFX_U.uT;sh.uniforms.uOn=GFX_U.uOn;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vMw;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vMw=(modelMatrix*vec4(transformed,1.)).xz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uT,uOn;varying vec2 vMw;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n {vec2 p=vMw;float a=sin(p.x*.31+uT*1.4)+sin(p.y*.23-uT*1.1)*.8+sin((p.x+p.y)*.57+uT*2.1)*.5,b=cos(p.y*.29+uT*1.2)+cos(p.x*.19-uT*.9)*.7+sin((p.x-p.y)*.61-uT*1.7)*.5;\n  vec3 wn=normalize(vec3(a*.07,1.,b*.07));normal=normalize(mix(normal,normalize((viewMatrix*vec4(wn,0.)).xyz),uOn));}')};m.needsUpdate=true}
+/* céu: degradê com o sol (a neblina usa a cor do horizonte) */
+const GFX_CEU=(()=>{const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{cTop:{value:new THREE.Color(0x3d7fd0)},cHor:{value:new THREE.Color(0x87bde8)},sDir:{value:new THREE.Vector3(0,1,0)},sCol:{value:new THREE.Color(0xfff1dc)},sOn:{value:1}},
+ vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform vec3 cTop,cHor,sDir,sCol;uniform float sOn;varying vec3 vD;void main(){float h=clamp(vD.y,0.,1.);vec3 c=mix(cHor,cTop,pow(h,.55));c=mix(c,cHor*.92,clamp(-vD.y*4.,0.,1.));
+  float s=max(dot(vD,normalize(sDir)),0.);c+=sCol*(pow(s,900.)*2.2+pow(s,60.)*.25+pow(s,6.)*.12)*sOn;gl_FragColor=vec4(c,1.);}`});
+ const e=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),m);e.frustumCulled=false;e.renderOrder=-10;scene.add(e);return e})();
+const GFX_CT=new THREE.Color(),GFX_CA=new THREE.Color();function gfxCeuUpd(dt){GFX.T+=dt;GFX_U.uT.value=GFX.T;const U=GFX_CEU.material.uniforms;GFX_CEU.position.copy(camera.position);
+ U.cHor.value.copy(scene.fog.color);{const d=G.day||0;GFX_CT.setHex(0x141c3a).lerp(GFX_CA.setHex(0x2c63b8),d);U.cTop.value.copy(scene.fog.color).lerp(GFX_CT,(.45+.2*d)*(1-G.rain*.8)).multiplyScalar(.8+.2*d)}
+ U.sDir.value.copy(sun.position).sub(sun.target.position).normalize();U.sCol.value.copy(sun.color).multiplyScalar((G.day||0)*(1-G.rain));U.sOn.value=GFX.alto?1:.4;
+ const k=.35+.65*(G.day||0);if(GFX.imp)for(const m of GFX.imp)m.color.setRGB(k*m.userData.t[0],k*m.userData.t[1],k*m.userData.t[2])}
+/* árvores de longe: "fotos" tiradas dos modelos 3D (duas folhas em X) */
+function gfxImpostores(){if(!ARVM||GFX.feito)return;GFX.feito=true;const nodes=ARVM.nodes.filter(n=>/^(arv|pin|con)_/.test(n.name));if(!nodes.length)return;
+ const C=4,R=Math.ceil(nodes.length/C),S=256,rt=new THREE.WebGLRenderTarget(C*S,R*S,{format:THREE.RGBAFormat}),sc=new THREE.Scene();
+ sc.add(new THREE.HemisphereLight(0xffffff,0x6a7a5a,.95));const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(3,6,8);sc.add(dl);
+ const info={},old=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setRenderTarget(rt);renderer.setClearColor(0x4a6a38,0);renderer.clear();
+ nodes.forEach((n,i)=>{const g=new THREE.Group(),bb=new THREE.Box3();for(const p of n.prims){const m=new THREE.Mesh(p.g,ARVM.mats[p.mi]||ARVM.mats[0]);g.add(m);p.g.computeBoundingBox();bb.union(p.g.boundingBox)}
+  sc.add(g);const w=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z)*1.04,h=(bb.max.y-bb.min.y)*1.04,L=Math.max(w,h),cx=(bb.max.x+bb.min.x)/2,cz=(bb.max.z+bb.min.z)/2,cy=bb.min.y+L/2;
+  const cam=new THREE.OrthographicCamera(-L/2,L/2,L/2,-L/2,.1,200);cam.position.set(cx,cy,cz+60);cam.lookAt(cx,cy,cz);
+  const col=i%C,row=(i/C)|0;rt.viewport.set(col*S,(R-1-row)*S,S,S);rt.scissor.set(col*S,(R-1-row)*S,S,S);rt.scissorTest=true;renderer.setRenderTarget(rt);renderer.render(sc,cam);sc.remove(g);
+  info[n.name]={u0:col/C,u1:(col+1)/C,v0:(R-1-row)/R,v1:(R-row)/R,L,cx,cz,y0:cy-L/2}});
+ rt.scissorTest=false;renderer.setRenderTarget(null);renderer.setClearColor(old,oa);
+ const mk=(t)=>{const m=new THREE.MeshBasicMaterial({map:rt.texture,alphaTest:.45,side:THREE.DoubleSide,color:0xffffff});m.userData.t=t;return m},M1=mk([1,1,1]),MS=mk([1.05,.92,.62]);GFX.imp=[M1,MS];
+ const geo={};for(const k in info){const q=info[k],h=q.L/2,pos=[],uv=[];for(const a of [0,Math.PI/2]){const ca=Math.cos(a),sa=Math.sin(a);
+   for(const [x,y,u,v] of [[-h,0,q.u0,q.v0],[h,0,q.u1,q.v0],[h,q.L,q.u1,q.v1],[-h,0,q.u0,q.v0],[h,q.L,q.u1,q.v1],[-h,q.L,q.u0,q.v1]]){pos.push(x*ca,y+q.y0,x*sa);uv.push(u,v)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();geo[k]=g}
+ const o=new THREE.Object3D();
+ for(const c of ARV_CEL.values()){for(const ch of c.proc.children.slice()){c.proc.remove(ch)}
+  for(const k in c.L){const vars=Object.keys(geo).filter(n=>n.startsWith(k+'_'));if(!vars.length)continue;const por=vars.map(()=>[]);
+   for(const p of c.L[k])por[(Math.abs(Math.round(p[0]*7.3+p[1]*3.1)))%vars.length].push(p);
+   vars.forEach((nm,vi)=>{const L=por[vi];if(!L.length)return;const im=new THREE.InstancedMesh(geo[nm],M1,L.length);L.forEach((p,i)=>{o.position.set(p[0],p[4]||0,p[1]);o.rotation.set(0,p[3],0);o.scale.setScalar(p[2]*(k==='pin'?1.05:1));o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.frustumCulled=false;c.proc.add(im)})}}
+ // arbustos secos do cerrado também viram árvore de verdade (pequena e amarelada)
+ const av=Object.keys(geo).filter(n=>n.startsWith('arv_'));if(av.length)for(const ch of CHK.values()){const L=ch.tr.sec;if(!L||!L.length)continue;
+  for(const m of ch.g.children.slice())if(m.isInstancedMesh&&m.userData.tipoArv==='sec')ch.g.remove(m);
+  const por=av.map(()=>[]);for(const p of L)por[(Math.abs(Math.round(p[0]*5.1+p[1]*2.3)))%av.length].push(p);
+  av.forEach((nm,vi)=>{const Ls=por[vi];if(!Ls.length)return;const im=new THREE.InstancedMesh(geo[nm],MS,Ls.length);Ls.forEach((p,i)=>{o.position.set(p[0],p[4]||0,p[1]);o.rotation.set(0,p[3],0);o.scale.setScalar(p[2]*.42);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.frustumCulled=false;ch.g.add(im)})}}
+function gfxAplica(){GFX_U.uOn.value=GFX.alto?1:0;renderer.setPixelRatio(Math.min(devicePixelRatio||1,GFX.alto?(TOUCH?1.5:1.75):1));resize();
+ const SMz=GFX.alto?(TOUCH?1536:2048):1024;if(sun.shadow.mapSize.x!==SMz){sun.shadow.mapSize.set(SMz,SMz);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+ try{localStorage.setItem('sb_graf',GFX.alto?'alto':'leve')}catch(e){}const b=$('oGraf');if(b)b.textContent='Gráfico: '+(GFX.alto?'alto':'leve (celular fraco)')}
+
+gfxChao(ground.material,1/7);
 function arredonda(P,rad){const pts=[P[0]];
  for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],L1=Math.hypot(b[0]-a[0],b[1]-a[1]),L2=Math.hypot(c[0]-b[0],c[1]-b[1]);
   const d1=[(b[0]-a[0])/L1,(b[1]-a[1])/L1],d2=[(c[0]-b[0])/L2,(c[1]-b[1])/L2],th=Math.acos(clamp(d1[0]*d2[0]+d1[1]*d2[1],-1,1));
@@ -1119,11 +1191,10 @@ function montanha(x0,z0,R,Hm,cor,sc=1){const N=44,pos=[],col=[],idx=[],cV=new TH
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*(N+1)+i;if(Math.max(pos[k*3+1],pos[(k+1)*3+1],pos[(k+N+1)*3+1],pos[(k+N+2)*3+1])>0)idx.push(k,k+N+1,k+1,k+1,k+N+1,k+N+2)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const nm=g.attributes.normal;
  for(let k=0;k<pos.length/3;k++){const ny=nm.getY(k),q=Math.abs(Math.sin(k*12.9898)*43758.5)%1;cc.copy(cV).lerp(cV2,q*.8);if(ny<.72)cc.lerp(cR,clamp((.72-ny)/.3,0,1));if(pos[k*3+1]>Hm*.7)cc.lerp(cR,.35);col.push(cc.r,cc.g,cc.b)}
- g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;m.receiveShadow=true;scene.add(m);
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const mr=new THREE.MeshLambertMaterial({vertexColors:true});gfxRelevo(mr);const m=new THREE.Mesh(g,mr);m.castShadow=true;m.receiveShadow=true;scene.add(m);
  // mata nas encostas suaves
  const Ar=[],o=new THREE.Object3D();for(let k=0;k<pos.length/3;k+=2){const h=pos[k*3+1];if(h<1||h>Hm*.75||nm.getY(k)<.78||((k*7)%3))continue;Ar.push([pos[k*3]+Math.sin(k)*2,h-.2,pos[k*3+2]+Math.cos(k)*2,.9+((k*3)%5)/8,(k%60)/10])}
- if(Ar.length){const t=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.3,2.4,6).translate(0,1.2,0),mat(0x5a3d26),Ar.length),c2=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.4,1).translate(0,4.2,0),mat(0x3f6b33),Ar.length);
-  Ar.forEach((p,i)=>{o.position.set(p[0],p[1],p[2]);o.rotation.set(0,p[4],0);o.scale.setScalar(p[3]);o.updateMatrix();t.setMatrixAt(i,o.matrix);c2.setMatrixAt(i,o.matrix)});t.castShadow=c2.castShadow=true;scene.add(t,c2)}
+ for(const p of Ar)arvore(p[0],p[2],(p[0]|0)%3?'arv':'pin',p[3]*1.1,p[1]);
  // não dá para entrar no morro: anel de bloqueio no pé
  for(let a=0;a<Math.PI*2;a+=8/R){const rr=R*.97,b=solidR(x0+Math.cos(a)*rr,z0+Math.sin(a)*rr*sc,4.5,4.5,0);b.ya=0}
  occC(x0,z0,R*Math.max(1,sc));return m}
@@ -1228,13 +1299,13 @@ function serraTerreno(r){const {s0,s1,h:Hp}=r.serraI,P=r.pts,A=r.altA,S=r.s,hw=r
  const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();
  const nm=gg.attributes.normal,cV=new THREE.Color(0x4f7a3a),cV2=new THREE.Color(0x66903f),cR=new THREE.Color(0x7d786c),cT=new THREE.Color(0x9a7a52),cc=new THREE.Color();
  for(let k=0;k<nx*nz;k++){const ny=nm.getY(k),q=Math.abs(Math.sin(k*12.9898)*43758.5)%1;cc.copy(cV).lerp(cV2,q*.7);if(ny<.8)cc.lerp(cR,clamp((.8-ny)/.25,0,1));if(DD[k]<near+4&&H[k]>.3)cc.lerp(cT,.55);col.set([cc.r,cc.g,cc.b],k*3)}
- gg.setAttribute('color',new THREE.BufferAttribute(col,3));const m=new THREE.Mesh(gg,new THREE.MeshLambertMaterial({vertexColors:true}));m.receiveShadow=true;m.castShadow=true;scene.add(m);
+ gg.setAttribute('color',new THREE.BufferAttribute(col,3));const mr=new THREE.MeshLambertMaterial({vertexColors:true});gfxRelevo(mr);const m=new THREE.Mesh(gg,mr);m.receiveShadow=true;m.castShadow=true;scene.add(m);
  // mata nos morros, bloqueio nas bordas e terreno ocupado (sem árvores do sistema enterradas)
  const Ar=[],Pn=[];for(let j=1;j<nz-1;j++)for(let i=1;i<nx-1;i++){const k=j*nx+i,h=H[k],x=x0+i*cs,z=z0+j*cs;if(h>.5)occAdd(ock(x,z));
   if(h>.6&&DD[k]>near+4&&(H[k-1]<=.6||H[k+1]<=.6||H[k-nx]<=.6||H[k+nx]<=.6)){const b=solidR(x,z,cs/2+.6,cs/2+.6,0);b.ya=0}
   if(h>2&&DD[k]>hw+16&&nm.getY(k)>.78&&((i*7+j*13)%5)<2)(((i+j)%3)?Pn:Ar).push([x+(Math.sin(k)*3),h-.3,z+(Math.cos(k)*3),.9+((k*7)%5)/10,(k%63)/10])}
- const o=new THREE.Object3D(),inst=(geo,cor,L)=>{if(!L.length)return;const im=new THREE.InstancedMesh(geo,mat(cor),L.length);L.forEach((p,i)=>{o.position.set(p[0],p[1],p[2]);o.rotation.set(0,p[4],0);o.scale.setScalar(p[3]);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=true;scene.add(im)};
- const tr=new THREE.CylinderGeometry(.22,.3,2.4,6).translate(0,1.2,0);inst(tr,0x5a3d26,Ar.concat(Pn));inst(new THREE.IcosahedronGeometry(2.4,1).translate(0,4.2,0),0x456f34,Ar);inst(new THREE.ConeGeometry(1.8,8,8).translate(0,6,0),0x2f5a2c,Pn)}
+ for(const p of Ar)arvore(p[0],p[2],'arv',p[3]*1.1,p[1]);for(const p of Pn)arvore(p[0],p[2],'pin',p[3]*1.1,p[1]);
+}
 var SOB_G=null;
 function sobreEstrada(x,z,ex,m=1.5){if(!SOB_G){SOB_G=new Map();ROADS.forEach(r=>{for(let i=0;i<r.pts.length;i++){const k=Math.floor(r.pts[i][0]/24)+','+Math.floor(r.pts[i][1]/24);let L=SOB_G.get(k);if(!L)SOB_G.set(k,L=[]);L.push([r,r.pts[i][0],r.pts[i][1]])}})}
  const ci=Math.floor(x/24),cj=Math.floor(z/24);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=SOB_G.get((ci+a)+','+(cj+b));if(!L)continue;for(const [q,px,pz] of L){if(q===ex)continue;const e=q.w/2+m;if((px-x)**2+(pz-z)**2<e*e)return true}}return false}
@@ -1537,9 +1608,9 @@ function mancha(x,z,w,d,cor,f=0,ry=0){const m=new THREE.Mesh(new THREE.PlaneGeom
  const tira=(f0,f1,y,cor,em)=>{const pos=[],idx=[];let n=0;for(let x=X0;x<=X1;x+=30){pos.push(x,y,f0(x),x,y,f1(x));if(n){const o=(n-1)*2;idx.push(o,o+1,o+2,o+1,o+3,o+2)}n++}
   const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();if(gg.attributes.normal.array[1]<0){for(let k=0;k<idx.length;k+=3){const t=idx[k];idx[k]=idx[k+1];idx[k+1]=t}gg.setIndex(idx);gg.computeVertexNormals()}
   const m=offM(PH({color:cor}),-1);if(em)m.emissive=new THREE.Color(em);const e=new THREE.Mesh(gg,m);e.receiveShadow=true;scene.add(e);return e};
- tira(x=>zCosta(x)-70,x=>zCosta(x),.007,0xcdb27e);{const I=ILHA();if(!I)tira(x=>zCosta(x),x=>zCosta(x)+6000,.009,0x2f7fb5,0x0b2a44);else{const sh=new THREE.Shape();sh.moveTo(X0,-zCosta(X0));for(let x=X0+30;x<=X1;x+=30)sh.lineTo(x,-zCosta(x));sh.lineTo(X1,-(zCosta(X1)+6000));sh.lineTo(X0,-(zCosta(X0)+6000));sh.closePath();
+ tira(x=>zCosta(x)-70,x=>zCosta(x),.007,0xcdb27e);{const I=ILHA();if(!I)gfxMar(tira(x=>zCosta(x),x=>zCosta(x)+6000,.009,0x2f7fb5,0x0b2a44).material);else{const sh=new THREE.Shape();sh.moveTo(X0,-zCosta(X0));for(let x=X0+30;x<=X1;x+=30)sh.lineTo(x,-zCosta(x));sh.lineTo(X1,-(zCosta(X1)+6000));sh.lineTo(X0,-(zCosta(X0)+6000));sh.closePath();
   const E=26,hb=new THREE.Path();hb.moveTo(I.x0-E,-(I.z0-E));hb.lineTo(I.x0-E,-(I.z1+E));hb.lineTo(I.x1+E,-(I.z1+E));hb.lineTo(I.x1+E,-(I.z0-E));hb.closePath();sh.holes.push(hb);
-  const gg=new THREE.ShapeGeometry(sh);gg.rotateX(-Math.PI/2);gg.translate(0,.009,0);gg.computeVertexNormals();const m=offM(PH({color:0x2f7fb5}),-1);m.emissive=new THREE.Color(0x0b2a44);const e=new THREE.Mesh(gg,m);e.receiveShadow=true;scene.add(e)}}
+  const gg=new THREE.ShapeGeometry(sh);gg.rotateX(-Math.PI/2);gg.translate(0,.009,0);gg.computeVertexNormals();const m=offM(PH({color:0x2f7fb5}),-1);m.emissive=new THREE.Color(0x0b2a44);gfxMar(m);const e=new THREE.Mesh(gg,m);e.receiveShadow=true;scene.add(e)}}
  for(let x=X0;x<=X1;x+=60){if(pertoPonte(x,zCosta(x)+8,46))continue;const hc=Math.atan2(2,zCosta(x+1)-zCosta(x-1));solidR(x,zCosta(x)+8,3,32,hc)}
  for(let x=X0;x<X1;x+=17)if(WR()<.6){const z=zCosta(x)-12-WR()*45;if(livre(x,z))arvore(x,z,'pal')}}
 /* agro: lavouras em volta das cidades do agro */
@@ -1596,7 +1667,7 @@ function vegAplica(){for(const im of VEG.ims)vegConta(im);try{localStorage.setIt
  const naCid=(x,z,m)=>CIT.some(c=>Math.abs(x-c.x)<c.H+m&&Math.abs(z-c.z)<c.H+m)||(Math.abs(x)<360+m&&Math.abs(z)<360+m);
  const ok=(x,z,f)=>longeEstr(x,z,f)&&!naZonaRD(x,z)&&!OCCN.has(ock(x,z))&&z<zCosta(x)-14&&!naCid(x,z,30);
  const POR=new Map(),PORH=new Map(),poe=(q,M=POR)=>{const c=chunk(q[0],q[1]);let a=M.get(c);if(!a)M.set(c,a=[]);a.push(q)};
- const GRV=offM(PH({color:0x3f6528}),-1),GRVS=offM(PH({color:0x8f8048}),-1);
+ const GRV=offM(PH({color:0x3f6528}),-1),GRVS=offM(PH({color:0x8f8048}),-1);gfxCasc(GRV,0xd6cfbf);gfxCasc(GRVS,0xe0cfa2);
  const TIPO={litoral:['arv','arv','pal'],agro:['arv','con'],serra:['pin','arv','con'],interior:['arv','arv','con'],sertao:['sec','cac'],ribeira:['arv','arv','pal'],campo:['arv','arv','con']};
  for(const r of ROADS){if(r.n==='Rotatória')continue;const hw=r.w/2;
   for(const lado of [-1,1]){
@@ -1645,8 +1716,8 @@ const COPA=(()=>{const parts=[[0,4.4,0,2.3],[1.1,3.9,.5,1.7],[-1,4,-.6,1.8],[.2,
   sec:T(new THREE.CylinderGeometry(.1,.14,1.2,5),0x6b5a3e,.6,new THREE.IcosahedronGeometry(1.4,0),0x8a8a4a,1.7)};
  const o=new THREE.Object3D();
  const cv=new THREE.Color();const proc=(L,k,par)=>{const D=TT[k],ti=new THREE.InstancedMesh(D.t,mat(D.tc),L.length),ci=new THREE.InstancedMesh(D.c,D.cm||mat(D.cc),L.length);
-  L.forEach((p,i)=>{o.position.set(p[0],0,p[1]);o.rotation.set(0,p[3],0);o.scale.setScalar(p[2]);o.updateMatrix();ti.setMatrixAt(i,o.matrix);ci.setMatrixAt(i,o.matrix);const v=.8+((Math.abs(p[0]*13.7+p[1]*7.1)|0)%40)/100;cv.setRGB(v,v*(.96+((p[1]|0)&7)/90),v*.92);ci.setColorAt(i,cv)});
-  ti.castShadow=true;ci.castShadow=!D.cm;ti.frustumCulled=ci.frustumCulled=false;par.add(ti,ci)};
+  L.forEach((p,i)=>{o.position.set(p[0],p[4]||0,p[1]);o.rotation.set(0,p[3],0);o.scale.setScalar(p[2]);o.updateMatrix();ti.setMatrixAt(i,o.matrix);ci.setMatrixAt(i,o.matrix);const v=.8+((Math.abs(p[0]*13.7+p[1]*7.1)|0)%40)/100;cv.setRGB(v,v*(.96+((p[1]|0)&7)/90),v*.92);ci.setColorAt(i,cv)});
+  ti.castShadow=true;ci.castShadow=!D.cm;ti.userData.tipoArv=ci.userData.tipoArv=k;ti.frustumCulled=ci.frustumCulled=false;par.add(ti,ci)};
  for(const ch of CHK.values())for(const k in ch.tr){const L=ch.tr[k];
   if(ARV_TIPOS.includes(k)){for(const p of L){const key=Math.floor(p[0]/ARV_CS)+'_'+Math.floor(p[1]/ARV_CS);let c=ARV_CEL.get(key);if(!c){c={x:(Math.floor(p[0]/ARV_CS)+.5)*ARV_CS,z:(Math.floor(p[1]/ARV_CS)+.5)*ARV_CS,L:{},proc:new THREE.Group(),mod:null};scene.add(c.proc);ARV_CEL.set(key,c)}(c.L[k]||(c.L[k]=[])).push(p)}}
   else proc(L,k,ch.g)}
@@ -1745,12 +1816,12 @@ function ambUpd(dt,F){if(!NPCT.tpl.length)return;AMB.t-=dt;const naCid=AMB.B.som
  for(const c of AMB.crowd){c.ph+=dt;c.m.rotation.y=c.h+Math.sin(c.ph*.25)*.5;const d=Math.hypot(c.m.position.x-F.x,c.m.position.z-F.z);c.m.userData.longe=d>70;animPessoa(c.m,0,dt)}}
 scene.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false});
 /* árvores de verdade (pack escolhido) perto do jogador; as simples ficam só para longe */
-fetch('modelos/cenario/arvores.glb').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&parseGLB(b)).then(M=>{if(M&&M.nodes.length)ARVM=M}).catch(()=>{});
+fetch('modelos/cenario/arvores.glb').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&parseGLB(b)).then(M=>{if(M&&M.nodes.length){ARVM=M;setTimeout(()=>{try{gfxImpostores()}catch(e){console.warn('impostor',e)}},30)}}).catch(()=>{});
 function arvModelo(c){const g=new THREE.Group(),o=new THREE.Object3D();
  for(const k in c.L){const vars=ARVM.nodes.filter(n=>n.name.startsWith(k+'_'));if(!vars.length)continue;const por=vars.map(()=>[]);
   for(const p of c.L[k])por[(Math.abs(Math.round(p[0]*7.3+p[1]*3.1)))%vars.length].push(p);
   vars.forEach((n,vi)=>{const L=por[vi];if(!L.length)return;for(const pr of n.prims){const m=new THREE.InstancedMesh(pr.g,ARVM.mats[pr.mi]||ARVM.mats[0],L.length);
-   L.forEach((p,i)=>{o.position.set(p[0],0,p[1]);o.rotation.set(0,p[3],0);o.scale.setScalar(p[2]*(k==='pin'?1.05:1));o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.castShadow=true;m.frustumCulled=false;g.add(m)}})}
+   L.forEach((p,i)=>{o.position.set(p[0],p[4]||0,p[1]);o.rotation.set(0,p[3],0);o.scale.setScalar(p[2]*(k==='pin'?1.05:1));o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.castShadow=true;m.frustumCulled=false;g.add(m)}})}
  scene.add(g);return g}
 /* some o que está longe (a névoa já esconde além de ~380 m) */
 let lodT=0;function lodUpd(F,dt){lodT-=dt;if(lodT>0)return;lodT=.4;
@@ -4740,6 +4811,7 @@ $('oModel').onclick=()=>{G.model=G.model==='glb'?'simple':'glb';try{localStorage
 $('oSteer').onclick=()=>{G.steer=G.steer==='wheel'?'arrows':'wheel';document.body.classList.toggle('arr',G.steer==='arrows');$('oSteer').textContent='Direção: '+(G.steer==='wheel'?'volante':'setas');try{localStorage.setItem('rb_steer',G.steer)}catch(e){}};
 function syncRainBtn(){$('oRain').textContent='Chuva: '+(G.rainT?'ligada':'desligada')}
 $('oVeg').onclick=()=>{VEG.pouca=!VEG.pouca;vegAplica()};try{vegAplica()}catch(e){}
+$('oGraf').onclick=()=>{GFX.alto=!GFX.alto;gfxAplica();toast(GFX.alto?'Gráfico alto':'Gráfico leve: menos detalhe, roda melhor em celular fraco',2500)};try{gfxAplica()}catch(e){}
 $('oRain').onclick=()=>{G.rainT=G.rainT?0:1;G.wNext=4;syncRainBtn()};
 $('oTime').onclick=()=>{G.time=(G.time+3)%24;toast('Agora são '+clock(),1200)};
 $('oGear').onclick=()=>setAuto(!G.auto);
@@ -4904,7 +4976,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
  const F=G.mode==='drive'?G.active:P,tgt=jobTarget();
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
  arrow.visible=!!tgt&&(!tgt||dist(F,tgt)>14)&&G.cam!==1;if(arrow.visible){arrow.position.set(F.x,(G.mode==='drive'?F.top:2)+2.2+Math.sin(now/300)*.2,F.z);arrow.rotation.y=Math.atan2(tgt.x-F.x,tgt.z-F.z)}
- lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);try{tachaUpd(F)}catch(e){}try{semUpd(dt);rodCidUpd(Math.max(dt,.016));pedagio2Upd(Math.max(dt,.016));balancaUpd(Math.max(dt,.016));pedagioUpd(Math.max(dt,.016))}catch(e){}if(G.started){npcCarregaTodos();try{ambUpd(Math.max(dt,.016),F)}catch(e){}}camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
+ lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);try{tachaUpd(F)}catch(e){}try{gfxCeuUpd(dt);semUpd(dt);rodCidUpd(Math.max(dt,.016));pedagio2Upd(Math.max(dt,.016));balancaUpd(Math.max(dt,.016));pedagioUpd(Math.max(dt,.016))}catch(e){}if(G.started){npcCarregaTodos();try{ambUpd(Math.max(dt,.016),F)}catch(e){}}camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
  if(ED.on)edCam();try{cab2Frame(Math.max(dt,.016))}catch(e){console.warn('cabine',e)}camDentro();renderer.render(scene,camera);if(ED.on)edLupa()}
 requestAnimationFrame(frame);
 }
