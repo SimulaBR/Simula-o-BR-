@@ -226,7 +226,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 99 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 100 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -236,7 +236,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c99';
+const VERSAO='2026-12-08c100';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -713,6 +713,11 @@ for(const r of RT)estrada(r);
   for(let k=0;k<8;k++){const t=k/8*Math.PI*2+.2,a=pt(t,w/2+3);if(RO.bracos.some(b=>Math.hypot(b.p[0]-a[0],b.p[1]-a[1])<22))continue;LUZPOS.push([a[0],a[1]]);
    const pole=new THREE.Mesh(CILG,PH({color:0x50555b}));pole.scale.set(.24,9,.24);pole.position.set(a[0],4.5,a[1]);scene.add(pole)}}}
 const POSTOS_R=RT.map((r,i)=>[i,Math.min(560,r.L*.45),i%2?1:-1]).filter(p=>{const q=noPonto(RT[p[0]],p[1]);return !naTromb(q.x,q.z,120)}).filter(p=>RT[p[0]].L>900&&!RT[p[0]].serra&&!RT[p[0]].alca&&!RT[p[0]].ponte&&RT[p[0]].estai==null);
+/* paradas grandes de estrada (restaurante, lojas, sanitários, posto e pátio para ônibus e caminhões) */
+const PARADAS_R=(()=>{const NOMES=['PARADA ESTRELA','PARADA DO VIAJANTE','PARADA BANDEIRANTE','PARADA CAFÉ & ESTRADA','PARADA SERRANA','PARADA DO CERRADO','PARADA LITORAL','PARADA PANORAMA'],o=[];
+ RT.forEach((r,i)=>{if(o.length>=8||r.L<1000||r.serra||r.alca||r.meio||r.ponte||r.estai!=null||r.w<14)return;const ev=POSTOS_R.filter(p=>p[0]===i).map(p=>p[1]);
+  const sv=trechoReto(r,.3,.92,85,ev);if(sv==null||(r.altA&&[-110,0,110].some(k=>altS(r,sv+k)>0)))return;const q=noPonto(r,sv);if(Math.abs(q.x)<500&&Math.abs(q.z)<500)return;
+  o.push([i,sv,i%2?-1:1,NOMES[o.length%NOMES.length]])});return o})();
 /* guard-rail no lado de fora das curvas */
 {const MB2=new Map();for(const r of RT){if(r.alca||r.meio)continue;for(let sv=40;sv<r.L-40;sv+=4){const p=noPonto(r,sv),a=p.t,b=noPonto(r,Math.min(r.L,sv+30)).t,cr=a.x*b.z-a.z*b.x;if(Math.abs(cr)<.06||altS(r,sv)>.1)continue;
   const ox=cr>0?a.z:-a.z,oz=cr>0?-a.x:a.x,d=r.w/2+1.4,x=p.x+ox*d,z=p.z+oz*d,h=Math.atan2(a.x,a.z);if(sobreEstrada(x,z,r,.5))continue;const c=chunk(x,z);let B=MB2.get(c);if(!B){B=MBk();MB2.set(c,B)}
@@ -796,7 +801,7 @@ const PED2=[];
 (function(){const ESC=['SP-348','SP-330','BR-116','SP-150'],usados=new Set();
  const m=1.2,LW=3.6,IW=.8,NL=4,lane=k=>m+LW/2+k*(LW+IW),ilhaX=k=>k===0?m/2:m+LW+IW/2+(k-1)*(LW+IW),HP=m+NL*(LW+IW)+.4,UB0=24,TAP=92;
  for(const r of ROADS){if(r.w<=16||r.L<440||!ESC.includes(r.n)||usados.has(r.n))continue;
-  const ev=POSTOS_R.filter(p=>RT[p[0]]===r).map(p=>p[1]),sv=trechoReto(r,.2,.8,UB0+TAP+20,ev);if(sv==null||(r.altA&&[-150,-75,0,75,150].some(k=>altS(r,sv+k)>0)))continue;usados.add(r.n);
+  const ev=[...POSTOS_R.filter(p=>RT[p[0]]===r).map(p=>p[1]),...PARADAS_R.filter(p=>RT[p[0]]===r).map(p=>p[1])],sv=trechoReto(r,.2,.8,UB0+TAP+20,ev);if(sv==null||(r.altA&&[-150,-75,0,75,150].some(k=>altS(r,sv+k)>0)))continue;usados.add(r.n);
   const Q=quadroRD(r,sv),hw=r.w/2,meia=u=>{const a=Math.abs(u);return a<=UB0?HP:a>=UB0+TAP?hw:hw+(HP-hw)*suave(1-(a-UB0)/TAP)},g=new THREE.Group();scene.add(g);
   // asfalto da praça (alarga e estreita) + acostamento de concreto
   tiraRD(Q,-UB0-TAP,UB0+TAP,u=>-meia(u),u=>meia(u),.028,ASFX,g,4);
@@ -843,7 +848,7 @@ const BAL=[];const BAL_LIM={2:16000,3:23000,4:31500,5:41500,6:48500,7:57000,8:65
 const balLimite=n=>BAL_LIM[Math.max(2,Math.min(9,n))];
 (function(){const ESC=['BR-050','BR-101','SP-330'],usados=new Set();
  for(const r of ROADS){if(r.w<=16||r.L<800||!ESC.includes(r.n)||usados.has(r.n+'|'+r.de))continue;
-  const ev=[...POSTOS_R.filter(p=>RT[p[0]]===r).map(p=>p[1]),...PED2.filter(p=>p.r===r).map(p=>p.sv)],sv=trechoReto(r,.15,.85,180,ev);if(sv==null)continue;usados.add(r.n+'|'+r.de);
+  const ev=[...POSTOS_R.filter(p=>RT[p[0]]===r).map(p=>p[1]),...PARADAS_R.filter(p=>RT[p[0]]===r).map(p=>p[1]),...PED2.filter(p=>p.r===r).map(p=>p.sv)],sv=trechoReto(r,.15,.85,180,ev);if(sv==null)continue;usados.add(r.n+'|'+r.de);
   const Q=quadroRD(r,sv),hw=r.w/2,B={Q,r,sv,lados:[],aberta:Math.random()<.65,troca:240+Math.random()*420};
   for(const d of [1,-1]){// d=+1: quem anda no sentido de sv; a balança fica à direita dele
    const g=new THREE.Group();scene.add(g);const X=(x)=>d*x,U=(u)=>d*u,tira=(u0,u1,fa,fb,y,mm)=>tiraRD(Q,Math.min(U(u0),U(u1)),Math.max(U(u0),U(u1)),u=>X(d>0?fa(u*d):fb(u*d)),u=>X(d>0?fb(u*d):fa(u*d)),y,mm,g,3);
@@ -971,6 +976,39 @@ function estacao(c,f){const E=ESTILO[c.est],nb=E.nb,W=nb*8+24,g=lotG(f,c.g),i0=S
  {const B=MBk(),LB=MBk();for(let i=0;i<nb;i++){const lx=(i-(nb-1)/2)*8;mbAdd(LB,UB,lx,5.15,-47,0,0xffffff,3,.05,.5);mbAdd(B,UB,lx-1.8,.65,-52.3,0,0x2c6fb0,2.2,.08,.5);mbAdd(B,UB,lx-1.8,.95,-52.55,0,0x2c6fb0,2.2,.5,.08);mbAdd(B,UB,lx+2.6,.5,-51.2,0,0x2f6b3a,.5,.8,.5)}
   for(let k=0;k<=Math.floor((W-8)/3);k++)mbAdd(B,UB,-(W-8)/2+k*3,E.h/2,-53.9,0,0x3a4048,.12,E.h-.4,.1);mbAdd(B,UB,0,E.h+.3,-59,0,0x8c9096,bw+.6,.4,10.6);mbMesh(B,CMAT,g);mbMesh(LB,LAMPM,g,false)}
  STATIONS.push(st);c.est_i=i0;return st}
+/* parada grande de estrada: lote de 150 x 95 m na beira da rodovia */
+function parada(f,nome){const g=lotG(f,chunk(f.x,f.z).g);flat(150,95,LOTM,0,.017,-47.5,0,g);occF(f,150,95);
+ // posto completo do lado direito do lote (mesmas bombas, loja e oficina)
+ {const p=toW(f,44,0);posto({x:p.x,z:p.z,h:f.h},chunk(p.x,p.z).g,nome.replace('PARADA','POSTO'))}
+ const B=MBk(),LB=MBk(),A=(x,y,z,c,sx,sy,sz)=>mbAdd(B,UB,x,y,z,0,c,sx,sy,sz),fx=offM(new THREE.MeshLambertMaterial({color:0xf2f0e8}),-6),am=offM(new THREE.MeshLambertMaterial({color:0xf2c12e}),-6);
+ // restaurante e lojas: prédio comprido com vitrine, marquise e letreiro
+ const bz=-74,bw=62,bd=22;A(-28,4.5,bz,0xefe9dc,bw,9,bd);A(-28,9.4,bz,0xb3262b,bw+.6,.9,bd+.6);A(-28,10.2,bz+2,0x9ea4aa,8,1.2,5);
+ const vid=new THREE.Mesh(new THREE.BoxGeometry(bw-6,4.2,.1),GLASS2);vid.position.set(-28,2.3,bz+bd/2+.02);g.add(vid);
+ for(let k=0;k<=14;k++)A(-28-bw/2+3+k*(bw-6)/14,2.3,bz+bd/2+.06,0x3a4048,.14,4.3,.1);A(-28,4.6,bz+bd/2+.06,0x3a4048,bw-6,.16,.1);
+ A(-28,5.3,bz+bd/2+4,0xf4f4f4,bw,.3,8);A(-28,5.55,bz+bd/2+4,0xb3262b,bw+.3,.2,8.3);for(let k=0;k<6;k++)A(-28-bw/2+4+k*(bw-8)/5,2.65,bz+bd/2+7.6,0xd9dcdf,.45,5.3,.45);
+ for(let k=0;k<8;k++)mbAdd(LB,UB,-28-bw/2+6+k*(bw-12)/7,5.12,bz+bd/2+4,0,0xffffff,3,.05,.6);
+ // sanitários e fraldário (anexo)
+ A(10,2.6,bz,0xe5e1d6,12,5.2,14);A(10,5.4,bz,0x2c6fb0,12.4,.5,14.4);
+ // mesas e bancos na varanda, floreiras, lixeiras
+ for(let k=0;k<7;k++){const x=-52+k*8;A(x,.75,bz+bd/2+3,0x8a6a48,1.6,.08,1.6);A(x,.38,bz+bd/2+3,0x50555b,.12,.75,.12);for(const s of [-1,1])A(x,.45,bz+bd/2+3+s*1.25,0x8a6a48,1.6,.08,.45)}
+ for(const x of [-60,-44,-28,-12,4])A(x,.45,bz+bd/2+8.6,0x5b8a3c,3,.9,1);
+ // pátio: vagas de ônibus (esquerda) e de caminhões (meio), meio-fio e ilhas de grama
+ for(let k=0;k<6;k++){const x=-70+k*7;flat(.22,16,fx,x,.03,-34,0,g)}groundText('ÔNIBUS',8,-52,-24,Math.PI,'#f2c12e');
+ for(let k=0;k<6;k++){const x=-28+k*6;flat(.22,24,fx,x,.03,-36,0,g)}groundText('CAMINHÕES',9,-13,-21,Math.PI,'#f2c12e');
+ flat(150,.3,am,0,.03,-1.5,0,g);A(-74,.15,-47,0xbfbfbf,.3,.3,94);A(-20.5,.15,-36,0x7aa34d,1.2,.3,24);A(-31.5,.15,-36,0x7aa34d,1.2,.3,24);
+ // postes de luz do pátio
+ for(const [x,z] of [[-66,-12],[-46,-12],[-26,-12],[-6,-12],[-66,-50],[-46,-50],[-26,-50],[-6,-50]]){A(x,4.5,z,0x50555b,.22,9,.22);A(x,8.9,z+.8,0x50555b,.15,.15,1.8);mbAdd(LB,UB,x,8.8,z+1.6,0,0xffffff,.9,.18,.5);const w=toW(f,x,z+1.6);LUZPOS.push([w.x,w.z])}
+ // totem alto na beira da pista
+ A(-70,7,-5,0xdddddd,.6,14,.6);A(-70,12.2,-5,0xb3262b,4.2,4.4,.7);
+ {const c=document.createElement('canvas');c.width=192;c.height=200;const x=c.getContext('2d');x.fillStyle='#b3262b';x.fillRect(0,0,192,200);x.fillStyle='#fff';x.textAlign='center';
+  const pal=nome.replace('PARADA ','').split(/\s+/);x.font='bold 22px Arial';x.fillText('PARADA',96,40);x.font='bold '+(pal.join(' ').length>10?24:32)+'px Arial';pal.forEach((p,i)=>x.fillText(p,96,82+i*34));
+  x.font='bold 15px Arial';x.fillText('RESTAURANTE · LOJAS',96,160);x.fillText('BANHO · ESTACIONAMENTO',96,182);const t=new THREE.CanvasTexture(c);
+  for(const sz of [1,-1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(3.9,4.1),new THREE.MeshBasicMaterial({map:t}));m.position.set(-70,12.2,-5+sz*.37);if(sz<0)m.rotation.y=Math.PI;g.add(m)}}
+ // carros estacionados na frente do restaurante
+ for(let k=0;k<12;k++){if(WR()<.35)continue;const x=-56+k*4,cc=[0xc7372f,0x1f6fb2,0xe6e6e6,0x2f2f33,0x9aa0a6][(WR()*5)|0];A(x,.8,bz+bd/2+13,cc,1.8,1.1,4.1);A(x,1.6,bz+bd/2+13.1,0x2a3440,1.6,.55,2.1)}
+ mbMesh(B,CMAT,g);mbMesh(LB,LAMPM,g,false);
+ sign(nome,Math.min(bw-6,nome.length*1.3+4),2.2,-28,10.9,bz+bd/2+.35,0,'#b3262b','#ffffff',g);sign('SANITÁRIOS · BANHO',9,.9,10,4.2,bz+7.05,0,'#2c6fb0','#fff',g);
+ solL(f,-28,bz,bw/2,bd/2);solL(f,10,bz,6,7);solL(f,-70,-5,.3,.3,true);for(let k=0;k<6;k++)solL(f,-28-bw/2+4+k*(bw-8)/5,bz+bd/2+7.6,.25,.25,true)}
 function posto(f,par,nome){const g=lotG(f,par);flat(64,46,LOTM,0,.018,-23,0,g);occF(f,64,46);const B=MBk(),LB=MBk(),A=(x,y,z,c,sx,sy,sz)=>mbAdd(B,UB,x,y,z,0,c,sx,sy,sz);
  // cobertura das bombas: laje grossa, faixa colorida e luminárias embaixo
  A(-16,6.45,-20,0xf4f4f4,22.6,.9,14.6);A(-16,5.92,-20,0xc8312e,22.8,.24,14.8);A(-16,6.98,-20,0xe2e4e6,22,.16,14);
@@ -1727,6 +1765,8 @@ function desenharSinais(){SIN_MATS.length=0;if(SIN_G){scene.remove(SIN_G);SIN_G.
 montarSinais();
 /* postos de rodovia */
 for(const [ri,sv,ld] of POSTOS_R){const f=aoLado(RT[ri],sv,ld);posto(f,chunk(f.x,f.z).g,'POSTO '+RT[ri].n)}
+for(const [ri,sv,ld,nome] of PARADAS_R){try{const r=RT[ri],f=aoLado(r,sv,ld);{const pts=[[-75,0],[75,0],[-75,-95],[75,-95],[0,-50]].map(([a,b])=>toW(f,a,b));if(pts.some(p=>p.z>zCosta(p.x)-12)||CIT.some(c=>pts.some(p=>Math.abs(p.x-c.x)<c.H+25&&Math.abs(p.z-c.z)<c.H+25))||ROADS.some(q=>q!==r&&q.pts.some((pp,k)=>k%3===0&&pts.some(p=>Math.hypot(p.x-pp[0],p.z-pp[1])<q.w/2+6))))continue}parada(f,nome);const s1=ld>0?1:-1;
+  placa(r,sv-700*s1,nome+' · 700 m',s1,'#1b6e3a');placa(r,sv+700*s1,nome+' · 700 m',-s1,'#1b6e3a')}catch(e){console.warn('parada',e)}}
 /* ---------- paisagem ---------- */
 function mancha(x,z,w,d,cor,f=0,ry=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),offM(PH({color:cor}),f));m.rotation.set(-Math.PI/2,0,ry);m.position.set(x,.006,z);m.receiveShadow=true;scene.add(m);return m}
 /* litoral: mar e praia ao longo da costa (SP–Santos–Rio–Macaé–Vitória), com coqueiros */
@@ -4405,7 +4445,7 @@ async function aplicarDetalhe(mats,id){if(ED.on)return;mats=(mats||[]).filter(m=
 /* caminhões e articulados não se pintam: usam a textura original do modelo */
 const semPintura=def=>!!def&&(def.tipo==='truck'||!!(def.prof&&def.prof.artic));
 async function pinturaSimples(v){if(!v||!v.glbRoot||!v.busId)return;const id=v.busId,def=busDef(id),P=def.prof;
- if(semPintura(def)){if(v.pintU&&v.pintU.uPOn)v.pintU.uPOn.value=0;if(v.trailer&&v.trailer.pintU&&v.trailer.pintU.uPOn)v.trailer.pintU.uPOn.value=0;try{tingirTampa(v)}catch(e){}if(PV.includes(v)||v.remoto)try{await aplicarLogo(v,{})}catch(e){}return}
+ if(semPintura(def)){if(v.pintU&&v.pintU.uPOn)v.pintU.uPOn.value=0;if(v.trailer&&v.trailer.pintU&&v.trailer.pintU.uPOn)v.trailer.pintU.uPOn.value=0;try{tingirTampa(v)}catch(e){}if(PV.includes(v)||v.remoto)try{const fz=PV.includes(v)?(G.pintura2[id]||{}):(v.pintRemote||{});await aplicarLogo(v,{cam:fz.cam})}catch(e){}return}
  const meu=PV.includes(v),leve0=!meu&&!v.remoto&&!v.corpo&&!v.edTemp&&!P.vidroY&&!P.pintaEscuro&&!P.pintaDet&&!detalheDe(id)&&!detvDe(id),f=meu?(G.pintura2[id]||{}):(v.pintRemote||{});
  if(leve0){try{tingirTampa(v)}catch(e){}return}const SU=v.pintU||(v.pintU=novoSU());
  if(v.pintRoot!==v.glbRoot){v.pintRoot=v.glbRoot;v.pmCache=v.pmCache&&v.pmCacheId===id?v.pmCache:new Map();v.pmCacheId=id;v.pintMats=prepPintura(corpoMeshes(v),SU,def,v.corpo&&v.corpo.mat,v.pmCache)}
@@ -4433,14 +4473,73 @@ async function detalheVitrine(g,id){const def=busDef(id),P=def.prof,f=(G.pintura
  const ms=[];g.traverse(o=>{if(o.isMesh&&(o.userData.corpoPrev||(o.userData.detNode&&P.pintaDet)))ms.push(o)});if(!ms.length)return;
  const SU=novoSU(),mats=prepPintura(ms,SU,def,null);aplicarZonas(SU,P,f,[(P.cz||0)-(P.hl||6),(P.cz||0)+(P.hl||6)],false);if(!f.c1){SU.uPOn.value=1;SU.uPat.value=0;SU.uC1.value.set('#ededed')}
  if(detalheDe(id))try{await aplicarDetalhe(mats,id)}catch(e){}}
+/* projeção de decalque (mesma ideia do DecalGeometry do three.js r128), embutida para não depender de internet */
+if(!THREE.DecalGeometry){THREE.DecalGeometry=function(mesh,position,orientation,size){const GG=new THREE.BufferGeometry();
+ const V=[],N=[],U=[],pm=new THREE.Matrix4().makeRotationFromEuler(orientation);pm.setPosition(position);const pi=new THREE.Matrix4().copy(pm).invert();
+ const g=mesh.geometry,P=g.attributes.position,NA=g.attributes.normal,I=g.index,nm=new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+ let vs=[];const push=(i)=>{const p=new THREE.Vector3().fromBufferAttribute(P,i).applyMatrix4(mesh.matrixWorld).applyMatrix4(pi),n=new THREE.Vector3().fromBufferAttribute(NA,i).applyMatrix3(nm).normalize();vs.push({p,n})};
+ const cnt=I?I.count:P.count;for(let k=0;k<cnt;k++)push(I?I.getX(k):k);
+ const clip=(arr,pl)=>{const out=[],s=.5*Math.abs(size.dot(pl));for(let i=0;i<arr.length;i+=3){const a=arr[i],b=arr[i+1],c=arr[i+2],d=[a,b,c].map(v=>v.p.dot(pl)-s),o=d.map(x=>x>0),n=o.filter(Boolean).length;
+   if(n===0){out.push(a,b,c);continue}if(n===3)continue;
+   const L=(u,v)=>{const du=u.p.dot(pl)-s,dv=v.p.dot(pl)-s,t=du/(du-dv);return{p:u.p.clone().lerp(v.p,t),n:u.n.clone().lerp(v.n,t)}};const T=[a,b,c];
+   if(n===1){const k=o.indexOf(true),x=T[k],y=T[(k+1)%3],z=T[(k+2)%3],xy=L(x,y),xz=L(x,z);out.push(xy,y,z, xz,xy,z)}
+   else{const k=o.indexOf(false),x=T[k],y=T[(k+1)%3],z=T[(k+2)%3];out.push(x,L(x,y),L(x,z))}}return out};
+ for(const pl of [new THREE.Vector3(1,0,0),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,0,-1)])vs=clip(vs,pl);
+ for(const v of vs){U.push(.5+v.p.x/size.x,.5+v.p.y/size.y);const w=v.p.clone().applyMatrix4(pm);V.push(w.x,w.y,w.z);N.push(v.n.x,v.n.y,v.n.z)}
+ GG.setAttribute('position',new THREE.Float32BufferAttribute(V,3));GG.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));GG.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));return GG};
+ }
 let DECAL_P=null;const decalLib=()=>DECAL_P||(DECAL_P=new Promise((res,rej)=>{if(THREE.DecalGeometry)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/DecalGeometry.js';s.onload=res;s.onerror=()=>{DECAL_P=null;rej(new Error('Não consegui carregar o decalque'))};document.head.appendChild(s)}));
 const LOGOT={};
+/* ===== camadas de pintura: faixas, textos, logos e adesivos projetados na lataria (lados, frente e traseira) =====
+   cada camada: {t:'faixa'|'texto'|'logo'|'adesivo', lado:'ambos'|'esq'|'dir'|'frente'|'tras', x:-1..1 (frente/trás ou esquerda/direita), y:0..1 (altura), w (m), h (m), rot (graus), ...conteúdo}
+   desenho de faixa com a frente à direita: no lado esquerdo do ônibus ele é espelhado para apontar para a frente também */
+const CAM_FAIXAS=[['reta','Reta'],['diagonal','Diagonal'],['curva','Curva (onda larga)'],['swoosh','Swoosh (afina na ponta)'],['raios','Raios / riscos'],['degrade','Degradê'],['chevron','Setas >>>'],['gota','Gota / pingo']];
+const CAM_ADES=[['antt','ANTT'],['acess','Acessibilidade'],['wifi','Wi-Fi'],['numero','Número do carro'],['destino','Letreiro de destino']];
+const CAM_FONTES=[['Arial Black','Arial Black'],['Impact','Impact'],['Georgia','Georgia itálico'],['Trebuchet MS','Trebuchet'],['Courier New','Mono']];
+const CAMT={};
+function camTex(L){const k=JSON.stringify([L.t,L.txt,L.fonte,L.cor,L.cor2,L.cont,L.est,L.ad,L.src,L.w,L.h]);if(CAMT[k])return Promise.resolve(CAMT[k]);
+ const fim=c=>{const t=new THREE.CanvasTexture(c);t.anisotropy=4;CAMT[k]={tex:t,asp:c.width/c.height};return CAMT[k]};
+ if(L.t==='logo'){if(!L.src)return Promise.resolve(null);return(L.src.startsWith('idb:')?IDB.get(L.src.slice(4)).then(b=>b&&imgDeBlob(b)):imgDeUrl(L.src)).then(im=>{if(!im)return null;const t=new THREE.Texture(im);t.needsUpdate=true;t.anisotropy=4;return CAMT[k]={tex:t,asp:im.width/im.height}})}
+ if(L.t==='texto'){const txt=(L.txt||'TEXTO').slice(0,40),c=cnv(64,64),g=c.getContext('2d'),fs=120,fo=(L.fonte==='Georgia'?'italic bold ':'bold ')+fs+'px "'+(L.fonte||'Arial Black')+'",Arial';g.font=fo;const w=Math.ceil(g.measureText(txt).width)+40;
+  c.width=Math.min(2048,w);c.height=170;g.font=fo;g.textBaseline='middle';g.textAlign='center';if(L.cont){g.lineWidth=14;g.strokeStyle=L.cor2||'#ffffff';g.lineJoin='round';g.strokeText(txt,c.width/2,88)}g.fillStyle=L.cor||'#ffffff';g.fillText(txt,c.width/2,88);return Promise.resolve(fim(c))}
+ if(L.t==='faixa'){const W=1024,H=Math.max(32,Math.min(512,Math.round(1024*(L.h||.6)/(L.w||6)))),c=cnv(W,H),g=c.getContext('2d'),a=L.cor||'#ffd200',b=L.cor2||a,e=L.est||'reta';
+  if(e==='reta'){g.fillStyle=a;g.fillRect(0,0,W,H)}
+  else if(e==='diagonal'){g.fillStyle=a;g.beginPath();g.moveTo(W*.18,0);g.lineTo(W,0);g.lineTo(W*.82,H);g.lineTo(0,H);g.fill()}
+  else if(e==='curva'){g.fillStyle=a;g.beginPath();g.moveTo(0,H*.65);g.bezierCurveTo(W*.3,-H*.1,W*.6,H*1.1,W,H*.2);g.lineTo(W,H*.55);g.bezierCurveTo(W*.6,H*1.45,W*.3,H*.25,0,H);g.fill()}
+  else if(e==='swoosh'){const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.beginPath();g.moveTo(0,H);g.quadraticCurveTo(W*.55,H*.95,W,0);g.quadraticCurveTo(W*.5,H*.55,0,H*.7);g.fill()}
+  else if(e==='raios'){g.strokeStyle=a;g.lineCap='round';for(let i=0;i<7;i++){g.lineWidth=H*(.04+.025*(i%3));g.beginPath();g.moveTo(W*(.05+i*.07),H);g.lineTo(W*(.45+i*.08),0);g.stroke()}g.strokeStyle=b;for(let i=0;i<5;i++){g.lineWidth=H*.03;g.beginPath();g.moveTo(W*(.1+i*.1),0);g.lineTo(W*(.5+i*.09),H);g.stroke()}}
+  else if(e==='degrade'){const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,W,H)}
+  else if(e==='chevron'){g.fillStyle=a;const n=6,s0=W/n;for(let i=0;i<n;i++){g.beginPath();g.moveTo(i*s0,0);g.lineTo(i*s0+s0*.45,0);g.lineTo(i*s0+s0*.9,H/2);g.lineTo(i*s0+s0*.45,H);g.lineTo(i*s0,H);g.lineTo(i*s0+s0*.45,H/2);g.fill()}}
+  else if(e==='gota'){g.fillStyle=a;g.beginPath();g.moveTo(0,H/2);g.bezierCurveTo(W*.5,-H*.1,W*.85,0,W,H/2);g.bezierCurveTo(W*.85,H,W*.5,H*1.1,0,H/2);g.fill()}
+  return Promise.resolve(fim(c))}
+ if(L.t==='adesivo'){const ad=L.ad||'antt';let c;
+  if(ad==='antt'){c=cnv(200,240);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,200,240);g.strokeStyle='#1b6e3a';g.lineWidth=8;g.strokeRect(4,4,192,232);g.fillStyle='#1b6e3a';g.font='bold 54px Arial';g.textAlign='center';g.fillText('ANTT',100,90);g.fillStyle='#111';g.font='bold 34px Arial';g.fillText(L.txt||'31.0107',100,170)}
+  else if(ad==='acess'){c=cnv(200,200);const g=c.getContext('2d');g.fillStyle='#1c4f9c';g.fillRect(0,0,200,200);g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=14;g.lineCap='round';g.beginPath();g.arc(100,40,16,0,7);g.fill();g.beginPath();g.moveTo(95,62);g.lineTo(92,120);g.lineTo(140,120);g.lineTo(158,168);g.stroke();g.beginPath();g.arc(88,135,40,.3,4.6);g.stroke()}
+  else if(ad==='wifi'){c=cnv(200,200);const g=c.getContext('2d');g.strokeStyle=L.cor||'#ffffff';g.lineWidth=16;g.lineCap='round';for(let i=1;i<=3;i++){g.beginPath();g.arc(100,150,i*38,Math.PI*1.25,Math.PI*1.75);g.stroke()}g.fillStyle=L.cor||'#ffffff';g.beginPath();g.arc(100,150,13,0,7);g.fill()}
+  else if(ad==='numero'){c=cnv(360,150);const g=c.getContext('2d');g.fillStyle=L.cor||'#ffffff';g.font='bold 120px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(L.txt||'12516',180,80)}
+  else{c=cnv(640,110);const g=c.getContext('2d');g.fillStyle='#111';g.fillRect(0,0,640,110);g.fillStyle='#ffb020';g.font='bold 64px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText((L.txt||'S.PAULO-RIO').slice(0,18),320,58)}
+  return Promise.resolve(fim(c))}
+ return Promise.resolve(null)}
+async function aplicarCamadas(v,f){await decalLib();const P=busDef(v.busId).prof,root=v.glbRoot,sus=root.userData.susp||root,ms=corpoMeshes(v);if(!ms.length)return;v.logoMs=v.logoMs||[];
+ v.g.updateMatrixWorld(true);const q=new THREE.Quaternion();root.getWorldQuaternion(q);const inv=new THREE.Matrix4().copy(sus.matrixWorld).invert(),hw=P.hw||1.25,hl=P.hl||6,cz=P.cz||0,top=P.top||3.6;
+ let ordem=0;for(const L of f.cam){ordem++;const T=await camTex(L);if(!T)continue;const W=Math.max(.15,+L.w||1.5),H=L.t==='faixa'?Math.max(.05,+L.h||.5):W/T.asp,y=top*(L.y!=null?+L.y:.5),rot=(+L.rot||0)*Math.PI/180;
+  const lados=L.lado==='esq'?['e']:L.lado==='dir'?['d']:L.lado==='frente'?['f']:L.lado==='tras'?['t']:['d','e'];
+  for(const ld of lados){let pos,ry,dep,flip=false;const xx=L.x!=null?+L.x:0;
+   if(ld==='d'||ld==='e'){const sg=ld==='e'?1:-1;pos=new THREE.Vector3(sg*hw,y,cz+hl*xx);ry=sg*Math.PI/2;dep=1.4;flip=ld==='e'&&L.t!=='texto'&&L.t!=='logo'&&L.t!=='adesivo'}
+   else{const fr=ld==='f';pos=new THREE.Vector3(hw*xx*(fr?1:-1),y,cz+(fr?hl:-hl));ry=fr?0:Math.PI;dep=3.2}
+   const mat=new THREE.MeshLambertMaterial({map:T.tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4-ordem,polygonOffsetUnits:-4-ordem});
+   if(flip){mat.map=T.tex.clone();mat.map.needsUpdate=true;mat.map.wrapS=THREE.RepeatWrapping;mat.map.repeat.x=-1;mat.map.offset.x=1}
+   const wp=pos.clone().applyMatrix4(root.matrixWorld),qq=q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0))).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,ld==='e'&&flip?-rot:rot))),eu=new THREE.Euler().setFromQuaternion(qq),sz=new THREE.Vector3(W,H,dep);
+   for(const m of ms){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();const R=Math.max(W,H)+2.5,bb=new THREE.Box3().setFromObject(m);if(!bb.intersectsBox(new THREE.Box3().setFromCenterAndSize(wp,new THREE.Vector3(R,R,R))))continue;
+    let g;try{g=new THREE.DecalGeometry(m,wp,eu,sz)}catch(e){continue}if(!g.attributes.position||!g.attributes.position.count){g.dispose();continue}
+    g.applyMatrix4(inv);const d=new THREE.Mesh(g,mat);d.userData.logo=true;d.renderOrder=2+ordem;sus.add(d);v.logoMs.push(d);if(m.userData.lata&&v.dentro)v.dentro.push(d)}}}}
 async function aplicarLogo(v,f){if(v.logoMs){for(const m of v.logoMs){if(m.parent)m.parent.remove(m);m.geometry.dispose()}if(v.dentro)v.dentro=v.dentro.filter(m=>!v.logoMs.includes(m));v.logoMs=null}
+ if(f&&f.cam&&f.cam.length)try{await aplicarCamadas(v,f)}catch(e){console.warn('camadas',e)}
  if(!f||!f.logo)return;await decalLib();let tex=LOGOT[f.logo];if(!tex){let im;if(f.logo.startsWith('idb:')){const b=await IDB.get(f.logo.slice(4));if(!b)return;im=await imgDeBlob(b)}else im=await imgDeUrl(f.logo);tex=LOGOT[f.logo]=new THREE.Texture(im);tex.needsUpdate=true;tex.anisotropy=4}
  const P=busDef(v.busId).prof,root=v.glbRoot,sus=root.userData.susp||root,ms=corpoMeshes(v);if(!ms.length)return;
  const lt=f.lt||1.6,asp=tex.image.width/tex.image.height,sz=new THREE.Vector3(asp>=1?lt:lt*asp,asp>=1?lt/asp:lt,1.1),y=(P.top||3)*(f.ly||.55),z=(P.cz||0)+(P.hl||5)*(f.lz||0);
  v.g.updateMatrixWorld(true);const q=new THREE.Quaternion();root.getWorldQuaternion(q);const inv=new THREE.Matrix4().copy(sus.matrixWorld).invert();
- const mat=new THREE.MeshLambertMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});v.logoMs=[];
+ const mat=new THREE.MeshLambertMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});v.logoMs=v.logoMs||[];
  for(const sg of [1,-1]){const pos=new THREE.Vector3(sg*(P.hw||1.2),y,z).applyMatrix4(root.matrixWorld),qq=q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,sg*Math.PI/2,0))),eu=new THREE.Euler().setFromQuaternion(qq);
   for(const m of ms){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();const R=Math.max(sz.x,sz.y)+2.5,bb=new THREE.Box3().setFromObject(m);if(!bb.intersectsBox(new THREE.Box3().setFromCenterAndSize(pos,new THREE.Vector3(R,R,R))))continue;
    let g;try{g=new THREE.DecalGeometry(m,pos,eu,sz)}catch(e){continue}if(!g.attributes.position||!g.attributes.position.count){g.dispose();continue}
@@ -4455,7 +4554,29 @@ function htmlPintura2(id){const f=G.pintura2[id]||{},pat=f.pat||'inteira',sl=(k,
  <div class="opts"><button class="btn pri" data-p2="pintar">🎨 Pintar</button><button class="btn" data-p2="semcor">Cor original</button><button class="btn" data-p2="ver">👁 Prévia 3D</button></div>
  <div class="bsT" style="margin-top:10px">Logo na lataria${f.logo?' · <span style="color:#5fd38d">ativo</span>':''}</div><p class="note" style="margin:2px 0 4px">Imagem PNG com fundo transparente fica melhor. Aparece dos dois lados.</p>
  <div class="opts"><label class="btn" style="cursor:pointer">📤 Enviar logo<input data-p2="logo" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label>${f.logo?'<button class="btn" data-p2="semlogo">Tirar logo</button>':''}</div>
- ${f.logo?`<div class="pcG">${sl('lt','Tamanho',.5,3,.1,f.lt||1.6)}${sl('ly','Altura',.25,.85,.01,f.ly||.55)}${sl('lz','Frente / trás',-.85,.85,.01,f.lz||0)}</div>`:''}`}
+ ${f.logo?`<div class="pcG">${sl('lt','Tamanho',.5,3,.1,f.lt||1.6)}${sl('ly','Altura',.25,.85,.01,f.ly||.55)}${sl('lz','Frente / trás',-.85,.85,.01,f.lz||0)}</div>`:''}`+htmlCamadas(id)}
+function htmlCamadas(id){const f=G.pintura2[id]||{},C=f.cam||[],op=(L,k,v)=>L.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join(''),
+  sl=(i,k,t,mn,mx,st,vl)=>`<label class="pcL">${t}<input type="range" data-cm="${i}:${k}" min="${mn}" max="${mx}" step="${st}" value="${vl}"></label>`,cor=(i,k,t,vl)=>`<label class="pcL" style="display:flex;align-items:center;gap:6px">${t}<input type="color" data-cm="${i}:${k}" value="${vl}" style="width:44px!important;min-width:44px;height:30px!important;padding:0;flex:none;border:none;background:none"></label>`;
+ let h=`<div class="bsT" style="margin-top:10px">Camadas da pintura${C.length?' · '+C.length:''}</div><p class="note" style="margin:2px 0 4px">Faixas, nomes, logos e adesivos em cima da cor. Vão nos lados, na frente ou na traseira. Desenhe a faixa com a frente à direita: no outro lado ela vira sozinha.</p>
+ <div class="opts" style="flex-wrap:wrap"><button class="btn" data-cma="faixa">+ Faixa</button><button class="btn" data-cma="texto">+ Texto</button><label class="btn" style="cursor:pointer;display:inline-flex;align-items:center;vertical-align:top;margin:0">+ Logo<input data-cma="logo" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label><button class="btn" data-cma="adesivo">+ Adesivo</button></div>`;
+ C.forEach((L,i)=>{const nome=L.t==='faixa'?'Faixa '+((CAM_FAIXAS.find(x=>x[0]===L.est)||[0,''])[1]):L.t==='texto'?'Texto "'+(L.txt||'')+'"':L.t==='logo'?'Logo':'Adesivo '+((CAM_ADES.find(x=>x[0]===L.ad)||[0,''])[1]);
+  h+=`<div class="camC" style="border:1px solid #2b3440;border-radius:8px;padding:6px;margin:6px 0"><div class="row" style="gap:6px"><b style="flex:1">${i+1}. ${nome}</b><button class="btn" data-cmb="${i}:up">↑</button><button class="btn" data-cmb="${i}:dn">↓</button><button class="btn" data-cmb="${i}:dup">⧉</button><button class="btn" data-cmb="${i}:del">🗑</button></div>
+  <div class="opts" style="flex-wrap:wrap"><label class="pcL">Lado<select data-cm="${i}:lado">${op([['ambos','Os dois lados'],['dir','Só direita (porta)'],['esq','Só esquerda'],['frente','Frente'],['tras','Traseira']],0,L.lado||'ambos')}</select></label>
+  ${L.t==='faixa'?`<label class="pcL">Desenho<select data-cm="${i}:est">${op(CAM_FAIXAS,0,L.est||'reta')}</select></label>${cor(i,'cor','Cor',L.cor||'#ffd200')}${cor(i,'cor2','Cor 2',L.cor2||'#ff7a00')}`:''}
+  ${L.t==='texto'?`<label class="pcL">Texto<input data-cm="${i}:txt" value="${(L.txt||'').replace(/"/g,'&quot;')}" maxlength="40" style="width:140px"></label><label class="pcL">Letra<select data-cm="${i}:fonte">${op(CAM_FONTES,0,L.fonte||'Arial Black')}</select></label>${cor(i,'cor','Cor',L.cor||'#ffffff')}<label class="pcL"><input type="checkbox" data-cm="${i}:cont"${L.cont?' checked':''}> contorno</label>${L.cont?cor(i,'cor2','Contorno',L.cor2||'#111111'):''}`:''}
+  ${L.t==='adesivo'?`<label class="pcL">Tipo<select data-cm="${i}:ad">${op(CAM_ADES,0,L.ad||'antt')}</select></label>${['antt','numero','destino'].includes(L.ad)?`<label class="pcL">Texto<input data-cm="${i}:txt" value="${(L.txt||'').replace(/"/g,'&quot;')}" maxlength="18" style="width:110px"></label>`:''}${['numero','wifi'].includes(L.ad)?cor(i,'cor','Cor',L.cor||'#ffffff'):''}`:''}</div>
+  <div class="pcG">${sl(i,'x',L.lado==='frente'||L.lado==='tras'?'Esquerda ↔ direita':'Trás ↔ frente',-1,1,.01,L.x!=null?L.x:0)}${sl(i,'y','Altura',0,1,.01,L.y!=null?L.y:.5)}${sl(i,'w','Comprimento (m)',.15,15,.05,L.w||1.5)}${L.t==='faixa'?sl(i,'h','Largura da faixa (m)',.05,3,.01,L.h||.5):''}${sl(i,'rot','Girar',-90,90,1,L.rot||0)}</div></div>`});
+ return h}
+async function camImagem(id,fl){const im=await blobImg(fl),k=Math.min(1,768/Math.max(im.width,im.height)),c=cnv(Math.max(1,im.width*k|0),Math.max(1,im.height*k|0));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/png'));
+ if(NET.user){const path=`logos/${NET.user.id}/${Date.now()}.png`;toast('Enviando a imagem…',1500);const up=await NET.sb.storage.from('skins').upload(path,b,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;return NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl}
+ const key='cam_'+id+'_'+Date.now();await IDB.set(key,b);return 'idb:'+key}
+function ligarCamadas(el,v,id){const f=()=>G.pintura2[id]||(G.pintura2[id]={}),C=()=>f().cam||(f().cam=[]);let tm=null;const ap=(re)=>{clearTimeout(tm);tm=setTimeout(async()=>{salvarP2(id);await aplicarLogo(v,f());if(re)renderBusSel()},re?0:300)};
+ const novo=(t,extra)=>{const L=Object.assign({t,lado:'ambos',x:0,y:t==='faixa'?.3:.55,w:t==='faixa'?8:t==='texto'?3:t==='adesivo'?.4:1.6,h:.5,rot:0},extra);C().push(L);if(!f().c1){f().c1='#ededed';f().pat='inteira'}ap(true)};
+ el.querySelectorAll('button[data-cma]').forEach(b=>b.onclick=()=>{const t=b.dataset.cma;novo(t,t==='faixa'?{est:'curva',cor:'#ffd200',cor2:'#ff7a00',w:10,h:.9}:t==='texto'?{txt:'MINHA EMPRESA',cor:'#ffffff',fonte:'Arial Black'}:{ad:'antt',txt:'31.0107',y:.35,x:.7})});
+ {const i=el.querySelector('input[data-cma="logo"]');if(i)i.onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;try{const src=await camImagem(id,fl);novo('logo',{src,w:2})}catch(err){toast('Não enviei a imagem: '+netErro(err),4000)}}}
+ el.querySelectorAll('[data-cmb]').forEach(b=>b.onclick=()=>{const [i,a]=b.dataset.cmb.split(':'),k=+i,L=C();if(a==='del')L.splice(k,1);else if(a==='dup')L.splice(k+1,0,JSON.parse(JSON.stringify(L[k])));else if(a==='up'&&k>0)[L[k-1],L[k]]=[L[k],L[k-1]];else if(a==='dn'&&k<L.length-1)[L[k+1],L[k]]=[L[k],L[k+1]];ap(true)});
+ el.querySelectorAll('[data-cm]').forEach(c=>{const [i,k]=c.dataset.cm.split(':'),L=C()[+i];if(!L)return;const ler=()=>{L[k]=c.type==='checkbox'?c.checked:c.type==='range'?+c.value:c.value};
+  if(c.tagName==='SELECT'||c.type==='checkbox')c.onchange=()=>{ler();ap(true)};else c.oninput=()=>{ler();ap(false)}})}
 function salvarP2(id){salvarPintura2();netSalvarPecas()}
 function ligarPintura2(el){const v=G.mode==='drive'?G.active:null;if(!v||!v.busId)return;const id=v.busId,f=()=>G.pintura2[id]||(G.pintura2[id]={});
  const q=k=>el.querySelector(`[data-p2="${k}"]`),ler=()=>{const o=f();o.pat=q('pat').value;for(const k of ['c1','c2','c3'])if(q(k))o[k]=q(k).value;const h=el.querySelector('[data-ph]');if(h)o.h=+h.value;return o};
@@ -4475,7 +4596,8 @@ function ligarPintura2(el){const v=G.mode==='drive'?G.active:null;if(!v||!v.busI
    if(NET.user){const path=`logos/${NET.user.id}/${Date.now()}.png`;toast('Enviando o logo…',1500);const up=await NET.sb.storage.from('skins').upload(path,b,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;url=NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl}
    else{const key='logo_'+id;await IDB.set(key,b);url='idb:'+key;delete LOGOT[url]}
    Object.assign(f(),{logo:url});salvarP2(id);await pinturaSimples(v);toast('Logo aplicado',1800);renderBusSel()}catch(err){toast('Não enviei o logo: '+netErro(err),4000)}};
- let tm=null;el.querySelectorAll('[data-lg]').forEach(r=>r.oninput=()=>{f()[r.dataset.lg]=+r.value;clearTimeout(tm);tm=setTimeout(()=>{salvarP2(id);aplicarLogo(v,f())},250)})}
+ let tm=null;el.querySelectorAll('[data-lg]').forEach(r=>r.oninput=()=>{f()[r.dataset.lg]=+r.value;clearTimeout(tm);tm=setTimeout(()=>{salvarP2(id);aplicarLogo(v,f())},250)});
+ try{ligarCamadas(el,v,id)}catch(e){console.warn('camadas ui',e)}}
 /* painel do administrador: skins */
 function desenharAdmSusp(el){const v=G.active,id=v&&v.busId;if(!id){el.innerHTML='';return}const c=suspCfg(id),cm=x=>Math.round(x*100);
  el.innerHTML=`<h4>Suspensão · ${busDef(id).nome}</h4><div class="admV"><label>Altura de fábrica dianteira <input data-q="f" type="number" step="1" value="${cm(c.f)}"> cm</label><label>traseira <input data-q="r" type="number" step="1" value="${cm(c.r)}"> cm</label><label>O jogador sobe/abaixa até ± <input data-q="lim" type="number" min="0" step="1" value="${cm(c.lim)}"> cm</label><button class="btn" data-q="ver">Ver</button><button class="btn" data-q="salvar">Salvar</button></div>`;
