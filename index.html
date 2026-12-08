@@ -226,7 +226,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 98 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 99 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -236,7 +236,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c98';
+const VERSAO='2026-12-08c99';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -968,6 +968,8 @@ function estacao(c,f){const E=ESTILO[c.est],nb=E.nb,W=nb*8+24,g=lotG(f,c.g),i0=S
   onPlat:(x,z)=>{const q=toL(f,x,z);return q.z<-48&&q.z>-54.2&&Math.abs(q.x)<(W-8)/2}};
  for(let i=0;i<nb;i++){const lx=(i-(nb-1)/2)*8,p=toW(f,lx,-42);st.bays.push({x:p.x,z:p.z,h:f.h+Math.PI});st.occ.push(null);
   const q=toW(f,lx,-33);groundText(String(i+1),3,q.x,q.z,f.h)}
+ {const B=MBk(),LB=MBk();for(let i=0;i<nb;i++){const lx=(i-(nb-1)/2)*8;mbAdd(LB,UB,lx,5.15,-47,0,0xffffff,3,.05,.5);mbAdd(B,UB,lx-1.8,.65,-52.3,0,0x2c6fb0,2.2,.08,.5);mbAdd(B,UB,lx-1.8,.95,-52.55,0,0x2c6fb0,2.2,.5,.08);mbAdd(B,UB,lx+2.6,.5,-51.2,0,0x2f6b3a,.5,.8,.5)}
+  for(let k=0;k<=Math.floor((W-8)/3);k++)mbAdd(B,UB,-(W-8)/2+k*3,E.h/2,-53.9,0,0x3a4048,.12,E.h-.4,.1);mbAdd(B,UB,0,E.h+.3,-59,0,0x8c9096,bw+.6,.4,10.6);mbMesh(B,CMAT,g);mbMesh(LB,LAMPM,g,false)}
  STATIONS.push(st);c.est_i=i0;return st}
 function posto(f,par,nome){const g=lotG(f,par);flat(64,46,LOTM,0,.018,-23,0,g);occF(f,64,46);const B=MBk(),LB=MBk(),A=(x,y,z,c,sx,sy,sz)=>mbAdd(B,UB,x,y,z,0,c,sx,sy,sz);
  // cobertura das bombas: laje grossa, faixa colorida e luminárias embaixo
@@ -1096,7 +1098,34 @@ function rodovCidade(c){const R=c.rodR,C=CITYCFG[c.id].rod,g=new THREE.Group();c
  st.cancelas=[cancela(4,true),cancela(L-4,false)];
  // grade nas laterais (não dá para cortar caminho)
  const grade=(x,z0,z1)=>{bx(.12,1.5,z1-z0,mat(0x5a6066),x,.75,(z0+z1)/2,false);sol(x,(z0+z1)/2,.1,(z1-z0)/2)};grade(27.7,7,L-7);grade(-27.7,T0,L-2);
+ try{rodovDetalhes(c,X0,Zn,T0,T1,EP0,EP1,C,g)}catch(e){console.warn('rodoviária detalhes',e)}
  STATIONS.push(st);c.est_i=STATIONS.length-1;RODC.push(st);return st}
+/* acabamento da rodoviária: caixilhos no vidro, marquise de entrada com pilares, relógio, letreiro iluminado,
+   bancos, lixeiras, painel de horários, luminárias na plataforma e no desembarque, telhado com equipamentos */
+function rodovDetalhes(c,X0,Zn,T0,T1,EP0,EP1,C,g){const B=MBk(),LB=MBk(),A=(x,y,z,col,sx,sy,sz)=>mbAdd(B,UB,X0+x,y,Zn+z,0,col,sx,sy,sz),Lz=(x,y,z,sx,sy,sz)=>mbAdd(LB,UB,X0+x,y,Zn+z,0,0xffffff,sx,sy,sz);
+ const cor=new THREE.Color(C.cor),esc=cor.clone().multiplyScalar(.7).getHex(),fx=C.faixa;
+ // caixilhos do vidro (frente e fundo) e piso do 2º andar aparente
+ for(const z of [T0-.1,T1+.1]){for(let k=0;k<=12;k++)A(-26+k*3,3.4,z,0x3a4048,.14,5.7,.12);A(-8,6.3,z,0x3a4048,36.4,.16,.14);A(-8,.55,z,0x3a4048,36.4,.12,.14)}
+ A(-8,7.1,T0-.15,esc,40.4,.5,.3);A(-8,7.1,T1+.15,esc,40.4,.5,.3);
+ // marquise de entrada (frente, praça) com pilares redondos
+ A(-8,4.9,T0-4,0xeeeeea,24,.35,8);A(-8,5.15,T0-4,fx,24.3,.18,8.3);for(const x of [-19,-8,3])A(x,2.4,T0-7.4,0xd9dcdf,.45,4.8,.45);
+ for(const x of [-17,-12,-4,1])Lz(x,4.7,T0-4,2.4,.05,.5);
+ // relógio no alto da fachada
+ A(-8,12.4,T0-.45,0xf4f4f4,1.9,1.9,.12);A(-8,12.4,T0-.52,0x222222,.08,.75,.04);A(-7.8,12.4,T0-.52,0x222222,.55,.07,.04);
+ // telhado: platibanda, casa de máquinas, ar-condicionado
+ A(-8,9.9,(T0+T1)/2,esc,40.8,.5,T1-T0+.8);A(4,10.9,(T0+T1)/2,0x9ea4aa,5,1.5,4);for(let k=0;k<5;k++)A(-22+k*4,10.4,T1-3,0xc9ccd0,1.2,.8,1);
+ // plataforma de embarque: bancos, lixeiras, painel de horários, luminárias
+ for(const x of [-24,-15,-6,3,11]){A(x,.65,EP0+1.6,0x2c6fb0,2.4,.08,.55);A(x,.95,EP0+1.35,0x2c6fb0,2.4,.55,.08);for(const s of [-1,1])A(x+s*1.1,.42,EP0+1.6,0x50555b,.08,.5,.5)}
+ for(const x of [-19.5,-1.5,7])A(x,.6,EP0+.8,0x2f6b3a,.55,.9,.55);
+ A(-8,3.2,EP0+.4,0x1a1f25,4.2,1.6,.12);
+ for(const x of [-24,-15,-6,3,11])Lz(x,5.18,EP0+3,3.4,.05,.6);
+ // desembarque: luminárias e bancos
+ for(const z of [15,28,41]){Lz(16.1,4.6,z,1.2,.05,4);A(15.2,.65,z,0x2c6fb0,.55,.08,2.2)}
+ mbMesh(B,CMAT,g);mbMesh(LB,LAMPM,g,false);
+ // painel de partidas
+ {const cv=document.createElement('canvas');cv.width=256;cv.height=96;const x=cv.getContext('2d');x.fillStyle='#0d1117';x.fillRect(0,0,256,96);x.fillStyle='#ffb020';x.font='bold 13px monospace';
+  x.fillText('PARTIDAS',8,16);const ds=CIT.filter(q=>q!==c).slice(0,4);ds.forEach((q,i)=>{x.fillStyle='#e9eef2';x.fillText((10+i*2)+':'+(i%2?'30':'00')+'  '+q.n.toUpperCase().slice(0,14),8,36+i*16);x.fillStyle='#5dd38d';x.fillText('PLAT '+(i+1),200,36+i*16)});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(4,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));m.position.set(X0-8,3.2,Zn+EP0+.47);g.add(m)}}
 const RODC=[];
 function rodCidUpd(dt){const v=G.mode==='drive'?G.active:null;for(const st of RODC){for(const k of st.cancelas){let ab=false;
  if(v){const dx=v.x-(st.ctr.x+18.6+4),dz=v.z-(k.z+st.ctr.z-63);ab=Math.abs(dx)<6&&Math.abs(dz)<16}
