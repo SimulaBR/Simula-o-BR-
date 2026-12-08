@@ -151,6 +151,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 #rot{position:fixed;inset:0;z-index:6;display:none;place-items:center;text-align:center;background:#0b0e12;padding:30px;font-size:20px;font-weight:700}
 @media (orientation:portrait){.tc #rot{display:grid}}
 @media (prefers-reduced-motion:reduce){#wipe i{animation-duration:3s}#toast{transition:none}}
+#cidSel{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(6,10,16,.72)}#cidSel.on{display:flex}#cidSel .card{max-width:640px;width:92vw;max-height:88vh;overflow:auto}.cidG{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.cidG .btn{text-align:left}
 </style>
 </head>
 <body>
@@ -225,7 +226,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 88 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 89 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -235,7 +236,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c88';
+const VERSAO='2026-12-08c89';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1530,7 +1531,7 @@ function cidade(c){const g=new THREE.Group();scene.add(g);c.g=g;const B=MBk(),BW
  /* placa de boas-vindas */
  {const r=c.rota;placa(r,r.L-60,`BEM-VINDO A ${c.n.toUpperCase()}`,1,'#7a2e1a')}
  /* rodoviária e posto ao lado da rodovia, antes da entrada */
- const r=c.rota,fe=aoLado(r,r.L-140,1);if(c.rodR)rodovCidade(c);else estacao(c,fe);try{cidadeExtras(c)}catch(e){console.warn('extras',e)}try{cidadeExtras3(c)}catch(e){console.warn('extras3',e)}posto(aoLado(r,r.L-150,-1),c.g,'POSTO '+c.n.split(' ')[0].toUpperCase());
+ const r=c.rota,fe=aoLado(r,r.L-140,1);if(c.rodR)rodovCidade(c);else estacao(c,fe);try{cidadeExtras(c)}catch(e){console.warn('extras',e)}try{cidadeExtras3(c)}catch(e){console.warn('extras3',e)}c.postoI=TOW.length;posto(aoLado(r,r.L-150,-1),c.g,'POSTO '+c.n.split(' ')[0].toUpperCase());
  /* pontos de carga nas bordas (menos o lado da entrada) */
  const lados={N:[0,-1],S:[0,1],W:[-1,0],E:[1,0]},opo={N:'S',S:'N',W:'E',E:'W'}[c.ent],lat=c.ent==='N'||c.ent==='S'?['W','E']:['N','S'];
  const pos=c.id==='rj'?[['N',-200],['N',-100],['N',100],['N',200]]:c.id==='nt'?[['N',50],['N',125]]:T==='litoral'?[['N',-120],['N',0],['N',120],[opo,-60]]:[[opo,-80],[opo,80],[lat[0],0],[lat[1],0]];
@@ -2496,7 +2497,7 @@ async function shMostrar(){const el=$('show');if(!el)return;el.querySelectorAll(
  $('shBars').innerHTML=it.car?'':bar('Aceleração',(d.fis.accel-1.3)/1.8)+bar('Velocidade',(d.fis.maxSpeed-18)/11)+bar('Manobra',(d.fis.maxSteer-.45)/.2)+bar('Tamanho',d.comp/22);
  let h='';const on=!!NET.user;
  if(ativo)h+=`<button disabled>Em uso</button>`;else if(!on||it.r)h+=`<button class="pri" data-u>Usar este${it.car?'a':''}</button>`;
- if(on&&!it.r&&it.c)h+=`<button class="pri" data-b>${beta&&ehAdm()?'Testar (admin)':'Comprar · '+brl(it.c.preco)}</button>`;
+ if(on&&!it.r&&it.c){const fx=xpFalta(it.c);h+=fx?`<button disabled title="XP">🔒 Precisa de ${xpReq(it.c).toLocaleString('pt-BR')} XP · você tem ${(+NET.perfil.xp||0).toLocaleString('pt-BR')}</button>`:`<button class="pri" data-b>${beta&&ehAdm()?'Testar (admin)':'Comprar · '+brl(it.c.preco)+(xpOn()&&xpReq(it.c)?' · '+xpReq(it.c).toLocaleString('pt-BR')+' XP':'')}</button>`}
  if(!it.car)h+=`<button data-p>Pintura e ajustes</button>`;
  $('shBtns').innerHTML=h;const B=$('shBtns');
  if(B.querySelector('[data-u]'))B.querySelector('[data-u]').onclick=()=>{if(it.car){if(!G.active||G.active!==TRUCK){toast('Entre no seu caminhão para engatar');return}engatarLivre(it.k)}else if(on)netTrocar(it.r);else escolherOnibus(it.id);setTimeout(shMostrar,600)};
@@ -2802,6 +2803,7 @@ const CAT_TIPO={coach:'onibus',urban:'onibus',truck:'caminhao'};
 const catId=m=>busDef(m)?m:'carreta_'+m;
 const netNome=m=>{const c=NET.cat[m];if(c)return c.nome;const d=busDef(m);if(d)return d.nome;const k=m.replace(/^carreta_/,'');return CARR_TIPOS[k]?'Carreta '+CARR_TIPOS[k].n:m};
 const ehAdm=()=>!!(NET.perfil&&NET.perfil.admin);
+const xpOn=()=>!!(NET.perfil&&NET.perfil.xp!=null),xpReq=c=>!c?0:c.xp_min!=null?+c.xp_min:Math.max(0,Math.floor(((+c.preco||0)-60000)/100)),xpFalta=c=>xpOn()&&!ehAdm()?Math.max(0,xpReq(c)-(+NET.perfil.xp||0)):0;
 const netErro=e=>{const m=(e&&(e.message||e.error_description))||String(e);
  return /Invalid login/i.test(m)?'Email ou senha errados':/not confirmed/i.test(m)?'Confirme seu email antes (veja a caixa de entrada)':/already registered|already been registered/i.test(m)?'Esse email já tem conta':/at least 6|Password should/i.test(m)?'A senha precisa de pelo menos 6 caracteres':/rate limit|too many/i.test(m)?'Muitas tentativas. Espere um pouco e tente de novo':/Failed to fetch|NetworkError/i.test(m)?'Sem conexão com o servidor':/Database error saving new user/i.test(m)?'Esse nome de usuário já existe':m};
 function netLib(){return window.supabase?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=res;s.onerror=()=>rej(new Error('Não consegui carregar o Supabase'));document.head.appendChild(s)})}
@@ -2847,13 +2849,13 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
  NET.perfil=p.data;NET.cat={};for(const r of c.data)NET.cat[r.id]=r;NET.meus=m.data;G.money=+p.data.dinheiro;try{await netSkins()}catch(e){}
  $('oAdm').style.display=ehAdm()?'':'none'}
 function telaConta(){const el=$('auth'),P=NET.perfil;
- el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
+ el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)}${xpOn()?' · '+(+NET.perfil.xp||0).toLocaleString('pt-BR')+' XP':''} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
  const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 49) · sua conta fica salva no servidor'}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
-  ['onibus','caminhao'].map(t=>`<div class="bsT">${t==='onibus'?'🚌 Ônibus':'🚛 Caminhões'}</div>`+ops.filter(c=>c.tipo===t).map(c=>`<button class="job" data-v="${c.id}"><span>${c.nome}${c.status==='beta'?' 🧪':''}<small>${busDef(c.id).desc}</small></span><b>grátis</b></button>`).join('')).join('');
+  ['onibus','caminhao'].map(t=>`<div class="bsT">${t==='onibus'?'🚌 Ônibus':'🚛 Caminhões'}</div>`+ops.filter(c=>c.tipo===t).map(c=>`<button class="job" data-v="${c.id}"${xpFalta(c)?' disabled style="opacity:.5"':''}><span>${c.nome}${c.status==='beta'?' 🧪':''}<small>${busDef(c.id).desc}${xpFalta(c)?' · 🔒 precisa de '+xpReq(c)+' XP':''}</small></span><b>${xpFalta(c)?'🔒':'grátis'}</b></button>`).join('')).join('');
  $('play').style.display='none';
  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await NET.sb.rpc('primeiro_veiculo',{p_modelo:b.dataset.v});
   if(error){toast(netErro(error),3500);b.disabled=false;return}await netRecarregar();startGame()})}
@@ -2881,8 +2883,8 @@ async function netPos(){if(!NET.user||!G.started)return;const o=netPosRef(),m=G.
 async function netGasto(valor,motivo){if(!NET.user)return;const {data,error}=await NET.sb.rpc('gastar',{p_valor:Math.round(valor),p_motivo:motivo});
  if(error){toast(netErro(error),3000);netDinheiro()}else G.money=+data}
 async function netGanho(j,valor){if(!NET.user)return;const fr=j.kind==='truck'||j.kind==='entrega',tipo=fr?'frete':'linha',d=fr?j.cargo:j.line;
- const {data,error}=await NET.sb.rpc('receber',{p_tipo:tipo,p_valor:Math.round(valor),p_desc:d||tipo});if(error){toast('Pagamento não registrado: '+netErro(error),3500);netDinheiro()}else G.money=+data}
-async function netDinheiro(){if(!NET.user)return;const {data}=await NET.sb.from('perfis').select('dinheiro').eq('id',NET.user.id).single();if(data)G.money=+data.dinheiro}
+ const {data,error}=await NET.sb.rpc('receber',{p_tipo:tipo,p_valor:Math.round(valor),p_desc:d||tipo});if(error){toast('Pagamento não registrado: '+netErro(error),3500);netDinheiro()}else{setTimeout(netDinheiro,800)}if(!error)G.money=+data}
+async function netDinheiro(){if(!NET.user)return;let {data,error}=await NET.sb.from('perfis').select('dinheiro,xp').eq('id',NET.user.id).single();if(error)({data}=await NET.sb.from('perfis').select('dinheiro').eq('id',NET.user.id).single());if(data){G.money=+data.dinheiro;if(data.xp!=null&&NET.perfil)NET.perfil.xp=+data.xp}}
 function netEstado(){if(!NET.user||!G.active||!G.active.busId)return;clearTimeout(NET.tEst);NET.tEst=setTimeout(()=>{const v=G.active,r=NET.meus.find(x=>x.modelo===v.busId);if(!r)return;
  const d={combustivel:+v.fuel.toFixed(1),motor:+v.eng.toFixed(1),pneus:+v.tires.toFixed(1),freios:+v.brakes.toFixed(1),lataria:+v.body.toFixed(1)};Object.assign(r,d);NET.sb.from('veiculos_jogador').update(d).eq('id',r.id).then(()=>{})},1500)}
 /* ---- garagem online: seus veículos e loja ---- */
@@ -2902,7 +2904,7 @@ function netGaragem(el,aba){const tipo=aba==='cam'?'caminhao':aba==='car'?'carre
   bt.innerHTML=`<span>${c.nome}${beta?' <span style="background:#7d5ba6;border-radius:6px;padding:0 5px;font-size:11px">BETA</span>':''}<small>${d?d.desc:'carreta'}</small></span><b>${beta&&ehAdm()?'testar':brl(c.preco)}</b>`;
   bt.onclick=()=>netComprar(c);el.appendChild(bt)}
  return tipo==='carreta'}
-async function netComprar(c){const adm=ehAdm();if(!adm&&!netNaGaragem()){toast('Vá até uma garagem para comprar');return}
+async function netComprar(c){const adm=ehAdm();if(xpFalta(c)){toast(`Precisa de ${xpReq(c)} XP para este veículo`,2800);return}if(!adm&&!netNaGaragem()){toast('Vá até uma garagem para comprar');return}
  if(!adm&&G.money<c.preco){toast('Dinheiro insuficiente ('+brl(c.preco)+')',2500);return}
  if(!adm&&!confirm(`Comprar ${c.nome} por ${brl(c.preco)}?`))return;
  await netPos();const {error}=await NET.sb.rpc('comprar_veiculo',{p_modelo:c.id});if(error){toast(netErro(error),3500);return}
@@ -2955,11 +2957,12 @@ function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).ma
  const st={beta:'🧪 Beta (só você)',publico:'✅ Público',oculto:'🚫 Fora da loja'};
  let h=`<div class="card"><div class="row"><h2 style="font-size:22px">🛠 Administrador</h2><button class="btn" data-a="x">Fechar</button></div>
   <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button><button class="btn" data-a="sons">🔊 Sons dos veículos</button></div>
+  <h4>🎁 Doar XP e dinheiro</h4>${xpOn()?`<div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><input id="doU" placeholder="usuário do jogador" style="width:170px"><label>XP <input id="doX" type="number" min="0" step="100" value="0" style="width:90px"></label><label>R$ <input id="doD" type="number" min="0" step="1000" value="0" style="width:110px"></label><button class="btn pri" data-a="doar">Doar</button></div>`:'<p class="note" style="margin:0">Rode o arquivo <b>banco/atualizacao_7.sql</b> no Supabase para ligar o XP e a doação.</p>'}
   <div id="admSu"></div><div id="admSk"></div>
   <h4>Veículos</h4><p class="note" style="margin:0 0 6px">Veículo novo entra como <b>Beta</b>: só você vê e testa. Aprovou? Mude para <b>Público</b>, defina o preço e salve. <b>🗑 Lixeira</b>: o veículo some para todos os jogadores (da loja, da garagem e de quem já tem); só você continua vendo. Dá para tirar da lixeira quando quiser.</p>`;
  for(const t of ['onibus','caminhao','carreta']){h+=`<div class="bsT">${{onibus:'🚌 Ônibus',caminhao:'🚛 Caminhões',carreta:'🔗 Carretas'}[t]}</div>`;
   for(const v of todos.filter(x=>x.tipo===t)){const c=NET.cat[v.id]||{status:'beta',preco:0,novo:true};
-   h+=`<div class="admV" data-id="${v.id}"${naLixeira(v.id)?' style="opacity:.6"':''}><b>${naLixeira(v.id)?'🗑 ':''}${c.nome||v.nome}${c.novo?' <small class="note">(novo)</small>':''}${naLixeira(v.id)?' <small class="note">(na lixeira: só você vê)</small>':''}</b><select data-k="status">${Object.entries(st).map(([k,n])=>`<option value="${k}"${k===c.status?' selected':''}>${n}</option>`).join('')}</select><label>R$ <input data-k="preco" type="number" min="0" step="1000" value="${c.preco}"></label><button class="btn" data-a="salvar">Salvar</button>${busDef(v.id)?`<button class="btn" data-a="testar">Testar</button>`:''}${naLixeira(v.id)?`<button class="btn" data-a="restaurar" style="background:#2e7d4f">♻ Tirar da lixeira</button>`:`<button class="btn" data-a="lixo" style="background:#8a2b2b">🗑 Lixeira</button>`}</div>`}}
+   h+=`<div class="admV" data-id="${v.id}"${naLixeira(v.id)?' style="opacity:.6"':''}><b>${naLixeira(v.id)?'🗑 ':''}${c.nome||v.nome}${c.novo?' <small class="note">(novo)</small>':''}${naLixeira(v.id)?' <small class="note">(na lixeira: só você vê)</small>':''}</b><select data-k="status">${Object.entries(st).map(([k,n])=>`<option value="${k}"${k===c.status?' selected':''}>${n}</option>`).join('')}</select><label>R$ <input data-k="preco" type="number" min="0" step="1000" value="${c.preco}"></label>${xpOn()?`<label>XP <input data-k="xp" type="number" min="0" step="50" style="width:80px" value="${c.xp_min!=null?c.xp_min:''}" placeholder="${xpReq(c)} auto"></label>`:''}<button class="btn" data-a="salvar">Salvar</button>${busDef(v.id)?`<button class="btn" data-a="testar">Testar</button>`:''}${naLixeira(v.id)?`<button class="btn" data-a="restaurar" style="background:#2e7d4f">♻ Tirar da lixeira</button>`:`<button class="btn" data-a="lixo" style="background:#8a2b2b">🗑 Lixeira</button>`}</div>`}}
  el.innerHTML=h+'</div>';desenharAdmSkins($('admSk'));desenharAdmSusp($('admSu'));
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,row=b.closest('.admV');
   if(a==='x'){el.className='';return}
@@ -2967,10 +2970,12 @@ function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).ma
   if(a==='sons'){desenharSons(el);return}
   if(a==='luzes'){el.className='';abrirLuzes();return}
   if(a==='lantpc'){el.className='';abrirAjLant();return}
+  if(a==='doar'){const u=$('doU').value.trim(),x=Math.max(0,Math.round(+$('doX').value||0)),d=Math.max(0,Math.round(+$('doD').value||0));if(!u){toast('Digite o usuário');return}if(!x&&!d){toast('Informe XP ou dinheiro');return}
+   if(!confirm(`Doar ${x} XP e ${brl(d)} para ${u}?`))return;const {data,error}=await NET.sb.rpc('admin_doar',{p_usuario:u,p_xp:x,p_dinheiro:d});if(error){toast(netErro(error),3500);return}toast(`🎁 Doado para ${data}: ${x} XP e ${brl(d)}`,3000);if(NET.perfil&&String(data).toLowerCase()===String(NET.perfil.usuario).toLowerCase())netDinheiro();return}
   const id=row.dataset.id,v=todos.find(x=>x.id===id);
   if(a==='lixo'||a==='restaurar'){const L=new Set(G.lixeira||[]);if(a==='lixo'){if(!confirm('Mandar "'+((NET.cat[id]||v).nome||v.nome)+'" para a lixeira? Ninguém mais vai ver este veículo, só você.'))return;L.add(id)}else L.delete(id);
    const ok=await netSalvarAjuste('_lixeira','molde',{ids:[...L]});if(!ok)return;G.lixeira=[...L];toast(a==='lixo'?'🗑 Na lixeira: só você vê':'♻ Voltou: todos veem de novo',2500);desenharAdm();return}
-  if(a==='salvar'){const d={id,tipo:v.tipo,nome:(NET.cat[id]||v).nome,status:row.querySelector('[data-k=status]').value,preco:Math.max(0,Math.round(+row.querySelector('[data-k=preco]').value||0)),atualizado_em:new Date().toISOString()};
+  if(a==='salvar'){const d={id,tipo:v.tipo,nome:(NET.cat[id]||v).nome,status:row.querySelector('[data-k=status]').value,preco:Math.max(0,Math.round(+row.querySelector('[data-k=preco]').value||0)),atualizado_em:new Date().toISOString()};{const xi=row.querySelector('[data-k=xp]');if(xi)d.xp_min=xi.value===''?null:Math.max(0,Math.round(+xi.value))}
    if(d.status==='publico'&&!d.preco&&!confirm('Preço zero: o veículo fica de graça na loja. Continuar?'))return;
    const {error}=await NET.sb.from('veiculos_catalogo').upsert(d);if(error){toast(netErro(error),3500);return}NET.cat[id]=d;toast('Salvo: '+d.nome+' · '+st[d.status]+(d.status==='publico'?' · '+brl(d.preco):''),2500);desenharAdm();return}
   if(a==='testar'){if(!NET.cat[id]){const {error}=await NET.sb.from('veiculos_catalogo').upsert({id,tipo:v.tipo,nome:v.nome,status:'beta',preco:0});if(error){toast(netErro(error));return}await netRecarregar()}
@@ -3960,11 +3965,20 @@ function novoSU(){return{uCamIn:{value:0},uClaro:{value:0},uAjL:{value:new THREE
 /* molde de pintura: todas as texturas da lataria lado a lado numa grade (ordem pelo nome do material) */
 function layoutMolde(mats){const nomes=[...new Set(mats.filter(m=>m&&m.map&&m.map.image&&!(m.transparent&&m.opacity<.9)).map(m=>m.name||''))].sort(),n=nomes.length,cols=Math.max(1,Math.ceil(Math.sqrt(n)));
  return{nomes,cols,tile:mt=>{const i=nomes.indexOf(mt.name||'');return i<0||!mt.map?new THREE.Vector3(0,0,0):new THREE.Vector3(cols,i%cols,Math.floor(i/cols))}}}
+let METAL_ENV=null;function metalEnv(){if(METAL_ENV)return METAL_ENV;const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,128);
+ g.addColorStop(0,'#203a5c');g.addColorStop(.42,'#6f8aa6');g.addColorStop(.5,'#c9d6e2');g.addColorStop(.53,'#1a1d1a');g.addColorStop(1,'#000000');x.fillStyle=g;x.fillRect(0,0,256,128);
+ for(let i=0;i<14;i++){x.fillStyle=`rgba(255,255,255,${.25+Math.random()*.3})`;x.beginPath();x.ellipse(Math.random()*256,20+Math.random()*30,18+Math.random()*30,4+Math.random()*5,0,0,6.3);x.fill()}
+ METAL_ENV=new THREE.CanvasTexture(c);METAL_ENV.mapping=THREE.EquirectangularReflectionMapping;return METAL_ENV}
+/* lataria metálica: troca o material fosco por um com brilho e um pouco de reflexo */
+function metalizar(mt){if(!mt||mt.isMeshPhongMaterial||mt.isMeshStandardMaterial||(mt.transparent&&mt.opacity<.98))return mt;
+ const o={map:mt.map,color:mt.color,side:mt.side,vertexColors:mt.vertexColors,alphaTest:mt.alphaTest,transparent:mt.transparent,opacity:mt.opacity,emissive:mt.emissive,emissiveMap:mt.emissiveMap,
+  shininess:GFX.alto?120:80,specular:new THREE.Color(GFX.alto?0xb0b0b0:0x808080)};
+ if(GFX.alto){o.envMap=metalEnv();o.combine=THREE.AddOperation;o.reflectivity=.2}const n=new THREE.MeshPhongMaterial(o);n.name=mt.name;n.userData=Object.assign({},mt.userData);return n}
 function prepPintura(meshes,SU,def,corpoMat,cache){const map=new Map(),cont=new Map(),out=[],LY=layoutMolde(meshes.map(m=>m.material));
  for(const m of meshes){const g=m.geometry;cont.set(m.material,(cont.get(m.material)||0)+(g.index?g.index.count:g.attributes.position.count))}
  let princ=null,pn=0;for(const [mt,n] of cont)if(mt.map&&n>pn){pn=n;princ=mt}
  for(const m of meshes){const mt=m.material;if(def.prof.vidroEscuro&&def.prof.vidroEscuro.includes(mt.name))continue;if(/^vidro_ext/.test(mt.name||''))continue;if(def.prof.pintaMat&&!def.prof.pintaMat.includes(mt.name))continue;if(mt.transparent&&mt.opacity<.9)continue;
-  let nm=map.get(mt);if(!nm&&cache&&mt!==corpoMat&&cache.has(mt)){nm=cache.get(mt);map.set(mt,nm);out.push(nm)}if(!nm){nm=mt===corpoMat?mt:mt.clone();if(cache&&mt!==corpoMat)cache.set(mt,nm);nm.name=mt.name;const vy=def.prof.vidroY&&def.prof.vidroY[mt.name],own={uTile:{value:LY.tile(mt)},uVidY:{value:vy!==undefined&&vy!==null?vy:999},uVref:{value:vRef(mt)},uDetOn:{value:0},uDetMap:{value:TEX1},uCorpoM:{value:mt===corpoMat?1:0},uSoY:{value:(m.userData.pintaDet||m.userData.detNode)&&def.prof&&def.prof.pintaDet?new THREE.Vector4(...[0,1,2,3].map(k=>+def.prof.pintaDet[k]||0)):new THREE.Vector4(-1,-1,0,0)}};nm.userData.pOwn=own;nm.userData.princ=mt===princ;patchPintura(nm,SU,own);map.set(mt,nm);out.push(nm)}
+  let nm=map.get(mt);if(!nm&&cache&&mt!==corpoMat&&cache.has(mt)){nm=cache.get(mt);map.set(mt,nm);out.push(nm)}if(!nm){nm=mt===corpoMat?mt:metalizar(mt.clone());if(cache&&mt!==corpoMat)cache.set(mt,nm);nm.name=mt.name;const vy=def.prof.vidroY&&def.prof.vidroY[mt.name],own={uTile:{value:LY.tile(mt)},uVidY:{value:vy!==undefined&&vy!==null?vy:999},uVref:{value:vRef(mt)},uDetOn:{value:0},uDetMap:{value:TEX1},uCorpoM:{value:mt===corpoMat?1:0},uSoY:{value:(m.userData.pintaDet||m.userData.detNode)&&def.prof&&def.prof.pintaDet?new THREE.Vector4(...[0,1,2,3].map(k=>+def.prof.pintaDet[k]||0)):new THREE.Vector4(-1,-1,0,0)}};nm.userData.pOwn=own;nm.userData.princ=mt===princ;patchPintura(nm,SU,own);map.set(mt,nm);out.push(nm)}
   m.material=nm}return out}
 function aplicarZonas(SU,P,f,zr,corpo){if(SU.uClaro)SU.uClaro.value=P&&P.pintaClaro?1:0;const cor=(c,h)=>c.set(h||'#ffffff');if(corpo&&!f.c1)f=Object.assign({},f,{c1:'#ededed',pat:'inteira'});SU.uPOn.value=f.c1?1:0;SU.uHw.value=P.hw||1.25;SU.uPat.value=PAT_N[f.pat]||0;SU.uH.value=f.h!==undefined?+f.h:.42;cor(SU.uC1.value,f.c1);cor(SU.uC2.value,f.c2||f.c1);cor(SU.uC3.value,f.c3||f.c2||f.c1);
  SU.uTop.value=P.top||3;SU.uZr.value.set(zr[0],zr[1]);const E=P.pintaEscuro;SU.uEsc.value=E?1:0;if(E)SU.uBox.value.set(E[0],E[1],E[2],E[3])}
@@ -4620,7 +4634,7 @@ const jobDest=j=>j.tipo==='rod'?STATIONS[j.t].n+(j.seq&&j.seq.length>1?' · via 
 function renderJobs(){const jt=$('jt'),jb=$('jb');jt.innerHTML='';jb.innerHTML='';
  G.jobs.forEach((j,i)=>{const b=document.createElement('button');b.className='job';
   b.innerHTML=j.kind==='entrega'?`<span>🚚 ${j.local?'Entregas na cidade':'Entregas em '+j.cidN} · ${j.cargo} · ${j.paradas.length} parada${j.paradas.length>1?'s':''}<small>Caminhão baú · sai de ${cpNome(CP[j.o])} · ${fmtD(j.d)}</small></span><b>${brl(j.pay)}</b>`:j.kind==='truck'?`<span>${j.cargo}${j.fragile?' · frágil':''} · carreta ${(CARR_TIPOS[j.tipo]||CARR_TIPOS.bau).n}<small>${cpNome(CP[j.o])} → ${cpNome(CP[j.dd])} · ${fmtD(j.d)}</small></span><b>${brl(j.pay)}</b>`:`<span>${j.line} · ${j.pax} passageiros<small>${STATIONS[j.s].n} → ${jobDest(j)} · ${fmtD(j.d)}${j.lug?' · com bagagem':''}</small></span><b>~${brl(j.pay)}</b>`;
-  b.onclick=()=>accept(i);(j.kind==='truck'||j.kind==='entrega'?jt:jb).appendChild(b)})}
+  b.onclick=()=>{if(performance.now()-(G.menuT||0)<600)return;accept(i)};(j.kind==='truck'||j.kind==='entrega'?jt:jb).appendChild(b)})}
 const slotFree=s=>!TR.some(t=>dist(t,s)<6||dist(toW(t,0,t.cz||-5.25),toW(s,0,-6))<6)&&!PV.some(v=>dist(v,toW(s,0,-5))<7);
 function accept(i){if(G.job){toast('Termine ou cancele o trabalho atual');return}const j=Object.assign({},G.jobs[i],{hits:0,cdmg:0,prog:0});
  if(j.kind==='entrega'){j.stage='load';j.i=0;j.title=`Entregas: ${j.cargo} (${j.paradas.length})`;toast(`Entregas aceitas! Carregue o caminhão baú em ${cpNome(CP[j.o])}`,3200)}
@@ -4863,7 +4877,7 @@ document.body.classList.toggle('arr',G.steer==='arrows');
 const KEYS=TOUCH?[['Volante','gire para virar'],['Centro','buzina'],['◀ ▶','setas'],['⚠','alerta (pisca as duas setas)'],['Farol','baixo, alto, desliga'],['▲ ▼','marchas: D, N e R (ré)'],['⏻','liga/desliga o motor'],['P','freio de mão'],['ACEL. / FREIO','pedais'],['☰','atalhos: portas, engatar, trabalhos'],['Botões no meio','ações do momento (abastecer, abrir porta…)'],['Joystick','andar a pé']]
  :[['W / S','acelerar / frear'],['A / D','virar'],['R / Q','marcha acima / abaixo (D, N, R)'],['I','liga/desliga o motor'],['Espaço','freio de mão'],['E','entrar/sair'],['F','portas'],['T','portas da carreta'],['J','engatar/soltar carreta'],['G','abastecer / consertar'],['L','farol: baixo, alto, desliga'],['Z / X','setas'],['K','alerta'],['H','buzina'],['C','câmera'],['P','limpador'],['M','câmbio auto/manual'],['O','atalhos'],['B','trabalhos e ajustes'],['Shift','correr a pé']];
 for(const id of ['keys','keys2'])$(id).innerHTML=KEYS.map(k=>`<div><kbd>${k[0]}</kbd>${k[1]}</div>`).join('');
-function toggleMenu(f){G.menu=f===undefined?!G.menu:f;if(G.menu){onlRender();if(!ONL.sala)onlListar();try{persMenu()}catch(e){}}if(G.menu){$('panel').classList.remove('on');$('bPanel').classList.remove('on')}$('menu').classList.toggle('on',G.menu);if(G.menu){renderJobs();renderBusSel();T.acc=T.brk=0}}
+function toggleMenu(f){G.menu=f===undefined?!G.menu:f;if(G.menu){onlRender();if(!ONL.sala)onlListar();try{persMenu()}catch(e){}}if(G.menu){$('panel').classList.remove('on');$('bPanel').classList.remove('on')}$('menu').classList.toggle('on',G.menu);if(G.menu){G.menuT=performance.now();renderJobs();renderBusSel();T.acc=T.brk=0}}
 $('mclose').onclick=()=>toggleMenu(false);
 $('oSteer').textContent='Direção: '+(G.steer==='wheel'?'volante':'setas');
 $('oModel').onclick=()=>{G.model=G.model==='glb'?'simple':'glb';try{localStorage.setItem('rb_model',G.model)}catch(e){}
@@ -4883,7 +4897,16 @@ $('oTow').onclick=()=>{if(G.mode!=='drive'){toast('Entre em um veículo para cha
  G.money-=300;netGasto(300,'Guincho');const T0=TOW.slice().sort((a,b)=>dist(a,v)-dist(b,v))[0];Object.assign(v,{x:T0.x,z:T0.z,h:T0.h,speed:0,vx:0,vz:0,fuel:Math.max(v.fuel,25),eng:Math.max(v.eng,30)});if(v.trailer){const f=fwd(v.h);placeTrailer(v.trailer,v.x-f.x*1.6,v.z-f.z*1.6,v.h)}toggleMenu(false);toast('Guincho levou você ao posto mais próximo. −R$ 300');save()};
 $('oMapa').onclick=()=>abrirMapa(true);$('wmx').onclick=()=>abrirMapa(false);$('wmap').onclick=e=>{if(e.target.id==='wmap')abrirMapa(false)};$('wmc').onclick=mapaToque;$('wmlimpa').onclick=()=>{G.wpMan=null;G.rotas.man=null;desenhaMapa()};
 $('oCancel').onclick=()=>{cancelJob();toggleMenu(false)};
-function startGame(){if(NET.on&&!NET.pronto)return;for(const o of PV){o.haz=false;o.indL=false;o.indR=false}if(NET.on&&!NET.meus.some(r=>busDef(r.modelo))){telaPrimeiro();return}initAudio();G.started=true;if(NET.user)netComecar();$('start').classList.remove('on');toast(`Ligue o motor ${key('I','⏻')} e abra ${TOUCH?'☰':'[B]'} para escolher um trabalho`,3200)}
+/* seletor: em qual cidade o veículo aparece (nasce no posto da cidade) */
+function escolherCidade(){let el=$('cidSel');if(!el){el=document.createElement('div');el.id='cidSel';el.className='on';document.body.appendChild(el);for(const ev of ['pointerdown','pointerup','touchstart','click','wheel'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true})}
+ const L=CIT.map((c,i)=>[c,i]).filter(([c])=>c.postoI!=null).sort((a,b)=>a[0].n.localeCompare(b[0].n,'pt'));
+ el.className='on';el.innerHTML=`<div class="card"><h2 style="margin:0 0 4px">Onde seu veículo vai aparecer?</h2><p class="note" style="margin:0 0 10px">Ele nasce no posto de gasolina da cidade escolhida.</p><div class="cidG"><button class="btn" data-c="-2">⛽ São Paulo (capital)</button>${L.map(([c,i])=>`<button class="btn" data-c="${i}">⛽ ${c.n}</button>`).join('')}</div></div>`;
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{G.cidNasc=+b.dataset.c;el.className='';startGame()})}
+function nascerNoPosto(v){let pi=null;if(G.cidNasc===-2){let bd=1e18;SHOP.forEach((p,i)=>{const d=p.x*p.x+p.z*p.z;if(d<bd){bd=d;pi=i}})}else{const c=CIT[G.cidNasc];if(c&&c.postoI!=null)pi=c.postoI}if(!v||pi==null)return;const S=SHOP[pi],T=TOW[pi];
+ Object.assign(v,{x:S.x+(T.x-S.x)*.35,z:S.z+(T.z-S.z)*.35,h:T.h,speed:0,vx:0,vz:0,_py:0});
+ if(v.trailer){const f=fwd(v.h),e=v.eng5!==undefined?v.eng5:-1.6;try{colocarCarreta(v.trailer,v.x+f.x*e,v.z+f.z*e,v.h)}catch(e){}}
+ try{if(v.g){v.g.position.set(v.x,0,v.z);v.g.rotation.y=v.h}}catch(e){}}
+function startGame(){if(NET.on&&!NET.pronto)return;if(G.cidNasc==null&&!(NET.on&&!NET.meus.some(r=>busDef(r.modelo)))){escolherCidade();return}for(const o of PV){o.haz=false;o.indL=false;o.indR=false}if(NET.on&&!NET.meus.some(r=>busDef(r.modelo))){telaPrimeiro();return}initAudio();G.started=true;if(NET.user)netComecar();try{nascerNoPosto(G.active)}catch(e){console.warn('nascer',e)}$('start').classList.remove('on');toast(`Ligue o motor ${key('I','⏻')} e abra ${TOUCH?'☰':'[B]'} para escolher um trabalho`,3200)}
 $('play').onclick=startGame;$('oAdm').onclick=()=>abrirAdm();netIniciar();
 let toastT=null;function toast(m,ms=2000){const e=$('toast');e.textContent=m;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,ms)}
 const clock=()=>{const h=Math.floor(G.time),m=Math.floor((G.time-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
