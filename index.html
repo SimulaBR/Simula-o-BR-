@@ -226,7 +226,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 100 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 101 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -236,7 +236,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c100';
+const VERSAO='2026-12-08c101';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -4476,17 +4476,17 @@ async function detalheVitrine(g,id){const def=busDef(id),P=def.prof,f=(G.pintura
 /* projeção de decalque (mesma ideia do DecalGeometry do three.js r128), embutida para não depender de internet */
 if(!THREE.DecalGeometry){THREE.DecalGeometry=function(mesh,position,orientation,size){const GG=new THREE.BufferGeometry();
  const V=[],N=[],U=[],pm=new THREE.Matrix4().makeRotationFromEuler(orientation);pm.setPosition(position);const pi=new THREE.Matrix4().copy(pm).invert();
- const g=mesh.geometry,P=g.attributes.position,NA=g.attributes.normal,I=g.index,nm=new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
- let vs=[];const push=(i)=>{const p=new THREE.Vector3().fromBufferAttribute(P,i).applyMatrix4(mesh.matrixWorld).applyMatrix4(pi),n=new THREE.Vector3().fromBufferAttribute(NA,i).applyMatrix3(nm).normalize();vs.push({p,n})};
+ const g=mesh.geometry,P=g.attributes.position,NA=g.attributes.normal,UA=g.attributes.uv,I=g.index,nm=new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+ let vs=[];const push=(i)=>{const p=new THREE.Vector3().fromBufferAttribute(P,i).applyMatrix4(mesh.matrixWorld).applyMatrix4(pi),n=new THREE.Vector3().fromBufferAttribute(NA,i).applyMatrix3(nm).normalize(),s=UA?new THREE.Vector2().fromBufferAttribute(UA,i):new THREE.Vector2();vs.push({p,n,s})};
  const cnt=I?I.count:P.count;for(let k=0;k<cnt;k++)push(I?I.getX(k):k);
  const clip=(arr,pl)=>{const out=[],s=.5*Math.abs(size.dot(pl));for(let i=0;i<arr.length;i+=3){const a=arr[i],b=arr[i+1],c=arr[i+2],d=[a,b,c].map(v=>v.p.dot(pl)-s),o=d.map(x=>x>0),n=o.filter(Boolean).length;
    if(n===0){out.push(a,b,c);continue}if(n===3)continue;
-   const L=(u,v)=>{const du=u.p.dot(pl)-s,dv=v.p.dot(pl)-s,t=du/(du-dv);return{p:u.p.clone().lerp(v.p,t),n:u.n.clone().lerp(v.n,t)}};const T=[a,b,c];
+   const L=(u,v)=>{const du=u.p.dot(pl)-s,dv=v.p.dot(pl)-s,t=du/(du-dv);return{p:u.p.clone().lerp(v.p,t),n:u.n.clone().lerp(v.n,t),s:u.s.clone().lerp(v.s,t)}};const T=[a,b,c];
    if(n===1){const k=o.indexOf(true),x=T[k],y=T[(k+1)%3],z=T[(k+2)%3],xy=L(x,y),xz=L(x,z);out.push(xy,y,z, xz,xy,z)}
    else{const k=o.indexOf(false),x=T[k],y=T[(k+1)%3],z=T[(k+2)%3];out.push(x,L(x,y),L(x,z))}}return out};
  for(const pl of [new THREE.Vector3(1,0,0),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,0,-1)])vs=clip(vs,pl);
- for(const v of vs){U.push(.5+v.p.x/size.x,.5+v.p.y/size.y);const w=v.p.clone().applyMatrix4(pm);V.push(w.x,w.y,w.z);N.push(v.n.x,v.n.y,v.n.z)}
- GG.setAttribute('position',new THREE.Float32BufferAttribute(V,3));GG.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));GG.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));return GG};
+ const US=[];for(const v of vs){US.push(v.s.x,v.s.y);U.push(.5+v.p.x/size.x,.5+v.p.y/size.y);const w=v.p.clone().applyMatrix4(pm);V.push(w.x,w.y,w.z);N.push(v.n.x,v.n.y,v.n.z)}
+ GG.setAttribute('position',new THREE.Float32BufferAttribute(V,3));GG.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));GG.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));GG.setAttribute('uvS',new THREE.Float32BufferAttribute(US,2));return GG};
  }
 let DECAL_P=null;const decalLib=()=>DECAL_P||(DECAL_P=new Promise((res,rej)=>{if(THREE.DecalGeometry)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/DecalGeometry.js';s.onload=res;s.onerror=()=>{DECAL_P=null;rej(new Error('Não consegui carregar o decalque'))};document.head.appendChild(s)}));
 const LOGOT={};
@@ -4520,6 +4520,16 @@ function camTex(L){const k=JSON.stringify([L.t,L.txt,L.fonte,L.cor,L.cor2,L.cont
   else{c=cnv(640,110);const g=c.getContext('2d');g.fillStyle='#111';g.fillRect(0,0,640,110);g.fillStyle='#ffb020';g.font='bold 64px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText((L.txt||'S.PAULO-RIO').slice(0,18),320,58)}
   return Promise.resolve(fim(c))}
  return Promise.resolve(null)}
+/* a pintura em camadas não cobre vidros nem lanternas: lê a textura original da lataria embaixo do adesivo */
+function mascDecal(mat,src,ld){const mp=src&&src.map;if(!mp||!mp.image)return mat;const m=mat.clone();m.map=mat.map;const ponta=ld==='f'||ld==='t'?1:0;let vr=.5;try{vr=vRef(src)}catch(e){}
+ m.onBeforeCompile=sh=>{sh.uniforms.uSrc={value:mp};sh.uniforms.uVr={value:vr};sh.uniforms.uPonta={value:ponta};
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 uvS;varying vec2 vUS;').replace('#include <begin_vertex>','#include <begin_vertex>\nvUS=uvS;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uSrc;uniform float uVr,uPonta;varying vec2 vUS;').replace('#include <alphatest_fragment>',`vec3 sc=texture2D(uSrc,vUS).rgb;float sV=max(sc.r,max(sc.g,sc.b)),sN=min(sc.r,min(sc.g,sc.b)),sS=sV>.001?(sV-sN)/sV:0.;
+   float lata=smoothstep(max(.22,uVr*.38),max(.32,uVr*.52),sV);
+   float lant=uPonta*step(.45,sS)*step(.35,sV)*step(sc.b*1.6,sc.r);
+   diffuseColor.a*=lata*(1.-lant);if(diffuseColor.a<.02)discard;
+#include <alphatest_fragment>`)};
+ m.customProgramCacheKey=()=>'mascDecal1';return m}
 async function aplicarCamadas(v,f){await decalLib();const P=busDef(v.busId).prof,root=v.glbRoot,sus=root.userData.susp||root,ms=corpoMeshes(v);if(!ms.length)return;v.logoMs=v.logoMs||[];
  v.g.updateMatrixWorld(true);const q=new THREE.Quaternion();root.getWorldQuaternion(q);const inv=new THREE.Matrix4().copy(sus.matrixWorld).invert(),hw=P.hw||1.25,hl=P.hl||6,cz=P.cz||0,top=P.top||3.6;
  let ordem=0;for(const L of f.cam){ordem++;const T=await camTex(L);if(!T)continue;const W=Math.max(.15,+L.w||1.5),H=L.t==='faixa'?Math.max(.05,+L.h||.5):W/T.asp,y=top*(L.y!=null?+L.y:.5),rot=(+L.rot||0)*Math.PI/180;
@@ -4532,7 +4542,7 @@ async function aplicarCamadas(v,f){await decalLib();const P=busDef(v.busId).prof
    const wp=pos.clone().applyMatrix4(root.matrixWorld),qq=q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0))).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,ld==='e'&&flip?-rot:rot))),eu=new THREE.Euler().setFromQuaternion(qq),sz=new THREE.Vector3(W,H,dep);
    for(const m of ms){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();const R=Math.max(W,H)+2.5,bb=new THREE.Box3().setFromObject(m);if(!bb.intersectsBox(new THREE.Box3().setFromCenterAndSize(wp,new THREE.Vector3(R,R,R))))continue;
     let g;try{g=new THREE.DecalGeometry(m,wp,eu,sz)}catch(e){continue}if(!g.attributes.position||!g.attributes.position.count){g.dispose();continue}
-    g.applyMatrix4(inv);const d=new THREE.Mesh(g,mat);d.userData.logo=true;d.renderOrder=2+ordem;sus.add(d);v.logoMs.push(d);if(m.userData.lata&&v.dentro)v.dentro.push(d)}}}}
+    g.applyMatrix4(inv);const d=new THREE.Mesh(g,(L.t==='adesivo'&&L.ad==='destino'?mat:mascDecal(mat,m.material,ld)));d.userData.logo=true;d.renderOrder=2+ordem;sus.add(d);v.logoMs.push(d);if(m.userData.lata&&v.dentro)v.dentro.push(d)}}}}
 async function aplicarLogo(v,f){if(v.logoMs){for(const m of v.logoMs){if(m.parent)m.parent.remove(m);m.geometry.dispose()}if(v.dentro)v.dentro=v.dentro.filter(m=>!v.logoMs.includes(m));v.logoMs=null}
  if(f&&f.cam&&f.cam.length)try{await aplicarCamadas(v,f)}catch(e){console.warn('camadas',e)}
  if(!f||!f.logo)return;await decalLib();let tex=LOGOT[f.logo];if(!tex){let im;if(f.logo.startsWith('idb:')){const b=await IDB.get(f.logo.slice(4));if(!b)return;im=await imgDeBlob(b)}else im=await imgDeUrl(f.logo);tex=LOGOT[f.logo]=new THREE.Texture(im);tex.needsUpdate=true;tex.anisotropy=4}
