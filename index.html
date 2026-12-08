@@ -225,7 +225,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 87 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 88 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -235,7 +235,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c87';
+const VERSAO='2026-12-08c88';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -861,7 +861,8 @@ const balLimite=n=>BAL_LIM[Math.max(2,Math.min(9,n))];
 function balPlacas(B){for(const L of B.lados){const x=L.sc.getContext('2d');x.fillStyle='#050607';x.fillRect(0,0,512,192);x.textAlign='center';x.textBaseline='middle';
  x.fillStyle='#ffb020';x.font='700 44px Arial';x.fillText('BALANÇA',256,52);x.fillStyle=B.aberta?'#2bff5a':'#ff3b30';x.shadowColor=x.fillStyle;x.shadowBlur=14;x.font='700 64px Arial';x.fillText(B.aberta?'ABERTA':'FECHADA',256,128);x.shadowBlur=0;L.stx.needsUpdate=true}}
 function balPainel(L,res){const x=L.pc.getContext('2d');x.fillStyle='#050607';x.fillRect(0,0,512,256);x.textAlign='center';x.textBaseline='middle';
- if(!res){x.fillStyle='#ffb020';x.font='700 40px Arial';x.fillText('PESAGEM',256,80);x.fillStyle='#9fb3c4';x.font='28px Arial';x.fillText('Pare sobre a plataforma',256,150);x.fillText('e aguarde',256,190)}
+ if(res&&res.errado){x.fillStyle='#ff4d3d';x.font='700 56px Arial';x.fillText('REPROVADO',256,70);x.fillStyle='#ffd0c8';x.font='700 30px Arial';x.fillText('LOCAL ERRADO',256,135);x.fillStyle='#cfe0ee';x.font='24px Arial';x.fillText('Ônibus não pesa aqui:',256,185);x.fillText('volte para a rodovia',256,218)}
+ else if(!res){x.fillStyle='#ffb020';x.font='700 40px Arial';x.fillText('PESAGEM',256,80);x.fillStyle='#9fb3c4';x.font='28px Arial';x.fillText('Pare sobre a plataforma',256,150);x.fillText('e aguarde',256,190)}
  else{x.fillStyle='#9fb3c4';x.font='24px Arial';x.fillText('PESO BRUTO TOTAL ('+res.n+' eixos)',256,32);x.fillStyle=res.excesso>0?'#ff4d3d':'#2bff5a';x.font='700 64px Arial';x.fillText(res.total.toLocaleString('pt-BR')+' kg',256,92);
   x.fillStyle='#cfe0ee';x.font='22px Arial';x.fillText(res.eixos.map(q=>(q/1000).toFixed(1).replace('.',',')+'t').join('  '),256,142);x.fillText('Limite '+res.lim.toLocaleString('pt-BR')+' kg (tolerância 5%)',256,176);
   x.fillStyle=res.excesso>0?'#ff4d3d':'#2bff5a';x.font='700 34px Arial';x.fillText(res.excesso>0?'EXCESSO +'+res.excesso.toLocaleString('pt-BR')+' kg':'LIBERADO',256,224)}L.ptx.needsUpdate=true}
@@ -881,10 +882,10 @@ function balancaUpd(dt){if(!BAL.length)return;const v=G.mode==='drive'?G.active:
    const hd=(Math.sin(v.h)*B.Q.t.x+Math.cos(v.h)*B.Q.t.z)*L.d;if(hd<.3&&!(L.passe&&L.passe.dentro))continue;
    if(!L.passe)L.passe={aviso:false,dentro:false,pesou:false,parado:0,fuga:false,abertaNaEntrada:B.aberta};const S=L.passe;
    if(cam&&!S.aviso&&u>-1050&&u<-200){S.aviso=true;S.abertaNaEntrada=B.aberta;toast(B.aberta?'⚖ Balança ABERTA a 1 km ('+B.r.n+'): caminhões devem entrar e pesar.':'⚖ Balança fechada ('+B.r.n+'): pode seguir.',3800)}
-   if(u>-70&&u<70&&x>B.r.w/2+5.8)S.dentro=true;
+   if(u>-70&&u<70&&x>B.r.w/2+5.8){if(!S.dentro&&!cam&&v.type==='bus'){balPainel(L,{errado:1});toast('⚖ REPROVADO: local errado. Ônibus não passa pela balança, volte para a rodovia.',5200);S.pesou=true}S.dentro=true}
    // pesagem: parado em cima da plataforma
    if(S.dentro&&!S.pesou&&Math.abs(x-L.PX)<1.8&&Math.abs(u)<10&&Math.abs(v.speed)<.4){S.parado+=dt;if(S.parado>1.6){S.pesou=true;
-    if(!cam){toast('⚖ Ônibus não precisa pesar.',1800);continue}const res=pesoConjunto(v),tol=Math.round(res.lim*.05);balPainel(L,res);
+    if(!cam){balPainel(L,{errado:1});continue}const res=pesoConjunto(v),tol=Math.round(res.lim*.05);balPainel(L,res);
     if(res.total>res.lim+tol){const val=Math.round((130.16+5.32*Math.ceil((res.total-res.lim)/200))*100)/100;balMulta(val,'Multa: excesso de peso');toast('⚖ '+res.total.toLocaleString('pt-BR')+' kg — EXCESSO de '+res.excesso.toLocaleString('pt-BR')+' kg. Multa R$ '+val.toFixed(2).replace('.',','),5200)}
     else toast('⚖ '+res.total.toLocaleString('pt-BR')+' kg ('+res.n+' eixos, limite '+res.lim.toLocaleString('pt-BR')+' kg): liberado'+(res.excesso>0?' na tolerância':'')+'. Boa viagem!',4200)}}else S.parado=0;
    // passou direto pela balança aberta
@@ -1386,7 +1387,7 @@ function obrasB(){for(const r of ROADS)if(r.alca||r.meio)for(let i=0;i<r.pts.len
    desembarcam, vão para a baia de embarque, embarcam e saem de novo. Caminhões vão de pátio em pátio.
    Andam na faixa da direita, freiam atrás de quem está na frente e param no semáforo vermelho.
    ====================================================================================================== */
-const VIAG=[];let VG_GRID=null,VG_T=0;const VG_N={bus:9,truck:9};
+const VIAG=[];let VG_GRID=null,VG_T=0;const VG_N={bus:24,truck:24};// 2 ônibus + 2 caminhões por cidade
 function vgGrade(){VG_GRID=new Map();ROADS.forEach(r=>{for(let i=0;i<r.pts.length;i+=3){const k=Math.floor(r.pts[i][0]/24)+','+Math.floor(r.pts[i][1]/24);let L=VG_GRID.get(k);if(!L)VG_GRID.set(k,L=new Set());L.add(r)}})}
 function vgLarg(x,z){const ci=Math.floor(x/24),cj=Math.floor(z/24);let bw=0,bd=1e9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=VG_GRID.get((ci+a)+','+(cj+b));if(!L)continue;
  for(const r of L)for(let i=0;i<r.pts.length;i+=2){const d=(r.pts[i][0]-x)**2+(r.pts[i][1]-z)**2;if(d<bd){bd=d;bw=r.w}}}return bd<(bw/2+3)**2?bw:14}
@@ -1435,8 +1436,10 @@ function vgViagemCam(a){const lotes=vgLotes(),o=a.lote,op=lotes.filter(l=>l.cid!
  return[vgPerna([p0,p1,e],{vmax:2.5,re:1}),vgPerna([e,...R.slice(2)],{vmax:19}),vgPerna([q0,q1,q2],{vmax:3,para:35+Math.random()*30,fim:[d,sd]})]}
 function vgNovo(t,meio){const v=makeVehicle(t==='bus'?'bus':'truck',t==='bus'?AICOL[(Math.random()*AICOL.length)|0]:[0xc7372f,0x1f6fb2,0xe6e6e6,0x2f7d3a][(Math.random()*4)|0],true);
  const a={t,v,pernas:[],k:0,s:0,spd:0,para:0,mid:vgFrota(t)};v.on=true;VIAG.push(a);vgModelo(a);
- if(t==='bus'){const rods=vgRods();a.st=rods[(Math.random()*rods.length)|0];a.pernas=vgViagemBus(a)}
- else{const lotes=vgLotes();a.lote=lotes[(Math.random()*lotes.length)|0];a.slot=(Math.random()*a.lote.slots.length)|0;a.pernas=vgViagemCam(a)}
+ // cada cidade despacha os seus: escolhe a cidade de onde saem menos veículos agora
+ const menos=(L,conta)=>{let m=1e9,o=[];for(const x of L){const c=conta(x);if(c<m){m=c;o=[x]}else if(c===m)o.push(x)}return o[(Math.random()*o.length)|0]};
+ if(t==='bus'){const rods=vgRods();a.st=menos(rods,st=>VIAG.filter(b=>b.t==='bus'&&b.casa===st.cid).length);a.casa=a.st.cid;a.pernas=vgViagemBus(a)}
+ else{const lotes=vgLotes();a.lote=menos(lotes,l=>VIAG.filter(b=>b.t==='truck'&&b.casa===l.cid).length);a.casa=a.lote.cid;a.slot=(Math.random()*a.lote.slots.length)|0;a.pernas=vgViagemCam(a)}
  const F=G.mode==='drive'?G.active:P,ok=()=>Math.hypot(v.x-F.x,v.z-F.z)>260;
  if(meio){const p=a.pernas.findIndex(q=>q.P&&q.L>400);if(p>=0){a.k=p;for(let t=0;t<8;t++){a.s=a.pernas[p].L*(.08+Math.random()*.8);vgPos(a,0);if(ok())break}a.spd=12}}
  vgPos(a,0);if(!ok()){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);vgTiraCarreta(a);return null}vgCarreta(a);return a}
@@ -1455,7 +1458,8 @@ function vgPartida(n){const i=CNPC.indexOf(n);if(i<0)return;CNPC.splice(i,1);con
  const a={t:'bus',v,pernas:[],k:0,s:0,spd:0,para:0,mid:v.aiId,st,dst:st};a.pernas=[...vgSaidaRod(st,bi).map((q,k)=>k?Object.assign(q,{solta:[st,bi]}):q),{tipo:'nova'}];VIAG.push(a);vgPos(a,0)}
 function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
  VG_T-=dt;if(VG_T<=0){VG_T=2.5;const nb=VIAG.filter(a=>a.t==='bus').length,nt=VIAG.length-nb,ini=!VIAG.length;
-  try{if(nb<VG_N.bus)vgNovo('bus',ini||Math.random()<.5);if(nt<VG_N.truck)vgNovo('truck',ini||Math.random()<.5)}catch(e){console.warn('viagem',e)}}
+  try{const fb=VG_N.bus-nb,ft=VG_N.truck-nt;// no começo enche rápido (já em viagem); depois vai saindo das rodoviárias/pátios
+   for(let k=0;k<Math.min(fb,fb>8?4:1);k++)vgNovo('bus',ini||fb>8||Math.random()<.5);for(let k=0;k<Math.min(ft,ft>8?4:1);k++)vgNovo('truck',ini||ft>8||Math.random()<.5)}catch(e){console.warn('viagem',e)}}
  const F=G.mode==='drive'?G.active:P;
  for(const a of VIAG.slice()){const v=a.v,q=a.pernas[a.k];
   if(!q){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);vgTiraCarreta(a);continue}
@@ -2212,7 +2216,7 @@ let RODA2=null,RODA2P=null;const ARO2=new THREE.MeshPhongMaterial({color:0xdde1e
 function getRoda2(){return RODA2P||(RODA2P=fetch(PASTA_ONIBUS+'roda_rodoviario.glb?v='+VERSAO).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(parseGLB).then(M=>RODA2=M).catch(e=>{RODA2P=null;console.warn('roda nova',e)}))}
 function roda2Mat(mi){const m=RODA2.mats[mi]||RODA2.mats[0];return m.name==='aro'?ARO2:(m.name==='cubo'||m.name==='porca')?CUBO2:m}
 function roda2Monta(sp,sg,r,xOut,dupla,larg=.3){const W=(dupla&&RODA2.nodes.find(n=>n.name==='roda_dupla'))||RODA2.nodes[0],sx=larg/.604;if(W.name==='roda_dupla')dupla=false;
- const one=(x,flip)=>{for(const p of W.prims){const m=new THREE.Mesh(p.g,roda2Mat(p.mi));m.scale.set(flip*sg*sx,r,r);m.position.x=x;m.castShadow=true;m.receiveShadow=true;m.userData.roda2=1;sp.add(m)}};
+ const one=(x,flip)=>{for(const p of W.prims){const m=new THREE.Mesh(p.g,roda2Mat(p.mi));if(!p.g.boundingBox)p.g.computeBoundingBox();const mx=p.g.boundingBox.max.x,kx=W.name==='roda'&&mx>.31?.3/mx:1;m.scale.set(flip*sg*sx*kx,r,r);m.position.x=x;m.castShadow=true;m.receiveShadow=true;m.userData.roda2=1;sp.add(m)}};
  const c=xOut-sg*.302*sx;one(c,1);if(dupla)one(c-sg*(larg+.035),-1)}
 function eixosRoda(M){const RN=M.nodes.filter(n=>n.name.startsWith('roda')),zq=z=>Math.round(z*3)/3,zs=[...new Set(RN.map(n=>zq(n.t[2])))].sort((a,b)=>b-a),fr=new Set(RN.filter(n=>n.name.includes('dianteira')).map(n=>zq(n.t[2])));
  if(!fr.size&&zs.length)fr.add(zs[0]);const rear=zs.filter(z=>!fr.has(z)),tipo={};for(const z of zs)tipo[z]=fr.has(z)?'S':(rear.length===1||z===rear[0])?'D':'S';return tipo}
@@ -2226,7 +2230,7 @@ async function getRoda(){if(RODA)return RODA;const r=await fetch(PASTA_ONIBUS+'r
 function montarRodas(root,G2,PR){const R=PR.rodas,W=RODA.nodes[0];
  R.eixos.forEach(([z,r,exo,exi],i)=>{const k=PR.ester?PR.ester[i]:(i===0?1:0),xo=exo!==undefined?exo:R.xo,xi=exi!==undefined?exi:R.xi,sx=(xo-xi)/.6,cy=exo!==undefined?r:R.cy;
   for(const sg of [1,-1]){const piv=new THREE.Group();piv.position.set(sg*(xo+xi)/2,cy,z);root.add(piv);const sp=new THREE.Group();piv.add(sp);
-   if(PR.coach&&RODA2){roda2Monta(sp,sg,r,sg*(xo-xi)/2,!!(PR.duplos&&PR.duplos[i]))}else{
+   if(PR.coach&&RODA2){roda2Monta(sp,sg,r,sg*Math.abs(xo-xi)/2,!!(PR.duplos&&PR.duplos[i]),Math.max(.26,Math.abs(xo-xi)))}else{
    for(const p of W.prims){const m=new THREE.Mesh(p.g,RODA.mats[p.mi]||RODA.mats[0]);m.scale.set(sg*sx,r,r);m.castShadow=true;sp.add(m)}
    if(PR.duplos&&PR.duplos[i]){const wd=Math.abs(xo-xi),dx=-sg*(wd+.05);for(const p of W.prims){const m=new THREE.Mesh(p.g,RODA.mats[p.mi]||RODA.mats[0]);m.scale.set(-sg*sx,r,r);m.position.x=dx;m.castShadow=true;sp.add(m)}}}
    G2.wheels.push(sp);if(k){piv.userData.k=k;G2.front.push(piv)}
@@ -2401,7 +2405,9 @@ function useModel(v,glb){if(!v.glbRoot)return;if(v.spots&&v.busId){const P=busDe
 G.model=ler('rb_model','glb');
 const MODELS={};
 async function getModel(id){if(MODELS[id])return MODELS[id];const df=busDef(id),f=(df&&df.pasta||PASTA_ONIBUS)+id+'.glb',r=await fetch(f);if(!r.ok)throw new Error(f+' não encontrado');
- const M=await parseGLB(await r.arrayBuffer());if(!M.nodes.length)throw new Error('modelo vazio');return MODELS[id]=M}
+ const M=await parseGLB(await r.arrayBuffer());if(!M.nodes.length)throw new Error('modelo vazio');modDuasFaces(id,M);return MODELS[id]=M}
+/* modelos com faces viradas ao contrário (ficavam meio transparentes): desenha os dois lados */
+const DUAS_FACES=new Set(['cam_1113','cam_isuzu']);function modDuasFaces(id,M){if(!DUAS_FACES.has(String(id).replace(/_leve$/,'')))return;for(const m of M.mats||[])if(m){m.side=THREE.DoubleSide;m.needsUpdate=true}}
 async function carregarOnibus(id){const def=busDef(id);if(def.prof.rodas)await getRoda();if(def.tipo==='coach')await getRoda2();await getCab(def.tipo);const M=await getModel(id);if(def.prof.artic)await getModel(id+'_tras');
  // versão leve (~15%) para os ônibus parados/IA; carrega em segundo plano
  if(def.prof.leve&&!MODELS[id+'_leve'])fetch((def.pasta||PASTA_ONIBUS)+id+'_leve.glb').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&parseGLB(b)).then(L=>{if(L&&L.nodes.length)MODELS[id+'_leve']=L}).catch(()=>{});
@@ -2415,7 +2421,7 @@ function loadBusModel(){G.modelErr=null;syncModelBtn();
 const AI_LEVE={};
 function aiSorteia(){const L=FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&(b.prof.leve||MODELS[b.id]));return L.length?L[(Math.random()*L.length)|0].id:G.busSel.coach}
 function aiLeve(id){const def=busDef(id),k=id+(def.prof.leve?'_leve':'');if(MODELS[k])return(def.tipo==='coach'?getRoda2():Promise.resolve()).then(()=>MODELS[k]);if(AI_LEVE[id])return AI_LEVE[id];
- return AI_LEVE[id]=(def.prof.rodas?getRoda():Promise.resolve()).then(()=>def.tipo==='coach'?getRoda2():null).then(()=>fetch((def.pasta||PASTA_ONIBUS)+k+'.glb')).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(parseGLB).then(M=>{if(!M.nodes.length)throw new Error('vazio');return MODELS[k]=M}).catch(e=>{delete AI_LEVE[id];throw e})}
+ return AI_LEVE[id]=(def.prof.rodas?getRoda():Promise.resolve()).then(()=>def.tipo==='coach'?getRoda2():null).then(()=>fetch((def.pasta||PASTA_ONIBUS)+k+'.glb')).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(parseGLB).then(M=>{if(!M.nodes.length)throw new Error('vazio');modDuasFaces(k,M);return MODELS[k]=M}).catch(e=>{delete AI_LEVE[id];throw e})}
 function aiModel(v){if(G.model!=='glb')return;if(!v.aiId||lixo(v.aiId)||naLixeira(v.aiId))v.aiId=aiSorteia();const id=v.aiId,def=busDef(id);if(!def)return;
  const M=MODELS[id+'_leve']||MODELS[id];if(M){if(v.busId!==id||!v.glbRoot)applyGLB(v,M,def);return}
  aiLeve(id).then(M=>{if(AI.some(a=>a.v===v)&&v.aiId===id)applyGLB(v,M,def)}).catch(()=>{})}
@@ -4582,6 +4588,16 @@ const CARGO=[['Eletrônicos',true,1.15,'bau_branco'],['Grãos',false,.85,'bitrem
 const cpNome=p=>p.n+(p.cid>=0?' ('+CIT[p.cid].n+')':'');
 const stopCid=s=>s.cid===undefined?-1:s.cid;
 function pickNear(list,F,pos=o=>o){const w=list.map(o=>1/(1+dist(F,pos(o))/350));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<list.length;i++){r-=w[i];if(r<=0)return i}return list.length-1}
+/* linhas rodoviárias com paradas (pagam mais): embarque e desembarque em cada rodoviária do caminho */
+const LINHAS_P=[['sp',['rj','nt','mc'],'vt'],['vt',['mc','nt','rj'],'sp'],['sp',['cp','rp','ud'],'bs'],['bs',['ud','rp','cp'],'sp'],['sp',['cp','rp','ud'],'gy'],['gy',['ud','rp','cp'],'sp'],
+ ['ct',['st'],'rj'],['rj',['st'],'ct'],['bh',['cp'],'sp'],['sp',['cp'],'bh'],['st',['sp','cp'],'rp'],['rp',['cp','sp'],'st'],['ct',['st','sp'],'cp'],['nt',['rj','sp'],'cp']];
+const estDe=id=>id==='sp'?STATIONS.findIndex(s=>s.cid===-1):STATIONS.findIndex(s=>s.cid===cid(id)&&s.desemb);
+function linhaParadas(F){const L=LINHAS_P.map(l=>[estDe(l[0]),l[1].map(estDe),estDe(l[2])]).filter(l=>l[0]>=0&&l[2]>=0&&l[1].every(x=>x>=0&&STATIONS[x]));if(!L.length)return null;
+ const ordem=L.map(l=>[l,dist(F,STATIONS[l[0]].ctr)]).sort((a,b)=>a[1]-b[1]),l=(Math.random()<.7?ordem[0]:ordem[(Math.random()*Math.min(4,ordem.length))|0])[0];
+ const seq=[...l[1],l[2]];let d=0,pa=STATIONS[l[0]].ctr;for(const k of seq){d+=dist(pa,STATIONS[k].ctr);pa=STATIONS[k].ctr}
+ const pax=20+((Math.random()*16)|0),desc=[],sobe=[];let a=pax;for(let i=0;i<l[1].length;i++){const x=Math.max(2,Math.round(a*(.25+Math.random()*.3)));desc.push(x);a-=x;const y=Math.min(46-a,4+((Math.random()*12)|0));sobe.push(y);a+=y}
+ const tot=pax+sobe.reduce((q,x)=>q+x,0);
+ return{kind:'bus',tipo:'rod',s:l[0],t:l[2],seq,desc,sobe,d,pax,lug:false,line:'Linha '+(2000+((Math.random()*800)|0))+' (paradas)',pay:Math.round((tot*26+d*1.25+l[1].length*450)/10)*10}}
 function genJobs(){G.jobs=[];const F=G.mode==='drive'?G.active:P,ORI=CP.map((p,i)=>i).filter(i=>CP[i].slots),DST=CP.map((p,i)=>i).filter(i=>!CP[i].dep);
  for(let i=0;i<3;i++){const c=CARGO[(Math.random()*CARGO.length)|0],o=ORI[pickNear(ORI,F,k=>CP[k])],O=CP[o];
   let cand=DST.filter(k=>k!==o&&CP[k].cid!==O.cid);if(!cand.length||Math.random()<.3)cand=DST.filter(k=>k!==o);const dd=cand[(Math.random()*cand.length)|0],d=dist(O,CP[dd]);
@@ -4598,8 +4614,9 @@ function genJobs(){G.jobs=[];const F=G.mode==='drive'?G.active:P,ORI=CP.map((p,i
  for(let i=0;i<2;i++){const s=pickNear(STATIONS,F,o=>o.ctr);let t=s;while(t===s)t=(Math.random()*STATIONS.length)|0;
   const d=dist(STATIONS[s].ctr,STATIONS[t].ctr),pax=18+((Math.random()*24)|0),lug=Math.random()<.65;
   G.jobs.push({kind:'bus',tipo:'rod',s,t,d,pax,lug:false,line:'Viagem '+(1000+((Math.random()*900)|0)),pay:Math.round((pax*26+d*1.05+(lug?200:0))/10)*10})}
+ try{const lp=linhaParadas(F);if(lp)G.jobs.push(lp)}catch(e){console.warn('linha',e)}
  renderJobs()}
-const jobDest=j=>j.tipo==='rod'?STATIONS[j.t].n:'Ponto '+STOPS[j.k].n;
+const jobDest=j=>j.tipo==='rod'?STATIONS[j.t].n+(j.seq&&j.seq.length>1?' · via '+j.seq.slice(0,-1).map(k=>STATIONS[k].n.replace(/^(Rodoviária|Terminal Rodoviário)( de| do| da)? /,'')).join(', '):''):'Ponto '+STOPS[j.k].n;
 function renderJobs(){const jt=$('jt'),jb=$('jb');jt.innerHTML='';jb.innerHTML='';
  G.jobs.forEach((j,i)=>{const b=document.createElement('button');b.className='job';
   b.innerHTML=j.kind==='entrega'?`<span>🚚 ${j.local?'Entregas na cidade':'Entregas em '+j.cidN} · ${j.cargo} · ${j.paradas.length} parada${j.paradas.length>1?'s':''}<small>Caminhão baú · sai de ${cpNome(CP[j.o])} · ${fmtD(j.d)}</small></span><b>${brl(j.pay)}</b>`:j.kind==='truck'?`<span>${j.cargo}${j.fragile?' · frágil':''} · carreta ${(CARR_TIPOS[j.tipo]||CARR_TIPOS.bau).n}<small>${cpNome(CP[j.o])} → ${cpNome(CP[j.dd])} · ${fmtD(j.d)}</small></span><b>${brl(j.pay)}</b>`:`<span>${j.line} · ${j.pax} passageiros<small>${STATIONS[j.s].n} → ${jobDest(j)} · ${fmtD(j.d)}${j.lug?' · com bagagem':''}</small></span><b>~${brl(j.pay)}</b>`;
@@ -4612,14 +4629,14 @@ function accept(i){if(G.job){toast('Termine ou cancele o trabalho atual');return
   if(!slot){toast(`Pátio de ${O.n} cheio. Tire o veículo da frente das vagas.`);return}
   const t=novaCarreta(j.tipo,[0xe9e4da,0xc8312e,0x2c6fb0,0x3f6b33,0x5b6670][(Math.random()*5)|0]);colocarCarreta(t,slot.x,slot.z,slot.h);j.trailer=t;j.stage='pickup';
   j.title=`Frete: ${j.cargo} → ${CP[j.dd].n}`;toast(`Frete aceito! A carreta está em ${cpNome(O)}`,3200)}
- else{j.stage='toBay';j.bay=-1;j.dbay=-1;j.waiting=[];j.boarded=0;j.off=0;j.lp=0;j.lp2=0;j.bt=0;j.title=`${j.line} → ${jobDest(j)}`;
+ else{j.stage='toBay';j.bay=-1;j.dbay=-1;j.waiting=[];j.boarded=0;j.off=0;j.lp=0;j.lp2=0;j.bt=0;j.cur=j.s;j.si=0;j.alvoB=j.pax;j.abordo=0;j.title=`${j.line} → ${STATIONS[j.t]?jobDest(j).split(' · via')[0]:jobDest(j)}`;if(!j.seq&&j.tipo==='rod')j.seq=[j.t];
   toast(`Linha aceita! Vá até a ${STATIONS[j.s].n} e pare de frente em qualquer plataforma livre`,3600)}
  G.job=j;G.jobs.splice(i,1);renderJobs();toggleMenu(false)}
 function soltaBaia(st,i){if(i>=0&&st.occ[i]==='player')st.occ[i]=null}
 function cancelJob(){const j=G.job;if(!j){toast('Nenhum trabalho ativo');return}
  if(j.kind==='entrega'){}
  else if(j.kind==='truck'){const t=j.trailer;t.empty=true;if(!t.attached)t.dieT=1}
- else{soltaBaia(STATIONS[j.s],j.bay);if(j.tipo==='rod')soltaBaia(STATIONS[j.t],j.dbay);for(const p of PAX.slice())if(p.job===j){scene.remove(p.m);PAX.splice(PAX.indexOf(p),1)}}
+ else{soltaBaia(STATIONS[j.cur!=null?j.cur:j.s],j.bay);if(j.tipo==='rod'&&j.seq)for(const k of j.seq)soltaBaia(STATIONS[k],j.dbay);for(const p of PAX.slice())if(p.job===j){scene.remove(p.m);PAX.splice(PAX.indexOf(p),1)}}
  G.job=null;toast('Trabalho cancelado');if(G.jobs.length<4)genJobs()}
 function inBay(v,b){return inPose(v,bayPose(b))}
 let JUI={t:'',p:'',g:-1};const ui=(t,p,g=-1)=>{JUI={t,p,g}};
@@ -4646,33 +4663,40 @@ function jobUpdate(dt){const j=G.job;
     setTimeout(()=>{if(!G.job)toast(t.semPorta?`Solte a carreta ${key('J','Engatar')}`:`Feche as portas e solte a carreta ${key('J','Engatar')}`,3000)},3600)}}
   return}
  const cand=G.mode==='drive'&&G.active.type==='bus'?G.active:null;if(!j.bus||(j.stage==='toBay'&&cand))j.bus=cand||j.bus||BUS;
- const b=j.bus,st=STATIONS[j.s],dst=j.tipo==='rod'?STATIONS[j.t]:null,S=dst?null:STOPS[j.k],lug=j.lug&&b.hasLug!==false,dp=b.door||[-1.9,5.2];
+ const b=j.bus,st=STATIONS[j.cur!=null?j.cur:j.s],dst=j.tipo==='rod'?STATIONS[j.seq?j.seq[j.si]:j.t]:null,S=dst?null:STOPS[j.k],lug=j.lug&&b.hasLug!==false,dp=b.door||[-1.9,5.2];
+ const nP=j.seq?j.seq.length:1,fim=!j.seq||j.si>=nP-1,trecho=nP>1?`Parada ${j.si+1}/${nP}: `:'';
  if(j.stage==='toBay'){const bi=baiaOnde(st,b,'e');
   if(cand&&bi>=0&&stopped(b)&&(!st.occ[bi]||st.occ[bi]==='player')){j.bay=bi;st.occ[bi]='player';j.stage='board';
    for(const p of j.waiting){const q=st.pax(bi);p.x=q.x;p.z=q.z}
-   for(let k=j.waiting.length;k<j.pax;k++){const m=person(SHIRTS[k%SHIRTS.length]),q=st.pax(bi);const p={m,x:q.x,z:q.z,y:.25,mode:'wait',job:j,st,ph:Math.random()*6,h:Math.random()*6};PAX.push(p);j.waiting.push(p)}
+   for(let k=j.waiting.length;k<j.alvoB-j.boarded;k++){const m=person(SHIRTS[k%SHIRTS.length]),q=st.pax(bi);const p={m,x:q.x,z:q.z,y:.25,mode:'wait',job:j,st,ph:Math.random()*6,h:Math.random()*6};PAX.push(p);j.waiting.push(p)}
    toast(`Plataforma ${bi+1} — embarque liberado`,1600)}
   ui(j.title,!cand?'Pegue um ônibus (☰ → Garagem)':`Pare de frente em qualquer plataforma livre da ${st.n} · ${fmtD(dist(b,st.ctr))}`)}
  else if(j.stage==='board'){if(!inPose(b,st.bays[j.bay])){soltaBaia(st,j.bay);j.stage='toBay';return}const door=true;
   if(door&&stopped(b)){j.bt-=dt;if(j.bt<=0&&j.waiting.length){j.bt=.7;const p=j.waiting.shift();p.mode='board'}}
   if(lug&&doorsFull(b,'lug')&&stopped(b))j.lp=Math.min(1,j.lp+dt/7);
-  let msg=!stopped(b)?`Plataforma ${j.bay+1} · pare o ônibus`:`Embarcando ${j.boarded}/${j.pax}`;if(lug&&j.lp<1)msg+=doorsFull(b,'lug')?' · carregando malas':` · abra o bagageiro ${key('T','Bagag.')}`;
-  ui(j.title,msg,(j.boarded/j.pax+(lug?j.lp:0))/(lug?2:1));
-  if(j.boarded>=j.pax&&(!lug||j.lp>=1)){j.stage='close';toast('Todos a bordo!')}}
+  let msg=!stopped(b)?`Plataforma ${j.bay+1} · pare o ônibus`:`Embarcando ${j.boarded}/${j.alvoB}`;if(lug&&j.lp<1)msg+=doorsFull(b,'lug')?' · carregando malas':` · abra o bagageiro ${key('T','Bagag.')}`;
+  ui(j.title,msg,(j.boarded/j.alvoB+(lug?j.lp:0))/(lug?2:1));
+  if(j.boarded>=j.alvoB&&(!lug||j.lp>=1)){j.stage='close';j.abordo=j.alvoB-(j.desceuTot||0);toast('Todos a bordo!')}}
  else if(j.stage==='close'){ui(j.title,lug?`Feche o bagageiro e siga para ${dst?'a '+dst.n:'o ponto '+S.n}`:`Siga para ${dst?'a '+dst.n:'o ponto '+S.n}`);if(!doorsOpen(b,'lug'))j.stage='go'}
  else if(j.stage==='go'){if(j.bay>=0&&st.occ[j.bay]==='player'&&dist(b,st.bays[j.bay])>18)soltaBaia(st,j.bay);
   if(dst){const bi=baiaOnde(dst,b,'d');if(bi>=0&&stopped(b)&&(!dst.occ[bi]||dst.occ[bi]==='player')){j.dbay=bi;dst.occ[bi]='player';j.stage='drop';toast(`Plataforma ${bi+1} — desembarque`,1500)}
-   ui(j.title,`Siga para a ${dst.n} e pare em qualquer plataforma livre · ${fmtD(dist(b,dst.ctr))}`)}
+    if(j.stage==='drop'){j.off=0;j.alvoD=fim?j.abordo:Math.min(j.abordo,j.desc[j.si])}
+   ui(j.title,`${trecho}siga para a ${dst.n} e pare em qualquer plataforma livre · ${fmtD(dist(b,dst.ctr))}`)}
   else{const d=dist(b,S);if(d<10&&stopped(b))j.stage='drop';ui(j.title,`Siga para o ponto ${S.n} · ${fmtD(d)}`)}}
  else if(j.stage==='drop'){
   if(dst?!inPose(b,dst.bays[j.dbay]):dist(b,S)>12){if(dst)soltaBaia(dst,j.dbay);j.stage='go';return}
   const door=true;
-  if(door&&stopped(b)&&j.off<j.pax){j.bt-=dt;if(j.bt<=0){j.bt=.55;j.off++;const q=toW(b,dp[0],dp[1]),m=person(SHIRTS[j.off%SHIRTS.length]);
+  const alvoD=dst?(j.alvoD!=null?j.alvoD:j.pax):j.pax;
+  if(door&&stopped(b)&&j.off<alvoD){j.bt-=dt;if(j.bt<=0){j.bt=.55;j.off++;const q=toW(b,dp[0],dp[1]),m=person(SHIRTS[j.off%SHIRTS.length]);
    const tg=dst?dst.pax(j.dbay):{x:S.shx+(Math.random()-.5)*4,z:S.shz+(Math.random()-.5)*2};PAX.push({m,x:q.x,z:q.z,y:0,mode:'leave',st:dst,tx:tg.x,tz:tg.z,ph:0,h:0,life:9})}}
-  if(lug&&doorsFull(b,'lug')&&stopped(b))j.lp2=Math.min(1,j.lp2+dt/6);
-  let msg=!stopped(b)?`Pare o ônibus`:`Desembarcando ${j.off}/${j.pax}`;if(lug&&j.lp2<1)msg+=doorsFull(b,'lug')?' · descarregando malas':` · abra o bagageiro ${key('T','Bagag.')}`;
-  ui(j.title,msg,(j.off/j.pax+(lug?j.lp2:0))/(lug?2:1));
-  if(j.off>=j.pax&&(!lug||j.lp2>=1)){if(dst)soltaBaia(dst,j.dbay);const base=(j.tipo==='rod'?j.pax*26+j.d*1.05+(lug?200:0):j.pax*22+j.d*1.3)*(.6+.4*b.body/100);payOut(j,base,'Viagem concluída!')}}}
+  if(lug&&fim&&doorsFull(b,'lug')&&stopped(b))j.lp2=Math.min(1,j.lp2+dt/6);
+  let msg=!stopped(b)?`Pare o ônibus`:`${trecho}desembarcando ${j.off}/${alvoD}`;if(lug&&fim&&j.lp2<1)msg+=doorsFull(b,'lug')?' · descarregando malas':` · abra o bagageiro ${key('T','Bagag.')}`;
+  ui(j.title,msg,(j.off/Math.max(1,alvoD)+(lug&&fim?j.lp2:0))/(lug&&fim?2:1));
+  if(dst&&!fim&&j.off>=alvoD){// parada no meio do caminho: desce uma parte, sobe gente nova
+   j.abordo-=alvoD;j.desceuTot=(j.desceuTot||0)+alvoD;const k=j.seq[j.si];j.cur=k;j.bay=j.dbay;j.dbay=-1;j.alvoB=j.boarded+j.sobe[j.si];j.si++;j.waiting=[];j.stage='board';
+   for(let q=0;q<j.sobe[j.si-1];q++){const m=person(SHIRTS[q%SHIRTS.length]),pp=dst.pax(j.bay);const p={m,x:pp.x,z:pp.z,y:.25,mode:'wait',job:j,st:dst,ph:Math.random()*6,h:Math.random()*6};PAX.push(p);j.waiting.push(p)}
+   toast(`${alvoD} desceram · ${j.sobe[j.si-1]} vão embarcar aqui`,2600);return}
+  if(j.off>=alvoD&&(!lug||j.lp2>=1)){if(dst)soltaBaia(dst,j.dbay);const base=(j.seq&&j.seq.length>1?j.pay:j.tipo==='rod'?j.pax*26+j.d*1.05+(lug?200:0):j.pax*22+j.d*1.3)*(.6+.4*b.body/100);payOut(j,base,j.seq&&j.seq.length>1?`Linha concluída (${j.seq.length-1} paradas)!`:'Viagem concluída!')}}}
 function paxUpdate(dt){for(const p of PAX.slice()){let tx,tz,sp=1.7;
  if(p.mode==='wait'){p.ph+=dt;p.m.position.set(p.x,p.y,p.z);p.m.rotation.y=p.h+Math.sin(p.ph*.3)*.4;animPessoa(p.m,0,dt);continue}
  if(p.mode==='board'){const bb=p.job.bus||BUS,dd=bb.door||[-1.9,5.2],q=toW(bb,dd[0],dd[1]);tx=q.x;tz=q.z}else{tx=p.tx;tz=p.tz;p.life-=dt}
@@ -4719,9 +4743,9 @@ function pontosVermelhos(){const j=G.job,o=[];if(!j)return o;
 function jobTarget(){const j=G.job;if(!j)return null;
  if(j.kind==='entrega')return j.stage==='load'?CP[j.o]:j.paradas[j.i]||null;
  if(j.kind==='truck'){if(j.stage==='pickup')return toW(j.trailer,0,1);if(j.stage==='deliver'||j.stage==='unload')return CP[j.dd];return null}
- const st=STATIONS[j.s],b=j.bus||BUS;
+ const st=STATIONS[j.cur!=null?j.cur:j.s],b=j.bus||BUS;
  if(j.stage==='toBay')return bayLivreMaisPerto(st,b,b,'e')||st.ctr;if(j.stage==='board')return st.bays[j.bay];
- if(j.tipo==='rod'){const dst=STATIONS[j.t];if(j.stage==='drop')return dst.bays[j.dbay];return dist(b,dst.ctr)<160?(bayLivreMaisPerto(dst,b,b,'d')||dst.ctr):dst.ctr}
+ if(j.tipo==='rod'){const dst=STATIONS[j.seq?j.seq[j.si]:j.t];if(j.stage==='drop')return dst.bays[j.dbay];return dist(b,dst.ctr)<160?(bayLivreMaisPerto(dst,b,b,'d')||dst.ctr):dst.ctr}
  return STOPS[j.k]}
 
 /* ---------- ambiente ---------- */
