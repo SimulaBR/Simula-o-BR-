@@ -225,7 +225,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 86 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 87 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -235,7 +235,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c86';
+const VERSAO='2026-12-08c87';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1331,14 +1331,14 @@ function serraTerreno(r){const {s0,s1,h:Hp}=r.serraI,P=r.pts,A=r.altA,S=r.s,hw=r
  for(const p of Ar)arvore(p[0],p[2],'arv',p[3]*1.1,p[1]);for(const p of Pn)arvore(p[0],p[2],'pin',p[3]*1.1,p[1]);
 }
 var SOB_G=null;
-function sobreEstrada(x,z,ex,m=1.5){if(!SOB_G){SOB_G=new Map();ROADS.forEach(r=>{for(let i=0;i<r.pts.length;i++){const k=Math.floor(r.pts[i][0]/24)+','+Math.floor(r.pts[i][1]/24);let L=SOB_G.get(k);if(!L)SOB_G.set(k,L=[]);L.push([r,r.pts[i][0],r.pts[i][1]])}})}
- const ci=Math.floor(x/24),cj=Math.floor(z/24);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=SOB_G.get((ci+a)+','+(cj+b));if(!L)continue;for(const [q,px,pz] of L){if(q===ex)continue;const e=q.w/2+m;if((px-x)**2+(pz-z)**2<e*e)return true}}return false}
+function sobreEstrada(x,z,ex,m=1.5,ya=null){if(!SOB_G){SOB_G=new Map();ROADS.forEach(r=>{for(let i=0;i<r.pts.length;i++){const k=Math.floor(r.pts[i][0]/24)+','+Math.floor(r.pts[i][1]/24);let L=SOB_G.get(k);if(!L)SOB_G.set(k,L=[]);L.push([r,r.pts[i][0],r.pts[i][1],i])}})}
+ const ci=Math.floor(x/24),cj=Math.floor(z/24);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=SOB_G.get((ci+a)+','+(cj+b));if(!L)continue;for(const [q,px,pz,qi] of L){if(q===ex)continue;if(ya!=null&&Math.abs((q.altA?q.altA[qi]:0)-ya)>3)continue;const e=q.w/2+m;if((px-x)**2+(pz-z)**2<e*e)return true}}return false}
 /* tabuleiro, muretas, pilares e postes de qualquer pista elevada (mureta só onde a pista está alta e não invade outra pista) */
 function deckObra(r){const P=r.pts,A=r.altA,hw=r.w/2,n=P.length,y0=r.y,serra=!!r.serra,ponte=!!r.ponte,[v0,v1]=r.vao||[-1,-1],cen=i=>ponte&&i>=v0+(v1-v0)*.3&&i<=v0+(v1-v0)*.7;
  const pos=[],col=[],idx=[],C=new THREE.Color(),quad=(a,b,c2,d,cor)=>{const o=pos.length/3;pos.push(...a,...b,...c2,...d);C.set(cor);for(let k=0;k<4;k++)col.push(C.r,C.g,C.b);idx.push(o,o+1,o+2,o,o+2,o+3)};
  const B=MBk(),LB=MBk();
  const TG=P.map((p,i)=>{let a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.3){a=P[Math.max(0,i-4)];b=P[Math.min(n-1,i+4)];dx=b[0]-a[0];dz=b[1]-a[1];l=Math.hypot(dx,dz)||1}return[dx/l,dz/l]});
- const NM=TG.map(t=>[-t[1],t[0]]),OK=P.map((p,i)=>[-1,1].map(s=>A[i]>.6&&!sobreEstrada(p[0]+NM[i][0]*s*(hw+.4),p[1]+NM[i][1]*s*(hw+.4),r,.3)));
+ const NM=TG.map(t=>[-t[1],t[0]]),OK=P.map((p,i)=>[-1,1].map(s=>A[i]>.6&&!sobreEstrada(p[0]+NM[i][0]*s*(hw+.4),p[1]+NM[i][1]*s*(hw+.4),r,.3,A[i])));
  for(let i=0;i<n-1;i++){if(A[i]<.15&&A[i+1]<.15)continue;const p=[P[i],P[i+1]],y=[y0+A[i],y0+A[i+1]],nm=[NM[i],NM[i+1]],th=cen(i)?2.6:1.3,cor=cen(i)?0x5d7d96:0xbdb8ae;
   const pt=(k,off,h)=>[p[k][0]+nm[k][0]*off,y[k]+h,p[k][1]+nm[k][1]*off],gap=A[i]-TER(p[0][0],p[0][1]),vd=gap>1.2&&OK[i][0]&&OK[i][1];
   [-1,1].forEach((s,si)=>{if(!OK[i][si]||!OK[i+1][si])return;const eo=s*(hw+.5),ei=s*(hw+.05);
