@@ -226,7 +226,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 94 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 95 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -236,7 +236,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c94';
+const VERSAO='2026-12-08c95';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1408,7 +1408,7 @@ const MOD_FALHA=new Set(['cav_fh16']);
 function vgFrota(t){const L=(t==='bus'?FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)):FROTA_CAM.filter(b=>b.tipo==='truck'&&!b.oculto)).filter(b=>!MOD_FALHA.has(b.id)&&!b.semNPC);return L.length?L[(Math.random()*L.length)|0].id:null}
 function vgCarreta(a){const v=a.v,def=busDef(a.mid)||{prof:{}};if(a.t!=='truck'||a.car||!VIAG.includes(a)||(G.model==='glb'&&!a.pronto))return;
  const rig=def.prof&&def.prof.rigido||/^cam_/.test(a.mid||'');if(rig)return;a.car=1;
- const tipos=['grade3','grade5','bitrem','bau_branco','bau_cinza','cimento'],k=tipos[(Math.random()*tipos.length)|0];
+ const tipos=['grade3','grade5','bitrem','bau_branco','bau_cinza','bau_cinza3','bau_cinza4','cimento'],k=tipos[(Math.random()*tipos.length)|0];
  const monta=()=>{if(!VIAG.includes(a))return;const t=novaCarreta(CARR_OK?k:'bau',[0xe9e4da,0xd9dcdf,0x1f6fb2,0xc7372f][(Math.random()*4)|0]);t.semPorta=true;t.npc=true;
   const f=fwd(v.h),e=v.eng5!==undefined?v.eng5:-1.6;colocarCarreta(t,v.x+f.x*e,v.z+f.z*e,v.h);t.attached=v;v.trailer=t;if(t.legs)t.legs.forEach(l=>l.visible=false);if(t.reboque)t.reboque.npc=true;a.tr=t};
  if(CARR_OK)monta();else carregarCarretas().then(monta).catch(monta)}
@@ -1445,14 +1445,27 @@ function vgNovo(t,meio){const v=makeVehicle(t==='bus'?'bus':'truck',t==='bus'?AI
  const F=G.mode==='drive'?G.active:P,ok=()=>Math.hypot(v.x-F.x,v.z-F.z)>260;
  if(meio){const p=a.pernas.findIndex(q=>q.P&&q.L>400);if(p>=0){a.k=p;for(let t=0;t<8;t++){a.s=a.pernas[p].L*(.08+Math.random()*.8);vgPos(a,0);if(ok())break}a.spd=12}}
  vgPos(a,0);if(!ok()){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);vgTiraCarreta(a);return null}vgCarreta(a);return a}
-function vgPos(a,dt){const q=a.pernas[a.k];if(!q||!q.P)return;const S=q.S,P=q.P;let lo=0,hi=S.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(S[m]<a.s)lo=m;else hi=m}
- const u=clamp((a.s-S[lo])/((S[hi]-S[lo])||1),0,1),x=P[lo][0]+(P[hi][0]-P[lo][0])*u,z=P[lo][1]+(P[hi][1]-P[lo][1])*u,j=Math.min(P.length-1,hi+2),i=Math.max(0,lo-1);
- let h=Math.atan2(P[j][0]-P[i][0],P[j][1]-P[i][1]);if(q.re)h+=Math.PI;const v=a.v,dh=angN(h-v.h);
- if(dt>0){v.h+=dh*Math.min(1,dt*9);v.steer=clamp((a.spd>.5?dh/(dt*Math.max(a.spd,.5))*(v.wb||6):0)*.3,-.6,.6)}else v.h=h;
- v.x=x;v.z=z;v.speed=q.re?-a.spd:a.spd}
+const vgEm=(q,s)=>{const S=q.S,P=q.P;s=clamp(s,0,S[S.length-1]);let lo=0,hi=S.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(S[m]<s)lo=m;else hi=m}const u=clamp((s-S[lo])/((S[hi]-S[lo])||1),0,1);return[P[lo][0]+(P[hi][0]-P[lo][0])*u,P[lo][1]+(P[hi][1]-P[lo][1])*u]};
+function vgPos(a,dt){const q=a.pernas[a.k];if(!q||!q.P)return;const v=a.v,[x0,z0]=vgEm(q,a.s);
+ // olha para um ponto mais à frente quanto mais rápido (como um motorista), em vez de seguir cada ponto da linha
+ const la=Math.max(2.2,Math.min(14,2+a.spd*.55)),[xa,za]=vgEm(q,a.s+la),[xb,zb]=vgEm(q,a.s-1.2);
+ let h=Math.atan2(xa-xb,za-zb);if(q.re)h+=Math.PI;
+ // pequena variação dentro da faixa (ninguém anda exatamente no meio)
+ const t=performance.now()/1000,man=q.baia||q.para||q.re||q.fim||a.spd<3?0:clamp((a.spd-3)/6,0,1),w=man*((a.wa||.18)*Math.sin(t*.11+(a.ph||0))+.07*Math.sin(t*.37+(a.ph||0)*2));
+ a.wo=(a.wo||0)+(w-(a.wo||0))*Math.min(1,dt*1.5);const nx=Math.cos(h),nz=-Math.sin(h);
+ const dh=angN(h-v.h);if(dt>0){const r=a.spd<2?5:3.2;v.h+=dh*Math.min(1,dt*r);v.steer+=(clamp((a.spd>.5?dh/(dt*Math.max(a.spd,.5))*(v.wb||6):0)*.3,-.6,.6)-(v.steer||0))*Math.min(1,dt*6)}else v.h=h;
+ v.x=x0+nx*a.wo;v.z=z0+nz*a.wo;v.speed=q.re?-a.spd:a.spd}
 /* olha para frente: veículos, jogador e semáforo */
 function vgFrente(a){const v=a.v;let gap=99;const ver=(o)=>{if(!o||o===v)return;const q=toL(v,o.x,o.z);if(q.z>0&&q.z<40&&Math.abs(q.x)<2.6+Math.min(2,q.z*.05)&&Math.abs((o._py||0)-(v._py||0))<2.6)gap=Math.min(gap,q.z-(o.hl||5)-(v.hl||6))};
- for(const b of VIAG)ver(b.v);if(G.mode==='drive')ver(G.active);else ver(P);for(const t of TR)ver(t);for(const x of AI)ver(x.v);
+ for(const b of VIAG)ver(b.v);if(G.mode==='drive')ver(G.active);else ver(P);for(const t of TR)if(!a.tr||(t!==a.tr&&t!==a.tr.reboque))ver(t);for(const x of AI)ver(x.v);
+ a.cede=0;{const naRot=(x,z)=>ROTAS.some(R=>Math.hypot(x-R.x,z-R.z)<Math.max(R.A,R.B)+R.w*.6),euRot=naRot(v.x,v.z),me=Math.max(a.spd,1.5);
+  const cruza=(o,jog)=>{if(!o||o===v||!o.g||!o.g.visible)return;const sp=Math.abs(o.speed||0);if(sp<1)return;const q=toL(v,o.x,o.z);if(q.z<3||q.z>34||Math.abs(q.x)<3.2||Math.abs(q.x)>34)return;
+   const rel=angN((o.h||0)-v.h);if(Math.abs(Math.sin(rel))<.5)return;const fo=fwd(o.h||0),q2=toL(v,o.x+fo.x*(o.speed>0?1:-1),o.z+fo.z*(o.speed>0?1:-1));if(Math.sign(q2.x-q.x)===Math.sign(q.x))return;// não vem na nossa direção
+   const tEle=(Math.abs(q.x)-2)/sp,tEu=(q.z-2)/me;if(Math.abs(tEle-tEu)>3.2)return;
+   const eleRot=naRot(o.x,o.z),dir=q.x<0;let cedo=false;if(eleRot&&!euRot)cedo=true;else if(euRot&&!eleRot)cedo=false;else cedo=dir;// CTB: preferência de quem vem pela direita
+   if(jog&&tEle<1.8)cedo=true;// jogador não segue regra: evita a batida
+   if(cedo){gap=Math.min(gap,q.z-7);a.cede=1}};
+  for(const b of VIAG)if(b!==a)cruza(b.v,false);if(G.mode==='drive')cruza(G.active,true);for(const p of ONL.peers.values())if(p.v)cruza(p.v,true)}
  if(typeof SEMC!=='undefined'){const f=fwd(v.h);for(const s of SEMC){const dx=s.x-v.x,dz=s.z-v.z,ah=dx*f.x+dz*f.z;if(ah<9||ah>34)continue;const lat=-dx*f.z+dz*f.x;if(Math.abs(lat)>9)continue;
   const eixoX=Math.abs(f.x)>Math.abs(f.z),ph=s.e.ph,verde=eixoX?ph===0:ph===2,amar=eixoX?ph===1:ph===3;if(!verde&&!(amar&&ah<16))gap=Math.min(gap,ah-11)}}
  return gap}
@@ -1468,15 +1481,22 @@ function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
   if(q.tipo==='embarque'){a.pernas.splice(a.k,1,...vgEmbarque(q.st,q.dz));continue}
   if(q.tipo==='nova'){const st=a.dst;a.st=st;a.pernas=vgViagemBus(a);a.k=0;a.s=0;continue}
   const longe=Math.hypot(v.x-F.x,v.z-F.z)>900||(G.model==='glb'&&!a.pronto);v.g.visible=!longe;v.lights=G.day<.4;
-  if(a.para>0){a.para-=dt;a.spd=0;if(a.para<=0){if(q.baia&&q.acao==='desemb')q.baia[0].occ[q.baia[1]]=null;a.reservou=0;if(q.fim){a.lote=q.fim[0];a.slot=q.fim[1];a.pernas=vgViagemCam(a);a.k=0;a.s=0}else{a.k++;a.s=0}}vgPos(a,dt);if(!longe)try{sync(v,dt)}catch(e){};vgPuxa(a,longe);continue}
+  if(a.para>0){a.para-=dt;a.spd=0;a.ac=0;v.brk=true;v.indR=false;if(a.para<=0){a.saindo=3.5;if(q.baia&&q.acao==='desemb')q.baia[0].occ[q.baia[1]]=null;a.reservou=0;if(q.fim){a.lote=q.fim[0];a.slot=q.fim[1];a.pernas=vgViagemCam(a);a.k=0;a.s=0}else{a.k++;a.s=0}}vgPos(a,dt);if(!longe)try{sync(v,dt)}catch(e){};vgPuxa(a,longe);continue}
   if(q.baia&&!a.reservou){a.reservou=1;q.baia[0].occ[q.baia[1]]='viag'}if(q.solta&&!a.soltou){a.soltou=1;q.solta[0].occ[q.solta[1]]=null}
   // velocidade alvo: estrada, cidade, curva, quem está na frente
   let vm=q.vmax||12;if(vm>8){if(CIT.some(c=>Math.abs(v.x-c.x)<c.H+10&&Math.abs(v.z-c.z)<c.H+10)||(Math.abs(v.x)<300&&Math.abs(v.z)<300))vm=Math.min(vm,10);
    const P2=q.P;let lo=0,hi=q.S.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(q.S[m]<a.s)lo=m;else hi=m}const j=Math.min(P2.length-1,lo+14),i2=Math.min(P2.length-1,lo+3),jj=Math.min(P2.length-1,lo+24);
    const h1=Math.atan2(P2[i2][0]-P2[lo][0],P2[i2][1]-P2[lo][1]),h2=Math.atan2(P2[jj][0]-P2[j][0],P2[jj][1]-P2[j][1]),cv=Math.abs(angN(h2-h1));vm=Math.min(vm,Math.max(4.5,vm*(1-cv*1.1)))}
   const rest=q.L-a.s;if(q.para||q.fim||q.baia)vm=Math.min(vm,Math.max(1.2,rest*.5));
-  const gap=q.re?99:vgFrente(a);if(gap<3)vm=0;else vm=Math.min(vm,(gap-3)*.7);
-  a.spd+=clamp(vm-a.spd,-6*dt,1.6*dt);if(a.spd<0)a.spd=0;
+  if(a.pers==null){a.pers=.86+Math.random()*.22;a.ph=Math.random()*20;a.wa=.1+Math.random()*.16}if(vm>8)vm*=a.pers;
+  const gap=q.re?99:vgFrente(a);if(gap<3.5)vm=0;else vm=Math.min(vm,(gap-3.5)*.62);
+  {const cam=a.t==='truck',am=(cam?.75:1.05)*(a.pers>1?1.1:1),bm=gap<8?6.5:3.8,des=clamp((vm-a.spd)*.9,-bm,am);a.ac=(a.ac||0)+clamp(des-(a.ac||0),-5*dt,2.2*dt);
+   if(vm===0&&a.spd<.4){a.ac=Math.min(a.ac,0);a.spd=Math.max(0,a.spd-2*dt)}else a.spd+=a.ac*dt;if(a.spd<0){a.spd=0;a.ac=0}v.brk=a.ac<-.5||(a.spd<.2&&vm===0)}
+  // setas: conversão à frente, encostar na parada e sair dela
+  {let L=0,R=0;const rest2=q.L-a.s;if(!q.re&&q.P){const [x1,z1]=vgEm(q,a.s+6),[x2,z2]=vgEm(q,a.s+38),[x3,z3]=vgEm(q,a.s+45),h1=v.h,h2=Math.atan2(x3-x2,z3-z2),d=angN(h2-h1);
+    if(Math.abs(d)>.55&&a.spd<16){const lt=toL(v,x3,z3);if(lt.x<0)R=1;else L=1}}
+   if((q.para||q.baia||q.fim)&&rest2<45&&!q.re)R=1;if(a.saindo>0){a.saindo-=dt;L=1;R=0}
+   v.indL=!!L;v.indR=!!R}
   if(vm===0&&a.spd<.1){a.parado=(a.parado||0)+dt;if(a.parado>90&&longe){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);vgTiraCarreta(a);if(a.reservou&&q.baia)q.baia[0].occ[q.baia[1]]=null;continue}}else a.parado=0;
   a.s+=a.spd*dt;if(a.s>=q.L){a.s=q.L;if(q.para){a.para=q.para;q.para=0}else{a.k++;a.s=0;a.reservou=0;a.soltou=0}}
   vgPos(a,dt);if(!longe)try{sync(v,dt)}catch(e){}else v._py=elevY(v.x,v.z,v._py||0);vgPuxa(a,longe)}}
@@ -2063,15 +2083,18 @@ function makeTrailer(color){
 function placeTrailer(t,kx,kz,h){t.x=kx;t.z=kz;t.h=h;const f=fwd(h);t.ax=kx-f.x*t.L;t.az=kz-f.z*t.L}
 function removeTrailer(t){scene.remove(t.g);const i=TR.indexOf(t);if(i>=0)TR.splice(i,1);if(t.reboque&&t.reboque!==t)removeTrailer(t.reboque)}
 /* carretas 3D (modelos/caminhoes): grade 3 eixos, grade alta 5 eixos, bitrem lonado (2 carretas que dobram) */
-const CARR_TIPOS={bau:{n:'baú'},grade3:{n:'grade 3 eixos',arq:['car_grade3']},grade5:{n:'grade alta 5 eixos',arq:['car_grade5']},bitrem:{n:'bitrem lonado',arq:['bitrem_1','bitrem_2']},bau_branco:{n:'baú branco',arq:['car_bau_branco']},bau_cinza:{n:'baú cinza 53 pés',arq:['car_bau_cinza']},cimento:{n:'graneleira de cimento',arq:['car_cimento']}};
+const CARR_TIPOS={bau:{n:'baú'},grade3:{n:'grade 3 eixos',arq:['car_grade3']},grade5:{n:'grade alta 5 eixos',arq:['car_grade5']},bitrem:{n:'bitrem lonado',arq:['bitrem_1','bitrem_2']},bau_branco:{n:'baú branco',arq:['car_bau_branco']},bau_cinza:{n:'baú cinza 53 pés',arq:['car_bau_cinza']},bau_cinza3:{n:'baú cinza 3 eixos',arq:['car_bau_cinza'],v:{k:1.07,e:3}},bau_cinza4:{n:'baú cinza 4 eixos',arq:['car_bau_cinza'],v:{k:1.15,e:4}},cimento:{n:'graneleira de cimento',arq:['car_cimento']}};
 let CARR_OK=false;function carregarCarretas(){if(CARR_OK)return Promise.resolve();return getRoda().then(()=>getRoda2().catch(()=>{})).then(()=>Promise.all([...new Set(Object.values(CARR_TIPOS).flatMap(T=>T.arq||[]))].map(a=>{if(MODELS[a])return;return fetch('modelos/caminhoes/'+a+'.glb').then(r=>{if(!r.ok)throw new Error(a);return r.arrayBuffer()}).then(b=>parseGLB(b)).then(M=>{MODELS[a]=M})}))).then(()=>{CARR_OK=true})}
 const CARR_NOVA={car_bau_cinza:1},CARR_MET={};
-function carretaDeModelo(arq){const M=MODELS[arq],D=CARR_DADOS[arq],g=new THREE.Group();scene.add(g);
+function carretaVar(arq,V){const B=CARR_DADOS[arq],id=arq+'_'+V.e+'e';if(CARR_DADOS[id])return id;const k=V.k,ult=B.rodas[B.rodas.length-1][0]*k,esp=1.36,r0=B.rodas[0];
+ const rodas=[];for(let i=V.e-1;i>=0;i--)rodas.push([ult+i*esp,r0[1],r0[2],r0[3]]);
+ CARR_DADOS[id]=Object.assign({},B,{rodas,hl:B.hl*k,cz:B.cz*k,tail:B.tail.map(q=>[q[0],q[1],q[2]*k]),k,base:arq});MODELS[id]=MODELS[arq];CARR_NOVA[id]=CARR_NOVA[arq];return id}
+function carretaDeModelo(arq,V){if(V)arq=carretaVar(arq,V);const M=MODELS[arq],D=CARR_DADOS[arq],g=new THREE.Group();scene.add(g);const gk=new THREE.Group();gk.scale.z=D.k||1;g.add(gk);
  const t={halos:[],hm:haloMats(),g,x:0,z:0,h:0,ax:0,az:0,hw:D.hw,hl:D.hl,cz:D.cz,L:-(D.rodas.reduce((a,e)=>a+e[0],0)/D.rodas.length),attached:null,loaded:true,empty:false,doors:[],wheels:[],front:[],spin:0,speed:0,steer:0,dieT:-1,legs:[],semPorta:true,modelo:arq};
  if(D.engT!==null&&D.engT!==undefined)t.eng5=D.engT;
  t.mBrake=new THREE.MeshLambertMaterial({color:0x7a1010,emissive:0xff2a1a,emissiveIntensity:0});
  const NOVA=CARR_NOVA[arq]&&RODA2;// carreta com pintura metálica e as rodas novas (as mesmas dos rodoviários)
- for(const n of M.nodes){if(NOVA&&n.name.startsWith('roda'))continue;const piv=new THREE.Group();piv.position.fromArray(n.t);g.add(piv);const sp=new THREE.Group();piv.add(sp);for(const p of n.prims){let mt=M.mats[p.mi]||M.mats[0];if(NOVA&&!mt.transparent){CARR_MET[mt.uuid]=CARR_MET[mt.uuid]||metalizar(mt.clone());mt=CARR_MET[mt.uuid]}const m=new THREE.Mesh(p.g,mt);m.castShadow=!m.material.transparent;m.receiveShadow=true;sp.add(m)}if(D.proprias&&!NOVA&&n.name.startsWith('roda'))t.wheels.push(sp)}
+ for(const n of M.nodes){if(NOVA&&n.name.startsWith('roda'))continue;const piv=new THREE.Group();piv.position.fromArray(n.t);gk.add(piv);const sp=new THREE.Group();piv.add(sp);for(const p of n.prims){let mt=M.mats[p.mi]||M.mats[0];if(NOVA&&!mt.transparent){CARR_MET[mt.uuid]=CARR_MET[mt.uuid]||metalizar(mt.clone());mt=CARR_MET[mt.uuid]}const m=new THREE.Mesh(p.g,mt);m.castShadow=!m.material.transparent;m.receiveShadow=true;sp.add(m)}if(D.proprias&&!NOVA&&n.name.startsWith('roda'))t.wheels.push(sp)}
  if(NOVA)montarRodas(g,{wheels:t.wheels,front:[]},{coach:true,rodas:{eixos:D.rodas.map(r=>[r[0],r[1]]),cy:D.rodas[0][1],xo:D.rodas[0][2]+.22,xi:D.rodas[0][2]-.22},duplos:D.rodas.map(()=>true),ester:D.rodas.map(()=>0)});
  else if(!D.proprias)montarRodas(g,{wheels:t.wheels,front:[]},{rodas:{eixos:D.rodas,cy:D.rodas[0][1]},ester:D.rodas.map(()=>0)});
  for(const q of D.tail){const e=new THREE.Mesh(BOX1,t.mBrake);e.scale.set(.32,.2,.05);e.position.set(q[0],q[1],q[2]);g.add(e)}
@@ -2105,7 +2128,7 @@ function lantCarreta(t){const c=cabecaDe(t),id=c?c.busId:null,key=(id||'-')+'|'+
  const C={des:p0.des,h:p0.h,w:p0.w,ang:0,esp:p0.esp,x:Math.abs(q[0]),y:q[1]-p0.h/2,z:q[2]-.02};
  try{t.lant=montarLant(t.g,C,'car_'+t.modelo);for(const m of t.g.children)if(m.isMesh&&m.material===t.mBrake)m.visible=false}catch(e){console.warn('lanterna carreta',e)}}
 function novaCarreta(tipo,cor){const T=CARR_TIPOS[tipo];if(!T||!T.arq||!CARR_OK||!T.arq.every(a=>MODELS[a])){const t=makeTrailer(cor);t.tipo='bau';return t}
- const t=carretaDeModelo(T.arq[0]);t.tipo=tipo;if(T.arq[1]){const t2=carretaDeModelo(T.arq[1]);t2.tipo=tipo;t.reboque=t2;t2.attached=t;t2.dieT=-1}return t}
+ const t=carretaDeModelo(T.arq[0],T.v);t.tipo=tipo;if(T.arq[1]){const t2=carretaDeModelo(T.arq[1]);t2.tipo=tipo;t.reboque=t2;t2.attached=t;t2.dieT=-1}return t}
 function colocarCarreta(t,kx,kz,h){placeTrailer(t,kx,kz,h);if(t.reboque){const f=fwd(h),e=t.eng5;placeTrailer(t.reboque,kx+f.x*e,kz+f.z*e,h)}}
 
 const TRUCK=makeVehicle('truck',0x1f6fb2);Object.assign(TRUCK,{x:100,z:30,h:Math.PI});
@@ -5134,7 +5157,24 @@ function audioOnibus(t){const v=G.mode==='drive'?G.active:null,bus=v&&(v.type===
  /* freio: o "tambor" só quando freia andando */
  const fr=v.brk&&vel>1.2?Math.min(1,vel/14):0;MOT.gf.gain.setTargetAtTime(fr*.22,t,.12);if(MOT.freio)MOT.freio.playbackRate.setTargetAtTime(.8+.4*Math.min(1,vel/20),t,.2);
  return true}
-function audio(){if(!AC)return;const t=AC.currentTime;const somBus=audioOnibus(t);
+const VZ={on:false,list:[],t:0};
+function vozesUpd(t){if(!AC||!G.sound)return;if(!VZ.on){VZ.on=true;for(let i=0;i<6;i++){const pan=AC.createStereoPanner?AC.createStereoPanner():null,lp=AC.createBiquadFilter(),g=AC.createGain();lp.type='lowpass';lp.frequency.value=2400;g.gain.value=0;
+   const gl=AC.createGain(),ga=AC.createGain();gl.connect(lp);ga.connect(lp);lp.connect(g);if(pan){g.connect(pan);pan.connect(master)}else g.connect(master);VZ.list.push({pan,lp,g,gl,ga,o:null,set:null,s:[]})}}
+ const c=camera.position,eu=G.mode==='drive'?G.active:null;
+ if(t-VZ.t>.3){VZ.t=t;const C=[];const add=(o,tp)=>{if(!o||o===eu||!o.g||!o.g.visible)return;const d=Math.hypot(o.x-c.x,o.z-c.z);if(d<170)C.push([d,o,tp])};
+  for(const a of VIAG)add(a.v,a.t);for(const x of AI)add(x.v,'bus');for(const n of CNPC)add(n.v,'bus');for(const p of ONL.peers.values())if(p.v)add(p.v,p.v.type==='truck'?'truck':'bus');
+  C.sort((a,b)=>a[0]-b[0]);const sel=C.slice(0,6),os=sel.map(x=>x[1]);
+  // quem saiu da lista libera a voz; quem chegou mais perto pega uma voz livre
+  for(const z of VZ.list)if(z.o&&!os.includes(z.o)){z.o=null}
+  for(const [d,o,tp] of sel){if(VZ.list.some(z=>z.o===o))continue;const z=VZ.list.find(z=>!z.o);if(!z)break;z.o=o;z.tp=tp;
+   const p=tp==='truck'?'scania':'onibusN';if(z.set!==p){for(const s of z.s)try{s.stop()}catch(e){}z.s=[];z.set=p;Promise.all([loadSnd(p+'_lenta'),loadSnd(p+'_alto')]).then(([l,h])=>{if(z.set!==p)return;if(l)z.s.push(z.l=loopSrc(l,z.gl,true));if(h)z.s.push(z.h=loopSrc(h,z.ga,true))})}}
+  VZ.ord=sel.map(x=>x[1])}
+ const fw=new THREE.Vector3();camera.getWorldDirection(fw);const rx=-fw.z,rz=fw.x;// direita da câmera
+ for(const z of VZ.list){const o=z.o;if(!o){z.g.gain.setTargetAtTime(0,t,.3);continue}const dx=o.x-c.x,dz=o.z-c.z,d=Math.hypot(dx,dz),rank=(VZ.ord||[]).indexOf(o);
+  const nit=rank>=0&&rank<4,vol=Math.max(0,1-d/160)/(1+(d/14)**1.25)*(nit?1:.55),sp=Math.abs(o.speed||0),r=Math.min(1,sp/22);
+  z.g.gain.setTargetAtTime(vol*.55,t,.25);z.lp.frequency.setTargetAtTime(nit?Math.max(700,2600-d*9):520,t,.3);if(z.pan)z.pan.pan.setTargetAtTime(clamp((dx*rx+dz*rz)/Math.max(d,1),-.85,.85),t,.15);
+  z.gl.gain.setTargetAtTime((1-r)*.6,t,.2);z.ga.gain.setTargetAtTime(.15+r*.55,t,.2);if(z.l)z.l.playbackRate.setTargetAtTime(.95+(o.brk?0:.05),t,.3);if(z.h)z.h.playbackRate.setTargetAtTime(.72+.45*r,t,.3)}}
+function audio(){if(!AC)return;const t=AC.currentTime;const somBus=audioOnibus(t);try{vozesUpd(t)}catch(e){}
  if(!somBus&&G.mode==='drive'&&G.active.on){const v=G.active,f=26+v.rpm/60*1.6;engO[0].frequency.setTargetAtTime(f,t,.05);engO[1].frequency.setTargetAtTime(f*.5,t,.05);engG.gain.setTargetAtTime(.05+.07*v.thr,t,.08)}else engG.gain.setTargetAtTime(0,t,.1);
  if(G.horn!==BUZ.on)buzina(G.horn);hornG.gain.setTargetAtTime(G.horn&&BUZ.sint?.08:0,t,.02);rainG.gain.setTargetAtTime(G.rain*.1*(G.mode==='drive'&&G.cam===1?1.5:1),t,.3)}
 
