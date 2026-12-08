@@ -2,7 +2,7 @@
 //  - página e código (html, manifesto, ajustes): rede primeiro, para nunca prender uma versão velha; sem internet, a cópia;
 //  - arquivos pesados (ônibus, texturas, sons, a biblioteca 3D): sai na hora da cópia do aparelho e a cópia é
 //    atualizada por trás (quando um ônibus muda, a versão nova aparece na abertura seguinte).
-const CACHE = 'simulabr-v2', PESADOS = 'simulabr-arquivos-v2';
+const CACHE = 'simulabr-v3', PESADOS = 'simulabr-arquivos-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest']).catch(() => {}))); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== PESADOS).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -15,8 +15,22 @@ self.addEventListener('fetch', (e) => {
   if (!mesmoSite && !cdn) return;
   if (ehPesado(url, cdn)) {
     e.respondWith(caches.open(PESADOS).then(async (c) => {
-      const guardado = await c.match(req);
-      const rede = fetch(req).then((resp) => { if (resp.ok) c.put(req, resp.clone()); return resp; }).catch(() => guardado);
+      // a versão (?v=) muda a cada atualização: usa na hora a cópia que já está no aparelho (mesmo arquivo, outra versão)
+      // e baixa a nova por trás, apagando as cópias antigas do mesmo arquivo (assim o celular não enche)
+      const guardado = (await c.match(req)) || (await c.match(req, { ignoreSearch: true }));
+      const rede = fetch(req).then((resp) => {
+        if (resp.ok) {
+          const copia = resp.clone();
+          e.waitUntil((async () => {
+            try {
+              const velhas = await c.keys(req, { ignoreSearch: true });
+              await Promise.all(velhas.filter((k) => k.url !== req.url).map((k) => c.delete(k)));
+              await c.put(req, copia);
+            } catch (err) {}
+          })());
+        }
+        return resp;
+      }).catch(() => guardado);
       if (guardado) { e.waitUntil(rede.catch(() => {})); return guardado; }
       return rede;
     }));
