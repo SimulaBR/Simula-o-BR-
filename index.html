@@ -145,6 +145,11 @@ body.editando>*:not(#pintEd):not(#game):not(#toast){visibility:hidden!important}
 #start #auth .gTabs button{font-size:17px;padding:10px}
 #start #auth #auOk{width:100%;font-size:18px;padding:12px}
 #start #play{width:100%;font-size:22px;padding:14px;border-radius:12px}
+#menu .mHead{position:sticky;top:-1px;z-index:2;background:inherit;padding-bottom:6px;flex-wrap:nowrap;gap:8px;align-items:flex-start}
+#menu .mTabs{display:flex;gap:6px;flex-wrap:wrap}#menu .mTabs button{background:#1a2029;border:1px solid #2a3240;color:#cfd6de;border-radius:10px;padding:7px 10px;font-weight:700;font-size:14px;cursor:pointer}
+#menu .mTabs button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+#suspP{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:7;width:min(380px,46vw);background:rgba(13,17,23,.92);border:1px solid #2a3240;border-radius:12px;padding:10px 12px;display:none;box-sizing:border-box}#suspP.on{display:block}
+#suspP .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #start{z-index:8!important;background:radial-gradient(ellipse at 50% 35%,rgba(8,11,16,.15),rgba(5,7,10,.85) 80%)}
 #start .card.st2{background:rgba(13,17,23,.82);border:1px solid rgba(255,194,51,.2);box-shadow:0 20px 60px rgba(0,0,0,.55);max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}
 #start .stLogo{display:flex;align-items:center;gap:14px}#start .stLogo img{width:clamp(52px,8vw,84px);height:auto;border-radius:20%;box-shadow:0 6px 20px rgba(0,0,0,.45)}
@@ -223,13 +228,14 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 </div>
 
 <div id="menu"><div class="card">
-  <div class="row"><h2>Trabalhos</h2><button class="btn" id="mclose">Fechar</button></div>
-  <h4>🌐 Online — salas (até 15 jogadores)</h4><div id="onl"></div>
-  <h4>Fretes de caminhão — a carreta espera no pátio de origem</h4><div id="jt"></div>
-  <h4>Linhas de ônibus — urbanas (até um ponto) e rodoviárias (entre cidades)</h4><div id="jb"></div>
-  <h4 id="busSelH">Garagem — escolha o caminhão ou ônibus</h4><div id="busSel"></div>
-  <h4>Seu personagem (quando desce do veículo)</h4><div class="opts" id="persSel"></div>
-  <h4>Ajustes</h4>
+  <div class="row mHead"><div class="mTabs"><button data-mt="trab" class="on">🧭 Trabalhos</button><button data-mt="gar">🚌 Garagem</button><button data-mt="aj">⚙️ Ajustes</button><button data-mt="ctl">🎮 Controles</button><button data-mt="cred">📜 Créditos</button></div><button class="btn" id="mclose">Fechar</button></div>
+  <div class="mTab" data-mt="trab"><h4>🌐 Online — salas (até 15 jogadores)</h4><div id="onl"></div>
+   <div id="secT"><h4>Fretes de caminhão — a carreta espera no pátio de origem</h4><div id="jt"></div></div>
+   <div id="secB"><h4>Linhas de ônibus — urbanas (até um ponto) e rodoviárias (entre cidades)</h4><div id="jb"></div></div>
+   <p class="note" id="trabNota" style="margin-top:10px"></p></div>
+  <div class="mTab" data-mt="gar" style="display:none"><h4 id="busSelH">Garagem — escolha o caminhão ou ônibus</h4><div id="busSel"></div>
+   <h4>Seu personagem (quando desce do veículo)</h4><div class="opts" id="persSel"></div></div>
+  <div class="mTab" data-mt="aj" style="display:none">
   <div class="opts">
     <button class="btn" id="oBaixar">📥 Baixar o jogo (jogar offline)</button>
     <button class="btn" id="oSteer">Direção: volante</button>
@@ -248,16 +254,19 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
     <button class="btn" id="oSoc">⛽ Socorro: 10% de diesel (R$ 450)</button>
     <button class="btn" id="oCancel">Cancelar trabalho</button>
   </div>
-  <h4>Controles</h4><div class="keys" id="keys"></div>
-  <h4>Créditos</h4><p class="note" style="margin:0">Ônibus urbano: "<a href="https://sketchfab.com/3d-models/caio-apache-vip-iv-9d368d4f432b40a18f8882563043ee04" style="color:#ffb020">Caio Apache Vip IV</a>" por <a href="https://sketchfab.com/lael.eugenio" style="color:#ffb020">lael.eugenio</a>, licença <a href="http://creativecommons.org/licenses/by/4.0/" style="color:#ffb020">CC-BY-4.0</a> (modelo simplificado e adaptado para o jogo).<br>Rodoviário G7 1200 3 eixos: "<a href="https://sketchfab.com/3d-models/g7-agencia-escola-938a82033ad34060910f3a93d14c4b7b" style="color:#ffb020">G7 Agência Escola</a>" por Raphael (alfa141), licença CC-BY-4.0; Rodoviário 4 eixos: "<a href="https://sketchfab.com/3d-models/marcopolo-g7-1200-volvo-auto-viacao-1001-4919ba9b5a8747259ebd55c01f68757e" style="color:#ffb020">Marcopolo G7 1200 VOLVO Auto Viação 1001</a>" por miguterj2106 (sem a pintura original); ambos CC-BY-4.0, simplificados e adaptados.<br>Rodoviário Tourismo: "<a href="https://sketchfab.com/3d-models/mercedes-benz-tourismo-59fde7d180af49a996c09803251b8816" style="color:#ffb020">Mercedes-Benz Tourismo</a>" e Cavalo FH16: "<a href="https://sketchfab.com/3d-models/volvo-fh16-0a5b7d62f1fe4ac3b93c02387274360c" style="color:#ffb020">Volvo FH16</a>", por Nieve5677, CC-BY-4.0, simplificados e adaptados.</p>
+  </div>
+  <div class="mTab" data-mt="ctl" style="display:none"><div class="keys" id="keys"></div></div>
+  <div class="mTab" data-mt="cred" style="display:none"><h4>Modelos de veículos e cenário</h4><p class="note" style="margin:0">Ônibus urbano: "<a href="https://sketchfab.com/3d-models/caio-apache-vip-iv-9d368d4f432b40a18f8882563043ee04" style="color:#ffb020">Caio Apache Vip IV</a>" por <a href="https://sketchfab.com/lael.eugenio" style="color:#ffb020">lael.eugenio</a>, licença <a href="http://creativecommons.org/licenses/by/4.0/" style="color:#ffb020">CC-BY-4.0</a> (modelo simplificado e adaptado para o jogo).<br>Rodoviário G7 1200 3 eixos: "<a href="https://sketchfab.com/3d-models/g7-agencia-escola-938a82033ad34060910f3a93d14c4b7b" style="color:#ffb020">G7 Agência Escola</a>" por Raphael (alfa141), licença CC-BY-4.0; Rodoviário 4 eixos: "<a href="https://sketchfab.com/3d-models/marcopolo-g7-1200-volvo-auto-viacao-1001-4919ba9b5a8747259ebd55c01f68757e" style="color:#ffb020">Marcopolo G7 1200 VOLVO Auto Viação 1001</a>" por miguterj2106 (sem a pintura original); ambos CC-BY-4.0, simplificados e adaptados.<br>Rodoviário Tourismo: "<a href="https://sketchfab.com/3d-models/mercedes-benz-tourismo-59fde7d180af49a996c09803251b8816" style="color:#ffb020">Mercedes-Benz Tourismo</a>" e Cavalo FH16: "<a href="https://sketchfab.com/3d-models/volvo-fh16-0a5b7d62f1fe4ac3b93c02387274360c" style="color:#ffb020">Volvo FH16</a>", por Nieve5677, CC-BY-4.0, simplificados e adaptados.<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, licença CC-BY-4.0.</p>
+
+   <h4>Detalhes e skins (vidros e grades)</h4><p class="note" style="margin:0;font-size:12px">Feitos a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
 </div></div>
 
 <div id="start" class="on"><div class="card st2">
   <div class="stL"><div class="stLogo"><img src="icones/icone-192.png" alt=""><div><h2>Rota Brasil</h2><p class="lead">Ônibus e caminhões pelas rodovias do Sudeste e Centro-Oeste</p></div></div>
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <details><summary>Créditos</summary><p class="note" style="margin:6px 0 2px">Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></details>
-  <p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 118 · 09/12</b></p></div>
+  
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 119 · 09/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -267,7 +276,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c118';
+const VERSAO='2026-12-09c119';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2039,7 +2048,7 @@ const FLOR={ims:[]};
    for(let sv=10;sv<r.L-10;sv+=4.6){resta-=4.6;if(resta<=0){modo=FR()<.18?'lago':'mata';resta=modo==='lago'?90+FR()*80:220+FR()*260}
     const p=noPonto(r,sv),nx=-p.t.z*lado,nz=p.t.x*lado,ang=Math.atan2(p.t.x,p.t.z),ex=p.x+nx*O1,ez=p.z+nz*O1;
     if(corta.some(c=>sv>c[0]&&sv<c[1])||!ok(ex,ez,13)){fecha(sv);continue}
-    if(s0<0)s0=sv;const fund=modo==='lago'?2:7;let prof=O1;
+    if(s0<0)s0=sv;const fund=modo==='lago'?2:12;let prof=O1;
     for(let k=0;k<fund;k++){const o=O1+k*4.4+FR()*1.6,j=(FR()-.5)*2.2,x=p.x+nx*o+p.t.x*j,z=p.z+nz*o+p.t.z*j;if(!ok(x,z,12))break;prof=o;
      if(k===0&&FR()<.5){const reg=regiao(x,z),ts=TIP[reg]||['arv','arv','con'];arvore(x,z,ts[(FR()*ts.length)|0],.95+FR()*.6)}
      else{const h=7.5+FR()*6,w=h*(.62+FR()*.2);poe(x,z,[x,z,w,h,(FR()*3)|0,FR()*6.3])}}
@@ -2047,6 +2056,12 @@ const FLOR={ims:[]};
     if(modo==='lago'&&resta>40&&resta<60&&!LAGOS.some(l=>Math.hypot(l[0]-ex,l[1]-ez)<l[2]+90)){const R=22+FR()*16,o=O1+12+R,x=p.x+nx*o,z=p.z+nz*o;
      let livre=true;for(let a=0;a<8&&livre;a++){const qa=a/8*Math.PI*2;livre=ok(x+Math.cos(qa)*R*1.2,z+Math.sin(qa)*R*1.2,10)}if(livre&&ok(x,z,10))lago(x,z,R)}}
    fecha(r.L)}});
+ // cinturão verde em volta de cada cidade (abre sozinho onde passa rua ou rodovia)
+ for(const c of [...CIT.filter(c=>c.H!=null).map(c=>({x:c.x,z:c.z,H:c.H})),{x:0,z:0,H:360}]){const A=c.H+88;
+  for(const [ux,uz] of [[1,0],[-1,0],[0,1],[0,-1]])for(let t=-A;t<=A;t+=4.6){const bx=c.x+ux*A+uz*t,bz=c.z+uz*A+ux*t;if(!ok(bx,bz,13))continue;
+   solidR(c.x+ux*(A-1.2)+uz*t,c.z+uz*(A-1.2)+ux*t,.5,2.5,Math.atan2(uz,ux),true);
+   for(let k=0;k<6;k++){const o=A+k*4.4+FR()*1.6,j=(FR()-.5)*2.2,x=c.x+ux*o+uz*(t+j),z=c.z+uz*o+ux*(t+j);if(!ok(x,z,12))break;
+    if(k===0&&FR()<.4){const ts=TIP[regiao(x,z)]||['arv','arv','con'];arvore(x,z,ts[(FR()*ts.length)|0],.95+FR()*.6)}else{const h=7.5+FR()*6;poe(x,z,[x,z,h*(.62+FR()*.2),h,(FR()*3)|0,FR()*6.3])}}}}
  for(const [c,V] of POR)V.forEach((L,v)=>{if(!L.length)return;for(let i=L.length-1;i>0;i--){const j=(FR()*(i+1))|0;[L[i],L[j]]=[L[j],L[i]]}
   const im=new THREE.InstancedMesh(GEO[v],MAT,L.length),o=new THREE.Object3D(),cc=new THREE.Color();
   L.forEach((q,i)=>{o.position.set(q[0],0,q[1]);o.rotation.set(0,q[5],0);o.scale.set(q[2],q[3],q[2]);o.updateMatrix();im.setMatrixAt(i,o.matrix);cc.setRGB(.85+FR()*.3,.85+FR()*.3,.8+FR()*.25);im.setColorAt(i,cc)});
@@ -3004,7 +3019,7 @@ async function shMostrar(){const el=$('show');if(!el)return;el.querySelectorAll(
   // espera o veículo ficar pronto e volta para o jogo já nele
   const t0=performance.now();const ok=()=>G.mode==='drive'&&G.active&&G.active.busId===it.id;const esp=()=>{if(!SH.on)return;if(ok()){fecharShowroom();toast('Agora você está no '+it.nome,2000);return}if(!G.carregando&&performance.now()-t0>2500||performance.now()-t0>45000){shMostrar();return}bu.textContent='Carregando…';setTimeout(esp,400)};setTimeout(esp,400)};
  if(B.querySelector('[data-b]'))B.querySelector('[data-b]').onclick=async()=>{await netComprar(it.c);shMostrar()};
- if(B.querySelector('[data-p]'))B.querySelector('[data-p]').onclick=()=>{fecharShowroom();G.abaGar=d.tipo==='truck'?'cam':'oni';toggleMenu(true);renderBusSel();setTimeout(()=>{const e=$('pinturaSec');if(e)e.scrollIntoView({block:'start'})},60)};
+ if(B.querySelector('[data-p]'))B.querySelector('[data-p]').onclick=()=>{fecharShowroom();G.abaGar=d.tipo==='truck'?'cam':'oni';toggleMenu(true);renderBusSel();menuAba('gar');setTimeout(()=>{const e=$('pinturaSec');if(e)e.scrollIntoView({block:'start'})},60)};
  const tok=++SH.tok;$('shLoad').textContent='Carregando…';let g=null;try{g=await shModelo(it)}catch(e){}if(tok!==SH.tok)return;$('shLoad').textContent=g?'':'Sem prévia 3D';if(!g)return;
  const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());g.position.x-=c.x;g.position.z-=c.z;g.position.y-=bb.min.y;
  const k=Math.min(1,18/Math.max(sz.z,sz.x));g.scale.setScalar(k);SH.grp=g;SH.plat.add(g);const L2=Math.max(sz.z,sz.x)*k,H=sz.y*k;
@@ -3022,7 +3037,7 @@ function renderBusSel(){const el=$('busSel');if(!el)return;el.innerHTML='';
    bt.innerHTML=`<span>${b.nome}<small>${b.desc} · ${String(b.comp).replace('.',',')} m · ${b.peso} t · até ${vel} km/h</small></span><b>${G.carregando===b.id?'…':on?'✓':''}</b>`;
    bt.onclick=()=>escolherOnibus(b.id);el.appendChild(bt)}}
  const pv=G.mode==='drive'?G.active:null,pOk=pv&&((aba==='cam')===(pv.type==='truck'));
- const pd=document.createElement('div');pd.id='pinturaSec';pd.innerHTML=pOk&&pv.glbRoot?'':`<p class="note">Para pintar, entre ${aba==='cam'?'num caminhão':'num ônibus'} desta lista.</p>`;if(pOk&&pv.glbRoot){const p2=document.createElement('div'),sp=semPintura(busDef(pv.busId));const ab=(()=>{try{return localStorage.getItem('rb_pintAberta')!=='0'}catch(e){return true}})();p2.innerHTML=(sp?'<div class="bsT" style="margin-top:10px">Pintura</div><p class="note">Caminhões e articulados usam a textura original do modelo (sem pintura).</p>':`<details class="pintDet"${ab?' open':''}><summary>🎨 Pintura, logos e camadas <small>(toque para ${ab?'minimizar':'abrir'})</small></summary><div id="miniGar" class="miniBox"></div>${htmlPintura2(pv.busId)}</details>`)+htmlSusp(pv.busId);pd.appendChild(p2);if(!sp){P2CTX=null;ligarPintura2(p2);const dt=p2.querySelector('.pintDet'),mb=p2.querySelector('#miniGar');const liga=()=>{if(dt.open)miniAbrir(mb,pv.busId,pv.busId);else miniFechar()};dt.addEventListener('toggle',()=>{try{localStorage.setItem('rb_pintAberta',dt.open?'1':'0')}catch(e){}const sm=dt.querySelector('summary small');if(sm)sm.textContent='(toque para '+(dt.open?'minimizar':'abrir')+')';liga()});liga()}}el.appendChild(pd);ligarSusp(pd);
+ const pd=document.createElement('div');pd.id='pinturaSec';pd.innerHTML=pOk&&pv.glbRoot?'':`<p class="note">Para pintar, entre ${aba==='cam'?'num caminhão':'num ônibus'} desta lista.</p>`;if(pOk&&pv.glbRoot){const p2=document.createElement('div'),sp=semPintura(busDef(pv.busId));const ab=(()=>{try{return localStorage.getItem('rb_pintAberta')!=='0'}catch(e){return true}})();p2.innerHTML=(sp?'<div class="bsT" style="margin-top:10px">Pintura</div><p class="note">Caminhões e articulados usam a textura original do modelo (sem pintura).</p>':`<details class="pintDet"${ab?' open':''}><summary>🎨 Pintura, logos e camadas <small>(toque para ${ab?'minimizar':'abrir'})</small></summary><div id="miniGar" class="miniBox"></div>${htmlPintura2(pv.busId)}</details>`)+'<p class="note" style="margin-top:10px">🔧 A suspensão agora se ajusta na oficina: pare o veículo nela e toque em “Suspensão”.</p>';pd.appendChild(p2);if(!sp){P2CTX=null;ligarPintura2(p2);const dt=p2.querySelector('.pintDet'),mb=p2.querySelector('#miniGar');const liga=()=>{if(dt.open)miniAbrir(mb,pv.busId,pv.busId);else miniFechar()};dt.addEventListener('toggle',()=>{try{localStorage.setItem('rb_pintAberta',dt.open?'1':'0')}catch(e){}const sm=dt.querySelector('summary small');if(sm)sm.textContent='(toque para '+(dt.open?'minimizar':'abrir')+')';liga()});liga()}}el.appendChild(pd);ligarSusp(pd);
  pd.querySelectorAll('select[data-pc]').forEach(s=>s.onchange=()=>escolherPeca(s.dataset.pc,s.value));{const i=pd.querySelector('input[data-txt]');if(i)i.onchange=()=>textoLetreiro(i.value)}
  pd.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p,t=k.slice(2);if(k==='carregar')carregarSkin();else if(k==='modelo')baixarModelo();else if(k.startsWith('m_'))baixarModelo(t);else if(k.startsWith('c_'))carregarExtra(t);else if(k.startsWith('r_'))tirarExtra(t);else escolherPintura(k)})}
 function syncModelBtn(){const b=$('oModel');if(!b)return;const ok=MODELS[G.busSel.coach]&&MODELS[G.busSel.urban];
@@ -3376,7 +3391,7 @@ function netTrazer(v){if(!NET.user)return true;const c=G.mode==='drive'?G.active
  Object.assign(v,{x:rx,z:rz,h:rh,speed:0,vx:0,vz:0,steer:0,hb:true});
  for(const o of PV){o.g.visible=o===v;if(o!==v){o.x=o.z=-1e5;o.speed=0;o.vx=o.vz=0}}
  if(c){c.hb=true;G.active=v;v.hb=false}return true}
-function abrirGaragemOnline(aba){abrirShowroom(aba==='cam'?'cam':aba==='car'?'car':'rod');return;$('gar').style.display='none';G.abaGar=aba;toggleMenu(true);renderBusSel();setTimeout(()=>{const e=$('busSel');if(e)e.scrollIntoView({block:'start'})},50);toast('Troque o veículo aqui, numa garagem (O no mapa)',2500)}
+function abrirGaragemOnline(aba){abrirShowroom(aba==='cam'?'cam':aba==='car'?'car':'rod');return;$('gar').style.display='none';G.abaGar=aba;toggleMenu(true);renderBusSel();menuAba('gar');setTimeout(()=>{const e=$('busSel');if(e)e.scrollIntoView({block:'start'})},50);toast('Troque o veículo aqui, numa garagem (O no mapa)',2500)}
 const netPosRef=()=>G.mode==='drive'&&G.active?G.active:P;
 const netNaGaragem=()=>{const o=netPosRef();return SHOP.some(s=>dist(o,s)<40)};
 async function netPos(){if(!NET.user||!G.started)return;const o=netPosRef(),m=G.mode==='drive'&&G.active?G.active.busId:null;
@@ -4077,6 +4092,10 @@ function aplicarSusp(v,def){const root=v.glbRoot,sus=root&&root.userData.susp;if
 const aplicarSuspId=id=>{for(const v of [BUS,BUS2,TRUCK])if(v.busId===id)aplicarSusp(v)};
 function htmlSusp(id){const c=suspCfg(id),j=(G.pintura2[id]||{}).susp||{},cm=x=>Math.round(x*100);
  return `<div class="bsT" style="margin-top:10px">Suspensão</div><div class="pcG"><label class="pcL">Dianteira <b data-sv="f">${cm(+j.f||0)} cm</b><input type="range" data-su="f" min="${-cm(c.lim)}" max="${cm(c.lim)}" step="1" value="${cm(+j.f||0)}"></label><label class="pcL">Traseira <b data-sv="r">${cm(+j.r||0)} cm</b><input type="range" data-su="r" min="${-cm(c.lim)}" max="${cm(c.lim)}" step="1" value="${cm(+j.r||0)}"></label></div>`}
+function abrirSusp(){const v=G.active;if(!v||!v.busId)return;let p=$('suspP');if(!p){p=document.createElement('div');p.id='suspP';document.body.appendChild(p)}
+ p.innerHTML=`<div class="row"><b>🔧 Suspensão · ${esc(busDef(v.busId).nome)}</b><button class="btn" data-x>Pronto</button></div><p class="note" style="margin:4px 0">Arraste e veja o veículo subir e descer. Fica salvo sozinho.</p>${htmlSusp(v.busId)}`;
+ ligarSusp(p);p.querySelector('[data-x]').onclick=fecharSusp;p.classList.add('on');G.suspCam={t0:performance.now(),v}}
+function fecharSusp(){const p=$('suspP');if(p)p.classList.remove('on');G.suspCam=null}
 function ligarSusp(el){el.querySelectorAll('[data-su]').forEach(i=>{const v=G.active;if(!v||!v.busId)return;const id=v.busId,k=i.dataset.su;
  i.oninput=()=>{const f=G.pintura2[id]||(G.pintura2[id]={}),s=f.susp||(f.susp={});s[k]=(+i.value)/100;el.querySelector(`[data-sv="${k}"]`).textContent=i.value+' cm';aplicarSuspId(id)};
  i.onchange=()=>salvarPintura2()})}
@@ -5307,12 +5326,13 @@ function act(a,down){
  case 'doors':break;
  case 'trunk':if(v){if(v.type==='bus'){}else if(v.trailer){if(v.trailer.semPorta)toast('Essa carreta não tem portas: é só parar na área de descarga');else toggleDoors(v.trailer,'rear')}else toast('Sem carreta engatada')}else{const n=nearTrunk();n?toggleDoors(n.o,n.g):toast('Chegue perto do bagageiro ou da traseira da carreta')}break;
  case 'hitch':v&&v.type==='truck'?hitch(v):toast('Entre no caminhão para engatar');break;
+ case 'susp':abrirSusp();break;
  case 'act':doAction();break;
  case 'lights':if(v){v.lights=(v.lights+1)%3;blip(700,.04);toast(['Farol desligado','Farol baixo','Farol alto'][v.lights],900)}break;
  case 'garage':{const g=$('gar');g.style.display=g.style.display==='grid'?'none':'grid'}break;
  case 'gTruck':if(NET.user){abrirGaragemOnline('cam');break}switchTo(TRUCK);break;
  case 'gBus':if(NET.user){abrirGaragemOnline('oni');break}switchTo(BUS);break;
- case 'pintura':{if(!G.menu)toggleMenu();renderBusSel();const h=$('pinturaSec');if(h)h.scrollIntoView({block:'start'})}break;
+ case 'pintura':{if(!G.menu)toggleMenu();menuAba('gar');renderBusSel();const h=$('pinturaSec');if(h)h.scrollIntoView({block:'start'})}break;
  case 'busSel':abrirShowroom();break;
  case 'gBus2':if(NET.user){abrirGaragemOnline('oni');break}switchTo(BUS2);break;
  case 'ign':if(v){if(v.on){v.on=false;blip(180,.12);toast('Motor desligado',900)}else if(v.fuel<=0)toast('Sem combustível! Chame o guincho no menu');else if(v.eng<=0)toast('Motor quebrado! Chame o guincho no menu');else{v.on=true;v.tLiga=performance.now();blip(90,.35,.1);setTimeout(()=>blip(140,.2,.08),250);toast('Motor ligado',900)}}break;
@@ -5664,8 +5684,13 @@ document.body.classList.toggle('arr',G.steer==='arrows');
 const KEYS=TOUCH?[['Volante','gire para virar'],['Centro','buzina'],['◀ ▶','setas'],['⚠','alerta (pisca as duas setas)'],['Farol','baixo, alto, desliga'],['▲ ▼','marchas: D, N e R (ré)'],['⏻','liga/desliga o motor'],['P','freio de mão'],['ACEL. / FREIO','pedais'],['☰','atalhos: portas, engatar, trabalhos'],['Botões no meio','ações do momento (abastecer, abrir porta…)'],['Joystick','andar a pé']]
  :[['W / S','acelerar / frear'],['A / D','virar'],['R / Q','marcha acima / abaixo (D, N, R)'],['I','liga/desliga o motor'],['Espaço','freio de mão'],['E','entrar/sair'],['F','portas'],['T','portas da carreta'],['J','engatar/soltar carreta'],['G','abastecer / consertar'],['L','farol: baixo, alto, desliga'],['Z / X','setas'],['K','alerta'],['H','buzina'],['C','câmera'],['P','limpador'],['M','câmbio auto/manual'],['O','atalhos'],['B','trabalhos e ajustes'],['Shift','correr a pé']];
 for(const id of ['keys','keys2'])$(id).innerHTML=KEYS.map(k=>`<div><kbd>${k[0]}</kbd>${k[1]}</div>`).join('');
-function toggleMenu(f){G.menu=f===undefined?!G.menu:f;if(G.menu){onlRender();if(!ONL.sala)onlListar();try{persMenu()}catch(e){}}if(G.menu){$('panel').classList.remove('on');$('bPanel').classList.remove('on')}$('menu').classList.toggle('on',G.menu);if(G.menu){G.menuT=performance.now();renderJobs();renderBusSel();T.acc=T.brk=0}}
+function toggleMenu(f){G.menu=f===undefined?!G.menu:f;if(G.menu){onlRender();if(!ONL.sala)onlListar();try{persMenu()}catch(e){}}if(G.menu){$('panel').classList.remove('on');$('bPanel').classList.remove('on')}$('menu').classList.toggle('on',G.menu);if(G.menu){G.menuT=performance.now();renderJobs();renderBusSel();try{trabFiltro()}catch(e){}T.acc=T.brk=0}}
 $('mclose').onclick=()=>toggleMenu(false);
+function menuAba(t){G.menuAba=t;document.querySelectorAll('#menu .mTabs button').forEach(b=>b.classList.toggle('on',b.dataset.mt===t));document.querySelectorAll('#menu .mTab').forEach(d=>d.style.display=d.dataset.mt===t?'':'none');const c=$('menu').querySelector('.card');if(c)c.scrollTop=0}
+document.querySelectorAll('#menu .mTabs button').forEach(b=>b.onclick=()=>menuAba(b.dataset.mt));
+/* trabalhos conforme o veículo: caminhão vê fretes e entregas, ônibus vê linhas */
+function trabFiltro(){const v=G.active,cam=!!v&&v.type==='truck';$('secT').style.display=cam?'':'none';$('secB').style.display=cam?'none':'';
+ $('trabNota').textContent=cam?'Você está de caminhão: aparecem só fretes e entregas. Para linhas de ônibus, troque de veículo na Garagem.':'Você está de ônibus: aparecem só as linhas. Para fretes, troque para um caminhão na Garagem.'}
 $('oSteer').textContent='Direção: '+(G.steer==='wheel'?'volante':'setas');
 $('oModel').onclick=()=>{G.model=G.model==='glb'?'simple':'glb';try{localStorage.setItem('rb_model',G.model)}catch(e){}
  if(G.model==='glb'){G.modelErr=null;loadBusModel()}else for(const v of [BUS,BUS2,TRUCK,...AI.map(a=>a.v)])useModel(v,false);syncModelBtn()};
@@ -5734,7 +5759,7 @@ function prompts(){const out=[],add=(a,k,t)=>out.push(`<button data-a="${a}">${T
  if(G.mode==='walk'){const n=nearVeh();if(n){add('enter','E','Entrar no '+n.name)}const tr=nearTrunk();if(tr)add('trunk','T',(doorsOpen(tr.o,tr.g)?'Fechar ':'Abrir ')+tr.n);return out.join('')}
  const v=G.active,st=Math.abs(v.speed)<.4,j=G.job;
  if(!v.on)add('ign','I','Ligar motor');
- if(st){const c=costs(v);if(pertoDe(v,FUEL))add('act','G',c.fuel<5?'Tanque cheio':'Abastecer '+brl(c.fuel));if(pertoDe(v,SHOP))add('act','G',c.fix<5?'Veículo em ordem':'Consertar '+brl(c.fix))}
+ if(st){const c=costs(v);if(pertoDe(v,FUEL))add('act','G',c.fuel<5?'Tanque cheio':'Abastecer '+brl(c.fuel));if(pertoDe(v,SHOP)){add('act','G',c.fix<5?'Veículo em ordem':'Consertar '+brl(c.fix));if(v.busId&&G.model==='glb')add('susp','U','🔧 Suspensão')}}
  
  if(v.type==='truck'&&!(v.busId&&(busDef(v.busId)||{prof:{}}).prof.rigido)){if(!v.trailer){const f=fwd(v.h),e=v.eng5!==undefined?v.eng5:-1.6,hp={x:v.x+f.x*e,z:v.z+f.z*e};if(TR.some(t=>!t.attached&&dist(hp,t)<3.2&&Math.abs(angN(t.h-v.h))<.6))add('hitch','J','Engatar carreta')}
   else{if(st&&j&&j.kind==='truck'&&j.stage==='unload'&&!v.trailer.semPorta)add('trunk','T',doorsOpen(v.trailer,'rear')?'Fechar portas da carreta':'Abrir portas da carreta');if(st&&(!j||j.trailer!==v.trailer))add('hitch','J','Soltar carreta')}}
@@ -5908,6 +5933,8 @@ function cargaTick(){const t=performance.now()-CARG.t0,P=CARG_P,feito=p=>p[1]()|
  if(n===P.length){CARG.ok=true;clearInterval(CARG.iv);const c=$('carga');if(c)c.classList.add('ok');if(CARG.quer){CARG.quer=false;$('play').textContent='Jogar';startGame()}}}
 CARG.iv=setInterval(cargaTick,250);
 /* tela de entrada: a câmera gira devagar em volta do veículo */
+{const cu1=camUpdate;camUpdate=function(dt){const S=G.suspCam,v=G.active;if(S&&v){if(v!==S.v||G.mode!=='drive'||Math.abs(v.speed)>1||G.menu){fecharSusp();return cu1.call(this,dt)}
+  const d=busDef(v.busId)||{prof:{}},L=(d.prof.hl||6)+7,a=v.h+Math.PI/2+Math.sin((performance.now()-S.t0)/1000*.35)*1.1,y=v.g.position.y||0;camera.position.set(v.x+Math.sin(a)*L,y+1.5,v.z+Math.cos(a)*L);camera.lookAt(v.x,y+1,v.z);return}return cu1.call(this,dt)}}
 {const cu0=camUpdate;camUpdate=function(dt){const v=G.active;if(!G.started&&v&&v.g&&$('start').classList.contains('on')){const a=performance.now()/1000*.1,y=v.g.position.y||0;camera.position.set(v.x+Math.sin(a)*17,y+4.5,v.z+Math.cos(a)*17);camera.lookAt(v.x,y+1.6,v.z);return}return cu0.call(this,dt)}}
 /* ---------- painel de desempenho (admin): FPS e cada travada com a causa ---------- */
 const PERF={on:false,m:[],log:[],fr:[],t:0,el:null};
