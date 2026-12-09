@@ -204,6 +204,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <h4>Ajustes</h4>
   <div class="opts">
     <button class="btn" id="oSteer">Direção: volante</button>
+    <label class="btn" style="display:inline-flex;gap:8px;align-items:center">Tamanho do volante <input type="range" id="oWheelSz" min="60" max="200" step="5" style="width:120px"><span id="oWheelSzV">100%</span></label>
     <button class="btn" id="oModel">Ônibus: modelo 3D</button>
     <button class="btn" id="oGear">Câmbio: automático</button>
     <button class="btn" id="oRain">Chuva: desligada</button>
@@ -226,7 +227,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 108 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 109 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -236,7 +237,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c108b';
+const VERSAO='2026-12-09c109';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1605,9 +1606,15 @@ function vgEmbarque(st,dz){const W=(x,z)=>vgRodW(st,x,z),livres=st.bays.map((b,i
  if(!livres.length)return[vgPerna([W(21.4,dz),W(22,dz+12),W(23,60),W(23,110),W(23,122),W(23,133)],{vmax:4.5,cancela:1}),{tipo:'nova'}];
  const bi=livres[(Math.random()*livres.length)|0],b=st.bays[bi],bx=b.x-CIT[st.cid].rodR.bx;
  return[vgPerna([W(21.4,dz),W(22,dz+12),W(23,60),W(23,88),W(22,95),W(16,98.5),W(bx+10,98.5),W(bx+4,95),W(bx+.6,88),W(bx,80),W(bx,74.4)],{vmax:3.8,baia:[st,bi],para:30+Math.random()*30,acao:'embarq'}),...vgSaidaRod(st,bi).map((q,k)=>k?q:Object.assign(q,{solta:[st,bi]})),{tipo:'nova'}]}
-function vgViagemBus(a){const rods=vgRods(),st=a.st,dst=rods.filter(s=>s!==st);const d=dst[(Math.random()*dst.length)|0];a.dst=d;
+/* NPCs: quem sai do Rio para São Paulo vai primeiro a Macaé e de Macaé segue para São Paulo */
+const vgCidId=c=>c==null||c<0?'sp':(CIT[c]&&CIT[c].id);
+const VG_LESTE=new Set(['rj','mc','vt','nt']);
+function vgDestFiltro(a,o,d,L){const oi=vgCidId(o.cid),di=vgCidId(d.cid);
+ if(oi==='rj'&&!VG_LESTE.has(di)){const m=L.find(x=>vgCidId(x.cid)==='mc');if(m){a.depois=di;return m}}
+ if(oi==='mc'&&a.depois){const alvo=a.depois;a.depois=null;const x=L.find(x=>vgCidId(x.cid)===alvo);if(x)return x}return d}
+function vgViagemBus(a){const rods=vgRods(),st=a.st,dst=rods.filter(s=>s!==st);const d=vgDestFiltro(a,st,dst[(Math.random()*dst.length)|0],dst);a.dst=d;
  return vgChegadaRod(d,vgRodW(st,23,133))}
-function vgViagemCam(a){const lotes=vgLotes(),o=a.lote,op=lotes.filter(l=>l.cid!==o.cid),d=op[(Math.random()*op.length)|0]||lotes[0],sd=(Math.random()*d.slots.length)|0;a.dst=d;
+function vgViagemCam(a){const lotes=vgLotes(),o=a.lote,op=lotes.filter(l=>l.cid!==o.cid),d=vgDestFiltro(a,o,op[(Math.random()*op.length)|0]||lotes[0],op),sd=(Math.random()*d.slots.length)|0;a.dst=d;
  const so=a.slot,s0=o.slots[so],h0=s0.h,f0=fwd(h0),p0=[s0.x,s0.z],p1=[s0.x+f0.x*10,s0.z+f0.z*10],p2=[s0.x+f0.x*15,s0.z+f0.z*15];
  const s1=d.slots[sd],h1=s1.h,f1=fwd(h1),q0=[s1.x+f1.x*15,s1.z+f1.z*15],q1=[s1.x+f1.x*8,s1.z+f1.z*8],q2=[s1.x,s1.z];
  const R=vgRota(p2,q0),k=Math.min(R.length-1,12),dl=Math.hypot(R[k][0]-R[0][0],R[k][1]-R[0][1])||1,d0=[(R[k][0]-R[0][0])/dl,(R[k][1]-R[0][1])/dl],e=[p1[0]+f0.x*3-d0[0]*8,p1[1]+f0.z*3-d0[1]*8];
@@ -4313,7 +4320,7 @@ function patchPintura(mt,SU,own){const prev=mt.onBeforeCompile,pk=mt.customProgr
  mt.onBeforeCompile=(sh,r)=>{if(prev)prev.call(mt,sh,r);Object.assign(sh.uniforms,SU,own,{uPEnv:PENV});if(own.uCorpoM.value>.5)sh.fragmentShader='#define PINT_CORPO\n'+sh.fragmentShader;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;attribute vec3 aVP;attribute vec3 aVN;varying vec3 vVP;varying vec3 vVN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPL=position;vPN=objectNormal;vVP=aVP;vVN=aVN;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPL;varying vec3 vPN;uniform float uPOn,uPat,uH,uTop,uVref,uDetOn,uEsc,uHw,uCorpoM,uVidY,uEdit,uCamIn,uClaro;uniform vec4 uSoY;uniform vec3 uTile;uniform vec3 uC1,uC2,uC3;uniform vec2 uZr;uniform vec4 uBox;uniform sampler2D uDetMap;uniform float uSkOn,uSkSo;uniform sampler2D uSkMap;'+PV_GLSL)
-   .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n'+PINT_GLSL).replace('#include <tonemapping_fragment>',PINT_MET+'\n#include <tonemapping_fragment>').replace('uniform float uPOn,','uniform vec3 uPEnv;uniform float uPOn,')};
+   .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n'+PINT_GLSL).replace('#include <tonemapping_fragment>',(/#include <normal_fragment_begin>/.test(sh.fragmentShader)&&/vViewPosition/.test(sh.fragmentShader)?PINT_MET:'')+'\n#include <tonemapping_fragment>').replace('uniform float uPOn,','uniform vec3 uPEnv;uniform float uPOn,')};
  mt.customProgramCacheKey=()=>pk+'|pint20';mt.needsUpdate=true}
 /* câmera dentro do próprio ônibus: a pintura de fora não aparece por dentro */
 const _cdV=new THREE.Vector3();function camDentro(){for(const v of PV){const U=v&&v.pintU;if(!U||!U.uCamIn||!v.g)continue;const P=busDef(v.busId).prof||{};v.g.updateMatrixWorld();const lp=v.g.worldToLocal(_cdV.copy(camera.position));U.uCamIn.value=(v.cab2&&c2Ativa()===v)?0:(Math.abs(lp.x)<(P.hw||1.25)-.02&&lp.y>.15&&lp.y<(P.top||3.5)-.05&&Math.abs(lp.z-(P.cz||0))<(P.hl||6)-.05)?1:0}}
@@ -5420,6 +5427,8 @@ $('mclose').onclick=()=>toggleMenu(false);
 $('oSteer').textContent='Direção: '+(G.steer==='wheel'?'volante':'setas');
 $('oModel').onclick=()=>{G.model=G.model==='glb'?'simple':'glb';try{localStorage.setItem('rb_model',G.model)}catch(e){}
  if(G.model==='glb'){G.modelErr=null;loadBusModel()}else for(const v of [BUS,BUS2,TRUCK,...AI.map(a=>a.v)])useModel(v,false);syncModelBtn()};
+{const ap=p=>{const w=$('wheel');if(w){w.style.transformOrigin='left bottom';w.style.transform=p===100?'':'scale('+(p/100)+')'}const lr=$('lrow');if(lr)lr.style.bottom=(156+Math.max(0,136*(p/100-1)))+'px';$('oWheelSzV').textContent=p+'%'};let p0=100;try{p0=+localStorage.getItem('rb_volTam')||100}catch(e){}$('oWheelSz').value=p0;ap(p0);
+ $('oWheelSz').oninput=e=>{const p=+e.target.value;ap(p);try{localStorage.setItem('rb_volTam',p)}catch(e){}}}
 $('oSteer').onclick=()=>{G.steer=G.steer==='wheel'?'arrows':'wheel';document.body.classList.toggle('arr',G.steer==='arrows');$('oSteer').textContent='Direção: '+(G.steer==='wheel'?'volante':'setas');try{localStorage.setItem('rb_steer',G.steer)}catch(e){}};
 function syncRainBtn(){$('oRain').textContent='Chuva: '+(G.rainT?'ligada':'desligada')}
 $('oVeg').onclick=()=>{VEG.pouca=!VEG.pouca;vegAplica()};try{vegAplica()}catch(e){}
