@@ -226,7 +226,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 102 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 103 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -236,7 +236,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c102';
+const VERSAO='2026-12-08c103';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -596,10 +596,10 @@ function altS(r,sv){if(!r.altA)return 0;let lo=0,hi=r.s.length-1;while(hi-lo>1){
 function elevY(x,z,py=0,hh){let best=0,bd=2.6;const fx=hh==null?0:Math.sin(hh),fz=hh==null?0:Math.cos(hh);
  for(const r of ELEV){if(x<r.bb[0]||x>r.bb[1]||z<r.bb[2]||z>r.bb[3])continue;const P=r.pts;
   // a mesma pista pode passar por cima dela mesma (laço do trevo): testa cada trecho perto, não só o mais perto
-  const lim=(r.w/2+9)**2,cand=[];for(let i=0;i<P.length;i+=2){const d=(P[i][0]-x)**2+(P[i][1]-z)**2;if(d<lim&&!cand.some(c=>Math.abs(c-i)<6))cand.push(i)}
+  const lim=(r.w/2+9)**2,cand=[];let ri=-1,rd=1e9,last=-99;for(let i=0;i<P.length;i++){const d=(P[i][0]-x)**2+(P[i][1]-z)**2;if(d<lim){if(i-last>3&&ri>=0){cand.push(ri);rd=1e9}if(d<rd){rd=d;ri=i}last=i}}if(ri>=0)cand.push(ri);
   for(const ci of cand){let best2=1e9,ba=0,al=1;for(let i=Math.max(0,ci-4);i<Math.min(P.length-1,ci+4);i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1,u=clamp(((x-a[0])*dx+(z-a[1])*dz)/L2,0,1),qx=a[0]+dx*u-x,qz=a[1]+dz*u-z,d=qx*qx+qz*qz;
    if(d<best2){best2=d;ba=r.altA[i]+(r.altA[i+1]-r.altA[i])*u;al=hh==null?1:Math.abs(fx*dx+fz*dz)/Math.sqrt(L2)}}
-  if(best2<(r.w/2+1.5)**2&&ba>0&&(al>.55||Math.abs(ba-py)<.4)){const e=Math.abs(ba-py);if(e<bd){bd=e;best=ba}}}}
+  if(best2<(r.w/2+1.5)**2&&ba>0&&(al>.55||Math.abs(ba-py)<.9)){const e=Math.abs(ba-py);if(e<bd){bd=e;best=ba}}}}
  return best}
 const ponteY=(x,z)=>elevY(x,z,0);
 function pertoPonte(x,z,m){const r=PONTE_R;if(!r)return false;for(let i=0;i<r.pts.length;i+=3)if(Math.hypot(r.pts[i][0]-x,r.pts[i][1]-z)<m)return true;return false}
@@ -4822,12 +4822,16 @@ function samples(o){const pts=[],n=Math.max(1,Math.ceil(o.hl*2/1.6));for(let i=0
 const inBox=(p,b,r=0)=>{const q=toL(b,p.x,p.z);return Math.abs(q.x)<b.hw+r&&Math.abs(q.z-(b.cz||0))<b.hl+r};
 const bRad=b=>Math.hypot(b.hw,b.hl)+Math.abs(b.cz||0);
 function dyn(){const a=PV.slice();for(const t of TR)a.push(t);for(const x of AI)a.push(x.v);for(const n of CNPC)a.push(n.v);for(const x of VIAG)a.push(x.v);for(const p of ONL.peers.values())if(p.ok&&p.v&&p.v.glbRoot)a.push(p.v);return a}
-function collide(o,ign){if(Math.abs(o.x)>WLIM||Math.abs(o.z)>WLIM)return true;const R=bRad(o),pts=samples(o);
+function collide(o,ign){collide.b=null;if(Math.abs(o.x)>WLIM||Math.abs(o.z)>WLIM)return true;const R=bRad(o),pts=samples(o);
  if(solQ(o.x,o.z,R,b=>{if(Math.abs(b.x-o.x)>b.r+R||Math.abs(b.z-o.z)>b.r+R)return false;if(b.ya!=null?Math.abs((o._py||0)-b.ya)>2.6:(o._py||0)>2.6)return false;for(const p of pts)if(inBox(p,b))return true;
   if(b.small){for(const sx of [-1,1])for(const sz of [-1,1])if(inBox({x:b.x+sx*b.hw,z:b.z+sz*b.hl},o))return true}return false}))return true;
  for(const b of dyn()){if(b===o||ign.includes(b)||b.solto===o||o.solto===b||Math.abs((b._py||0)-(o._py||0))>2.6)continue;if(Math.abs(b.x-o.x)>bRad(b)+R+6||Math.abs(b.z-o.z)>bRad(b)+R+6)continue;
-  for(const p of pts)if(inBox(p,b))return true;for(const p of samples(b))if(inBox(p,o))return true}
+  for(const p of pts)if(inBox(p,b)){collide.b=b;return true}for(const p of samples(b))if(inBox(p,o)){collide.b=b;return true}}
  return false}
+/* depois de uma batida o veículo pode ficar um pouco dentro do outro: deixa sair (só se afastando), sem travar os dois */
+const sobrepoe=(o,b)=>samples(o).some(p=>inBox(p,b))||samples(b).some(p=>inBox(p,o));
+function colideSai(o,ign,pp){if(!collide(o,ign))return false;const b=collide.b;if(!b)return true;const n={x:o.x,z:o.z,h:o.h,ax:o.ax,az:o.az};Object.assign(o,pp);const ja=sobrepoe(o,b);Object.assign(o,n);if(!ja)return true;
+ return colideSai(o,ign.concat([b]),pp)}
 function blockedP(x,z){if(Math.abs(x)>WLIM+2||Math.abs(z)>WLIM+2)return true;const p={x,z};
  if(solQ(x,z,1,b=>Math.abs(b.x-x)<=b.r+1&&Math.abs(b.z-z)<=b.r+1&&(b.ya==null||Math.abs((P._py||0)-b.ya)<2.6)&&inBox(p,b,.35)))return true;
  for(const b of dyn())if(Math.abs(b.x-x)<bRad(b)+2&&Math.abs(b.z-z)<bRad(b)+2&&inBox(p,b,.35))return true;return false}
@@ -4948,9 +4952,9 @@ function drive(v,dt,I){
  const f=fwd(v.h),k=Math.min(1,grip*dt*(as<3?4:1));
  v.vx+=(f.x*v.speed-v.vx)*k;v.vz+=(f.z*v.speed-v.vz)*k;v.x+=v.vx*dt;v.z+=v.vz*dt;
  const t=v.trailer,t2=t&&t.reboque;let tp=null,tp2=null;if(t)tp={x:t.x,z:t.z,h:t.h,ax:t.ax,az:t.az};if(t2)tp2={x:t2.x,z:t2.z,h:t2.h,ax:t2.ax,az:t2.az};
- let hit=collide(v,t?[t,t2].filter(Boolean):[]);
- if(!hit&&t){updTrailer(t,v);if(collide(t,[v,t2].filter(Boolean)))hit=true}
- if(!hit&&t2){updTrailer(t2,t);if(collide(t2,[v,t]))hit=true}
+ let hit=colideSai(v,t?[t,t2].filter(Boolean):[],{x:px,z:pz,h:ph});
+ if(!hit&&t){updTrailer(t,v);if(colideSai(t,[v,t2].filter(Boolean),tp))hit=true}
+ if(!hit&&t2){updTrailer(t2,t);if(colideSai(t2,[v,t],tp2))hit=true}
  if(hit){v.x=px;v.z=pz;v.h=ph;const imp=Math.hypot(pvx,pvz);v.speed*=-.25;v.vx=-pvx*.25;v.vz=-pvz*.25;if(t)Object.assign(t,tp);if(t2)Object.assign(t2,tp2);if(imp>1.8){damage(v,imp);if(imp>3){const P3=v.busId?busDef(v.busId).prof:{},fr=(pvx*Math.sin(v.h)+pvz*Math.cos(v.h))>=0,lz=(P3.cz||0)+(fr?1:-1)*((P3.hl||6)-.2),lx=(v.steer||0)*(P3.hw||1.2)*1.5;try{amassar(v,lx,lz,imp)}catch(e){}}}}
  const dd=Math.abs(v.speed)*dt;try{pnAnda(v,dd)}catch(e){}
  if(v.on){const kmF=dd*.0016*(v.type==='truck'?1.15:1)*loaded*(1+Math.pow(Math.abs(v.speed)/30,2)*.35)*(.45+.55*thr);v.fuel=Math.max(0,v.fuel-dt*.0015-kmF-thr*dt*.004*(v.rpm/v.redline));if(v.fuel<=0){v.on=false;toast('O motor apagou: sem combustível')}}
@@ -5296,7 +5300,7 @@ function placaPor(root,o,x,y,z,frente){if(!o.placaTxt)o.placaTxt=placaNova();let
  const m=o.placaM||(o.placaM=new THREE.MeshPhongMaterial({map:t.tex,emissiveMap:t.tex,emissive:0xffffff,emissiveIntensity:0,shininess:60,specular:0x666666,polygonOffset:true,polygonOffsetFactor:-2}));
  const p=new THREE.Mesh(PLACA_G,m);p.position.set(x,y,z);p.rotation.y=frente?0:Math.PI;p.userData.placa=true;root.add(p);return p}
 function sync(o,dt){o.g.position.set(o.x,0,o.z);o.g.rotation.y=o.h;const rx0=o.g.rotation.x;if(o.wb)suspDin(o,dt);else if(o.L){o.g.position.y=chaoAlt(o.ax,o.az)*.5}
- {const py=ELEV.length?elevY(o.x,o.z,o._py||0,o.h):0;o._py=py;let pa=0;if(py||o._pa){if(o.g.rotation.order!=='YXZ')o.g.rotation.order='YXZ';const f=fwd(o.h);pa=py?-Math.atan2(elevY(o.x+f.x*3,o.z+f.z*3,py,o.h)-elevY(o.x-f.x*3,o.z-f.z*3,py,o.h),6):0;
+ {const py0=o._py||0;let py=ELEV.length?elevY(o.x,o.z,py0,o.h):0;if(Math.abs(py-py0)>.25&&Math.abs(py-py0)<1.2)py=py0+(py-py0)*Math.min(1,(dt||.016)*12);if(Math.abs(py)<.01)py=0;o._py=py;let pa=0;if(py||o._pa){if(o.g.rotation.order!=='YXZ')o.g.rotation.order='YXZ';const f=fwd(o.h);pa=py?-Math.atan2(elevY(o.x+f.x*3,o.z+f.z*3,py,o.h)-elevY(o.x-f.x*3,o.z-f.z*3,py,o.h),6):0;
   if(o.g.rotation.x===rx0)o.g.rotation.x-=o._pa||0;o.g.position.y+=py;o.g.rotation.x+=pa}o._pa=pa}facho(o);
  if(o.busId&&!o.trailer&&o.g.visible&&o.glbRoot&&o.glbRoot.visible&&Math.abs(o.x)<1e4){const d=busDef(o.busId);if(d&&d.prof.artic&&MODELS[d.id+'_tras'])montarArtic(o,d)}
  if(o.corpo&&o.corpo.U.uDet.value){const U=o.corpo.U;U.uFarol.value=o.lights?(o.lights===2?1.25:.9):0;U.uSetaE.value=(o.indL||o.haz)&&G.blink?1:0;U.uSetaD.value=(o.indR||o.haz)&&G.blink?1:0;U.uLetr.value=.3+.7*clamp(1-G.day*1.4,0,1);U.uDRL.value=U.temDRL&&o.on?(o.lights?.55:.9):0}
