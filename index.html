@@ -226,7 +226,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 107 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 108 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -236,7 +236,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c107';
+const VERSAO='2026-12-09c108b';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -672,7 +672,7 @@ const RT=[
  {n:'SP-150',w:20,y:.03,P:[[0,238],[0,280],[30,345],[0,376],[0,680]],ate:'J6',rad:60,serra:{a:20,b:150,h:9}},
  {n:'SP-150',w:14,y:.029,P:[[0,680],[240,600],'st'],de:'J6',rad:60},
  {n:'BR-116',w:14,y:.029,P:[[0,680],[-250,990],[-800,1100],[-1200,1130],'ct'],de:'J6',rad:200},
- {n:'Ponte Rio-Niterói',w:14,y:.029,P:[[2189,-70],[2470,-70],[2640,200],'nt'],rad:120,ponte:true},
+ {n:'Ponte Rio-Niterói',w:14,y:.029,P:[[2174,-70],[2470,-70],[2640,200],'nt'],rad:120,ponte:true},
  {n:'BR-101 Rio-Santos',w:14,y:.029,P:[[731,550],[1000,430],[1300,180],[1480,-50],[1620,-70]],rad:140,dest:['Rio de Janeiro']},
  {n:'BR-101 Niterói-Macaé',w:14,y:.029,P:[[2860,360],[2935,330],[2945,0],[2955,-380],[2990,-640]],rad:80,dest:['Macaé']}];
 for(const r of RT){const last=r.P[r.P.length-1];if(typeof last==='string'){r.cid=cid(last);r.P[r.P.length-1]=CIT[r.cid].entrada;CIT[r.cid].rota=r}}
@@ -1623,16 +1623,23 @@ function vgNovo(t,meio){const v=makeVehicle(t==='bus'?'bus':'truck',t==='bus'?AI
  vgPos(a,0);if(!ok()){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);vgTiraCarreta(a);return null}vgCarreta(a);return a}
 const vgEm=(q,s)=>{const S=q.S,P=q.P;s=clamp(s,0,S[S.length-1]);let lo=0,hi=S.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(S[m]<s)lo=m;else hi=m}const u=clamp((s-S[lo])/((S[hi]-S[lo])||1),0,1);return[P[lo][0]+(P[hi][0]-P[lo][0])*u,P[lo][1]+(P[hi][1]-P[lo][1])*u]};
 function vgPos(a,dt){const q=a.pernas[a.k];if(!q||!q.P)return;const v=a.v,[x0,z0]=vgEm(q,a.s);
- // olha para um ponto mais à frente quanto mais rápido (como um motorista), em vez de seguir cada ponto da linha
- const la=Math.max(2.2,Math.min(14,2+a.spd*.55)),[xa,za]=vgEm(q,a.s+la),[xb,zb]=vgEm(q,a.s-1.2);
- let h=Math.atan2(xa-xb,za-zb);if(q.re)h+=Math.PI;
  // pequena variação dentro da faixa (ninguém anda exatamente no meio)
  const t=performance.now()/1000,man=q.baia||q.para||q.re||q.fim||a.spd<3||(v._py||0)>.3||Math.abs(v._pa||0)>.01?0:clamp((a.spd-3)/6,0,1)*.6,w=man*((a.wa||.18)*Math.sin(t*.11+(a.ph||0))+.07*Math.sin(t*.37+(a.ph||0)*2));
- a.wo=(a.wo||0)+(w-(a.wo||0))*Math.min(1,dt*1.5);const nx=Math.cos(h),nz=-Math.sin(h);
- const dh=angN(h-v.h);if(dt>0){const r=a.spd<2?5:3.2;v.h+=dh*Math.min(1,dt*r);v.steer+=(clamp((a.spd>.5?dh/(dt*Math.max(a.spd,.5))*(v.wb||6):0)*.3,-.6,.6)-(v.steer||0))*Math.min(1,dt*6)}else v.h=h;
- v.x=x0+nx*a.wo;v.z=z0+nz*a.wo;v.speed=q.re?-a.spd:a.spd}
+ a.wo=(a.wo||0)+(w-(a.wo||0))*Math.min(1,dt*1.5);
+ const wb=Math.max(3,v.wb||(v.hl?v.hl*1.05:6)),hw=wb/2;
+ if(q.re||dt<=0){// de ré ou parado: como antes (centro na linha)
+  const la=Math.max(2.2,Math.min(14,2+a.spd*.55)),[xa,za]=vgEm(q,a.s+la),[xb,zb]=vgEm(q,a.s-1.2);let h=Math.atan2(xa-xb,za-zb);if(q.re)h+=Math.PI;
+  const dh=angN(h-v.h);if(dt>0){v.h+=dh*Math.min(1,dt*(a.spd<2?5:3.2))}else v.h=h;const nx=Math.cos(h),nz=-Math.sin(h);
+  v.x=x0+nx*a.wo;v.z=z0+nz*a.wo;a.rx=null;v.steer+=(0-(v.steer||0))*Math.min(1,(dt||0)*4);v.speed=q.re?-a.spd:a.spd;return}
+ // dois eixos de verdade: o eixo dianteiro segue a pista e o traseiro vem arrastado atrás (corta a curva por dentro, como o do jogador)
+ const [fx0,fz0]=vgEm(q,a.s+hw),[fx1,fz1]=vgEm(q,a.s+hw+1.5),hp=Math.atan2(fx1-fx0,fz1-fz0),nx=Math.cos(hp),nz=-Math.sin(hp),fx=fx0+nx*a.wo,fz=fz0+nz*a.wo;
+ if(a.rx==null||Math.hypot(fx-a.rx,fz-a.rz)>wb*1.6||Math.hypot(fx-a.rx,fz-a.rz)<wb*.4){const [rx,rz]=vgEm(q,a.s-hw);a.rx=rx+nx*a.wo;a.rz=rz+nz*a.wo}
+ let dx=fx-a.rx,dz=fz-a.rz;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;a.rx=fx-dx*wb;a.rz=fz-dz*wb;
+ const h=Math.atan2(dx,dz);v.h=h;v.x=(fx+a.rx)/2;v.z=(fz+a.rz)/2;
+ // volante: ângulo entre a pista no eixo dianteiro e a direção do veículo
+ v.steer=(v.steer||0)+(clamp(angN(hp-h)*1.6,-.6,.6)-(v.steer||0))*Math.min(1,dt*8);v.speed=a.spd}
 /* olha para frente: veículos, jogador e semáforo */
-function vgFrente(a){const v=a.v;let gap=99;const ver=(o)=>{if(!o||o===v)return;const q=toL(v,o.x,o.z);if(q.z>0&&q.z<40&&Math.abs(q.x)<2.6+Math.min(2,q.z*.05)&&Math.abs((o._py||0)-(v._py||0))<2.6)gap=Math.min(gap,q.z-(o.hl||5)-(v.hl||6))};
+function vgFrente(a){const v=a.v;let gap=99;if((a.parado||0)>40&&!(G.mode==='drive'&&G.active&&Math.hypot(G.active.x-v.x,G.active.z-v.z)<25)){a.fura=6;a.parado=0}if(a.fura>0){a.fura-=.1;return 99}const ver=(o)=>{if(!o||o===v)return;const q=toL(v,o.x,o.z);if(q.z>0&&q.z<40&&Math.abs(q.x)<2.6+Math.min(2,q.z*.05)&&Math.abs((o._py||0)-(v._py||0))<2.6)gap=Math.min(gap,q.z-(o.hl||5)-(v.hl||6))};
  for(const b of VIAG){if((a.parado||0)>15&&(b.parado||0)>15&&VIAG.indexOf(a)<VIAG.indexOf(b))continue;ver(b.v)}if(G.mode==='drive')ver(G.active);else ver(P);for(const t of TR)if(!a.tr||(t!==a.tr&&t!==a.tr.reboque))ver(t);for(const x of AI)ver(x.v);
  a.cede=0;{const naRot=(x,z)=>ROTAS.some(R=>Math.hypot(x-R.x,z-R.z)<Math.max(R.A,R.B)+R.w*.6),euRot=naRot(v.x,v.z),me=Math.max(a.spd,1.5);
   const cruza=(o,jog)=>{if(!o||o===v||!o.g||!o.g.visible)return;const sp=Math.abs(o.speed||0);if(sp<1)return;const q=toL(v,o.x,o.z);if(q.z<3||q.z>34||Math.abs(q.x)<3.2||Math.abs(q.x)>34)return;
@@ -4856,12 +4863,16 @@ const doorsFull=(o,grp)=>{const ds=o.doors.filter(d=>d.grp===grp);return ds.leng
 
 /* ---------- desgaste visível: lataria amassa nas batidas, motor no limite solta fumaça ---------- */
 function amassar(v,lx,lz,imp){if(!v.glbRoot)return;const ms=corpoMeshes(v);if(!ms.length)return;const R=.8+Math.min(.9,imp*.05),D=Math.min(.2,imp*.013),nz=Math.sign(lz-(v.cz||0))||1;
+ // tudo em metros, no espaço do veículo (os modelos vêm em escalas diferentes; antes um amassado de 20 cm virava metros e a lataria "voava")
+ v.g.updateMatrixWorld(true);const gi=new THREE.Matrix4().copy(v.g.matrixWorld).invert(),M=new THREE.Matrix4(),Mi=new THREE.Matrix4(),p=new THREE.Vector3();
+ v.amassT=(v.amassT||0);if(v.amassT>40)return;v.amassT++;
  for(const m of ms){const g0=m.geometry,pa=g0.attributes.position;if(!pa||!(pa.array instanceof Float32Array))continue;
-  let a=pa,mex=false;for(let i=0;i<a.count;i++){const dx=a.getX(i)-lx,dz=a.getZ(i)-lz;if(Math.abs(dx)>R||Math.abs(dz)>R)continue;const y=a.getY(i);if(y<.25||y>(v.top||3.4)*.75)continue;const d=Math.hypot(dx,dz);if(d>R)continue;
-   if(!mex){mex=true;if(!m.userData.geoOrig){m.userData.geoOrig=g0;m.geometry=g0.clone();a=m.geometry.attributes.position}}
-   const k=Math.pow(1-d/R,2)*D*(.6+.4*Math.sin(i*12.9898));a.setZ(i,a.getZ(i)-nz*k);a.setX(i,a.getX(i)-Math.sign(a.getX(i))*k*.35)}
+  M.multiplyMatrices(gi,m.matrixWorld);Mi.copy(M).invert();
+  let a=pa,mex=false;for(let i=0;i<a.count;i++){p.fromBufferAttribute(a,i).applyMatrix4(M);const dx=p.x-lx,dz=p.z-lz;if(Math.abs(dx)>R||Math.abs(dz)>R)continue;if(p.y<.25||p.y>(v.top||3.4)*.75)continue;const d=Math.hypot(dx,dz);if(d>R)continue;
+   if(!mex){mex=true;if(!m.userData.geoOrig){m.userData.geoOrig=g0;m.geometry=g0.clone();a=m.geometry.attributes.position;p.fromBufferAttribute(a,i).applyMatrix4(M)}}
+   const k=Math.pow(1-d/R,2)*D*(.88+.12*Math.sin(i*12.9898));p.z-=nz*k;p.x-=Math.sign(p.x)*k*.35;p.applyMatrix4(Mi);a.setXYZ(i,p.x,p.y,p.z)}
   if(mex){a.needsUpdate=true;m.geometry.computeVertexNormals()}}}
-function desamassar(v){for(const m of corpoMeshes(v))if(m.userData.geoOrig){m.geometry.dispose();m.geometry=m.userData.geoOrig;delete m.userData.geoOrig}}
+function desamassar(v){v.amassT=0;for(const m of corpoMeshes(v))if(m.userData.geoOrig){m.geometry.dispose();m.geometry=m.userData.geoOrig;delete m.userData.geoOrig}}
 const FUM={pool:[],t:0,tex:null};
 /* asfalto molhado: céu refletido, poças e o reflexo esticado de faróis, lanternas e postes */
 const WET_N=16,WETU={uWetR:{value:0},uCamW:{value:new THREE.Vector3()},uSkyW:{value:new THREE.Color()},uLP:{value:Array.from({length:WET_N},()=>new THREE.Vector4())},uLC:{value:Array.from({length:WET_N},()=>new THREE.Vector3())}};
