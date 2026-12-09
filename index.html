@@ -235,7 +235,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 111 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 112 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -245,7 +245,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c111';
+const VERSAO='2026-12-09c112';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -546,18 +546,20 @@ function texPlaca(L,bw,bh,bg){const W=1024,H=Math.max(160,Math.round(W*bh/bw)),c
  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=bg;const b=Math.round(H*.045)+4;g.fillRect(b,b,W-2*b,H-2*b);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
  const fs=Math.min(H/(L.length+.7)*.72,W/(Math.max(...L.map(x=>x.length))*.56+1));g.font=`700 ${fs}px Rajdhani,"Arial Narrow",Arial,sans-serif`;
  L.forEach((x,i)=>g.fillText(x,W/2,H*(i+1)/(L.length+1)+2));const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
-function placa(r,sv,txt,sentido=1,cor='#1b6e3a'){const p=noPonto(r,Math.max(5,Math.min(r.L-5,sv))),t={x:p.t.x*sentido,z:p.t.z*sentido},h=Math.atan2(t.x,t.z),rx=-Math.cos(h),rz=Math.sin(h),ry=Math.atan2(-t.x,-t.z);
+let PLACA_OK=true;const PLACA_FILA=[];
+function placa(r,sv,txt,sentido=1,cor='#1b6e3a'){if(r.pts&&!r.altA&&r.elev!==false&&!PLACA_OK){PLACA_FILA.push([r,sv,txt,sentido,cor]);return}
+ const y0=(()=>{try{return altS(r,Math.max(5,Math.min(r.L-5,sv)))||0}catch(e){return 0}})();const p=noPonto(r,Math.max(5,Math.min(r.L-5,sv))),t={x:p.t.x*sentido,z:p.t.z*sentido},h=Math.atan2(t.x,t.z),rx=-Math.cos(h),rz=Math.sin(h),ry=Math.atan2(-t.x,-t.z);
  const L=linhasPlaca(txt),lg=Math.max(...L.map(x=>x.length)),q=chunk(p.x,p.z).g,cinza=mat(0x8f969c);
  if(L.length>1||lg>20){// pórtico: postes fora da pista, viga alta, placa com texto nos dois lados
   const bw=Math.min(r.w*.92,Math.max(7,lg*.5+1.5)),bh=L.length*.95+.55,yB=5.8+bh/2,half=r.w/2+1.4,yv=yB+bh/2+.25;
-  for(const s of [-1,1]){const px=p.x+rx*half*s,pz=p.z+rz*half*s;if(sobreEstrada(px,pz,r,.6))continue;box(.32,yv+.2,.32,cinza,px,(yv+.2)/2,pz,q);solidR(px,pz,.25,.25,0,true)}
-  const vg=new THREE.Mesh(new THREE.BoxGeometry(2*half+.6,.32,.32),cinza);vg.position.set(p.x,yv,p.z);vg.rotation.y=ry;q.add(vg);
-  const tx=texPlaca(L,bw,bh,cor);for(const f of [0,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({map:tx}));m.position.set(p.x-t.x*(f?-.06:.06),yB,p.z-t.z*(f?-.06:.06));m.rotation.y=ry+(f?Math.PI:0);q.add(m)}
+  for(const s of [-1,1]){const px=p.x+rx*half*s,pz=p.z+rz*half*s;if(sobreEstrada(px,pz,r,.6))continue;box(.32,y0+yv+.2,.32,cinza,px,(y0+yv+.2)/2,pz,q);solidR(px,pz,.25,.25,0,true)}
+  const vg=new THREE.Mesh(new THREE.BoxGeometry(2*half+.6,.32,.32),cinza);vg.position.set(p.x,y0+yv,p.z);vg.rotation.y=ry;q.add(vg);
+  const tx=texPlaca(L,bw,bh,cor);for(const f of [0,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({map:tx}));m.position.set(p.x-t.x*(f?-.06:.06),y0+yB,p.z-t.z*(f?-.06:.06));m.rotation.y=ry+(f?Math.PI:0);q.add(m)}
   return}
  // placa lateral: inteira fora da pista
  const bw=Math.max(3.2,lg*.46+1.4),bh=1.5,off=r.w/2+1.6+bw/2,x=p.x+rx*off,z=p.z+rz*off;
- for(const s of [-1,1]){const px=x+Math.cos(ry)*s*(bw/2-.35),pz=z-Math.sin(ry)*s*(bw/2-.35);box(.16,3.4,.16,cinza,px,1.7,pz,q);solidR(px,pz,.15,.15,0,true)}
- const tx=texPlaca(L,bw,bh,cor);const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({map:tx}));m.position.set(x,2.9,z);m.rotation.y=ry;q.add(m);
+ for(const s of [-1,1]){const px=x+Math.cos(ry)*s*(bw/2-.35),pz=z-Math.sin(ry)*s*(bw/2-.35);box(.16,y0+3.4,.16,cinza,px,(y0+3.4)/2,pz,q);solidR(px,pz,.15,.15,0,true)}
+ const tx=texPlaca(L,bw,bh,cor);const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({map:tx}));m.position.set(x,y0+2.9,z);m.rotation.y=ry;q.add(m);
  const bk=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),cinza);bk.position.set(x+t.x*.03,2.9,z+t.z*.03);bk.rotation.y=ry+Math.PI;q.add(bk)}
 const fmtKm=m=>(m/1000).toFixed(1).replace('.',',')+' km';
 /* ---------- cidades ---------- */
@@ -1577,7 +1579,7 @@ const vgOff=w=>w>16?7.3:w<13?3:3.5;
 function vgSuave(P,it=2){for(let k=0;k<it;k++){const o=[P[0]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(P[P.length-1]);P=o}return P}
 function vgDensa(P,st=2){const o=[P[0]];for(let i=1;i<P.length;i++){const a=o[o.length-1],b=P[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<.4)continue;const n=Math.ceil(d/st);for(let k=1;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o}
 /* rota pela estrada, já na faixa da direita e com as curvas arredondadas */
-function vgRota(a,b){if(!VG_GRID)vgGrade();let P=gpsRota({x:a[0],z:a[1]},{x:b[0],z:b[1]});P=vgDensa(P,4);const n=P.length,o=[];
+function vgRota(a,b){if(!VG_GRID)vgGrade();let P=gpsRota({x:a[0],z:a[1]},{x:b[0],z:b[1]},true);P=vgDensa(P,4);const n=P.length,o=[];
  // curvas com raio de verdade: média móvel dos pontos (cantos de 90° viram arcos de ~10 m)
  const M=P.map((p,i)=>{if(i<2||i>n-3)return p;let x=0,z=0;for(let k=-2;k<=2;k++){x+=P[i+k][0];z+=P[i+k][1]}return[x/5,z/5]});
  // deslocamento para a faixa da direita, também suavizado (a largura muda aos saltos perto de outra pista e fazia zigue-zague)
@@ -5285,13 +5287,15 @@ function gpsMontar(){const key=new Map(),N=[],A=[],dono=[];
   for(const o of os){cad(ts.map(t=>no(c.x+t,c.z+o,'c'+ci)));cad(ts.map(t=>no(c.x+o,c.z+t,'c'+ci)))}});
  const pontas=[];ROADS.forEach((r,ri)=>{const ids=[];for(let i=0;i<r.pts.length;i+=5)ids.push(no(r.pts[i][0],r.pts[i][1],'r'+ri));const L=r.pts[r.pts.length-1];ids.push(no(L[0],L[1],'r'+ri));if(r.alca)for(let i=1;i<ids.length;i++)ligaD(ids[i-1],ids[i]);else cad(ids);pontas.push([ids[0],ri,0],[ids[ids.length-1],ri,1])});
  for(const [p,ri,fim] of pontas){let best=-1,bd=45;for(let i=0;i<N.length;i++){if(dono[i]==='r'+ri)continue;const d=Math.hypot(N[i][0]-N[p][0],N[i][1]-N[p][1]);if(d<bd){bd=d;best=i}}if(best>=0){if(!ROADS[ri].alca)liga(p,best);else if(fim)ligaD(p,best);else ligaD(best,p)}}
- GPS={N,A}}
+ // NPCs evitam as alças elevadas (trevos e retornos por cima): pegam um caminho mais longo pelo chão quando existe
+ const pen=new Float32Array(N.length).fill(1);for(let i=0;i<N.length;i++){const d=dono[i];if(d&&d[0]==='r'){const r=ROADS[+d.slice(1)];if(r&&r.alca&&r.altA&&Math.max(...r.altA)>1.5)pen[i]=40}}
+ GPS={N,A,pen}}
 function gpsPerto(x,z){let b=0,bd=1e18;const N=GPS.N;for(let i=0;i<N.length;i++){const d=(N[i][0]-x)**2+(N[i][1]-z)**2;if(d<bd){bd=d;b=i}}return b}
-function gpsRota(a,b){if(!GPS)gpsMontar();const N=GPS.N,A=GPS.A,s=gpsPerto(a.x,a.z),t=gpsPerto(b.x,b.z);if(s===t)return[[a.x,a.z],[b.x,b.z]];
+function gpsRota(a,b,npc){if(!GPS)gpsMontar();const PN=npc&&GPS.pen;const N=GPS.N,A=GPS.A,s=gpsPerto(a.x,a.z),t=gpsPerto(b.x,b.z);if(s===t)return[[a.x,a.z],[b.x,b.z]];
  const g=new Float64Array(N.length).fill(1e18),pr=new Int32Array(N.length).fill(-1),fe=new Uint8Array(N.length),H=[],h=i=>Math.hypot(N[i][0]-N[t][0],N[i][1]-N[t][1]);
  const push=(f,i)=>{H.push([f,i]);let k=H.length-1;while(k){const p=(k-1)>>1;if(H[p][0]<=H[k][0])break;[H[p],H[k]]=[H[k],H[p]];k=p}};
  const pop=()=>{const r=H[0],l=H.pop();if(H.length){H[0]=l;let k=0;for(;;){const a2=2*k+1,b2=a2+1;let m=k;if(a2<H.length&&H[a2][0]<H[m][0])m=a2;if(b2<H.length&&H[b2][0]<H[m][0])m=b2;if(m===k)break;[H[m],H[k]]=[H[k],H[m]];k=m}}return r};
- g[s]=0;push(h(s),s);while(H.length){const [,i]=pop();if(fe[i])continue;fe[i]=1;if(i===t)break;for(const [j,d] of A[i]){const ng=g[i]+d;if(ng<g[j]){g[j]=ng;pr[j]=i;push(ng+h(j),j)}}}
+ g[s]=0;push(h(s),s);while(H.length){const [,i]=pop();if(fe[i])continue;fe[i]=1;if(i===t)break;for(const [j,d] of A[i]){const ng=g[i]+(PN?d*Math.max(PN[i],PN[j]):d);if(ng<g[j]){g[j]=ng;pr[j]=i;push(ng+h(j),j)}}}
  if(pr[t]<0)return[[a.x,a.z],[b.x,b.z]];const out=[[b.x,b.z]];for(let i=t;i>=0;i=pr[i])out.push(N[i]);out.push([a.x,a.z]);return out.reverse()}
 /* rotas ativas: amarela (trabalho) e roxa (marcação manual); refeitas quando o alvo muda ou o veículo sai da rota */
 G.rotas={job:null,man:null};G.wpMan=null;
