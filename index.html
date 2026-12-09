@@ -287,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 123 · 09/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 124 · 09/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c123';
+const VERSAO='2026-12-09c124';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -386,18 +386,26 @@ const LUZPOS=[],BUMPS=[],CALC=.15; // luz dos postes no chão, quebra-molas, alt
  const pi=new THREE.InstancedMesh(new THREE.CylinderGeometry(.1,.14,7,6),mat(0x50555b),lp.length),hi=new THREE.InstancedMesh(new THREE.BoxGeometry(.9,.22,.5),LAMPM,lp.length),o=new THREE.Object3D();
  lp.forEach((p,i)=>{LUZPOS.push([p[0]+(Math.abs(p[0]-Math.round(p[0]/120)*120-8.6)<.1?-3.5:0),p[1]+(Math.abs(p[1]-Math.round(p[1]/120)*120-8.6)<.1?-3.5:0)]);o.position.set(p[0],3.5,p[1]);o.updateMatrix();pi.setMatrixAt(i,o.matrix);o.position.set(p[0],7,p[1]);o.updateMatrix();hi.setMatrixAt(i,o.matrix)});scene.add(pi,hi)}
 
-/* rodoviária */
-const BAYX=[24,40,56,72,88];const bays=[null,null,null,null,null];
+/* rodoviária (Terminal Tietê): prédio de concreto de dois andares ocupando a quadra toda, 11 plataformas numeradas
+   (as 5 primeiras recebem os ônibus do jogo; nas outras ficam alguns ônibus parados para dar a cara de terminal cheio) */
+const BAYX=[24,32,40,48,56];const bays=[null,null,null,null,null];
 const bayPose=i=>({x:BAYX[i],z:-88,h:Math.PI});
-{box(100,9,14,mat(0xb9b6ae),60,4.5,-106);solid(60,-106,50,7);box(102,1.6,16,mat(0x9e9b93),60,9.8,-105);
- box(96,3,.1,GLASS,60,1.9,-98.97,scene,false);
- sign('TERMINAL RODOVIÁRIO TIETÊ',40,2.6,60,9.8,-96.94,0,'#9e9b93','#1d1d1d');
- box(100,.25,5,mat(0xb9b4aa),60,.125,-96.5);solid(60,-96.5,50,2.5);
- box(104,.8,19,mat(0xa9a69e),60,6.2,-89.5);for(let x=8;x<=112;x+=8)box(.5,.9,19,mat(0x8f8c84),x,5.5,-89.5);
- for(let x=16;x<=104;x+=16){box(1.3,5.8,1.3,mat(0x9e9b93),x,2.9,-97.4);box(2.6,.8,2.6,mat(0x9e9b93),x,5.6,-97.4)}
- const wl=mat(0xf4f1ea);for(const x of [16,32,48,64,80,96])flat(.22,16,wl,x,.03,-86);
- BAYX.forEach((x,i)=>{groundText(String(i+1),3,x,-80);sign(String(i+1),1.4,1.2,x-3,4.6,-96.6,0,'#1f7a3a','#ffffff');sign('PLATAFORMA '+(i+1),4.2,.8,x,4.9,-93.9,0,'#1f7a3a','#ffffff')});
- for(const x of [8,112])box(.6,.6,1.8,mat(0x8d9398),x,.3,-60);}
+const TIETE_X=[24,32,40,48,56,64,72,80,88,96,104];
+{const CONC=mat(0xbdb29b),CONC2=mat(0xb1a68f),MBQ=[];
+ box(98,4.2,12,mat(0xa79e8a),60,2.1,-103.4);box(96,4,.1,GLASS,60,2.1,-97.35,scene,false);
+ box(98,7.6,13,CONC,60,8,-102.9);box(98.8,.9,13.8,CONC2,60,12.2,-102.9);solid(60,-102.9,49,6.6);
+ box(94,1.7,.12,mat(0x2a3036),60,9.6,-96.36,scene,false);box(94,1.7,.12,mat(0x2a3036),60,9.6,-109.44,scene,false);
+ for(let x=12;x<=108;x+=8)MBQ.push([x,2.1,-96.3,0xb7ac95,1.3,4.2,1.3]);
+ for(let x=18;x<=102;x+=12)MBQ.push([x,13,-104,0x8d949b,3,1.6,2.2]);
+ sign('Terminal Rodoviário Tietê',34,2.6,60,6.3,-96.3,0,'#bdb29b','#1f4f9c');sign('Terminal Rodoviário Tietê',34,2.6,60,6.3,-109.5,Math.PI,'#bdb29b','#1f4f9c');
+ box(98,.25,3.6,mat(0xb9b4aa),60,.125,-94.6);solid(60,-94.6,49,1.8);
+ box(98,.45,15,mat(0xddd8cd),60,5.9,-88.6);for(let x=12;x<=108;x+=8)MBQ.push([x,6.25,-88.6,0xc4beb2,.4,.35,15]);
+ const wl=mat(0xf4f1ea),am=new THREE.MeshLambertMaterial({color:0xf2c12e,polygonOffset:true,polygonOffsetFactor:-6});
+ for(let x=20;x<=108;x+=8)flat(.22,15,wl,x,.03,-87.5);flat(92,.3,am,64,.03,-79.6);
+ TIETE_X.forEach((x,i)=>{const n=String(i+1);groundText(n,2.6,x,-81.5);sign(n,1.5,1.3,x,4.4,-81.3,0,'#1f7a3a','#ffffff');
+  MBQ.push([x-3.6,.55,-93.6,0x2f8a3a,.08,1.1,2.6],[x-3.6,1.1,-93.6,0x2f8a3a,.1,.08,2.7])});
+ for(const x of [8,112])box(.6,.6,1.8,mat(0x8d9398),x,.3,-60);
+ setTimeout(()=>{const B=MBk();for(const q of MBQ)mbAdd(B,UB,q[0],q[1],q[2],0,q[3],q[4],q[5],q[6]);mbMesh(B,CMAT,scene)},0)}
 /* oficina */
 const POI={station:{x:60,z:-60},shop:{x:-60,z:-50},fuel:{x:-60,z:35},depot:{x:60,z:35}};
 {building(-60,-98,50,26,9,mat(0x5b6670));box(22,6.5,.1,mat(0x2c3238),-60,3.25,-84.93,scene,false);sign('OFICINA',14,2.2,-60,7.6,-84.9,0,'#c8312e');pad('OFICINA','#ffb020',24,24,-60,-50)}
@@ -6002,8 +6010,16 @@ function cargaTick(){const t=performance.now()-CARG.t0,P=CARG_P,feito=p=>p[1]()|
  let fr=n/P.length;if(agora&&agora===P[4]&&CARG.npc.ids.length)fr+=CARG.npc.f/CARG.npc.ids.length/P.length;
  const b=$('cargaBar'),tx=$('cargaTx'),b2=$('ctBar'),t2=$('ctTx');if(b)b.style.width=Math.round(fr*100)+'%';if(b2)b2.style.width=Math.round(fr*100)+'%';if(t2)t2.textContent=agora?'Preparando '+agora[0]+'… '+Math.round(fr*100)+'%':'Pronto!';
  if(tx)tx.textContent=agora?'Preparando '+agora[0]+(agora===P[4]?` (${CARG.npc.f}/${CARG.npc.ids.length})`:'')+'… '+Math.round(fr*100)+'%':'✓ Tudo pronto';
- if(n===P.length){CARG.ok=true;clearInterval(CARG.iv);try{if(MUS.el){const d=performance.now()-MUS.t0;setTimeout(()=>musFade(5),Math.max(0,8000-d))}}catch(e){}setTimeout(()=>cargaTela(false),600);const c=$('carga');if(c)c.classList.add('ok');if(CARG.quer){CARG.quer=false;$('play').textContent='Jogar';startGame()}}}
+ if(n===P.length){CARG.ok=true;clearInterval(CARG.iv);setTimeout(()=>{try{tieteFixos()}catch(e){}},300);try{if(MUS.el){const d=performance.now()-MUS.t0;setTimeout(()=>musFade(5),Math.max(0,8000-d))}}catch(e){}setTimeout(()=>cargaTela(false),600);const c=$('carga');if(c)c.classList.add('ok');if(CARG.quer){CARG.quer=false;$('play').textContent='Jogar';startGame()}}}
 CARG.iv=setInterval(cargaTick,250);
+const FIXOS=[];
+async function tieteFixos(){if(FIXOS.length||G.model!=='glb')return;const ids=CARG.npc.ids.filter(id=>{const d=busDef(id);return d&&d.tipo==='coach'&&!naLixeira(id)&&npcPronto(id)});if(!ids.length)return;
+ const vagas=[6,7,9,10].map(i=>TIETE_X[i-1]);let k=0;
+ for(const x of vagas){const id=ids[k++%ids.length],d=busDef(id),M=MODELS[id+(d.prof.leve?'_leve':'')]||MODELS[id];if(!M)continue;
+  try{const v=makeVehicle('bus',0xd9dcdf,true);applyGLB(v,M,d);v.x=x;v.z=-88;v.h=Math.PI;v.g.position.set(x,0,-88);v.g.rotation.y=Math.PI;
+   const L=(G.frotaNPC||[]).filter(q=>q.f&&q.f.c1&&(q.onde||'todos')!=='nenhum'&&q.onde!=='urb');if(L.length){v.pintNPC=true;v.pintRemote=L[k%L.length].f;try{await pinturaSimples(v)}catch(e){}}
+   npcJuntar(v);solidR(x,-88,1.35,6.6,0);FIXOS.push(v)}catch(e){console.warn('tiete fixo',e)}}}
+
 /* ---------- abertura (vídeo Kitsune Systems, sem pular) → tela de carregamento com fotos e dicas → entrada ---------- */
 const DICAS=['Ligue o motor com ⏻ antes de sair; o freio de mão (P) segura o veículo parado.',
  'Na oficina, toque em “🔧 Suspensão” para subir ou abaixar o seu veículo olhando ele de fora.',
@@ -6071,7 +6087,7 @@ function npcJuntar(v){if(!v||!v.glbRoot||PV.includes(v)||v.vitrine)return;const 
 /* NPC longe: some de vista além de ~240 m (a névoa já esconde) e só faz sombra quando está perto */
 {let tl=0;const L=now=>{requestAnimationFrame(L);if(now-tl<300)return;tl=now;const cx=camera.position.x,cz=camera.position.z;
  const ver=v=>{if(!v||!v.glbRoot)return;const d=Math.hypot(v.g.position.x-cx,v.g.position.z-cz),vis=d<240,som=d<45;if(v.glbRoot.visible!==vis)v.glbRoot.visible=vis;if(v.somb!==som){v.somb=som;v.glbRoot.traverse(o=>{if(o.isMesh){if(o.userData.cs0===undefined)o.userData.cs0=o.castShadow;o.castShadow=som&&o.userData.cs0}})}};
- for(const a of VIAG)ver(a.v);for(const a of AI)ver(a.v)};requestAnimationFrame(L)}
+ for(const a of VIAG)ver(a.v);for(const a of AI)ver(a.v);for(const v of FIXOS)ver(v)};requestAnimationFrame(L)}
 /* ---------- painel de desempenho (admin): FPS e cada travada com a causa ---------- */
 const PERF={on:false,m:[],log:[],fr:[],t:0,el:null};
 const perfMede=(nome,f)=>function(...a){const t=performance.now();try{return f.apply(this,a)}finally{const d=performance.now()-t;if(d>6)PERF.m.push(nome+' '+Math.round(d)+' ms')}};
