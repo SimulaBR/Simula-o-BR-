@@ -289,7 +289,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c121';
+const VERSAO='2026-12-09c121b';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -5981,7 +5981,7 @@ const DICAS=['Ligue o motor com ⏻ antes de sair; o freio de mão (P) segura o 
  'Personalize a pintura no menu ☰ → Garagem: cores, faixas, nomes e logos.',
  'No “📥 Baixar o jogo” o SimulaBr fica guardado no celular e abre mais rápido.',
  'Salas online aceitam até 15 jogadores: crie a sua no menu ☰ → Trabalhos.'];
-const ABR={fotos:['midia/fotos/f1.jpg','midia/fotos/f2.jpg','midia/fotos/f3.jpg','midia/fotos/f4.jpg','midia/fotos/f5.jpg'],i:0,iv:null,fim:false};
+const ABR={fotos:['midia/fotos/f1.jpg','midia/fotos/f2.jpg','midia/fotos/f3.jpg','midia/fotos/f4.jpg'],i:0,iv:null,fim:false};
 function abrFim(){if(ABR.fim)return;ABR.fim=true;const a=$('abert'),v=$('abVid');try{v.pause()}catch(e){}a.classList.remove('on');if(!CARG.ok)cargaTela(true)}
 function cargaTela(on){const t=$('cargaT');if(!t)return;if(!on){t.classList.remove('on');clearInterval(ABR.iv);ABR.iv=null;return}t.classList.add('on');
  const A=$('ctA'),B=$('ctB'),troca=()=>{const im=ABR.i%2?B:A,ou=ABR.i%2?A:B;im.src=ABR.fotos[ABR.i%ABR.fotos.length];im.onload=()=>{im.classList.add('on');ou.classList.remove('on')};$('ctDica').textContent='💡 '+DICAS[ABR.i%DICAS.length];ABR.i++};
