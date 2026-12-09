@@ -167,6 +167,8 @@ html,body{background:#0b0d10}
 #menu .mTabs button.on{background:var(--acc);color:#111;border-color:var(--acc)}
 #suspP{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:7;width:min(380px,46vw);background:rgba(13,17,23,.92);border:1px solid #2a3240;border-radius:12px;padding:10px 12px;display:none;box-sizing:border-box}#suspP.on{display:block}
 #suspP .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#placaP{position:fixed;right:calc(10px + var(--sr,0px));top:50%;transform:translateY(-50%);z-index:9;width:min(400px,48vw);max-height:calc(100dvh - 20px);overflow:auto;background:rgba(13,17,23,.93);border:1px solid #2a3240;border-radius:12px;padding:10px 12px;display:none;box-sizing:border-box}#placaP.on{display:block}
+#placaP .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #start{z-index:8!important;background:radial-gradient(ellipse at 50% 35%,rgba(8,11,16,.15),rgba(5,7,10,.85) 80%)}
 #start .card.st2{background:rgba(13,17,23,.82);border:1px solid rgba(255,194,51,.2);box-shadow:0 20px 60px rgba(0,0,0,.55);max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}
 #start .stLogo{display:flex;align-items:center;gap:14px}#start .stLogo img{width:clamp(52px,8vw,84px);height:auto;border-radius:20%;box-shadow:0 6px 20px rgba(0,0,0,.45)}
@@ -285,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 122 · 09/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 123 · 09/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -295,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c122';
+const VERSAO='2026-12-09c123';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2880,7 +2882,7 @@ function applyGLB(v,M,def){const PR={...def.prof};{const F=farolCfg(def.id);if(F
   const arcos=[],e=entradaPlug(PR.plug,arcos);root.add(e);for(const a of arcos)root.add(a);for(const d of G2.doors)if(d.plug)d.plug.ent=e}catch(e){console.warn('entrada plug',e)}
  if(PR.rodas&&RODA)montarRodas(root,G2,PR);
  montarLuzes(root,G2,v.hm,def);
- try{const L=PR.lamps||{},tl=PR.semPlaca?null:(L.tail||[])[0],hd=PR.semPlaca?null:(L.head||[])[0];if(tl)placaPor(root,v,0,Math.max(.5,tl[1]-.42),tl[2]-.03,false);if(hd)placaPor(root,v,0,Math.max(.45,hd[1]-.25),hd[2]+.03,true)}catch(e){}
+ try{const P=placaCfg(def);v.placaMs=[];for(const k of ['t','f']){const q=P[k];if(!q||!q.on)continue;const m=placaPor(root,v,q.x||0,q.y,q.z,k==='f');m.rotation.x=(q.rx||0)*Math.PI/180;m.userData.lado=k;v.placaMs.push(m)}}catch(e){}
  {const lc=lantCfgV(v,def);if(lc){try{G2.lant=montarLant(root,lc,def.id)}catch(e){console.warn('lanterna',e)}}}
  if(PR.interior!=='none'){const ig=new THREE.Group();ig.name='interiorProc';ig.position.z=PR.intZ||0;root.add(ig);interior(ig,PR.interior)}
  {let ig=null;for(const ch of root.children){let tem=false;ch.traverse(o=>{if(o.isMesh&&G2.intMesh.includes(o))tem=true});if(tem){ig=ig||new THREE.Group();ig.add(ch)}}
@@ -3456,7 +3458,7 @@ async function netTrocar(r){if(G.carregando&&performance.now()-(G.carregandoT||0
 /* ---- ajustes do administrador (valem para todos) ---- */
 G.farolArq={};G.farolLocal=(()=>{try{return JSON.parse(localStorage.getItem('sb_farol_aj')||'{}')}catch(e){return{}}})();
 async function netAjustes(){if(!NET.sb)return;const {data,error}=await NET.sb.from('ajustes').select('*');if(error||!data)return;
- for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}try{lixoNPC()}catch(e){}continue}if(a.modelo==='_frota_npc'){G.frotaNPC=(a.dados&&a.dados.lista)||[];frotaPadrao();continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
+ for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}try{lixoNPC()}catch(e){}continue}if(a.modelo==='_frota_npc'){G.frotaNPC=(a.dados&&a.dados.lista)||[];frotaPadrao();continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='placa'){G.placaArq[a.modelo]=a.dados;try{placaReaplicar(a.modelo)}catch(e){}}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
 async function netSalvarAjuste(modelo,tipo,dados){if(!NET.user||!ehAdm())return false;
  const {error}=await NET.sb.from('ajustes').upsert({modelo,tipo,dados,atualizado_em:new Date().toISOString(),atualizado_por:NET.user.id});if(error){toast('Não salvei no servidor: '+netErro(error),4000);return false}return true}
 
@@ -3495,7 +3497,7 @@ function abrirAdm(){if(!ehAdm())return;if(G.menu)toggleMenu(false);let el=$('adm
 function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).map(b=>({id:b.id,tipo:CAT_TIPO[b.tipo],nome:b.nome})),...Object.keys(CARR_TIPOS).map(k=>({id:'carreta_'+k,tipo:'carreta',nome:'Carreta '+CARR_TIPOS[k].n}))];
  const st={beta:'🧪 Beta (só você)',publico:'✅ Público',oculto:'🚫 Fora da loja'};
  let h=`<div class="card"><div class="row"><h2 style="font-size:22px">🛠 Administrador</h2><button class="btn" data-a="x">Fechar</button></div>
-  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button><button class="btn" data-a="sons">🔊 Sons dos veículos</button><button class="btn pri" data-a="frotanpc">🎨 Pinturas dos ônibus NPCs</button><button class="btn" data-a="perf">📊 Desempenho (${PERF.on?'ligado':'desligado'})</button></div>
+  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button><button class="btn" data-a="placaveic">🪪 Placas do veículo</button><button class="btn" data-a="sons">🔊 Sons dos veículos</button><button class="btn pri" data-a="frotanpc">🎨 Pinturas dos ônibus NPCs</button><button class="btn" data-a="perf">📊 Desempenho (${PERF.on?'ligado':'desligado'})</button></div>
   <h4>🎁 Doar XP e dinheiro</h4>${xpOn()?`<div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><input id="doU" placeholder="usuário do jogador" style="width:170px"><label>XP <input id="doX" type="number" min="0" step="100" value="0" style="width:90px"></label><label>R$ <input id="doD" type="number" min="0" step="1000" value="0" style="width:110px"></label><button class="btn pri" data-a="doar">Doar</button></div>`:'<p class="note" style="margin:0">Rode o arquivo <b>banco/atualizacao_7.sql</b> no Supabase para ligar o XP e a doação.</p>'}
   <div id="admSu"></div><div id="admSk"></div>
   <h4>Veículos</h4><p class="note" style="margin:0 0 6px">Veículo novo entra como <b>Beta</b>: só você vê e testa. Aprovou? Mude para <b>Público</b>, defina o preço e salve. <b>🗑 Lixeira</b>: o veículo some para todos os jogadores (da loja, da garagem e de quem já tem); só você continua vendo. Dá para tirar da lixeira quando quiser.</p>`;
@@ -3505,7 +3507,7 @@ function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).ma
  el.innerHTML=h+'</div>';desenharAdmSkins($('admSk'));desenharAdmSusp($('admSu'));
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,row=b.closest('.admV');
   if(a==='x'){el.className='';return}
-  if(a==='placas'){el.className='';abrirEditorPlacas();return}
+  if(a==='placas'){el.className='';abrirEditorPlacas();return}if(a==='placaveic'){el.className='';abrirPlacas();return}
   if(a==='frotanpc'){abrirFrotaNPC();return}if(a==='perf'){PERF.on=!PERF.on;perfDesenha(true);el.className='';toast(PERF.on?'Painel de desempenho ligado':'Painel de desempenho desligado',1800);return}if(a==='sons'){desenharSons(el);return}
   if(a==='luzes'){el.className='';abrirLuzes();return}
   if(a==='lantpc'){el.className='';abrirAjLant();return}
@@ -4118,6 +4120,31 @@ function abrirSusp(){const v=G.active;if(!v||!v.busId)return;let p=$('suspP');if
  p.innerHTML=`<div class="row"><b>🔧 Suspensão · ${esc(busDef(v.busId).nome)}</b><button class="btn" data-x>Pronto</button></div><p class="note" style="margin:4px 0">Arraste e veja o veículo subir e descer. Fica salvo sozinho.</p>${htmlSusp(v.busId)}`;
  ligarSusp(p);p.querySelector('[data-x]').onclick=fecharSusp;p.classList.add('on');G.suspCam={t0:performance.now(),v}}
 function fecharSusp(){const p=$('suspP');if(p)p.classList.remove('on');G.suspCam=null}
+/* ---------- placas: posição padrão pelas lanternas/faróis; o administrador acerta frente e traseira de cada modelo ---------- */
+G.placaArq=G.placaArq||{};
+function placaPadrao(def){const PR=def.prof||{},L=PR.lamps||{},tl=(L.tail||[])[0],hd=(L.head||[])[0];
+ return{t:tl?{on:!PR.semPlaca,x:0,y:+Math.max(.5,tl[1]-.42).toFixed(3),z:+(tl[2]-.03).toFixed(3),rx:0}:null,f:hd?{on:!PR.semPlaca,x:0,y:+Math.max(.45,hd[1]-.25).toFixed(3),z:+(hd[2]+.03).toFixed(3),rx:0}:null}}
+function placaCfg(def){const p=placaPadrao(def),a=(G.placaPrev&&G.placaPrev.id===def.id?G.placaPrev.d:null)||G.placaArq[def.id];if(!a)return p;const o={};for(const k of ['t','f'])o[k]=a[k]?Object.assign({},p[k]||{x:0,y:.6,z:k==='t'?-5:5,rx:0},a[k]):p[k];return o}
+function placaAplicaV(v){const def=busDef(v.busId);if(!def||!v.placaMs)return;const P=placaCfg(def);
+ for(const k of ['t','f']){const q=P[k];let m=v.placaMs.find(m=>m.userData.lado===k);if(!q){if(m)m.visible=false;continue}
+  if(!m&&q.on&&v.glbRoot){m=placaPor(v.glbRoot,v,q.x||0,q.y,q.z,k==='f');m.userData.lado=k;v.placaMs.push(m)}if(!m)continue;m.visible=!!q.on;m.position.set(q.x||0,q.y,q.z);m.rotation.x=(q.rx||0)*Math.PI/180}}
+function placaReaplicar(id){for(const v of [...PV,...VIAG.map(a=>a.v),...AI.map(a=>a.v)])if(v&&v.busId===id)try{placaAplicaV(v)}catch(e){}}
+function abrirPlacas(){const v=G.active;if(!v||!v.busId||!v.glbRoot){toast('Entre num veículo 3D para ajustar as placas',2500);return}const id=v.busId,def=busDef(id);
+ G.placaPrev={id,d:JSON.parse(JSON.stringify(placaCfg(def)))};const D=G.placaPrev.d;for(const k of ['t','f'])if(!D[k])D[k]={on:false,x:0,y:.6,z:k==='t'?-(def.prof.hl||5):(def.prof.hl||5),rx:0};
+ let p=$('placaP');if(!p){p=document.createElement('div');p.id='placaP';document.body.appendChild(p);for(const ev of ['pointerdown','pointerup','touchstart','click','wheel','keydown'])p.addEventListener(ev,e=>e.stopPropagation(),{passive:true})}
+ const sl=(k,c,nome,min,max,st,fat)=>`<label class="pcL">${nome} <b data-pv="${k}${c}">${(D[k][c]*(fat||1)).toFixed(fat?0:2)}</b><input type="range" data-pq="${k}:${c}:${fat||1}" min="${min}" max="${max}" step="${st}" value="${D[k][c]*(fat||1)}"></label>`;
+ const bloco=(k,t)=>{const z0=D[k].z;return `<div class="bsT" style="margin-top:8px">${t} <label style="font-weight:400;margin-left:8px"><input type="checkbox" data-pon="${k}" ${D[k].on?'checked':''}> mostrar</label> <button class="btn" data-pver="${k}" style="padding:3px 10px">👁 Ver</button></div>
+  <div class="pcG">${sl(k,'y','Altura (m)',.15,3,.01)}${sl(k,'z','Frente/trás (m)',(z0-1.2).toFixed(2),(z0+1.2).toFixed(2),.01)}${sl(k,'x','Lado (m)',-1,1,.01)}${sl(k,'rx','Inclinação (°)',-40,40,1,1)}</div>`};
+ p.innerHTML=`<div class="row"><b>🪪 Placas · ${esc(def.nome)}</b><button class="btn" data-px>Fechar</button></div><p class="note" style="margin:4px 0">Arraste e veja a placa mudar na hora. “Salvar para todos” grava para todos os jogadores.</p>${bloco('t','Traseira')}${bloco('f','Dianteira')}
+  <div class="row" style="margin-top:10px;justify-content:flex-start;gap:8px"><button class="btn pri" data-psalva>💾 Salvar para todos</button><button class="btn" data-ppad>↺ Voltar ao padrão</button></div>`;
+ const ap=()=>{placaReaplicar(id)};
+ p.querySelectorAll('[data-pq]').forEach(i=>{const [k,c,f]=i.dataset.pq.split(':');i.oninput=()=>{D[k][c]=(+i.value)/(+f);p.querySelector(`[data-pv="${k}${c}"]`).textContent=(+i.value).toFixed(+f===1&&c!=='rx'?2:0);G.placaCam={lado:k,t0:performance.now()};ap()}});
+ p.querySelectorAll('[data-pon]').forEach(c=>c.onchange=()=>{D[c.dataset.pon].on=c.checked;ap()});
+ p.querySelectorAll('[data-pver]').forEach(b=>b.onclick=()=>{G.placaCam={lado:b.dataset.pver,t0:performance.now()}});
+ p.querySelector('[data-px]').onclick=()=>{p.classList.remove('on');G.placaCam=null;G.placaPrev=null;placaReaplicar(id)};
+ p.querySelector('[data-ppad]').onclick=()=>{G.placaPrev={id,d:placaPadrao(def)};delete G.placaArq[id];abrirPlacas();ap()};
+ p.querySelector('[data-psalva]').onclick=async()=>{const d=JSON.parse(JSON.stringify(D));G.placaArq[id]=d;const ok=await netSalvarAjuste(id,'placa',d);toast(ok?'Placas salvas para todos':'Não salvei no servidor (ficou só aqui)',2500)};
+ p.classList.add('on');G.placaCam={lado:'t',t0:performance.now()};ap()}
 function ligarSusp(el){el.querySelectorAll('[data-su]').forEach(i=>{const v=G.active;if(!v||!v.busId)return;const id=v.busId,k=i.dataset.su;
  i.oninput=()=>{const f=G.pintura2[id]||(G.pintura2[id]={}),s=f.susp||(f.susp={});s[k]=(+i.value)/100;el.querySelector(`[data-sv="${k}"]`).textContent=i.value+' cm';aplicarSuspId(id)};
  i.onchange=()=>salvarPintura2()})}
@@ -6008,6 +6035,9 @@ function cargaTela(on){const t=$('cargaT');if(!t)return;if(!on){t.classList.remo
  fetch('midia/abertura.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(b);vai()}).catch(()=>abrFim())})();
 
 /* tela de entrada: a câmera gira devagar em volta do veículo */
+{const cu2=camUpdate;camUpdate=function(dt){const C=G.placaCam,v=G.active;if(C&&v&&$('placaP')&&$('placaP').classList.contains('on')){const P=placaCfg(busDef(v.busId)),q=P[C.lado]||{y:.8,z:0};
+  v.g.updateMatrixWorld(true);const alvo=new THREE.Vector3(q.x||0,q.y,q.z).applyMatrix4(v.glbRoot?v.glbRoot.matrixWorld:v.g.matrixWorld),f=fwd(v.h),s=C.lado==='f'?1:-1,a=Math.sin((performance.now()-C.t0)/1000*.5)*.5;
+  camera.position.set(alvo.x+(f.x*Math.cos(a)+f.z*Math.sin(a))*3.6*s,alvo.y+.5,alvo.z+(f.z*Math.cos(a)-f.x*Math.sin(a))*3.6*s);const dir=alvo.clone().sub(camera.position).normalize(),dir2=new THREE.Vector3(-dir.z,0,dir.x).normalize();camera.lookAt(alvo.clone().addScaledVector(dir2,1.1));return}return cu2.call(this,dt)}}
 {const cu1=camUpdate;camUpdate=function(dt){const S=G.suspCam,v=G.active;if(S&&v){if(v!==S.v||G.mode!=='drive'||Math.abs(v.speed)>1||G.menu){fecharSusp();return cu1.call(this,dt)}
   const d=busDef(v.busId)||{prof:{}},L=(d.prof.hl||6)+7,a=v.h+Math.PI/2+Math.sin((performance.now()-S.t0)/1000*.35)*1.1,y=v.g.position.y||0;camera.position.set(v.x+Math.sin(a)*L,y+1.5,v.z+Math.cos(a)*L);camera.lookAt(v.x,y+1,v.z);return}return cu1.call(this,dt)}}
 {const cu0=camUpdate;camUpdate=function(dt){const v=G.active;if(!G.started&&v&&v.g&&$('start').classList.contains('on')){const a=performance.now()/1000*.1,y=v.g.position.y||0;camera.position.set(v.x+Math.sin(a)*17,y+4.5,v.z+Math.cos(a)*17);camera.lookAt(v.x,y+1.6,v.z);return}return cu0.call(this,dt)}}
