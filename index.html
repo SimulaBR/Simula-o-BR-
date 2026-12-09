@@ -226,7 +226,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 106 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 107 · 08/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -236,7 +236,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-08c106';
+const VERSAO='2026-12-08c107';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2732,6 +2732,7 @@ function applyGLB(v,M,def){const PR={...def.prof};{const F=farolCfg(def.id);if(F
  v.setGLB=G2;if(!v.setProc){v.setProc={glows:null,cockOff:[0,0,0],lant:null,dentro:null,corpo:null};for(const k of PKEYS)if(v.setProc[k]===undefined)v.setProc[k]=v[k]}
  {const cs=[];root.traverse(o=>{if(o.isMesh&&o.geometry.attributes.skinuv&&!o.userData.costas)cs.push(o)});
   if(cs.length){const base=cs[0].material,U={uTransp:{value:0},uFp:{value:new THREE.Vector3(0,-999,0)},uFd:{value:new THREE.Vector3(0,0,1)},uSkAj:{value:new THREE.Vector4(0,0,1,1)},skinMap:{value:TEX1},uSkin:{value:0},uVidro:{value:1},vidMask:{value:TEX1},uMask:{value:0},uCorpo:{value:new THREE.Color(1,1,1)},uCorpo2:{value:new THREE.Color(1,1,1)},uCorpo3:{value:new THREE.Color(1,1,1)},uCorpo4:{value:new THREE.Color(1,1,1)},vidMap:{value:TEX1},detMap:{value:TEX1},luzMap:{value:TEX1},uVid:{value:0},uDet:{value:0},uFr:{value:new THREE.Vector4()},uLt:{value:new THREE.Vector4()},uFarol:{value:0},uSetaE:{value:0},uSetaD:{value:0},uLetr:{value:0},drlMap:{value:TEX1},uDRL:{value:0}},mat=matCorpo(base,U);for(const o of cs)o.material=mat;G2.corpo={mat,orig:base.map,U};if(DETR[def.id]||def.prof.vidro||MOLDE2.has(def.id))mascaraVidro(def.id).then(t=>{U.vidMask.value=t;U.uMask.value=1}).catch(()=>{})}else G2.corpo=null}
+ {const vm=new Set();root.traverse(o=>{if(o.isMesh&&o.material&&o.material.transparent&&o.material.opacity<.9&&!o.userData.logo){vm.add(o.material);if(o.material.userData.op0==null)o.material.userData.op0=o.material.opacity}});v.vidMats=[...vm]}
  useModel(v,true);aplicarPintura(v);pinturaSimples(v)}
 function useModel(v,glb){if(!v.glbRoot)return;if(v.spots&&v.busId){const P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),hy=(P.lamps&&P.lamps.head&&P.lamps.head[0]?P.lamps.head[0][1]:1.05);for(const s of v.spots){s.position.z=F+.35;s.position.y=Math.max(.6,hy);s.target.position.z=F+26}}const set=glb?v.setGLB:v.setProc,old=glb?v.setProc:v.setGLB;
  set.doors.forEach(d=>{const o=old.doors.filter(x=>x.grp===d.grp)[0];if(o){d.tgt=o.tgt;d.cur=o.cur}});
@@ -4903,7 +4904,7 @@ function spray(dt){const W=Math.max(G.molh||0,G.rain*.6);if(W<.2){for(const s of
 const BRI={n:700,geo:null,pts:null};
 function brilhoIni(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(BRI.n*3),3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(BRI.n*3),3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('sz',new THREE.BufferAttribute(new Float32Array(BRI.n),1).setUsage(THREE.DynamicDrawUsage));
  const m=new THREE.ShaderMaterial({uniforms:{uPx:{value:800}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-  vertexShader:'attribute vec3 color;attribute float sz;uniform float uPx;varying vec3 vC;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=max(.5,-mv.z);mv.xyz+=normalize(-mv.xyz)*min(.6,d*.1);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uPx*sz/d,4.+sz*6.,90.);vC=color*clamp(.8+d*.004,.8,1.4);}',
+  vertexShader:'attribute vec3 color;attribute float sz;uniform float uPx;varying vec3 vC;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=max(.5,-mv.z);mv.xyz+=normalize(-mv.xyz)*min(.6,d*.1);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uPx*sz/d,4.+sz*6.,40.);vC=color*clamp(.8+d*.004,.8,1.4)*smoothstep(18.,45.,d);}',
   fragmentShader:'varying vec3 vC;void main(){vec2 q=gl_PointCoord-.5;float r=length(q)*2.;if(r>1.)discard;float a=exp(-r*r*5.)+.35*exp(-r*r*40.);gl_FragColor=vec4(vC*a,1.);}'});
  BRI.geo=g;BRI.pts=new THREE.Points(g,m);BRI.pts.frustumCulled=false;BRI.pts.renderOrder=5;scene.add(BRI.pts)}
 function brilhoUpd(){if(!BRI.pts)brilhoIni();const day=G.day==null?1:G.day,night=clamp(1-day*1.6,0,1),chuva=G.rain||0,cp=camera.position;
@@ -5358,6 +5359,7 @@ function sync(o,dt){o.g.position.set(o.x,0,o.z);o.g.rotation.y=o.h;const rx0=o.g
    if(o.trailer){const th=o.trailer.hm;th.tail.opacity=hm.tail.opacity;th.il.opacity=hm.il.opacity;th.ir.opacity=hm.ir.opacity;const t2=o.trailer.reboque;if(t2){const h2=t2.hm;h2.tail.opacity=hm.tail.opacity;h2.il.opacity=hm.il.opacity;h2.ir.opacity=hm.ir.opacity;t2.mBrake.emissiveIntensity=o.mBrake.emissiveIntensity}}}
   if(o.spots)for(const s of o.spots){s.intensity=o.lights===2?5.5:o.lights?3.6:0;s.distance=o.lights===2?170:95;s.angle=o.lights===2?.4:.52}if(o.sw)o.sw.rotation.z=-o.steer*4;if(o.needles){o.needles[0].rotation.z=2.2-Math.min(1,Math.abs(o.speed)*3.6/120)*4.4;o.needles[1].rotation.z=2.2-Math.min(1,o.rpm/3000)*4.4}}
  if(o.mBrake&&o.trailer)o.trailer.mBrake.emissiveIntensity=o.mBrake.emissiveIntensity;
+ if(o.vidMats&&o.vidMats.length){const ck=G.cam===1&&G.mode==='drive'&&G.active===o;for(const m of o.vidMats){const t=ck?m.userData.op0:Math.max(m.userData.op0,.9);if(m.opacity!==t)m.opacity=t}}
  if(o.dentro){const ck=G.cam===1&&G.mode==='drive'&&G.active===o&&!o.cab2;for(const m of o.dentro)m.visible=!ck}
  if(o.corpo&&o.corpo.U&&o.corpo.U.uTransp&&o.busId){const U=o.corpo.U,M=o.corpo.mat,bus=busDef(o.busId).tipo!=='truck',meu=bus&&!o.cabCasco&&G.mode==='drive'&&G.active===o&&!(G.cam===1);U.uTransp.value=meu?.78:0;o.vidT=meu;
   if(M&&M.transparent!==meu){M.transparent=meu;M.depthWrite=true;M.needsUpdate=true}
