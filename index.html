@@ -245,7 +245,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 113 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 114 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -255,7 +255,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c113';
+const VERSAO='2026-12-09c114';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -739,8 +739,11 @@ const PARADAS_R=(()=>{const NOMES=['PARADA ESTRELA','PARADA DO VIAJANTE','PARADA
  RT.forEach((r,i)=>{if(o.length>=8||r.L<1000||r.serra||r.alca||r.meio||r.ponte||r.estai!=null||r.w<14)return;const ev=POSTOS_R.filter(p=>p[0]===i).map(p=>p[1]);
   const sv=trechoReto(r,.3,.92,85,ev);if(sv==null||(r.altA&&[-110,0,110].some(k=>altS(r,sv+k)>0)))return;const q=noPonto(r,sv);if(Math.abs(q.x)<500&&Math.abs(q.z)<500)return;
   o.push([i,sv,i%2?-1:1,NOMES[o.length%NOMES.length]])});return o})();
+/* entradas e saídas dos postos e paradas: nada de guard-rail nem mato na frente */
+const ACESSOS=[...POSTOS_R.map(([ri,sv,ld])=>[ri,sv,ld,32,28]),...PARADAS_R.map(([ri,sv,ld])=>[ri,sv,ld,75,35])];
+const pertoAcesso=(x,z)=>ACESSOS.some(([ri,sv,ld,m,t])=>{const q=noPonto(RT[ri],sv);return Math.hypot(q.x-x,q.z-z)<m+t+6});
 /* guard-rail no lado de fora das curvas */
-{const MB2=new Map();for(const r of RT){if(r.alca||r.meio)continue;for(let sv=40;sv<r.L-40;sv+=4){const p=noPonto(r,sv),a=p.t,b=noPonto(r,Math.min(r.L,sv+30)).t,cr=a.x*b.z-a.z*b.x;if(Math.abs(cr)<.06||altS(r,sv)>.1)continue;
+{const MB2=new Map();for(const r of RT){if(r.alca||r.meio)continue;for(let sv=40;sv<r.L-40;sv+=4){const p=noPonto(r,sv),a=p.t,b=noPonto(r,Math.min(r.L,sv+30)).t,cr=a.x*b.z-a.z*b.x;if(Math.abs(cr)<.06||altS(r,sv)>.1||pertoAcesso(p.x,p.z))continue;
   const ox=cr>0?a.z:-a.z,oz=cr>0?-a.x:a.x,d=r.w/2+1.4,x=p.x+ox*d,z=p.z+oz*d,h=Math.atan2(a.x,a.z);if(sobreEstrada(x,z,r,.5))continue;const c=chunk(x,z);let B=MB2.get(c);if(!B){B=MBk();MB2.set(c,B)}
   mbAdd(B,UB,x,.37,z,h,0x6d6f72,.14,.74,.14);mbAdd(B,UB,x+ox*.1,.6,z+oz*.1,h,0xb9bec4,.06,.32,4.15);solidR(x,z,.12,2.08,h)}}
  for(const [c,B] of MB2)mbMesh(B,CMAT,c.g)}
@@ -1883,8 +1886,12 @@ function desenharSinais(){SIN_MATS.length=0;if(SIN_G){scene.remove(SIN_G);SIN_G.
   const lt=texLimite(s.t||['LIMITE DE MUNICÍPIOS','','']),lm=new THREE.MeshPhongMaterial({map:lt,emissiveMap:lt,emissive:0xffffff,emissiveIntensity:0,shininess:30,specular:0x444444});SIN_MATS.push(lm);const f=new THREE.Mesh(PB,lm);f.position.set(0,2.75,.07);g.add(f);const b=new THREE.Mesh(BB,cinza);b.position.set(0,2.75,.05);g.add(b);SIN_G.add(g)}}
 montarSinais();
 /* postos de rodovia */
-for(const [ri,sv,ld] of POSTOS_R){const f=aoLado(RT[ri],sv,ld);posto(f,chunk(f.x,f.z).g,'POSTO '+RT[ri].n)}
-for(const [ri,sv,ld,nome] of PARADAS_R){try{const r=RT[ri],f=aoLado(r,sv,ld);{const pts=[[-75,0],[75,0],[-75,-95],[75,-95],[0,-50]].map(([a,b])=>toW(f,a,b));if(pts.some(p=>p.z>zCosta(p.x)-12)||CIT.some(c=>pts.some(p=>Math.abs(p.x-c.x)<c.H+25&&Math.abs(p.z-c.z)<c.H+25))||ROADS.some(q=>q!==r&&q.pts.some((pp,k)=>k%3===0&&pts.some(p=>Math.hypot(p.x-pp[0],p.z-pp[1])<q.w/2+6))))continue}parada(f,nome);const s1=ld>0?1:-1;
+/* acesso de verdade: faixa de asfalto ao longo da frente, com a entrada afunilando de um lado e a saída do outro */
+function acessoLote(r,sv,ld,meia,tap){const Q=quadroRD(r,sv),hw=r.w/2,D=4.4,d=u=>{const a=Math.abs(u);return a<=meia?D:a>=meia+tap?0:D*(1-(a-meia)/tap)};
+ const fa=u=>ld>0?hw-.3:-(hw+d(u)),fb=u=>ld>0?hw+d(u):-(hw-.3);tiraRD(Q,-(meia+tap),meia+tap,fa,fb,(r.y||.029)+.004,ASFX,chunk(Q.p.x,Q.p.z).g,2);
+ for(let u=-(meia+tap);u<=meia+tap;u+=10){const c=Q.W(u,ld*(hw+3));ZONAS_RD.push([c.x,c.z,8])}}
+for(const [ri,sv,ld] of POSTOS_R){const f=aoLado(RT[ri],sv,ld);posto(f,chunk(f.x,f.z).g,'POSTO '+RT[ri].n);try{acessoLote(RT[ri],sv,ld,32,28)}catch(e){console.warn('acesso posto',e)}}
+for(const [ri,sv,ld,nome] of PARADAS_R){try{const r=RT[ri],f=aoLado(r,sv,ld);{const pts=[[-75,0],[75,0],[-75,-95],[75,-95],[0,-50]].map(([a,b])=>toW(f,a,b));if(pts.some(p=>p.z>zCosta(p.x)-12)||CIT.some(c=>pts.some(p=>Math.abs(p.x-c.x)<c.H+25&&Math.abs(p.z-c.z)<c.H+25))||ROADS.some(q=>q!==r&&q.pts.some((pp,k)=>k%3===0&&pts.some(p=>Math.hypot(p.x-pp[0],p.z-pp[1])<q.w/2+6))))continue}parada(f,nome);try{acessoLote(r,sv,ld,75,35)}catch(e){console.warn('acesso parada',e)}const s1=ld>0?1:-1;
   placa(r,sv-700*s1,nome+' · 700 m',s1,'#1b6e3a');placa(r,sv+700*s1,nome+' · 700 m',-s1,'#1b6e3a')}catch(e){console.warn('parada',e)}}
 /* ---------- paisagem ---------- */
 function mancha(x,z,w,d,cor,f=0,ry=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),offM(PH({color:cor}),f));m.rotation.set(-Math.PI/2,0,ry);m.position.set(x,.006,z);m.receiveShadow=true;scene.add(m);return m}
