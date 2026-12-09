@@ -38,7 +38,7 @@ button{font-family:Rajdhani,"Arial Narrow",Arial,sans-serif}
 .rb{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;touch-action:none}
 .rb svg{width:21px;height:21px}.rb.on{background:var(--acc);color:#111}
 body.editando>*:not(#pintEd):not(#game):not(#toast){visibility:hidden!important}
-#toast{z-index:30;top:24%;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:18px;font-weight:700;opacity:0;transition:opacity .25s;text-align:center;max-width:70vw;background:rgba(13,16,20,.85);border:1px solid var(--line);border-radius:10px}
+#toast{z-index:80;top:24%;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:18px;font-weight:700;opacity:0;transition:opacity .25s;text-align:center;max-width:70vw;background:rgba(13,16,20,.85);border:1px solid var(--line);border-radius:10px}
 #ctx{position:fixed;left:50%;transform:translateX(-50%);bottom:56px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:3;width:max-content;max-width:70vw}
 .tc #ctx{max-width:calc(100vw - 390px)}
 #ctx button{min-height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--acc);background:rgba(13,16,20,.82);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;touch-action:none}
@@ -118,7 +118,14 @@ body.editando>*:not(#pintEd):not(#game):not(#toast){visibility:hidden!important}
 #show .shBtns button{border-radius:10px;padding:10px 14px;font:700 16px Rajdhani,Arial;border:1px solid #3a4652;background:#1a2129;color:#fff}
 #show .shBtns .pri{background:#ffb020;color:#111;border-color:#ffb020}
 #show .shBtns button:disabled{opacity:.45}
-@media (max-height:430px){#show .shBot{padding:6px 12px 8px}#show .shNome{font-size:20px}}
+@media (max-height:430px){#show .shBot{padding:6px 12px 8px}
+#show{height:100dvh;overflow:hidden;overscroll-behavior:none}
+#show .shLista{display:flex;gap:6px;overflow-x:auto;padding:2px 10px 6px;flex:0 0 auto;touch-action:pan-x;scrollbar-width:none}
+#show .shLista button{flex:0 0 auto;background:#141a21;border:1px solid #2c3742;color:#cfd6de;border-radius:8px;padding:5px 10px;font:700 13px Rajdhani,Arial;white-space:nowrap}
+#show .shLista button.on{border-color:#ffb020;color:#ffb020}
+#show .shLista button.uso{background:#3a2e10}
+#show .shArr{width:64px;height:64px;font-size:30px;z-index:2}
+@media (max-height:430px){#show .shTop{padding:5px 8px}#show .shTop button{padding:4px 11px;font-size:14px}#show .bars{display:none}#show .shBot{grid-template-columns:1fr auto;padding:4px 10px 6px}#show .shNome{font-size:18px}#show .shDesc{font-size:12px}#show .shBtns{flex-direction:row;min-width:0}#show .shBtns button{padding:8px 12px;font-size:15px}}#show .shNome{font-size:20px}}
 /* ---------- tela inicial / login ---------- */
 #start .st2{width:min(920px,100%);display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:stretch}
 #start .stL h2{font-size:40px;margin:0 0 4px;letter-spacing:.5px}#start .stL .lead{font-size:16px;color:#aeb8c2}
@@ -227,7 +234,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 109 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 110 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -237,7 +244,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c109';
+const VERSAO='2026-12-09c110';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1561,7 +1568,7 @@ function obrasB(){for(const r of ROADS)if(r.alca||r.meio)for(let i=0;i<r.pts.len
    desembarcam, vão para a baia de embarque, embarcam e saem de novo. Caminhões vão de pátio em pátio.
    Andam na faixa da direita, freiam atrás de quem está na frente e param no semáforo vermelho.
    ====================================================================================================== */
-const VIAG=[];let VG_GRID=null,VG_T=0;const VG_N={bus:24,truck:24};// 2 ônibus + 2 caminhões por cidade
+const VIAG=[];let VG_GRID=null,VG_T=0;const VG_N={bus:24,truck:24,urb:9};// 2 ônibus + 2 caminhões por cidade
 function vgGrade(){VG_GRID=new Map();ROADS.forEach(r=>{for(let i=0;i<r.pts.length;i+=3){const k=Math.floor(r.pts[i][0]/24)+','+Math.floor(r.pts[i][1]/24);let L=VG_GRID.get(k);if(!L)VG_GRID.set(k,L=new Set());L.add(r)}})}
 function vgLarg(x,z){const ci=Math.floor(x/24),cj=Math.floor(z/24);let bw=0,bd=1e9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=VG_GRID.get((ci+a)+','+(cj+b));if(!L)continue;
  for(const r of L)for(let i=0;i<r.pts.length;i+=2){const d=(r.pts[i][0]-x)**2+(r.pts[i][1]-z)**2;if(d<bd){bd=d;bw=r.w}}}return bd<(bw/2+3)**2?bw:14}
@@ -1582,7 +1589,7 @@ const vgRodW=(st,x,z)=>{const R=CIT[st.cid].rodR;return[R.bx+x,R.z0+z]};
 const vgRods=()=>STATIONS.filter(s=>s.desemb&&s.cid>=0&&CIT[s.cid].rodR);
 const vgLotes=()=>CP.filter(c=>c.cid>=0&&c.slots&&c.slots.length);
 const MOD_FALHA=new Set(['cav_fh16']);
-function vgFrota(t){const L=(t==='bus'?FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)):FROTA_CAM.filter(b=>b.tipo==='truck'&&!b.oculto)).filter(b=>!MOD_FALHA.has(b.id)&&!b.semNPC);return L.length?L[(Math.random()*L.length)|0].id:null}
+function vgFrota(t){if(t==='urb'){const U=FROTA.filter(b=>(b.tipo==='urban')&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&!/^articulado/.test(b.id)&&!MOD_FALHA.has(b.id));return U.length?U[(Math.random()*U.length)|0].id:null}const L=(t==='bus'?FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)):FROTA_CAM.filter(b=>b.tipo==='truck'&&!b.oculto)).filter(b=>!MOD_FALHA.has(b.id)&&!b.semNPC);return L.length?L[(Math.random()*L.length)|0].id:null}
 function vgCarreta(a){const v=a.v,def=busDef(a.mid)||{prof:{}};if(a.t!=='truck'||a.car||!VIAG.includes(a)||(G.model==='glb'&&!a.pronto))return;
  const rig=def.prof&&def.prof.rigido||/^cam_/.test(a.mid||'');if(rig)return;a.car=1;
  const tipos=['grade3','grade5','bitrem','bau_branco','bau_cinza','bau_cinza3','bau_cinza4','aberta2','aberta3','aberta4','cimento'],k=tipos[(Math.random()*tipos.length)|0];
@@ -1619,6 +1626,19 @@ function vgViagemCam(a){const lotes=vgLotes(),o=a.lote,op=lotes.filter(l=>l.cid!
  const s1=d.slots[sd],h1=s1.h,f1=fwd(h1),q0=[s1.x+f1.x*15,s1.z+f1.z*15],q1=[s1.x+f1.x*8,s1.z+f1.z*8],q2=[s1.x,s1.z];
  const R=vgRota(p2,q0),k=Math.min(R.length-1,12),dl=Math.hypot(R[k][0]-R[0][0],R[k][1]-R[0][1])||1,d0=[(R[k][0]-R[0][0])/dl,(R[k][1]-R[0][1])/dl],e=[p1[0]+f0.x*3-d0[0]*8,p1[1]+f0.z*3-d0[1]*8];
  return[vgPerna([p0,p1,e],{vmax:2.5,re:1}),vgPerna([e,...R.slice(2)],{vmax:19}),vgPerna([q0,q1,q2],{vmax:3,para:35+Math.random()*30,fim:[d,sd]})]}
+/* trânsito urbano: ônibus da cidade rodando pelas ruas da cidade onde você está (rota pelo GPS, faixa da direita, param nos pontos) */
+let URBZ=null;
+function vgUrbZona(){const F=G.mode==='drive'?G.active:P;if(!F)return null;let best=null;
+ for(const c of CIT){const d=Math.hypot(F.x-c.x,F.z-c.z);if(d<c.H+220&&(!best||d<best.d))best={id:c.id,x:c.x,z:c.z,R:c.H,d}}
+ if(!best&&Math.hypot(F.x-60,F.z+150)<650)best={id:'sp',x:60,z:-150,R:420};return best}
+function vgUrbNos(z){if(!GPS)gpsMontar();if(z.nos)return z.nos;const N=GPS.N,o=[];for(let i=0;i<N.length;i++){const d=Math.hypot(N[i][0]-z.x,N[i][1]-z.z);if(d<z.R-10&&!(ELEV.length&&elevY(N[i][0],N[i][1],0,0)>.5))o.push(i)}z.nos=o;return o}
+function vgUrbRota(z,de){const nos=vgUrbNos(z);if(nos.length<4)return[];for(let t=0;t<6;t++){const n=GPS.N[nos[(Math.random()*nos.length)|0]];if(Math.hypot(n[0]-de[0],n[1]-de[1])<120)continue;const R=vgRota(de,[n[0],n[1]]);if(R.length<6)continue;
+  return[vgPerna(R,{vmax:10.5,para:Math.random()<.6?6+Math.random()*10:0}),{tipo:'urbnova'}]}return[]}
+function vgUrbSpawn(){const z=vgUrbZona();if(!z){URBZ=null;return}if(!URBZ||URBZ.id!==z.id)URBZ=z;const n=VIAG.filter(a=>a.t==='urb'&&a.zona===URBZ.id).length,falta=(VG_N.urb||0)-n;if(falta<=0)return;
+ const F=G.mode==='drive'?G.active:P,nos=vgUrbNos(URBZ);if(nos.length<4)return;
+ for(let k=0;k<Math.min(falta,n?1:4);k++){let ini=null;for(let t=0;t<12;t++){const p=GPS.N[nos[(Math.random()*nos.length)|0]],d=Math.hypot(p[0]-F.x,p[1]-F.z);if(d>70&&d<URBZ.R+100){ini=[p[0],p[1]];break}}if(!ini)return;
+  const mid=vgFrota('urb'),v=makeVehicle('bus',AICOL[(Math.random()*AICOL.length)|0],true);const a={t:'urb',v,pernas:[],k:0,s:0,spd:0,para:0,mid,zona:URBZ.id};v.on=true;
+  a.pernas=vgUrbRota(URBZ,ini);if(!a.pernas.length){scene.remove(v.g);continue}VIAG.push(a);vgModelo(a);vgPos(a,0)}}
 function vgNovo(t,meio){const v=makeVehicle(t==='bus'?'bus':'truck',t==='bus'?AICOL[(Math.random()*AICOL.length)|0]:[0xc7372f,0x1f6fb2,0xe6e6e6,0x2f7d3a][(Math.random()*4)|0],true);
  const a={t,v,pernas:[],k:0,s:0,spd:0,para:0,mid:vgFrota(t)};v.on=true;VIAG.push(a);vgModelo(a);
  // cada cidade despacha os seus: escolhe a cidade de onde saem menos veículos agora
@@ -1662,7 +1682,7 @@ function vgFrente(a){const v=a.v;let gap=99;if((a.parado||0)>40&&!(G.mode==='dri
 function vgPartida(n){const i=CNPC.indexOf(n);if(i<0)return;CNPC.splice(i,1);const st=n.st,bi=n.i,v=n.v;st.occ[bi]='viag';
  const a={t:'bus',v,pernas:[],k:0,s:0,spd:0,para:0,mid:v.aiId,st,dst:st};a.pernas=[...vgSaidaRod(st,bi).map((q,k)=>k?Object.assign(q,{solta:[st,bi]}):q),{tipo:'nova'}];VIAG.push(a);vgPos(a,0)}
 function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
- VG_T-=dt;if(VG_T<=0){VG_T=2.5;const nb=VIAG.filter(a=>a.t==='bus').length,nt=VIAG.length-nb,ini=!VIAG.length;
+ VG_T-=dt;if(VG_T<=0){VG_T=2.5;const nb=VIAG.filter(a=>a.t==='bus').length,nt=VIAG.filter(a=>a.t==='truck').length,ini=!VIAG.length;try{vgUrbSpawn()}catch(e){console.warn('urbanos',e)}
   try{const fb=VG_N.bus-nb,ft=VG_N.truck-nt;// no começo enche rápido (já em viagem); depois vai saindo das rodoviárias/pátios
    for(let k=0;k<Math.min(fb,fb>8?4:1);k++)vgNovo('bus',ini||fb>8||Math.random()<.5);for(let k=0;k<Math.min(ft,ft>8?4:1);k++)vgNovo('truck',ini||ft>8||Math.random()<.5)}catch(e){console.warn('viagem',e)}}
  const F=G.mode==='drive'?G.active:P;G.vgOrf=(G.vgOrf||0)+dt;if(G.vgOrf>3){G.vgOrf=0;try{vgOrfas()}catch(e){}}
@@ -1670,6 +1690,7 @@ function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
   if(!q){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);vgTiraCarreta(a);continue}
   if(q.tipo==='embarque'){a.pernas.splice(a.k,1,...vgEmbarque(q.st,q.dz));continue}
   if(q.tipo==='nova'){const st=a.dst;a.st=st;a.pernas=vgViagemBus(a);a.k=0;a.s=0;continue}
+  if(q.tipo==='urbnova'){const z=URBZ;if(!z||z.id!==a.zona||Math.hypot(v.x-z.x,v.z-z.z)>z.R+250){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);continue}a.pernas=vgUrbRota(z,[v.x,v.z]);a.k=0;a.s=0;if(!a.pernas.length){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1)}continue}
   const longe=Math.hypot(v.x-F.x,v.z-F.z)>900||(G.model==='glb'&&!a.pronto);v.g.visible=!longe;v.lights=G.day<.4;
   if(a.para>0){a.para-=dt;a.spd=0;a.ac=0;v.brk=true;v.indR=false;if(a.para<=0){a.saindo=3.5;if(q.baia&&q.acao==='desemb')q.baia[0].occ[q.baia[1]]=null;a.reservou=0;if(q.fim){a.lote=q.fim[0];a.slot=q.fim[1];a.pernas=vgViagemCam(a);a.k=0;a.s=0}else{a.k++;a.s=0}}vgPos(a,dt);if(!longe)try{sync(v,dt)}catch(e){};vgPuxa(a,longe);continue}
   if(q.baia&&!a.reservou){a.reservou=1;q.baia[0].occ[q.baia[1]]='viag'}if(q.solta&&!a.soltou){a.soltou=1;q.solta[0].occ[q.solta[1]]=null}
@@ -2782,11 +2803,11 @@ function escolherOnibus(id){const def=busDef(id),t=def.tipo,v=busOf(t);if(!netTr
  if(Math.abs(v.speed)>.8){toast('Pare o ônibus antes de trocar');return}
  if(t==='truck'&&v.trailer&&Math.abs(v.speed)>.3){toast('Pare antes de trocar');return}
  G.busSel[t]=id;try{localStorage.setItem(t==='coach'?'sb_onibus_rod':t==='truck'?'sb_caminhao':'sb_onibus_urb',id)}catch(e){}
- G.carregando=id;renderBusSel();toast('Carregando '+def.nome+'…',1500);
+ G.carregando=id;G.carregandoT=performance.now();renderBusSel();toast('Carregando '+def.nome+'…',1500);
  carregarOnibus(id).then(M=>{G.carregando=null;if(G.busSel[t]!==id)return;if(G.model!=='glb'){G.model='glb';try{localStorage.setItem('rb_model','glb')}catch(e){}}
    v.doors.forEach(d=>{d.tgt=0;d.cur=0});applyGLB(v,M,def);
    for(const o of [BUS,BUS2,TRUCK])if(o!==v&&o.glbRoot)useModel(o,true);
-   renderBusSel();syncModelBtn();if(!(G.mode==='drive'&&G.active===v))switchTo(v);else toast('Agora você está no '+def.nome,1600)})
+   renderBusSel();syncModelBtn();if(!(G.mode==='drive'&&G.active===v))switchTo(v);else toast('Agora você está no '+def.nome,1600)}).catch(e=>{console.warn('carregar',e);if(G.carregando===id)G.carregando=null;toast('Não consegui carregar '+def.nome+'. Tente de novo.',3000);try{renderBusSel()}catch(_){}})
   .catch(e=>{G.carregando=null;renderBusSel();toast('Não consegui carregar '+def.nome+': '+(e.message||e),5000)})}
 function renderCarretas(el){const h=document.createElement('div');h.className='bsT';h.textContent='Carretas — engate uma para rodar livre';el.appendChild(h);
  const j=G.job&&G.job.kind==='truck',atual=TRUCK.trailer;
@@ -2813,11 +2834,12 @@ function abrirShowroom(cat){if(G.menu)toggleMenu(false);let el=$('show');
  if(!el){el=document.createElement('div');el.id='show';document.body.appendChild(el);
   for(const ev of ['pointerdown','pointerup','touchstart','click','keydown'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
   el.innerHTML=`<div class="shTop">${SH_CATS.map(c=>`<button data-c="${c[0]}">${c[1]}</button>`).join('')}<button class="shX" data-x>✕ Fechar</button></div>
+   <div class="shLista" id="shLista"></div>
    <div class="shMid"><canvas id="shCv"></canvas><button class="shArr shL" data-d="-1">◀</button><button class="shArr shR" data-d="1">▶</button><div class="shLoad" id="shLoad"></div><div class="shIdx" id="shIdx"></div></div>
    <div class="shBot"><div><div class="shNome" id="shNome"></div><div class="shDesc" id="shDesc"></div></div><div class="bars" id="shBars"></div><div class="shBtns" id="shBtns"></div></div>`;
   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SH.cat=b.dataset.c;SH.i=0;shMostrar()});
   el.querySelector('[data-x]').onclick=fecharShowroom;el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const L=shItens(SH.cat);if(!L.length)return;SH.i=(SH.i+ +b.dataset.d+L.length)%L.length;shMostrar()});
-  const cv=$('shCv');cv.addEventListener('pointerdown',e=>{SH.drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(SH.drag!==null){SH.ang+=(e.clientX-SH.drag)*.01;SH.drag=e.clientX}});
+  const cv=$('shCv');cv.addEventListener('pointerdown',e=>{SH.drag=e.clientX;SH.sw={x:e.clientX,t:performance.now()};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointerup',e=>{const w=SH.sw;SH.sw=null;if(!w)return;const dx=e.clientX-w.x,dt=performance.now()-w.t;if(Math.abs(dx)>70&&dt<450){const L=shItens(SH.cat);if(L.length){SH.i=(SH.i+(dx<0?1:-1)+L.length)%L.length;shMostrar()}}});cv.addEventListener('pointermove',e=>{if(SH.drag!==null){SH.ang+=(e.clientX-SH.drag)*.01;SH.drag=e.clientX}});
   cv.addEventListener('pointerup',()=>SH.drag=null);cv.addEventListener('pointercancel',()=>SH.drag=null)}
  if(!SH.ren){SH.ren=new THREE.WebGLRenderer({canvas:$('shCv'),antialias:true});SH.ren.setPixelRatio(Math.min(2,devicePixelRatio||1));SH.scene=new THREE.Scene();SH.cam=new THREE.PerspectiveCamera(32,1,.1,400);
   SH.scene.add(new THREE.HemisphereLight(0xdfe8ff,0x20262c,.9));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(8,14,10);SH.scene.add(dl);const dl2=new THREE.DirectionalLight(0x9fc6ff,.4);dl2.position.set(-10,6,-8);SH.scene.add(dl2);
@@ -2848,7 +2870,8 @@ async function shModelo(it){if(it.car&&CARR_TIPOS[it.k]&&(CARR_TIPOS[it.k].abert
  const pv=d.prof.leve?it.id+'_leve':it.id;let M=null;try{M=await getModel(pv)}catch(e){M=await getModel(it.id)}const g=shGrupo(M);await shRodasSkin(g,d,it.id,M);
  if(d.prof.artic){try{const T=await getModel(it.id+'_tras'),t=shGrupo(T);t.position.z=d.prof.engate;g.add(t)}catch(e){}}return g}
 async function shMostrar(){const el=$('show');if(!el)return;el.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===SH.cat));
- const L=shItens(SH.cat);if(SH.i>=L.length)SH.i=0;const it=L[SH.i];$('shIdx').textContent=L.length?`${SH.i+1} / ${L.length}`:'';
+ const L=shItens(SH.cat);if(SH.i>=L.length)SH.i=0;const it=L[SH.i];
+ {const ls=$('shLista');if(ls){const uso=x=>x.car?(TRUCK.trailer&&TRUCK.trailer.tipo===x.k):(G.active&&G.active.busId===x.id);ls.innerHTML=L.map((x,i)=>`<button data-li="${i}" class="${i===SH.i?'on':''} ${uso(x)?'uso':''}">${x.nome.replace(/^(Rodoviário|Ônibus|Caminhão) /,'')}${x.r?' ✓':''}</button>`).join('');ls.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{SH.i=+b.dataset.li;shMostrar()});const a=ls.querySelector('.on');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}}$('shIdx').textContent=L.length?`${SH.i+1} / ${L.length}`:'';
  if(SH.grp){SH.plat.remove(SH.grp);SH.grp=null}
  if(!it){$('shNome').textContent='Nada aqui ainda';$('shDesc').textContent=NET.user?'Nenhum veículo desta categoria na loja ou na sua garagem.':'';$('shBars').innerHTML='';$('shBtns').innerHTML='';$('shLoad').textContent='';return}
  const d=it.d,ativo=it.car?(TRUCK.trailer&&TRUCK.trailer.tipo===it.k):(G.mode==='drive'&&G.active&&G.active.busId===it.id),beta=it.c&&it.c.status==='beta';
@@ -2861,7 +2884,10 @@ async function shMostrar(){const el=$('show');if(!el)return;el.querySelectorAll(
  if(on&&!it.r&&it.c){const fx=xpFalta(it.c);h+=fx?`<button disabled title="XP">🔒 Precisa de ${xpReq(it.c).toLocaleString('pt-BR')} XP · você tem ${(+NET.perfil.xp||0).toLocaleString('pt-BR')}</button>`:`<button class="pri" data-b>${beta&&ehAdm()?'Testar (admin)':'Comprar · '+brl(it.c.preco)+(xpOn()&&xpReq(it.c)?' · '+xpReq(it.c).toLocaleString('pt-BR')+' XP':'')}</button>`}
  if(!it.car)h+=`<button data-p>Pintura e ajustes</button>`;
  $('shBtns').innerHTML=h;const B=$('shBtns');
- if(B.querySelector('[data-u]'))B.querySelector('[data-u]').onclick=()=>{if(it.car){if(!G.active||G.active!==TRUCK){toast('Entre no seu caminhão para engatar');return}engatarLivre(it.k)}else if(on)netTrocar(it.r);else escolherOnibus(it.id);setTimeout(shMostrar,600)};
+ if(B.querySelector('[data-u]'))B.querySelector('[data-u]').onclick=async()=>{const bu=B.querySelector('[data-u]');if(it.car){if(!G.active||G.active!==TRUCK){toast('Entre no seu caminhão para engatar');return}engatarLivre(it.k);setTimeout(shMostrar,600);return}
+  bu.disabled=true;bu.textContent='Trocando…';try{if(on)await netTrocar(it.r);else escolherOnibus(it.id)}catch(e){console.warn(e)}
+  // espera o veículo ficar pronto e volta para o jogo já nele
+  const t0=performance.now();const ok=()=>G.mode==='drive'&&G.active&&G.active.busId===it.id;const esp=()=>{if(!SH.on)return;if(ok()){fecharShowroom();toast('Agora você está no '+it.nome,2000);return}if(!G.carregando&&performance.now()-t0>2500||performance.now()-t0>45000){shMostrar();return}bu.textContent='Carregando…';setTimeout(esp,400)};setTimeout(esp,400)};
  if(B.querySelector('[data-b]'))B.querySelector('[data-b]').onclick=async()=>{await netComprar(it.c);shMostrar()};
  if(B.querySelector('[data-p]'))B.querySelector('[data-p]').onclick=()=>{fecharShowroom();G.abaGar=d.tipo==='truck'?'cam':'oni';toggleMenu(true);renderBusSel();setTimeout(()=>{const e=$('pinturaSec');if(e)e.scrollIntoView({block:'start'})},60)};
  const tok=++SH.tok;$('shLoad').textContent='Carregando…';let g=null;try{g=await shModelo(it)}catch(e){}if(tok!==SH.tok)return;$('shLoad').textContent=g?'':'Sem prévia 3D';if(!g)return;
@@ -3271,7 +3297,7 @@ async function netComprar(c){const adm=ehAdm();if(xpFalta(c)){toast(`Precisa de 
  await netPos();const {error}=await NET.sb.rpc('comprar_veiculo',{p_modelo:c.id});if(error){toast(netErro(error),3500);return}
  await netRecarregar();toast(adm?c.nome+' na sua garagem para teste':'Comprado: '+c.nome+'!',2500);renderBusSel();
  if(adm&&busDef(c.id)){const r=NET.meus.find(x=>x.modelo===c.id);if(r)netTrocar(r)}}
-async function netTrocar(r){if(G.carregando)return;const def=busDef(r.modelo);if(!def)return;
+async function netTrocar(r){if(G.carregando&&performance.now()-(G.carregandoT||0)>30000)G.carregando=null;if(G.carregando){const d0=busDef(G.carregando);toast('Aguarde: ainda carregando '+(d0?d0.nome:'o veículo')+'…',2000);return}const def=busDef(r.modelo);if(!def)return;
  {const j=G.job,c=G.active;if(j&&c&&c.busId!==r.modelo&&((j.kind==='bus'&&j.bus===c&&j.stage!=='toBay')||(j.kind==='truck'&&c===TRUCK&&j.trailer&&c.trailer===j.trailer))){toast('Termine ou cancele o trabalho antes de trocar');return}}
  await netPos();const {error}=await NET.sb.rpc('trocar_veiculo',{p_veiculo:r.id});if(error){toast(netErro(error),3500);return}
  NET.perfil.veiculo_ativo=r.id;const v=busOf(def.tipo);if(v!==G.active)Object.assign(v,{fuel:r.combustivel,eng:r.motor,tires:r.pneus,brakes:r.freios,body:r.lataria});escolherOnibus(r.modelo);netSkinAtivo(r)}
@@ -5624,7 +5650,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
  arrow.visible=!!tgt&&(!tgt||dist(F,tgt)>14)&&G.cam!==1;if(arrow.visible){arrow.position.set(F.x,(G.mode==='drive'?F.top:2)+2.2+Math.sin(now/300)*.2,F.z);arrow.rotation.y=Math.atan2(tgt.x-F.x,tgt.z-F.z)}
  lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);try{tachaUpd(F)}catch(e){}try{gfxCeuUpd(dt);semUpd(dt);rodCidUpd(Math.max(dt,.016));pedagio2Upd(Math.max(dt,.016));balancaUpd(Math.max(dt,.016));pedagioUpd(Math.max(dt,.016))}catch(e){}if(G.started){npcCarregaTodos();try{ambUpd(Math.max(dt,.016),F)}catch(e){}}camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
- if(ED.on)edCam();try{cab2Frame(Math.max(dt,.016))}catch(e){console.warn('cabine',e)}camDentro();renderer.render(scene,camera);if(ED.on)edLupa()}
+ if(ED.on)edCam();try{cab2Frame(Math.max(dt,.016))}catch(e){console.warn('cabine',e)}camDentro();if(!SH.on)renderer.render(scene,camera);if(ED.on)edLupa()}
 requestAnimationFrame(frame);
 }
 </script>
