@@ -266,7 +266,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 119 · 09/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 120 · 09/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -276,7 +276,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c119';
+const VERSAO='2026-12-09c120';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2925,8 +2925,8 @@ function aiSorteia(){const L=FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLix
 function aiLeve(id){const def=busDef(id),k=id+(def.prof.leve?'_leve':'');if(MODELS[k])return(def.tipo==='coach'||def.prof.roda2?getRoda2():Promise.resolve()).then(()=>MODELS[k]);if(AI_LEVE[id])return AI_LEVE[id];
  return AI_LEVE[id]=(def.prof.rodas?getRoda():Promise.resolve()).then(()=>def.tipo==='coach'?getRoda2():null).then(()=>fetch((def.pasta||PASTA_ONIBUS)+k+'.glb')).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(parseGLB).then(M=>{if(!M.nodes.length)throw new Error('vazio');modDuasFaces(k,M);return MODELS[k]=M}).catch(e=>{delete AI_LEVE[id];throw e})}
 function aiModel(v){if(G.model!=='glb')return;if(!v.aiId||lixo(v.aiId)||naLixeira(v.aiId))v.aiId=aiSorteia();const id=v.aiId,def=busDef(id);if(!def)return;
- const M=MODELS[id+'_leve']||MODELS[id];if(M){if(v.busId!==id||!v.glbRoot)applyGLB(v,M,def);return}
- aiLeve(id).then(M=>{if(AI.some(a=>a.v===v)&&v.aiId===id)applyGLB(v,M,def)}).catch(()=>{})}
+ const M=MODELS[id+'_leve']||MODELS[id];if(M){if(v.busId!==id||!v.glbRoot){applyGLB(v,M,def);setTimeout(()=>npcJuntar(v),400)}return}
+ aiLeve(id).then(M=>{if(AI.some(a=>a.v===v)&&v.aiId===id){applyGLB(v,M,def);setTimeout(()=>npcJuntar(v),400)}}).catch(()=>{})}
 function escolherOnibus(id){const def=busDef(id),t=def.tipo,v=busOf(t);if(!netTrazer(v))return;
  if(G.busSel[t]===id&&v.busId===id){switchTo(v);return}
  const j=G.job;if(j&&j.kind==='bus'&&j.bus===v&&j.stage!=='toBay'){toast('Termine a linha antes de trocar de ônibus');return}
@@ -3434,7 +3434,7 @@ async function netTrocar(r){if(G.carregando&&performance.now()-(G.carregandoT||0
 /* ---- ajustes do administrador (valem para todos) ---- */
 G.farolArq={};G.farolLocal=(()=>{try{return JSON.parse(localStorage.getItem('sb_farol_aj')||'{}')}catch(e){return{}}})();
 async function netAjustes(){if(!NET.sb)return;const {data,error}=await NET.sb.from('ajustes').select('*');if(error||!data)return;
- for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}continue}if(a.modelo==='_frota_npc'){G.frotaNPC=(a.dados&&a.dados.lista)||[];continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
+ for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}continue}if(a.modelo==='_frota_npc'){G.frotaNPC=(a.dados&&a.dados.lista)||[];frotaPadrao();continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
 async function netSalvarAjuste(modelo,tipo,dados){if(!NET.user||!ehAdm())return false;
  const {error}=await NET.sb.from('ajustes').upsert({modelo,tipo,dados,atualizado_em:new Date().toISOString(),atualizado_por:NET.user.id});if(error){toast('Não salvei no servidor: '+netErro(error),4000);return false}return true}
 
@@ -4919,8 +4919,25 @@ let _miniT=null;function miniSync(ja){if(!MINI.v||!MINI.id)return;clearTimeout(_
 /* pinturas dos ônibus NPCs (administrador): cada NPC sorteia uma */
 G.frotaNPC=[];let _frotaT=null;
 function frotaSalvar(){clearTimeout(_frotaT);_frotaT=setTimeout(async()=>{const L=G.frotaNPC.map((x,k)=>Object.assign({},x,{f:G.pintura2['npc_'+k]||x.f}));G.frotaNPC=L;if(await netSalvarAjuste('_frota_npc','molde',{lista:L}))toast('Pinturas dos NPCs salvas',1200)},900)}
-function frotaPintar(a){const v=a.v;if(!v||!v.glbRoot||!(a.t==='bus'||a.t==='urb'))return;const L=(G.frotaNPC||[]).filter(x=>x.f&&x.f.c1&&(x.onde||'todos')!=='nenhum'&&((x.onde||'todos')==='todos'||x.onde===(a.t==='urb'?'urb':'rod')));if(!L.length)return;
- const p=L[(Math.random()*L.length)|0];v.pintNPC=true;v.pintRemote=p.f;try{pinturaSimples(v)}catch(e){}}
+/* pinturas de fábrica das empresas fictícias (entram na lista do administrador; ele pode editar ou pausar) */
+const FROTA_PADRAO=[
+ {nome:'SimBR',onde:'todos',padrao:1,f:{c1:'#d0102e',c2:'#f4f4f4',pat:'meio',h:.46,cam:[
+  {t:'faixa',lado:'ambos',x:0,y:.4,w:13,h:.6,rot:0,est:'swoosh',cor:'#0a8f3c',cor2:'#16b552'},
+  {t:'texto',lado:'ambos',x:.2,y:.2,w:2.8,h:.55,rot:0,txt:'SimBR',cor:'#ffffff',fonte:'Arial Black'},
+  {t:'texto',lado:'tras',x:0,y:.3,w:1.5,h:.35,rot:0,txt:'SimBR',cor:'#ffffff',fonte:'Arial Black'}]}},
+ {nome:'Expresso DHT',onde:'rod',padrao:1,f:{c1:'#ffffff',pat:'inteira',cam:[
+  {t:'faixa',lado:'ambos',x:0,y:.12,w:14,h:.45,rot:0,est:'reta',cor:'#0d3b8c'},
+  {t:'faixa',lado:'ambos',x:0,y:.3,w:9,h:.3,rot:0,est:'diagonal',cor:'#2f7de1'},
+  {t:'texto',lado:'ambos',x:-.15,y:.36,w:3.6,h:.42,rot:0,txt:'EXPRESSO DHT',cor:'#0d3b8c',fonte:'Arial Black'},
+  {t:'texto',lado:'tras',x:0,y:.3,w:1.8,h:.3,rot:0,txt:'EXPRESSO DHT',cor:'#0d3b8c',fonte:'Arial Black'}]}},
+ {nome:'Agora',onde:'todos',padrao:1,f:{c1:'#ffd000',pat:'inteira',cam:[
+  {t:'faixa',lado:'ambos',x:0,y:.2,w:14,h:.14,rot:0,est:'reta',cor:'#ffffff'},
+  {t:'faixa',lado:'ambos',x:0,y:.27,w:14,h:.06,rot:0,est:'reta',cor:'#ffffff'},
+  {t:'texto',lado:'ambos',x:.15,y:.38,w:3,h:.6,rot:0,txt:'Agora',cor:'#ffffff',fonte:'Arial Black'},
+  {t:'texto',lado:'tras',x:0,y:.3,w:1.4,h:.35,rot:0,txt:'Agora',cor:'#ffffff',fonte:'Arial Black'}]}}];
+function frotaPadrao(){G.frotaNPC=G.frotaNPC||[];for(const p of FROTA_PADRAO)if(!G.frotaNPC.some(x=>x.nome===p.nome))G.frotaNPC.push(JSON.parse(JSON.stringify(p)))}
+function frotaPintar(a){const v=a.v;if(!v||!v.glbRoot)return;if(!(a.t==='bus'||a.t==='urb')){setTimeout(()=>npcJuntar(v),400);return}const L=(G.frotaNPC||[]).filter(x=>x.f&&x.f.c1&&(x.onde||'todos')!=='nenhum'&&((x.onde||'todos')==='todos'||x.onde===(a.t==='urb'?'urb':'rod')));if(!L.length){setTimeout(()=>npcJuntar(v),400);return}
+ const p=L[(Math.random()*L.length)|0];v.pintNPC=true;v.pintRemote=p.f;try{Promise.resolve(pinturaSimples(v)).then(()=>setTimeout(()=>npcJuntar(v),400),()=>npcJuntar(v))}catch(e){}}
 function abrirFrotaNPC(){let el=$('fnpc');if(!el){el=document.createElement('div');el.id='fnpc';document.body.appendChild(el);for(const ev of ['pointerdown','pointerup','touchstart','click','wheel','keydown'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true})}
  el.className='on';G.fnpcSel=G.fnpcSel||0;G.fnpcMod=G.fnpcMod||'rodoviario_new_g7_1050';desenharFrotaNPC()}
 function desenharFrotaNPC(){const el=$('fnpc');if(!el)return;const L=G.frotaNPC;L.forEach((x,k)=>{if(!G.pintura2['npc_'+k])G.pintura2['npc_'+k]=x.f||(x.f={})});const k=Math.min(G.fnpcSel,Math.max(0,L.length-1)),cur=L[k];
@@ -5684,7 +5701,7 @@ document.body.classList.toggle('arr',G.steer==='arrows');
 const KEYS=TOUCH?[['Volante','gire para virar'],['Centro','buzina'],['◀ ▶','setas'],['⚠','alerta (pisca as duas setas)'],['Farol','baixo, alto, desliga'],['▲ ▼','marchas: D, N e R (ré)'],['⏻','liga/desliga o motor'],['P','freio de mão'],['ACEL. / FREIO','pedais'],['☰','atalhos: portas, engatar, trabalhos'],['Botões no meio','ações do momento (abastecer, abrir porta…)'],['Joystick','andar a pé']]
  :[['W / S','acelerar / frear'],['A / D','virar'],['R / Q','marcha acima / abaixo (D, N, R)'],['I','liga/desliga o motor'],['Espaço','freio de mão'],['E','entrar/sair'],['F','portas'],['T','portas da carreta'],['J','engatar/soltar carreta'],['G','abastecer / consertar'],['L','farol: baixo, alto, desliga'],['Z / X','setas'],['K','alerta'],['H','buzina'],['C','câmera'],['P','limpador'],['M','câmbio auto/manual'],['O','atalhos'],['B','trabalhos e ajustes'],['Shift','correr a pé']];
 for(const id of ['keys','keys2'])$(id).innerHTML=KEYS.map(k=>`<div><kbd>${k[0]}</kbd>${k[1]}</div>`).join('');
-function toggleMenu(f){G.menu=f===undefined?!G.menu:f;if(G.menu){onlRender();if(!ONL.sala)onlListar();try{persMenu()}catch(e){}}if(G.menu){$('panel').classList.remove('on');$('bPanel').classList.remove('on')}$('menu').classList.toggle('on',G.menu);if(G.menu){G.menuT=performance.now();renderJobs();renderBusSel();try{trabFiltro()}catch(e){}T.acc=T.brk=0}}
+function toggleMenu(f){G.menu=f===undefined?!G.menu:f;if(G.menu){onlRender();if(!ONL.sala)onlListar();try{persMenu()}catch(e){}}if(G.menu){$('panel').classList.remove('on');$('bPanel').classList.remove('on')}$('menu').classList.toggle('on',G.menu);if(G.menu){G.menuT=performance.now();renderJobs();renderBusSel();try{trabFiltro()}catch(e){}try{const bq=!!(NET.on&&NET.user)&&!ehAdm();for(const k of ['oTime','oRain'])$(k).style.display=bq?'none':''}catch(e){}T.acc=T.brk=0}}
 $('mclose').onclick=()=>toggleMenu(false);
 function menuAba(t){G.menuAba=t;document.querySelectorAll('#menu .mTabs button').forEach(b=>b.classList.toggle('on',b.dataset.mt===t));document.querySelectorAll('#menu .mTab').forEach(d=>d.style.display=d.dataset.mt===t?'':'none');const c=$('menu').querySelector('.card');if(c)c.scrollTop=0}
 document.querySelectorAll('#menu .mTabs button').forEach(b=>b.onclick=()=>menuAba(b.dataset.mt));
@@ -5914,16 +5931,21 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWo
 spawnAI(0,true);spawnAI(2,true);genJobs();carregarCarretas().catch(e=>console.warn('carretas',e));syncModelBtn();renderBusSel();if(G.model==='glb')loadBusModel();
 
 /* ---------- carregamento: o que o jogo precisa fica pronto ANTES de jogar (evita congelar no meio do jogo) ---------- */
+try{frotaPadrao()}catch(e){}
 const CARG={t0:performance.now(),ok:false,quer:false,aq:false,npc:{ids:[],f:0},pend:0};
 {const a0=aiLeve;aiLeve=function(id){const p=a0(id);if(p&&!p.__c){p.__c=1;CARG.pend++;p.then(()=>CARG.pend--,()=>CARG.pend--)}return p}}
 if(G.model==='glb'){const pega=(L,n)=>{L=L.slice();const o=[];while(L.length&&o.length<n)o.push(L.splice((Math.random()*L.length)|0,1)[0].id);return o};
  const bom=b=>!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&!MOD_FALHA.has(b.id);
  CARG.npc.ids=[...pega(FROTA.filter(b=>b.tipo==='coach'&&bom(b)),2),...pega(FROTA.filter(b=>b.tipo==='urban'&&bom(b)&&!/^articulado/.test(b.id)),2),...pega(FROTA_CAM.filter(b=>b.tipo==='truck'&&!b.oculto&&!b.semNPC&&!MOD_FALHA.has(b.id)),2)]}
 window.__npcIni=CARG.npc.ids;(async()=>{for(const id of CARG.npc.ids){try{await aiLeve(id)}catch(e){console.warn('frota npc',id,e)}CARG.npc.f++;await new Promise(r=>setTimeout(r,30))}})();
-const CARG_P=[['seu veículo',()=>G.model!=='glb'||G.busOk],['rodas',()=>G.model!=='glb'||!!RODA2],['árvores',()=>!!ARVM],['carretas',()=>CARR_OK],['frota de NPCs',()=>CARG.npc.f>=CARG.npc.ids.length&&CARG.pend<=0],['gráficos',()=>CARG.aq]];
-function cargaAquecer(){CARG.aq=true;try{const f=new THREE.Vector3();camera.getWorldDirection(f);const gs=[];let k=0;
-  for(const id of CARG.npc.ids){const d=busDef(id);if(!d)continue;const M=MODELS[id+(d.prof.leve?'_leve':'')]||MODELS[id];if(!M)continue;const g=shGrupo(M);g.position.copy(camera.position).addScaledVector(f,22+k*3);g.position.x+=(k%3-1)*5;k++;scene.add(g);gs.push(g)}
-  if(gs.length)renderer.render(scene,camera);for(const g of gs)scene.remove(g)}catch(e){console.warn('aquecer',e)}}
+const CARG_P=[['seu veículo',()=>G.model!=='glb'||G.busOk],['rodas',()=>G.model!=='glb'||!!RODA2],['árvores',()=>!!ARVM],['carretas',()=>CARR_OK],['frota de NPCs',()=>CARG.npc.f>=CARG.npc.ids.length&&CARG.pend<=0],['gráficos',()=>CARG.aq===2]];
+async function cargaAquecer(){CARG.aq=true;const gs=[];try{const f=new THREE.Vector3();camera.getWorldDirection(f);let k=0;
+  for(const id of CARG.npc.ids){const d=busDef(id);if(!d)continue;const M=MODELS[id+(d.prof.leve?'_leve':'')]||MODELS[id];if(!M)continue;
+   try{const t=d.tipo==='urban'?'urb':d.tipo==='coach'?'bus':'truck',v=makeVehicle(t==='truck'?'truck':'bus',0xd9dcdf,true);applyGLB(v,M,d);
+    if(t!=='truck'){const L=(G.frotaNPC||[]).filter(x=>x.f&&x.f.c1&&(x.onde||'todos')!=='nenhum');if(L.length){v.pintNPC=true;v.pintRemote=L[k%L.length].f;try{await pinturaSimples(v)}catch(e){}}}
+    npcJuntar(v);v.g.position.copy(camera.position).addScaledVector(f,24+k*3);v.g.position.x+=(k%3-1)*6;v.g.position.y=0;gs.push(v.g);k++}catch(e){console.warn('aquecer npc',id,e)}}
+  renderer.render(scene,camera);await new Promise(r=>setTimeout(r,50));renderer.render(scene,camera)}catch(e){console.warn('aquecer',e)}
+ for(const g of gs)scene.remove(g);CARG.aq=2}
 function cargaTick(){const t=performance.now()-CARG.t0,P=CARG_P,feito=p=>p[1]()||t>75000;
  if(!CARG.aq&&P.slice(0,5).every(feito))cargaAquecer();
  let n=0,agora=null;for(const p of P){if(feito(p))n++;else if(!agora)agora=p}
@@ -5936,6 +5958,37 @@ CARG.iv=setInterval(cargaTick,250);
 {const cu1=camUpdate;camUpdate=function(dt){const S=G.suspCam,v=G.active;if(S&&v){if(v!==S.v||G.mode!=='drive'||Math.abs(v.speed)>1||G.menu){fecharSusp();return cu1.call(this,dt)}
   const d=busDef(v.busId)||{prof:{}},L=(d.prof.hl||6)+7,a=v.h+Math.PI/2+Math.sin((performance.now()-S.t0)/1000*.35)*1.1,y=v.g.position.y||0;camera.position.set(v.x+Math.sin(a)*L,y+1.5,v.z+Math.cos(a)*L);camera.lookAt(v.x,y+1,v.z);return}return cu1.call(this,dt)}}
 {const cu0=camUpdate;camUpdate=function(dt){const v=G.active;if(!G.started&&v&&v.g&&$('start').classList.contains('on')){const a=performance.now()/1000*.1,y=v.g.position.y||0;camera.position.set(v.x+Math.sin(a)*17,y+4.5,v.z+Math.cos(a)*17);camera.lookAt(v.x,y+1.6,v.z);return}return cu0.call(this,dt)}}
+
+/* ---------- NPCs leves: junta as centenas de peças de cada ônibus NPC em poucas malhas (mesmo visual, bem menos desenhos)
+   a geometria juntada é guardada por modelo e reaproveitada por todos os NPCs iguais ---------- */
+const JUNTA_CACHE=new Map();
+function npcJuntar(v){if(!v||!v.glbRoot||v.juntado||PV.includes(v)||v.vitrine)return;const root=v.glbRoot;if(v.juntaRoot===root)return;const sus=root.userData.susp||null;root.updateMatrixWorld(true);
+ const donos=new Set([...(v.wheels||[]),...(v.doors||[]).map(d=>d.piv),sus].filter(Boolean)),I4=new THREE.Matrix4(),GR={};
+ const dono=o=>{for(let p=o.parent;p&&p!==root;p=p.parent){if(!p.visible)return null;if(donos.has(p))return p}return root};
+ root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||Array.isArray(o.material)||!o.geometry||!o.geometry.attributes.position||!o.visible)return;const u=o.userData;if(u.placa)return;
+  const own=dono(o);if(!own)return;const rel=new THREE.Matrix4().copy(own.matrixWorld).invert().multiply(o.matrixWorld);if(u.corpo&&!rel.equals(I4))return;
+  const at=Object.keys(o.geometry.attributes).sort().map(n=>n+o.geometry.attributes[n].itemSize).join(',');
+  const k=o.material.uuid+'|'+at+'|'+own.uuid+'|'+(u.corpo?1:0)+(u.roda2?'r':'')+(u.porta?'p':'')+(u.costas?'c':'')+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+o.renderOrder;(GR[k]||(GR[k]={own,o0:o,L:[]})).L.push([o,rel])});
+ let antes=0,depois=0;
+ for(const k in GR){const q=GR[k];antes+=q.L.length;if(q.L.length<2){depois++;continue}
+  const ck=(v.busId||'')+'|'+(q.own===root?'R':q.own===sus?'S':'P')+'|'+q.L.map(([o,r])=>o.geometry.uuid+':'+r.elements.map(e=>Math.round(e*1000)).join('.')).join(';');let geo=JUNTA_CACHE.get(ck);
+  if(!geo){const nomes=Object.keys(q.o0.geometry.attributes);let nv=0,ni=0;for(const [o] of q.L){const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
+   const out={};for(const n of nomes)out[n]=new Float32Array(nv*q.o0.geometry.attributes[n].itemSize);const idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);
+   let ov=0,oi=0;const nm=new THREE.Matrix3(),t=new THREE.Vector3();
+   for(const [o,rel] of q.L){const g=o.geometry,c=g.attributes.position.count;nm.getNormalMatrix(rel);
+    for(const n of nomes){const A=g.attributes[n],is=A.itemSize,O=out[n];
+     for(let i=0;i<c;i++){const d=(ov+i)*is;if(n==='position'){t.fromBufferAttribute(A,i).applyMatrix4(rel);O[d]=t.x;O[d+1]=t.y;O[d+2]=t.z}
+      else if(n==='normal'){t.fromBufferAttribute(A,i).applyMatrix3(nm).normalize();O[d]=t.x;O[d+1]=t.y;O[d+2]=t.z}
+      else{O[d]=A.getX(i);if(is>1)O[d+1]=A.getY(i);if(is>2)O[d+2]=A.getZ(i);if(is>3)O[d+3]=A.getW(i)}}}
+    if(g.index){const X=g.index;for(let i=0;i<X.count;i++)idx[oi+i]=X.getX(i)+ov;oi+=X.count}else{for(let i=0;i<c;i++)idx[oi+i]=ov+i;oi+=c}ov+=c}
+   geo=new THREE.BufferGeometry();for(const n of nomes)geo.setAttribute(n,new THREE.BufferAttribute(out[n],q.o0.geometry.attributes[n].itemSize));geo.setIndex(new THREE.BufferAttribute(idx,1));geo.computeBoundingSphere();JUNTA_CACHE.set(ck,geo)}
+  const m=new THREE.Mesh(geo,q.o0.material);m.castShadow=q.o0.castShadow;m.receiveShadow=q.o0.receiveShadow;m.renderOrder=q.o0.renderOrder;if(q.o0.userData.corpo)m.userData.corpo=q.o0.userData.corpo;for(const f of ['roda2','porta','costas'])if(q.o0.userData[f])m.userData[f]=q.o0.userData[f];m.userData.junta=1;
+  for(const [o] of q.L)if(o.parent)o.parent.remove(o);q.own.add(m);depois++}
+ v.juntaRoot=root;v.juntado=true;v.juntaInfo=[antes,depois]}
+/* NPC longe: some de vista além de ~240 m (a névoa já esconde) e só faz sombra quando está perto */
+{let tl=0;const L=now=>{requestAnimationFrame(L);if(now-tl<300)return;tl=now;const cx=camera.position.x,cz=camera.position.z;
+ const ver=v=>{if(!v||!v.glbRoot)return;const d=Math.hypot(v.g.position.x-cx,v.g.position.z-cz),vis=d<240,som=d<45;if(v.glbRoot.visible!==vis)v.glbRoot.visible=vis;if(v.somb!==som){v.somb=som;v.glbRoot.traverse(o=>{if(o.isMesh){if(o.userData.cs0===undefined)o.userData.cs0=o.castShadow;o.castShadow=som&&o.userData.cs0}})}};
+ for(const a of VIAG)ver(a.v);for(const a of AI)ver(a.v)};requestAnimationFrame(L)}
 /* ---------- painel de desempenho (admin): FPS e cada travada com a causa ---------- */
 const PERF={on:false,m:[],log:[],fr:[],t:0,el:null};
 const perfMede=(nome,f)=>function(...a){const t=performance.now();try{return f.apply(this,a)}finally{const d=performance.now()-t;if(d>6)PERF.m.push(nome+' '+Math.round(d)+' ms')}};
