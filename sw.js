@@ -2,12 +2,12 @@
 //  - página e código (html, manifesto, ajustes): rede primeiro, para nunca prender uma versão velha; sem internet, a cópia;
 //  - arquivos pesados (ônibus, texturas, sons, a biblioteca 3D): sai na hora da cópia do aparelho e a cópia é
 //    atualizada por trás (quando um ônibus muda, a versão nova aparece na abertura seguinte).
-const CACHE = 'simulabr-v3', PESADOS = 'simulabr-arquivos-v2';
+const CACHE = 'simulabr-v4', PESADOS = 'simulabr-arquivos-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest']).catch(() => {}))); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== PESADOS).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-const ehPesado = (url, cdn) => /\.(glb|webp|png|jpe?g|mp3|woff2?)$/i.test(url.pathname) || cdn;
+const ehPesado = (url, cdn) => /\.(glb|webp|png|jpe?g|mp3|mp4|woff2?)$/i.test(url.pathname) || cdn;
 self.addEventListener('fetch', (e) => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || req.headers.has('range')) return;
