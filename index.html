@@ -145,6 +145,17 @@ body.editando>*:not(#pintEd):not(#game):not(#toast){visibility:hidden!important}
 #start #auth .gTabs button{font-size:17px;padding:10px}
 #start #auth #auOk{width:100%;font-size:18px;padding:12px}
 #start #play{width:100%;font-size:22px;padding:14px;border-radius:12px}
+#start{z-index:8!important;background:radial-gradient(ellipse at 50% 35%,rgba(8,11,16,.15),rgba(5,7,10,.85) 80%)}
+#start .card.st2{background:rgba(13,17,23,.82);border:1px solid rgba(255,194,51,.2);box-shadow:0 20px 60px rgba(0,0,0,.55);max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}
+#start .stLogo{display:flex;align-items:center;gap:14px}#start .stLogo img{width:clamp(52px,8vw,84px);height:auto;border-radius:20%;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#start .stL h2{font-size:clamp(28px,4.2vw,46px)!important;margin:0!important}
+#start .stL .lead{font-size:clamp(13px,1.7vw,17px)!important;margin:2px 0 0}
+#start .stChips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}#start .stChips span{background:#1a2029;border:1px solid #2a3240;border-radius:999px;padding:4px 10px;font-size:13px;color:#cfd6de}
+#carga{display:flex;flex-direction:column;gap:6px}#carga .cbar{height:8px;background:#1c222b;border-radius:99px;overflow:hidden}#carga .cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3b13e,#ffd36b);transition:width .3s}
+#cargaTx{font-size:13px;color:#aeb8c2;text-align:center}#carga.ok .cbar{display:none}#carga.ok #cargaTx{color:#7fd08a}
+#start .stVer{margin-top:10px;font-size:12px}
+#perf{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9;background:rgba(0,0,0,.72);color:#e8edf2;font:12px/1.35 system-ui,sans-serif;padding:5px 10px;border-radius:8px;pointer-events:none;max-width:70vw;display:none}
+@media (max-height:440px){#start{padding:6px}#start .card.st2{padding:12px 14px;gap:12px;max-height:calc(100dvh - 12px)}#start .stChips{margin:8px 0 2px}#start .stChips span{font-size:12px;padding:3px 8px}#start #play{font-size:19px;padding:10px}#start .stL h2{font-size:30px!important}}
 @media (max-width:700px){#start .st2{grid-template-columns:1fr}}
 .card{background:#12161b;border:1px solid var(--line);border-radius:14px;width:min(640px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 18px 18px;touch-action:pan-y}
 .card h2{margin:0;font-size:28px;line-height:1.05}
@@ -242,11 +253,12 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 </div></div>
 
 <div id="start" class="on"><div class="card st2">
-  <div class="stL"><h2>Rota Brasil</h2>
-  <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
+  <div class="stL"><div class="stLogo"><img src="icones/icone-192.png" alt=""><div><h2>Rota Brasil</h2><p class="lead">Ônibus e caminhões pelas rodovias do Sudeste e Centro-Oeste</p></div></div>
+  <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 117 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
-  <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
+  <details><summary>Créditos</summary><p class="note" style="margin:6px 0 2px">Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></details>
+  <p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 118 · 09/12</b></p></div>
+  <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
 <div id="rot">Gire o celular para jogar na horizontal ↻</div>
@@ -255,7 +267,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c117';
+const VERSAO='2026-12-09c118';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1613,7 +1625,9 @@ const vgRodW=(st,x,z)=>{const R=CIT[st.cid].rodR;return[R.bx+x,R.z0+z]};
 const vgRods=()=>STATIONS.filter(s=>s.desemb&&s.cid>=0&&CIT[s.cid].rodR);
 const vgLotes=()=>CP.filter(c=>c.cid>=0&&c.slots&&c.slots.length);
 const MOD_FALHA=new Set(['cav_fh16']);
-function vgFrota(t){if(t==='urb'){const U=FROTA.filter(b=>(b.tipo==='urban')&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&!/^articulado/.test(b.id)&&!MOD_FALHA.has(b.id));return U.length?U[(Math.random()*U.length)|0].id:null}const L=(t==='bus'?FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)):FROTA_CAM.filter(b=>b.tipo==='truck'&&!b.oculto)).filter(b=>!MOD_FALHA.has(b.id)&&!b.semNPC);return L.length?L[(Math.random()*L.length)|0].id:null}
+function vgFrota(t){if(t==='urb'){const U=FROTA.filter(b=>(b.tipo==='urban')&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&!/^articulado/.test(b.id)&&!MOD_FALHA.has(b.id));return npcEscolhe(U)}const L=(t==='bus'?FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)):FROTA_CAM.filter(b=>b.tipo==='truck'&&!b.oculto)).filter(b=>!MOD_FALHA.has(b.id)&&!b.semNPC);return npcEscolhe(L)}
+function npcPronto(id){const d=busDef(id);return !!d&&!!(MODELS[id+(d.prof&&d.prof.leve?'_leve':'')]||MODELS[id])}
+function npcEscolhe(L){if(!L.length)return null;const P=L.filter(b=>npcPronto(b.id)),I=window.__npcIni?L.filter(b=>window.__npcIni.includes(b.id)):[],Q=P.length?P:I.length?I:L;return Q[(Math.random()*Q.length)|0].id}
 function vgCarreta(a){const v=a.v,def=busDef(a.mid)||{prof:{}};if(a.t!=='truck'||a.car||!VIAG.includes(a)||(G.model==='glb'&&!a.pronto))return;
  const rig=def.prof&&def.prof.rigido||/^cam_/.test(a.mid||'');if(rig)return;a.car=1;
  const tipos=['grade3','grade5','bitrem','bau_branco','bau_cinza','bau_cinza3','bau_cinza4','aberta2','aberta3','aberta4','cimento'],k=tipos[(Math.random()*tipos.length)|0];
@@ -1988,6 +2002,57 @@ function vegAplica(){for(const im of VEG.ims)vegConta(im);try{localStorage.setIt
  for(const [c,L] of POR)vegInst(L,c.g,false);for(const [c,L] of PORH)vegInst(L,c.g,false,CERCAG);
  // cercas vivas baixas na frente das casas (cidades)
  for(const c of CIT){const L=CERCAS_CID.filter(q=>q[0]===c).map(q=>[q[1],q[2],.62+WR()*.12,.9+WR()*.45,.62+WR()*.12,WR()*6.3,CALC]);if(L.length)vegInst(L,c.g,false)}})();
+/* ---------- floresta densa ao longo das rodovias + lagos em alguns trechos (o jogador não sai rodando pelo mato) ----------
+   árvores da mata = dois planos cruzados com textura (baratíssimo, milhares por pedaço); a primeira fileira é de árvores 3D; a borda tem barreira */
+const FLOR={ims:[]};
+(function(){const FR=mulberry32(918273),RGF=new Map(),CS=40,rk=(i,j)=>i*100000+j;
+ for(const r of ROADS)for(let i=0;i<r.pts.length;i++){const p=r.pts[i],k=rk(Math.floor(p[0]/CS),Math.floor(p[1]/CS));let a=RGF.get(k);if(!a)RGF.set(k,a=[]);a.push([p[0],p[1],r.w/2])}
+ const longe=(x,z,f)=>{const i=Math.floor(x/CS),j=Math.floor(z/CS);for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++){const L=RGF.get(rk(a,b));if(!L)continue;for(const q of L)if((q[0]-x)**2+(q[1]-z)**2<(q[2]+f)**2)return false}return true};
+ const SER=[];for(const r of ROADS)if(r.serraI){const {s0,s1}=r.serraI;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;r.pts.forEach((p,i)=>{if(r.s[i]>=s0-120&&r.s[i]<=s1+120){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}});SER.push([x0-240,x1+240,z0-240,z1+240])}
+ const naCid=(x,z,m)=>CIT.some(c=>Math.abs(x-c.x)<c.H+m&&Math.abs(z-c.z)<c.H+m)||(Math.abs(x)<360+m&&Math.abs(z)<360+m);
+ const ok=(x,z,f)=>longe(x,z,f)&&!naCid(x,z,28)&&!naZonaRD(x,z,12)&&!OCCN.has(ock(x,z))&&z<zCosta(x)-22&&!SER.some(b=>x>b[0]&&x<b[1]&&z>b[2]&&z<b[3]);
+ // textura das copas (3 variações lado a lado)
+ const cv=document.createElement('canvas');cv.width=384;cv.height=256;const g=cv.getContext('2d');
+ for(let v=0;v<3;v++){const ox=v*128;g.fillStyle='#4a3524';g.fillRect(ox+60,150,8,106);
+  const tons=[['#1f3d18','#2c5222','#3b6a2b','#4d7d35'],['#243f1a','#355a26','#466e30','#5a8238'],['#1c3a1e','#2a4f2a','#3a6634','#4c7a3e']][v];
+  for(let k=0;k<70;k++){const t=k/70,a=FR()*Math.PI*2,rr=Math.sqrt(FR()),cy=(v===2?95:85)+(1-t)*10,rx=(v===2?40:52)*rr,ry=(v===2?75:68)*rr;const x=ox+64+Math.cos(a)*rx,y=cy+Math.sin(a)*ry*(v===2?1:.85)-(v===2?(1-rr)*30:0);
+   g.fillStyle=tons[Math.min(3,(t*4)|0)];g.beginPath();g.arc(x,y,9+FR()*12*(1-t*.4),0,7);g.fill()}}
+ const tx=new THREE.CanvasTexture(cv);tx.anisotropy=4;
+ const MAT=new THREE.MeshLambertMaterial({map:tx,alphaTest:.5,side:THREE.DoubleSide});
+ const GEO=[0,1,2].map(v=>{const pos=[],uv=[],nor=[],u0=v/3,u1=(v+1)/3;for(const a of [0,Math.PI/2]){const c=Math.cos(a)*.5,sn=Math.sin(a)*.5;
+   pos.push(-c,0,-sn, c,0,sn, c,1,sn, -c,0,-sn, c,1,sn, -c,1,-sn);uv.push(u0,0,u1,0,u1,1,u0,0,u1,1,u0,1);for(let i=0;i<6;i++)nor.push(0,1,0)}
+  const G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G2.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G2.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return G2});
+ const CHAO=offM(PH({color:0x2f4a25}),-1),AGUA=offM(new THREE.MeshPhongMaterial({color:0x2b5e78,specular:0x9fc4dc,shininess:90}),-4),MARG=offM(PH({color:0x8a7a52}),-1);gfxCasc&&gfxCasc(CHAO,0xcfd6c0);
+ const POR=new Map(),poe=(x,z,q)=>{const c=chunk(x,z);let a=POR.get(c);if(!a)POR.set(c,a=[[],[],[]]);a[q[4]].push(q)};
+ const TIP={litoral:['arv','pal'],serra:['pin','arv','con'],sertao:['sec','cac'],agro:['arv','con']},LAGOS=[];
+ const fita=(r,lado,s0,s1,o0,o1)=>{const pos=[],idx=[];let n=0;for(let sv=s0;sv<=s1;sv+=6){const p=noPonto(r,Math.min(sv,s1)),nx=-p.t.z*lado,nz=p.t.x*lado;pos.push(p.x+nx*o0,.013,p.z+nz*o0,p.x+nx*o1,.013,p.z+nz*o1);if(n){const o=(n-1)*2;idx.push(o,o+1,o+2,o+1,o+3,o+2)}n++}
+  if(n<2)return;const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();if(gg.attributes.normal.getY(0)<0){for(let k=0;k<idx.length;k+=3){const t=idx[k];idx[k]=idx[k+1];idx[k+1]=t}gg.setIndex(idx);gg.computeVertexNormals()}
+  const m=new THREE.Mesh(gg,CHAO);m.receiveShadow=true;chunk(pos[0],pos[2]).g.add(m)};
+ const lago=(x,z,R)=>{const sh=new THREE.Shape(),N=40,rr=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2;rr.push(R*(.82+.18*Math.sin(a*3+x*.01)+.08*Math.sin(a*5+z*.02)))}
+  rr.forEach((q,i)=>{const a=i/N*Math.PI*2,px=Math.cos(a)*q,pz=Math.sin(a)*q;i?sh.lineTo(px,pz):sh.moveTo(px,pz)});
+  const ga=new THREE.ShapeGeometry(sh,2).rotateX(-Math.PI/2),gm=new THREE.ShapeGeometry(sh,2).rotateX(-Math.PI/2).scale(1.12,1,1.12);
+  const ma=new THREE.Mesh(ga,AGUA),mm=new THREE.Mesh(gm,MARG);ma.position.set(x,.07,z);mm.position.set(x,.02,z);ma.receiveShadow=mm.receiveShadow=true;const c=chunk(x,z);c.g.add(mm);c.g.add(ma);
+  rr.forEach((q,i)=>{if(i%2)return;const a=i/N*Math.PI*2;solidR(x+Math.cos(a)*q*1.02,z+Math.sin(a)*q*1.02,.6,q*Math.PI*2/N*1.2,-a,true)});LAGOS.push([x,z,R*1.3])};
+ ROADS.forEach((r,ri)=>{if(r.n==='Rotatória'||/Ponte/.test(r.n)||r.L<120)return;const hw=r.w/2,O1=hw+15;
+  const corta=ACESSOS.filter(a=>a[0]===ri).map(a=>[a[1]-a[3]-35,a[1]+a[3]+35]);
+  for(const lado of [-1,1]){let modo='mata',resta=0,s0=-1,ult=null;const fecha=sv=>{if(s0>=0&&ult)fita(r,lado,s0,ult[0],O1-1.5,ult[1]+5);s0=-1};
+   for(let sv=10;sv<r.L-10;sv+=4.6){resta-=4.6;if(resta<=0){modo=FR()<.18?'lago':'mata';resta=modo==='lago'?90+FR()*80:220+FR()*260}
+    const p=noPonto(r,sv),nx=-p.t.z*lado,nz=p.t.x*lado,ang=Math.atan2(p.t.x,p.t.z),ex=p.x+nx*O1,ez=p.z+nz*O1;
+    if(corta.some(c=>sv>c[0]&&sv<c[1])||!ok(ex,ez,13)){fecha(sv);continue}
+    if(s0<0)s0=sv;const fund=modo==='lago'?2:7;let prof=O1;
+    for(let k=0;k<fund;k++){const o=O1+k*4.4+FR()*1.6,j=(FR()-.5)*2.2,x=p.x+nx*o+p.t.x*j,z=p.z+nz*o+p.t.z*j;if(!ok(x,z,12))break;prof=o;
+     if(k===0&&FR()<.5){const reg=regiao(x,z),ts=TIP[reg]||['arv','arv','con'];arvore(x,z,ts[(FR()*ts.length)|0],.95+FR()*.6)}
+     else{const h=7.5+FR()*6,w=h*(.62+FR()*.2);poe(x,z,[x,z,w,h,(FR()*3)|0,FR()*6.3])}}
+    ult=[sv,prof];solidR(p.x+nx*(O1-1.2),p.z+nz*(O1-1.2),.5,2.5,ang,true);
+    if(modo==='lago'&&resta>40&&resta<60&&!LAGOS.some(l=>Math.hypot(l[0]-ex,l[1]-ez)<l[2]+90)){const R=22+FR()*16,o=O1+12+R,x=p.x+nx*o,z=p.z+nz*o;
+     let livre=true;for(let a=0;a<8&&livre;a++){const qa=a/8*Math.PI*2;livre=ok(x+Math.cos(qa)*R*1.2,z+Math.sin(qa)*R*1.2,10)}if(livre&&ok(x,z,10))lago(x,z,R)}}
+   fecha(r.L)}});
+ for(const [c,V] of POR)V.forEach((L,v)=>{if(!L.length)return;for(let i=L.length-1;i>0;i--){const j=(FR()*(i+1))|0;[L[i],L[j]]=[L[j],L[i]]}
+  const im=new THREE.InstancedMesh(GEO[v],MAT,L.length),o=new THREE.Object3D(),cc=new THREE.Color();
+  L.forEach((q,i)=>{o.position.set(q[0],0,q[1]);o.rotation.set(0,q[5],0);o.scale.set(q[2],q[3],q[2]);o.updateMatrix();im.setMatrixAt(i,o.matrix);cc.setRGB(.85+FR()*.3,.85+FR()*.3,.8+FR()*.25);im.setColorAt(i,cc)});
+  im.instanceColor.needsUpdate=true;im.frustumCulled=false;im.userData.n=L.length;c.g.add(im);VEG.ims.push(im);vegConta(im);FLOR.ims.push(im)});
+ FLOR.lagos=LAGOS})();
+
 
 
 const ARV_TIPOS=['arv','con','pin'],ARV_CEL=new Map(),ARV_CS=150;let ARVM=null;
@@ -2838,10 +2903,10 @@ async function carregarOnibus(id){const def=busDef(id);if(def.prof.rodas)await g
 function loadBusModel(){G.modelErr=null;syncModelBtn();
  Promise.all(['coach','urban','truck'].map(t=>{const id=G.busSel[t];return carregarOnibus(id).then(M=>{if(G.model!=='glb'||G.busSel[t]!==id)return;const def=busDef(id);
    applyGLB(busOf(t),M,def);if(t==='coach')for(const a of AI)aiModel(a.v)})}))
- .then(()=>{syncModelBtn();renderBusSel()}).catch(e=>{G.modelErr=e.message||String(e);syncModelBtn();toast('Não consegui carregar o ônibus 3D: '+G.modelErr,5000)})}
+ .then(()=>{G.busOk=true;syncModelBtn();renderBusSel()}).catch(e=>{G.busOk=true;G.modelErr=e.message||String(e);syncModelBtn();toast('Não consegui carregar o ônibus 3D: '+G.modelErr,5000)})}
 /* ônibus da rodoviária (IA): cada um sorteia um rodoviário/dois andares da frota (nunca os da lixeira nem os tirados do jogo) */
 const AI_LEVE={};
-function aiSorteia(){const L=FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&(b.prof.leve||MODELS[b.id]));return L.length?L[(Math.random()*L.length)|0].id:G.busSel.coach}
+function aiSorteia(){const L=FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&(b.prof.leve||MODELS[b.id]));return npcEscolhe(L)||G.busSel.coach}
 function aiLeve(id){const def=busDef(id),k=id+(def.prof.leve?'_leve':'');if(MODELS[k])return(def.tipo==='coach'||def.prof.roda2?getRoda2():Promise.resolve()).then(()=>MODELS[k]);if(AI_LEVE[id])return AI_LEVE[id];
  return AI_LEVE[id]=(def.prof.rodas?getRoda():Promise.resolve()).then(()=>def.tipo==='coach'?getRoda2():null).then(()=>fetch((def.pasta||PASTA_ONIBUS)+k+'.glb')).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(parseGLB).then(M=>{if(!M.nodes.length)throw new Error('vazio');modDuasFaces(k,M);return MODELS[k]=M}).catch(e=>{delete AI_LEVE[id];throw e})}
 function aiModel(v){if(G.model!=='glb')return;if(!v.aiId||lixo(v.aiId)||naLixeira(v.aiId))v.aiId=aiSorteia();const id=v.aiId,def=busDef(id);if(!def)return;
@@ -3393,7 +3458,7 @@ function abrirAdm(){if(!ehAdm())return;if(G.menu)toggleMenu(false);let el=$('adm
 function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).map(b=>({id:b.id,tipo:CAT_TIPO[b.tipo],nome:b.nome})),...Object.keys(CARR_TIPOS).map(k=>({id:'carreta_'+k,tipo:'carreta',nome:'Carreta '+CARR_TIPOS[k].n}))];
  const st={beta:'🧪 Beta (só você)',publico:'✅ Público',oculto:'🚫 Fora da loja'};
  let h=`<div class="card"><div class="row"><h2 style="font-size:22px">🛠 Administrador</h2><button class="btn" data-a="x">Fechar</button></div>
-  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button><button class="btn" data-a="sons">🔊 Sons dos veículos</button><button class="btn pri" data-a="frotanpc">🎨 Pinturas dos ônibus NPCs</button></div>
+  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button><button class="btn" data-a="sons">🔊 Sons dos veículos</button><button class="btn pri" data-a="frotanpc">🎨 Pinturas dos ônibus NPCs</button><button class="btn" data-a="perf">📊 Desempenho (${PERF.on?'ligado':'desligado'})</button></div>
   <h4>🎁 Doar XP e dinheiro</h4>${xpOn()?`<div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><input id="doU" placeholder="usuário do jogador" style="width:170px"><label>XP <input id="doX" type="number" min="0" step="100" value="0" style="width:90px"></label><label>R$ <input id="doD" type="number" min="0" step="1000" value="0" style="width:110px"></label><button class="btn pri" data-a="doar">Doar</button></div>`:'<p class="note" style="margin:0">Rode o arquivo <b>banco/atualizacao_7.sql</b> no Supabase para ligar o XP e a doação.</p>'}
   <div id="admSu"></div><div id="admSk"></div>
   <h4>Veículos</h4><p class="note" style="margin:0 0 6px">Veículo novo entra como <b>Beta</b>: só você vê e testa. Aprovou? Mude para <b>Público</b>, defina o preço e salve. <b>🗑 Lixeira</b>: o veículo some para todos os jogadores (da loja, da garagem e de quem já tem); só você continua vendo. Dá para tirar da lixeira quando quiser.</p>`;
@@ -3404,7 +3469,7 @@ function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).ma
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,row=b.closest('.admV');
   if(a==='x'){el.className='';return}
   if(a==='placas'){el.className='';abrirEditorPlacas();return}
-  if(a==='frotanpc'){abrirFrotaNPC();return}if(a==='sons'){desenharSons(el);return}
+  if(a==='frotanpc'){abrirFrotaNPC();return}if(a==='perf'){PERF.on=!PERF.on;perfDesenha(true);el.className='';toast(PERF.on?'Painel de desempenho ligado':'Painel de desempenho desligado',1800);return}if(a==='sons'){desenharSons(el);return}
   if(a==='luzes'){el.className='';abrirLuzes();return}
   if(a==='lantpc'){el.className='';abrirAjLant();return}
   if(a==='doar'){const u=$('doU').value.trim(),x=Math.max(0,Math.round(+$('doX').value||0)),d=Math.max(0,Math.round(+$('doD').value||0));if(!u){toast('Digite o usuário');return}if(!x&&!d){toast('Informe XP ou dinheiro');return}
@@ -5658,7 +5723,8 @@ function nascerNoPosto(v){let pi=null;if(G.cidNasc===-2){let bd=1e18;SHOP.forEac
  if(v.trailer){const f=fwd(v.h),e=v.eng5!==undefined?v.eng5:-1.6;try{colocarCarreta(v.trailer,v.x+f.x*e,v.z+f.z*e,v.h)}catch(e){}}
  try{if(v.g){v.g.position.set(v.x,0,v.z);v.g.rotation.y=v.h}}catch(e){}}
 function startGame(){if(NET.on&&!NET.pronto)return;if(G.cidNasc==null&&!(NET.on&&!NET.meus.some(r=>busDef(r.modelo)))){escolherCidade();return}for(const o of PV){o.haz=false;o.indL=false;o.indR=false}if(NET.on&&!NET.meus.some(r=>busDef(r.modelo))){telaPrimeiro();return}initAudio();G.started=true;if(NET.user)netComecar();try{nascerNoPosto(G.active)}catch(e){console.warn('nascer',e)}$('start').classList.remove('on');toast(`Ligue o motor ${key('I','⏻')} e abra ${TOUCH?'☰':'[B]'} para escolher um trabalho`,3200)}
-$('play').onclick=startGame;$('oAdm').onclick=()=>abrirAdm();netIniciar();
+$('play').onclick=()=>{telaCheia();if(!CARG.ok){CARG.quer=true;$('play').textContent='Começa assim que carregar…';return}startGame()};
+function telaCheia(){if(!TOUCH)return;try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&!matchMedia('(display-mode: fullscreen)').matches)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}$('oAdm').onclick=()=>abrirAdm();netIniciar();
 let toastT=null;function toast(m,ms=2000){const e=$('toast');e.textContent=m;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,ms)}
 const clock=()=>{const h=Math.floor(G.time),m=Math.floor((G.time-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
 function save(){netEstado();try{localStorage.setItem('rotabrasil',JSON.stringify({money:Math.round(G.money),v:PV.map(v=>({fuel:v.fuel,eng:v.eng,tires:v.tires,brakes:v.brakes,body:v.body}))}))}catch(e){}}
@@ -5821,6 +5887,38 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWo
    else toast(ios?'No Safari: toque em Compartilhar e depois em "Adicionar à Tela de Início"':'No Chrome: menu ⋮ → "Instalar app" ou "Adicionar à tela inicial"',6000)};
   addEventListener('appinstalled',()=>{bi.style.display='none';toast('SimulaBr instalado! Abra pelo ícone na tela inicial.',4000)})}}
 spawnAI(0,true);spawnAI(2,true);genJobs();carregarCarretas().catch(e=>console.warn('carretas',e));syncModelBtn();renderBusSel();if(G.model==='glb')loadBusModel();
+
+/* ---------- carregamento: o que o jogo precisa fica pronto ANTES de jogar (evita congelar no meio do jogo) ---------- */
+const CARG={t0:performance.now(),ok:false,quer:false,aq:false,npc:{ids:[],f:0},pend:0};
+{const a0=aiLeve;aiLeve=function(id){const p=a0(id);if(p&&!p.__c){p.__c=1;CARG.pend++;p.then(()=>CARG.pend--,()=>CARG.pend--)}return p}}
+if(G.model==='glb'){const pega=(L,n)=>{L=L.slice();const o=[];while(L.length&&o.length<n)o.push(L.splice((Math.random()*L.length)|0,1)[0].id);return o};
+ const bom=b=>!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&!MOD_FALHA.has(b.id);
+ CARG.npc.ids=[...pega(FROTA.filter(b=>b.tipo==='coach'&&bom(b)),2),...pega(FROTA.filter(b=>b.tipo==='urban'&&bom(b)&&!/^articulado/.test(b.id)),2),...pega(FROTA_CAM.filter(b=>b.tipo==='truck'&&!b.oculto&&!b.semNPC&&!MOD_FALHA.has(b.id)),2)]}
+window.__npcIni=CARG.npc.ids;(async()=>{for(const id of CARG.npc.ids){try{await aiLeve(id)}catch(e){console.warn('frota npc',id,e)}CARG.npc.f++;await new Promise(r=>setTimeout(r,30))}})();
+const CARG_P=[['seu veículo',()=>G.model!=='glb'||G.busOk],['rodas',()=>G.model!=='glb'||!!RODA2],['árvores',()=>!!ARVM],['carretas',()=>CARR_OK],['frota de NPCs',()=>CARG.npc.f>=CARG.npc.ids.length&&CARG.pend<=0],['gráficos',()=>CARG.aq]];
+function cargaAquecer(){CARG.aq=true;try{const f=new THREE.Vector3();camera.getWorldDirection(f);const gs=[];let k=0;
+  for(const id of CARG.npc.ids){const d=busDef(id);if(!d)continue;const M=MODELS[id+(d.prof.leve?'_leve':'')]||MODELS[id];if(!M)continue;const g=shGrupo(M);g.position.copy(camera.position).addScaledVector(f,22+k*3);g.position.x+=(k%3-1)*5;k++;scene.add(g);gs.push(g)}
+  if(gs.length)renderer.render(scene,camera);for(const g of gs)scene.remove(g)}catch(e){console.warn('aquecer',e)}}
+function cargaTick(){const t=performance.now()-CARG.t0,P=CARG_P,feito=p=>p[1]()||t>75000;
+ if(!CARG.aq&&P.slice(0,5).every(feito))cargaAquecer();
+ let n=0,agora=null;for(const p of P){if(feito(p))n++;else if(!agora)agora=p}
+ let fr=n/P.length;if(agora&&agora===P[4]&&CARG.npc.ids.length)fr+=CARG.npc.f/CARG.npc.ids.length/P.length;
+ const b=$('cargaBar'),tx=$('cargaTx');if(b)b.style.width=Math.round(fr*100)+'%';
+ if(tx)tx.textContent=agora?'Preparando '+agora[0]+(agora===P[4]?` (${CARG.npc.f}/${CARG.npc.ids.length})`:'')+'… '+Math.round(fr*100)+'%':'✓ Tudo pronto';
+ if(n===P.length){CARG.ok=true;clearInterval(CARG.iv);const c=$('carga');if(c)c.classList.add('ok');if(CARG.quer){CARG.quer=false;$('play').textContent='Jogar';startGame()}}}
+CARG.iv=setInterval(cargaTick,250);
+/* tela de entrada: a câmera gira devagar em volta do veículo */
+{const cu0=camUpdate;camUpdate=function(dt){const v=G.active;if(!G.started&&v&&v.g&&$('start').classList.contains('on')){const a=performance.now()/1000*.1,y=v.g.position.y||0;camera.position.set(v.x+Math.sin(a)*17,y+4.5,v.z+Math.cos(a)*17);camera.lookAt(v.x,y+1.6,v.z);return}return cu0.call(this,dt)}}
+/* ---------- painel de desempenho (admin): FPS e cada travada com a causa ---------- */
+const PERF={on:false,m:[],log:[],fr:[],t:0,el:null};
+const perfMede=(nome,f)=>function(...a){const t=performance.now();try{return f.apply(this,a)}finally{const d=performance.now()-t;if(d>6)PERF.m.push(nome+' '+Math.round(d)+' ms')}};
+parseGLB=perfMede('montar modelo',parseGLB);applyGLB=perfMede('pôr modelo no veículo',applyGLB);frotaPintar=perfMede('pintura NPC',frotaPintar);arvModelo=perfMede('árvores perto',arvModelo);aplicarCamadas=perfMede('camadas de pintura',aplicarCamadas);
+{let pl=performance.now();const L=now=>{requestAnimationFrame(L);const d=now-pl;pl=now;PERF.fr.push(d);if(PERF.fr.length>90)PERF.fr.shift();
+ if(d>120&&G.started){PERF.log.unshift({h:clock(),ms:Math.round(d),c:PERF.m.length?PERF.m.slice(0,3).join(' · '):'desenho da tela / memória'});if(PERF.log.length>6)PERF.log.length=6}
+ PERF.m.length=0;if(PERF.on)perfDesenha()};requestAnimationFrame(L)}
+function perfDesenha(forca){if(!PERF.el){PERF.el=document.createElement('div');PERF.el.id='perf';document.body.appendChild(PERF.el)}PERF.el.style.display=PERF.on?'block':'none';if(!PERF.on)return;
+ const n=performance.now();if(!forca&&n-PERF.t<500)return;PERF.t=n;const F=PERF.fr,m=F.reduce((a,b)=>a+b,0)/Math.max(1,F.length),pior=Math.max(0,...F);
+ PERF.el.innerHTML=`<b>${Math.round(1000/m)} FPS</b> · pior quadro ${Math.round(pior)} ms · ${renderer.info.render.calls} desenhos · ${Math.round(renderer.info.render.triangles/1000)} mil triângulos<br>`+(PERF.log.length?PERF.log.map(q=>`⚠ ${q.h} travou ${q.ms} ms — ${esc(q.c)}`).join('<br>'):'nenhuma travada desde que começou')}
 let last=performance.now(),last0=last;const wrim=$('wrim');
 function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/1000);last=now;if(G.menu||!G.started)dt=0;
  G.blink=(now%800)<400;G.warnT-=dt;
