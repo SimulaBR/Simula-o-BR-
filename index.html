@@ -118,14 +118,24 @@ body.editando>*:not(#pintEd):not(#game):not(#toast){visibility:hidden!important}
 #show .shBtns button{border-radius:10px;padding:10px 14px;font:700 16px Rajdhani,Arial;border:1px solid #3a4652;background:#1a2129;color:#fff}
 #show .shBtns .pri{background:#ffb020;color:#111;border-color:#ffb020}
 #show .shBtns button:disabled{opacity:.45}
-@media (max-height:430px){#show .shBot{padding:6px 12px 8px}
+.pintDet>summary{cursor:pointer;font:700 17px Rajdhani,Arial;color:#ffb020;padding:8px 0;list-style:none}.pintDet>summary small{color:#8b97a3;font-weight:600}
+.miniBox{position:sticky;top:4px;z-index:5;float:right;width:min(300px,46%);margin:0 0 8px 10px;background:#0d1216;border:1px solid #2c3742;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.miniBox.fix{float:none;position:relative;width:100%;margin:0}
+.miniH{display:flex;justify-content:space-between;align-items:center;padding:3px 8px;font:700 13px Rajdhani,Arial;color:#cfd6de;background:#141b22}.miniH button{background:#222b34;border:1px solid #3a4652;color:#fff;border-radius:6px;width:28px;height:22px;font-weight:700}
+.miniB{position:relative;height:170px}.miniBox.fix .miniB{height:min(260px,48vh)}.miniB canvas{width:100%;height:100%;display:block;touch-action:none}.miniL{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffb020;font:700 14px Rajdhani,Arial;pointer-events:none}
+.miniBox.min .miniB{display:none}
+#fnpc{position:fixed;inset:0;z-index:62;background:rgba(6,9,12,.92);display:none;color:#fff;font-family:Rajdhani,Arial}#fnpc.on{display:block}
+#fnpc .fnCard{display:flex;gap:12px;height:100dvh;padding:10px;box-sizing:border-box}#fnpc .fnEd{flex:1 1 58%;overflow:auto;background:#12181f;border:1px solid #2c3742;border-radius:12px;padding:10px 12px}#fnpc .fnPrev{flex:0 0 40%;display:flex;flex-direction:column}
+#fnpc .fnL{display:flex;gap:6px;flex-wrap:wrap}#fnpc .fnL button{background:#1a2129;border:1px solid #2c3742;color:#cfd6de;border-radius:8px;padding:6px 10px;font:700 14px Rajdhani,Arial}#fnpc .fnL button.on{border-color:#ffb020;color:#ffb020}
+@media (max-width:700px){#fnpc .fnCard{flex-direction:column-reverse}#fnpc .fnPrev{flex:0 0 auto}}
 #show{height:100dvh;overflow:hidden;overscroll-behavior:none}
 #show .shLista{display:flex;gap:6px;overflow-x:auto;padding:2px 10px 6px;flex:0 0 auto;touch-action:pan-x;scrollbar-width:none}
 #show .shLista button{flex:0 0 auto;background:#141a21;border:1px solid #2c3742;color:#cfd6de;border-radius:8px;padding:5px 10px;font:700 13px Rajdhani,Arial;white-space:nowrap}
 #show .shLista button.on{border-color:#ffb020;color:#ffb020}
 #show .shLista button.uso{background:#3a2e10}
 #show .shArr{width:64px;height:64px;font-size:30px;z-index:2}
-@media (max-height:430px){#show .shTop{padding:5px 8px}#show .shTop button{padding:4px 11px;font-size:14px}#show .bars{display:none}#show .shBot{grid-template-columns:1fr auto;padding:4px 10px 6px}#show .shNome{font-size:18px}#show .shDesc{font-size:12px}#show .shBtns{flex-direction:row;min-width:0}#show .shBtns button{padding:8px 12px;font-size:15px}}#show .shNome{font-size:20px}}
+@media (max-height:430px){#show .shTop{padding:5px 8px}#show .shTop button{padding:4px 11px;font-size:14px}#show .bars{display:none}#show .shBot{grid-template-columns:1fr auto;padding:4px 10px 6px}#show .shNome{font-size:18px}#show .shDesc{font-size:12px}#show .shBtns{flex-direction:row;min-width:0}#show .shBtns button{padding:8px 12px;font-size:15px}}
+@media (max-height:430px){#show .shBot{padding:6px 12px 8px}#show .shNome{font-size:20px}}
 /* ---------- tela inicial / login ---------- */
 #start .st2{width:min(920px,100%);display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:stretch}
 #start .stL h2{font-size:40px;margin:0 0 4px;letter-spacing:.5px}#start .stL .lead{font-size:16px;color:#aeb8c2}
@@ -235,7 +245,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 112 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 113 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -245,7 +255,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c112';
+const VERSAO='2026-12-09c113';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1602,8 +1612,8 @@ function vgCarreta(a){const v=a.v,def=busDef(a.mid)||{prof:{}};if(a.t!=='truck'|
 function vgTiraCarreta(a){const t=a.tr;if(!t)return;a.tr=null;if(a.v)a.v.trailer=null;t.attached=null;removeTrailer(t)}
 function vgOrfas(){for(const t of TR.slice())if(t.npc&&!VIAG.some(a=>a.tr===t||(a.tr&&a.tr.reboque===t))){try{removeTrailer(t)}catch(e){const i=TR.indexOf(t);if(i>=0)TR.splice(i,1);if(t.g&&t.g.parent)t.g.parent.remove(t.g)}}}
 function vgPuxa(a,longe){const t=a.tr;if(!t)return;updTrailer(t,a.v);if(t.reboque)updTrailer(t.reboque,t);for(const q of [t,t.reboque])if(q){q.g.visible=!longe;q._py=a.v._py||0}}
-function vgModelo(a){const v=a.v;if(G.model!=='glb'||!a.mid)return;if(!RODA2&&busDef(a.mid)&&busDef(a.mid).tipo==='coach'){getRoda2().then(()=>{if(VIAG.includes(a))vgModelo(a)});return}const def=busDef(a.mid);if(!def)return;const M=MODELS[a.mid+'_leve']||MODELS[a.mid];if(M){try{applyGLB(v,M,def);a.pronto=1;vgCarreta(a)}catch(e){}return}
- aiLeve(a.mid).then(M=>{if(VIAG.includes(a)&&v.g)try{applyGLB(v,M,def);a.pronto=1;vgCarreta(a)}catch(e){}}).catch(()=>{MOD_FALHA.add(a.mid);if(VIAG.includes(a)){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);vgTiraCarreta(a)}})}
+function vgModelo(a){const v=a.v;if(G.model!=='glb'||!a.mid)return;if(!RODA2&&busDef(a.mid)&&busDef(a.mid).tipo==='coach'){getRoda2().then(()=>{if(VIAG.includes(a))vgModelo(a)});return}const def=busDef(a.mid);if(!def)return;const M=MODELS[a.mid+'_leve']||MODELS[a.mid];if(M){try{applyGLB(v,M,def);a.pronto=1;try{frotaPintar(a)}catch(e){}vgCarreta(a)}catch(e){}return}
+ aiLeve(a.mid).then(M=>{if(VIAG.includes(a)&&v.g)try{applyGLB(v,M,def);a.pronto=1;try{frotaPintar(a)}catch(e){}vgCarreta(a)}catch(e){}}).catch(()=>{MOD_FALHA.add(a.mid);if(VIAG.includes(a)){scene.remove(v.g);VIAG.splice(VIAG.indexOf(a),1);vgTiraCarreta(a)}})}
 /* ---------- montagem das viagens ---------- */
 function vgSaidaRod(st,bi){// sai da baia de embarque de ré, vira para a pista interna e passa pela cancela de saída
  const b=st.bays[bi],R=CIT[st.cid].rodR,bx=b.x-R.bx,W=(x,z)=>vgRodW(st,x,z);
@@ -2858,12 +2868,12 @@ function shGrupo(M,pular){const g=new THREE.Group();for(const n of M.nodes){if(n
 async function shRodasSkin(g,d,id,M){if(d.prof.rodas){try{await getRoda();montarRodas(g,{wheels:[],front:[]},d.prof)}catch(e){}}
  else if(M&&(d.tipo==='coach'||d.prof.roda2)){try{await getRoda2();const EIX=eixosRoda(M,d.prof.roda2==='todas');for(const piv of g.children){const n=piv.userData.no;if(n&&n.name.startsWith('roda'))trocaRoda(piv,n,EIX)}}catch(e){}}
  try{await detalheVitrine(g,id)}catch(e){}}
-async function shVeiculoReal(id,def){let M=null;try{M=await getModel(def.prof.leve?id+'_leve':id)}catch(e){M=await getModel(id)}if(!M)return null;try{await getRoda2()}catch(e){}
- const v=makeVehicle(def.tipo==='truck'?'truck':'bus',0x9aa3ad,true);v.remoto=true;v.vitrine=true;v.pintRemote=(G.pintura2&&G.pintura2[id])||{};scene.remove(v.g);
+async function shVeiculoReal(id,def,pint){let M=null;try{M=await getModel(def.prof.leve?id+'_leve':id)}catch(e){M=await getModel(id)}if(!M)return null;try{await getRoda2()}catch(e){}
+ const v=makeVehicle(def.tipo==='truck'?'truck':'bus',0x9aa3ad,true);v.remoto=true;v.vitrine=true;v.pintRemote=pint?JSON.parse(JSON.stringify(pint)):((G.pintura2&&G.pintura2[id])||{});scene.remove(v.g);
  applyGLB(v,M,def);try{await pinturaSimples(v)}catch(e){}try{if(v.pintRemote.cam&&v.pintRemote.cam.length&&!(v.logoMs&&v.logoMs.length))await aplicarLogo(v,v.pintRemote)}catch(e){}
  if(def.prof.artic){try{const T=await getModel(id+'_tras'),t=shGrupo(T);t.position.z=def.prof.engate;v.g.add(t)}catch(e){}}
  const fora=[];v.g.traverse(o=>{if(o.isLight||o.isSprite)fora.push(o)});for(const o of fora)if(o.parent)o.parent.remove(o);
- v.g.position.set(0,0,0);v.g.rotation.set(0,0,0);return v.g}
+ v.g.position.set(0,0,0);v.g.rotation.set(0,0,0);v.g.userData.veh=v;return v.g}
 async function shModelo(it){if(it.car&&CARR_TIPOS[it.k]&&(CARR_TIPOS[it.k].aberta||CARR_TIPOS[it.k].v||CARR_NOVA[(CARR_TIPOS[it.k].arq||[])[0]])){await carregarCarretas().catch(()=>{});await getRoda2().catch(()=>{});
   // vitrine com a carreta montada de verdade (rodas novas, eixos extras, pintura metálica)
   const t=novaCarreta(it.k,0xd9dcdf),g=new THREE.Group();for(const q of [t,t.reboque]){if(!q)continue;const i=TR.indexOf(q);if(i>=0)TR.splice(i,1);scene.remove(q.g);q.g.position.set(0,0,q===t?0:(t.eng5||-12));q.g.rotation.set(0,0,0);for(const l of q.legs||[])l.visible=true;g.add(q.g)}return g}
@@ -2910,7 +2920,7 @@ function renderBusSel(){const el=$('busSel');if(!el)return;el.innerHTML='';
    bt.innerHTML=`<span>${b.nome}<small>${b.desc} · ${String(b.comp).replace('.',',')} m · ${b.peso} t · até ${vel} km/h</small></span><b>${G.carregando===b.id?'…':on?'✓':''}</b>`;
    bt.onclick=()=>escolherOnibus(b.id);el.appendChild(bt)}}
  const pv=G.mode==='drive'?G.active:null,pOk=pv&&((aba==='cam')===(pv.type==='truck'));
- const pd=document.createElement('div');pd.id='pinturaSec';pd.innerHTML=pOk&&pv.glbRoot?'':`<p class="note">Para pintar, entre ${aba==='cam'?'num caminhão':'num ônibus'} desta lista.</p>`;if(pOk&&pv.glbRoot){const p2=document.createElement('div'),sp=semPintura(busDef(pv.busId));p2.innerHTML=(sp?'<div class="bsT" style="margin-top:10px">Pintura</div><p class="note">Caminhões e articulados usam a textura original do modelo (sem pintura).</p>':htmlPintura2(pv.busId))+htmlSusp(pv.busId);pd.appendChild(p2);if(!sp)ligarPintura2(p2)}el.appendChild(pd);ligarSusp(pd);
+ const pd=document.createElement('div');pd.id='pinturaSec';pd.innerHTML=pOk&&pv.glbRoot?'':`<p class="note">Para pintar, entre ${aba==='cam'?'num caminhão':'num ônibus'} desta lista.</p>`;if(pOk&&pv.glbRoot){const p2=document.createElement('div'),sp=semPintura(busDef(pv.busId));const ab=(()=>{try{return localStorage.getItem('rb_pintAberta')!=='0'}catch(e){return true}})();p2.innerHTML=(sp?'<div class="bsT" style="margin-top:10px">Pintura</div><p class="note">Caminhões e articulados usam a textura original do modelo (sem pintura).</p>':`<details class="pintDet"${ab?' open':''}><summary>🎨 Pintura, logos e camadas <small>(toque para ${ab?'minimizar':'abrir'})</small></summary><div id="miniGar" class="miniBox"></div>${htmlPintura2(pv.busId)}</details>`)+htmlSusp(pv.busId);pd.appendChild(p2);if(!sp){P2CTX=null;ligarPintura2(p2);const dt=p2.querySelector('.pintDet'),mb=p2.querySelector('#miniGar');const liga=()=>{if(dt.open)miniAbrir(mb,pv.busId,pv.busId);else miniFechar()};dt.addEventListener('toggle',()=>{try{localStorage.setItem('rb_pintAberta',dt.open?'1':'0')}catch(e){}const sm=dt.querySelector('summary small');if(sm)sm.textContent='(toque para '+(dt.open?'minimizar':'abrir')+')';liga()});liga()}}el.appendChild(pd);ligarSusp(pd);
  pd.querySelectorAll('select[data-pc]').forEach(s=>s.onchange=()=>escolherPeca(s.dataset.pc,s.value));{const i=pd.querySelector('input[data-txt]');if(i)i.onchange=()=>textoLetreiro(i.value)}
  pd.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p,t=k.slice(2);if(k==='carregar')carregarSkin();else if(k==='modelo')baixarModelo();else if(k.startsWith('m_'))baixarModelo(t);else if(k.startsWith('c_'))carregarExtra(t);else if(k.startsWith('r_'))tirarExtra(t);else escolherPintura(k)})}
 function syncModelBtn(){const b=$('oModel');if(!b)return;const ok=MODELS[G.busSel.coach]&&MODELS[G.busSel.urban];
@@ -3307,7 +3317,7 @@ async function netTrocar(r){if(G.carregando&&performance.now()-(G.carregandoT||0
 /* ---- ajustes do administrador (valem para todos) ---- */
 G.farolArq={};G.farolLocal=(()=>{try{return JSON.parse(localStorage.getItem('sb_farol_aj')||'{}')}catch(e){return{}}})();
 async function netAjustes(){if(!NET.sb)return;const {data,error}=await NET.sb.from('ajustes').select('*');if(error||!data)return;
- for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
+ for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}continue}if(a.modelo==='_frota_npc'){G.frotaNPC=(a.dados&&a.dados.lista)||[];continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
 async function netSalvarAjuste(modelo,tipo,dados){if(!NET.user||!ehAdm())return false;
  const {error}=await NET.sb.from('ajustes').upsert({modelo,tipo,dados,atualizado_em:new Date().toISOString(),atualizado_por:NET.user.id});if(error){toast('Não salvei no servidor: '+netErro(error),4000);return false}return true}
 
@@ -3346,7 +3356,7 @@ function abrirAdm(){if(!ehAdm())return;if(G.menu)toggleMenu(false);let el=$('adm
 function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).map(b=>({id:b.id,tipo:CAT_TIPO[b.tipo],nome:b.nome})),...Object.keys(CARR_TIPOS).map(k=>({id:'carreta_'+k,tipo:'carreta',nome:'Carreta '+CARR_TIPOS[k].n}))];
  const st={beta:'🧪 Beta (só você)',publico:'✅ Público',oculto:'🚫 Fora da loja'};
  let h=`<div class="card"><div class="row"><h2 style="font-size:22px">🛠 Administrador</h2><button class="btn" data-a="x">Fechar</button></div>
-  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button><button class="btn" data-a="sons">🔊 Sons dos veículos</button></div>
+  <h4>Ajustes que valem para todos</h4><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="luzes">💡 Luzes (faróis, lanternas, ré e setas)</button><button class="btn pri" data-a="lantpc">🔧 Peças: faróis, grades, lanternas e tampa</button><button class="btn" data-a="placas">🪧 Placas na rua</button><button class="btn" data-a="sons">🔊 Sons dos veículos</button><button class="btn pri" data-a="frotanpc">🎨 Pinturas dos ônibus NPCs</button></div>
   <h4>🎁 Doar XP e dinheiro</h4>${xpOn()?`<div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><input id="doU" placeholder="usuário do jogador" style="width:170px"><label>XP <input id="doX" type="number" min="0" step="100" value="0" style="width:90px"></label><label>R$ <input id="doD" type="number" min="0" step="1000" value="0" style="width:110px"></label><button class="btn pri" data-a="doar">Doar</button></div>`:'<p class="note" style="margin:0">Rode o arquivo <b>banco/atualizacao_7.sql</b> no Supabase para ligar o XP e a doação.</p>'}
   <div id="admSu"></div><div id="admSk"></div>
   <h4>Veículos</h4><p class="note" style="margin:0 0 6px">Veículo novo entra como <b>Beta</b>: só você vê e testa. Aprovou? Mude para <b>Público</b>, defina o preço e salve. <b>🗑 Lixeira</b>: o veículo some para todos os jogadores (da loja, da garagem e de quem já tem); só você continua vendo. Dá para tirar da lixeira quando quiser.</p>`;
@@ -3357,7 +3367,7 @@ function desenharAdm(){const el=$('adm'),todos=[...FROTA.filter(b=>!b.oculto).ma
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,row=b.closest('.admV');
   if(a==='x'){el.className='';return}
   if(a==='placas'){el.className='';abrirEditorPlacas();return}
-  if(a==='sons'){desenharSons(el);return}
+  if(a==='frotanpc'){abrirFrotaNPC();return}if(a==='sons'){desenharSons(el);return}
   if(a==='luzes'){el.className='';abrirLuzes();return}
   if(a==='lantpc'){el.className='';abrirAjLant();return}
   if(a==='doar'){const u=$('doU').value.trim(),x=Math.max(0,Math.round(+$('doX').value||0)),d=Math.max(0,Math.round(+$('doD').value||0));if(!u){toast('Digite o usuário');return}if(!x&&!d){toast('Informe XP ou dinheiro');return}
@@ -4572,8 +4582,8 @@ async function aplicarDetalhe(mats,id){if(ED.on)return;mats=(mats||[]).filter(m=
 /* caminhões e articulados não se pintam: usam a textura original do modelo */
 const semPintura=def=>!!def&&(def.tipo==='truck'||!!(def.prof&&def.prof.artic));
 async function pinturaSimples(v){if(!v||!v.glbRoot||!v.busId)return;const id=v.busId,def=busDef(id),P=def.prof;
- if(semPintura(def)){if(v.pintU&&v.pintU.uPOn)v.pintU.uPOn.value=0;if(v.trailer&&v.trailer.pintU&&v.trailer.pintU.uPOn)v.trailer.pintU.uPOn.value=0;try{tingirTampa(v)}catch(e){}if(PV.includes(v)||v.remoto)try{const fz=PV.includes(v)?(G.pintura2[id]||{}):(v.pintRemote||{});await aplicarLogo(v,{cam:fz.cam})}catch(e){}return}
- const meu=PV.includes(v),leve0=!meu&&!v.remoto&&!v.corpo&&!v.edTemp&&!P.vidroY&&!P.pintaEscuro&&!P.pintaDet&&!detalheDe(id)&&!detvDe(id),f=meu?(G.pintura2[id]||{}):(v.pintRemote||{});
+ if(semPintura(def)){if(v.pintU&&v.pintU.uPOn)v.pintU.uPOn.value=0;if(v.trailer&&v.trailer.pintU&&v.trailer.pintU.uPOn)v.trailer.pintU.uPOn.value=0;try{tingirTampa(v)}catch(e){}if(PV.includes(v)||v.remoto||v.pintNPC)try{const fz=PV.includes(v)?(G.pintura2[id]||{}):(v.pintRemote||{});await aplicarLogo(v,{cam:fz.cam})}catch(e){}return}
+ const meu=PV.includes(v),leve0=!meu&&!v.remoto&&!v.pintNPC&&!v.corpo&&!v.edTemp&&!P.vidroY&&!P.pintaEscuro&&!P.pintaDet&&!detalheDe(id)&&!detvDe(id),f=meu?(G.pintura2[id]||{}):(v.pintRemote||{});
  if(leve0){try{tingirTampa(v)}catch(e){}return}const SU=v.pintU||(v.pintU=novoSU());
  if(v.pintRoot!==v.glbRoot){v.pintRoot=v.glbRoot;v.pmCache=v.pmCache&&v.pmCacheId===id?v.pmCache:new Map();v.pmCacheId=id;v.pintMats=prepPintura(corpoMeshes(v),SU,def,v.corpo&&v.corpo.mat,v.pmCache)}
  aplicarZonas(SU,P,f,[(P.cz||0)-(P.hl||6),(P.cz||0)+(P.hl||6)],!!v.corpo);if(!f.c1&&!v.edTemp){SU.uPOn.value=1;SU.uPat.value=0;SU.uC1.value.set('#ededed')}
@@ -4584,7 +4594,7 @@ async function pinturaSimples(v){if(!v||!v.glbRoot||!v.busId)return;const id=v.b
  {const cab=v.cabCasco&&v.glbRoot.getObjectByName('cabineG7');if(cab){const SUc=v.cabU||(v.cabU=novoSU());
   if(v.cabRoot!==cab){v.cabRoot=cab;v.cabCache=v.cabCache||new Map();const ms=[];cab.traverse(m=>{if(m.isMesh&&m.material!==LIMP_M)ms.push(m)});prepPintura(ms,SUc,{prof:{}},null,v.cabCache)}
   const pm=(v.pintMats||[]).find(m=>m.userData.princ);SUc.uPOn.value=1;SUc.uPat.value=0;SUc.uC1.value.set(f.c1||(v.corpo?'#ededed':domCor(pm)));SUc.uHw.value=P.hw||1.25;SUc.uTop.value=999;SUc.uZr.value.set(-1e4,1e4)}}
- if(meu||v.remoto)try{await aplicarLogo(v,f)}catch(e){console.warn('logo',e)}}
+ if(meu||v.remoto||v.pintNPC)try{await aplicarLogo(v,f)}catch(e){console.warn('logo',e)}}
 function domCor(mt){if(!mt)return'#ededed';if(mt.userData.dom)return mt.userData.dom;let r='#ededed';
  try{const im=mt.map&&mt.map.image,c=cnv(64,64),g=c.getContext('2d');g.drawImage(im,0,0,64,64);const a=g.getImageData(0,0,64,64).data,H=new Map();
   for(let k=0;k<a.length;k+=4){const V=Math.max(a[k],a[k+1],a[k+2]);if(V<90)continue;const q=(a[k]>>4)<<8|(a[k+1]>>4)<<4|(a[k+2]>>4);H.set(q,(H.get(q)||0)+1)}
@@ -4681,14 +4691,14 @@ async function aplicarLogo(v,f){if(v.logoMs){for(const m of v.logoMs){if(m.paren
   for(const m of ms){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();const R=Math.max(sz.x,sz.y)+2.5,bb=new THREE.Box3().setFromObject(m);if(!bb.intersectsBox(new THREE.Box3().setFromCenterAndSize(pos,new THREE.Vector3(R,R,R))))continue;
    let g;try{g=new THREE.DecalGeometry(m,pos,eu,sz)}catch(e){continue}if(!g.attributes.position||!g.attributes.position.count){g.dispose();continue}
    g.applyMatrix4(inv);const d=new THREE.Mesh(g,mat);d.userData.logo=true;d.renderOrder=2;sus.add(d);v.logoMs.push(d);if(m.userData.lata&&v.dentro)v.dentro.push(d)}}}
-function htmlPintura2(id){const f=G.pintura2[id]||{},pat=f.pat||'inteira',sl=(k,t,mn,mx,st,vl,attr='data-lg')=>`<label class="pcL">${t}<input type="range" ${attr}="${k}" min="${mn}" max="${mx}" step="${st}" value="${vl}"></label>`;
+function htmlPintura2(id){const npc=/^npc_/.test(id),f=G.pintura2[id]||{},pat=f.pat||'inteira',sl=(k,t,mn,mx,st,vl,attr='data-lg')=>`<label class="pcL">${t}<input type="range" ${attr}="${k}" min="${mn}" max="${mx}" step="${st}" value="${vl}"></label>`;
  const ncor=pat==='inteira'?1:pat==='tres'?3:2,cor=(k,t,d)=>`<label class="pcL" style="display:flex;align-items:center;gap:8px">${t}<input type="color" data-p2="${k}" value="${f[k]||d}" style="width:52px;height:36px;border:none;background:none"></label>`;
- const SK=skinsUso(id),minha=f.skin&&NET.skins[f.skin]&&NET.skins[f.skin].oficial===false&&NET.user&&NET.skins[f.skin].autor===NET.user.id;
+ const SK=npc?[]:skinsUso(id),minha=f.skin&&NET.skins[f.skin]&&NET.skins[f.skin].oficial===false&&NET.user&&NET.skins[f.skin].autor===NET.user.id;
  return `<div class="bsT" style="margin-top:10px">Pintura${f.c1?' · <span style="color:#5fd38d">ativa</span>':''}</div>
  <label class="pcL">Desenho<select data-p2="pat">${PADROES.map(([k,n])=>`<option value="${k}"${k===pat?' selected':''}>${n}</option>`).join('')}</select></label>
  <div class="opts" style="flex-wrap:wrap">${cor('c1',ncor>1?(pat==='frente'?'Frente':pat==='tres'?'Saia':'Embaixo'):'Cor','#c8102e')}${ncor>1?cor('c2',pat==='frente'?'Traseira':pat==='faixa'?'Faixa':pat==='tres'?'Teto':'Em cima','#ffffff'):''}${ncor>2?cor('c3','Faixa','#1d1d1f'):''}</div>
  ${pat!=='inteira'?sl('h',pat==='frente'?'Onde divide (trás ↔ frente)':'Altura da divisão',.15,.85,.01,f.h!==undefined?f.h:.42,'data-ph'):''}
- <div class="opts"><button class="btn pri" data-p2="pintar">🎨 Pintar</button><button class="btn" data-p2="semcor">Cor original</button><button class="btn" data-p2="ver">👁 Prévia 3D</button></div>
+ <div class="opts"><button class="btn pri" data-p2="pintar">🎨 Pintar</button><button class="btn" data-p2="semcor">Cor original</button>${npc?'':'<button class="btn" data-p2="ver">👁 Prévia 3D</button>'}</div>
  <div class="bsT" style="margin-top:10px">Logo na lataria${f.logo?' · <span style="color:#5fd38d">ativo</span>':''}</div><p class="note" style="margin:2px 0 4px">Imagem PNG com fundo transparente fica melhor. Aparece dos dois lados.</p>
  <div class="opts"><label class="btn" style="cursor:pointer">📤 Enviar logo<input data-p2="logo" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label>${f.logo?'<button class="btn" data-p2="semlogo">Tirar logo</button>':''}</div>
  ${f.logo?`<div class="pcG">${sl('lt','Tamanho',.5,3,.1,f.lt||1.6)}${sl('ly','Altura',.25,.85,.01,f.ly||.55)}${sl('lz','Frente / trás',-.85,.85,.01,f.lz||0)}</div>`:''}`+htmlCamadas(id)}
@@ -4707,32 +4717,84 @@ function htmlCamadas(id){const f=G.pintura2[id]||{},C=f.cam||[],op=(L,k,v)=>L.ma
 async function camImagem(id,fl){const im=await blobImg(fl),k=Math.min(1,768/Math.max(im.width,im.height)),c=cnv(Math.max(1,im.width*k|0),Math.max(1,im.height*k|0));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/png'));
  if(NET.user){const path=`logos/${NET.user.id}/${Date.now()}.png`;toast('Enviando a imagem…',1500);const up=await NET.sb.storage.from('skins').upload(path,b,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;return NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl}
  const key='cam_'+id+'_'+Date.now();await IDB.set(key,b);return 'idb:'+key}
-function ligarCamadas(el,v,id){const f=()=>G.pintura2[id]||(G.pintura2[id]={}),C=()=>f().cam||(f().cam=[]);let tm=null;const ap=(re)=>{clearTimeout(tm);tm=setTimeout(async()=>{salvarP2(id);await aplicarLogo(v,f());if(re)renderBusSel()},re?0:300)};
+function ligarCamadas(el,v,id){const f=()=>G.pintura2[id]||(G.pintura2[id]={}),C=()=>f().cam||(f().cam=[]);let tm=null;const ap=(re)=>{clearTimeout(tm);tm=setTimeout(async()=>{salvarP2(id);await aplicarLogo(v,f());if(re)p2Re()},re?0:300)};
  const novo=(t,extra)=>{const L=Object.assign({t,lado:'ambos',x:0,y:t==='faixa'?.3:.55,w:t==='faixa'?8:t==='texto'?3:t==='adesivo'?.4:1.6,h:.5,rot:0},extra);C().push(L);if(!f().c1){f().c1='#ededed';f().pat='inteira'}ap(true)};
  el.querySelectorAll('button[data-cma]').forEach(b=>b.onclick=()=>{const t=b.dataset.cma;novo(t,t==='faixa'?{est:'curva',cor:'#ffd200',cor2:'#ff7a00',w:10,h:.9}:t==='texto'?{txt:'MINHA EMPRESA',cor:'#ffffff',fonte:'Arial Black'}:{ad:'antt',txt:'31.0107',y:.35,x:.7})});
  {const i=el.querySelector('input[data-cma="logo"]');if(i)i.onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;try{const src=await camImagem(id,fl);novo('logo',{src,w:2})}catch(err){toast('Não enviei a imagem: '+netErro(err),4000)}}}
  el.querySelectorAll('[data-cmb]').forEach(b=>b.onclick=()=>{const [i,a]=b.dataset.cmb.split(':'),k=+i,L=C();if(a==='del')L.splice(k,1);else if(a==='dup')L.splice(k+1,0,JSON.parse(JSON.stringify(L[k])));else if(a==='up'&&k>0)[L[k-1],L[k]]=[L[k],L[k-1]];else if(a==='dn'&&k<L.length-1)[L[k+1],L[k]]=[L[k],L[k+1]];ap(true)});
  el.querySelectorAll('[data-cm]').forEach(c=>{const [i,k]=c.dataset.cm.split(':'),L=C()[+i];if(!L)return;const ler=()=>{L[k]=c.type==='checkbox'?c.checked:c.type==='range'?+c.value:c.value};
   if(c.tagName==='SELECT'||c.type==='checkbox')c.onchange=()=>{ler();ap(true)};else c.oninput=()=>{ler();ap(false)}})}
-function salvarP2(id){salvarPintura2();netSalvarPecas()}
-function ligarPintura2(el){const v=G.mode==='drive'?G.active:null;if(!v||!v.busId)return;const id=v.busId,f=()=>G.pintura2[id]||(G.pintura2[id]={});
+let P2CTX=null;const p2Re=()=>{if(P2CTX)P2CTX.redraw();else renderBusSel()};
+function salvarP2(id){miniSync();if(/^npc_/.test(id)){frotaSalvar();return}salvarPintura2();netSalvarPecas()}
+/* miniatura ao vivo: o veículo girando num cantinho enquanto você pinta */
+const MINI={on:false,ren:null,scene:null,cam:null,g:null,v:null,id:null,mod:null,ang:.6,drag:null,tok:0,min:false};
+async function miniAbrir(box,id,mod){MINI.id=id;const def=busDef(mod);if(!def)return;
+ // um só canvas e um só renderizador: a cada redesenho do menu o canvas muda de caixa, sem recarregar o ônibus
+ if(!MINI.cv){MINI.cv=document.createElement('canvas');const cv=MINI.cv;cv.addEventListener('pointerdown',e=>{MINI.drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(MINI.drag!=null){MINI.ang+=(e.clientX-MINI.drag)*.012;MINI.drag=e.clientX}});cv.addEventListener('pointerup',()=>MINI.drag=null)}
+ if(!box.querySelector('.miniB')){box.innerHTML=`<div class="miniH"><span>👁 Ao vivo · arraste para girar</span><button data-mn title="Minimizar">–</button></div><div class="miniB"><div class="miniL"></div></div>`;
+  box.querySelector('[data-mn]').onclick=e=>{e.stopPropagation();MINI.min=!MINI.min;box.classList.toggle('min',MINI.min);try{localStorage.setItem('rb_miniMin',MINI.min?1:0)}catch(_){}}}
+ box.querySelector('.miniB').prepend(MINI.cv);
+ try{MINI.min=localStorage.getItem('rb_miniMin')==='1'}catch(_){}box.classList.toggle('min',MINI.min);
+ if(!MINI.ren){MINI.ren=new THREE.WebGLRenderer({canvas:MINI.cv,antialias:true,alpha:true});MINI.ren.setPixelRatio(Math.min(2,devicePixelRatio||1));MINI.scene=new THREE.Scene();MINI.cam=new THREE.PerspectiveCamera(30,1.6,.1,200);
+  MINI.scene.add(new THREE.HemisphereLight(0xe8f0ff,0x30363c,1));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(8,12,10);MINI.scene.add(dl);const d2=new THREE.DirectionalLight(0xa8c8ff,.35);d2.position.set(-9,5,-7);MINI.scene.add(d2)}
+ MINI.on=true;MINI.box=box;if(MINI.mod===mod&&MINI.g){miniSync(true);miniLoop();return}
+ MINI.mod=mod;const tok=++MINI.tok;if(MINI.g){MINI.scene.remove(MINI.g);MINI.g=null}const L=box.querySelector('.miniL');if(L)L.textContent='Carregando…';
+ let g=null;try{g=await shVeiculoReal(mod,def,G.pintura2[id]||{})}catch(e){console.warn('mini',e)}if(tok!==MINI.tok||!g)return;
+ const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());g.position.set(-c.x,-bb.min.y,-c.z);const wrap=new THREE.Group();wrap.add(g);MINI.scene.add(wrap);MINI.g=wrap;MINI.v=g.userData.veh;MINI.len=Math.max(sz.x,sz.z);MINI.alt=sz.y;if(L)L.textContent='';miniLoop()}
+function miniLoop(){if(!MINI.on||MINI.loop)return;MINI.loop=true;const f=()=>{if(!MINI.on||!MINI.box||!document.body.contains(MINI.box)){MINI.loop=false;MINI.on=false;return}
+  if(!MINI.min&&MINI.g){const cv=MINI.ren.domElement,w=cv.clientWidth,h=cv.clientHeight;if(w&&h&&(cv.width!==Math.round(w*MINI.ren.getPixelRatio())||cv.height!==Math.round(h*MINI.ren.getPixelRatio()))){MINI.ren.setSize(w,h,false);MINI.cam.aspect=w/h;MINI.cam.updateProjectionMatrix()}
+   if(MINI.drag==null)MINI.ang+=.004;const L=MINI.len||12,dd=L*1.05;MINI.cam.position.set(Math.sin(MINI.ang)*dd,MINI.alt*.9+L*.18,Math.cos(MINI.ang)*dd);MINI.cam.lookAt(0,MINI.alt*.42,0);MINI.ren.render(MINI.scene,MINI.cam)}
+  requestAnimationFrame(f)};requestAnimationFrame(f)}
+function miniFechar(){MINI.on=false}
+let _miniT=null;function miniSync(ja){if(!MINI.v||!MINI.id)return;clearTimeout(_miniT);_miniT=setTimeout(async()=>{const v=MINI.v;if(!v)return;v.pintRemote=JSON.parse(JSON.stringify(G.pintura2[MINI.id]||{}));
+  try{await pinturaSimples(v)}catch(e){}try{for(const m of (v.logoMs||[]))if(m.parent)m.parent.remove(m);v.logoMs=[];await aplicarLogo(v,v.pintRemote)}catch(e){}},ja?0:220)}
+/* pinturas dos ônibus NPCs (administrador): cada NPC sorteia uma */
+G.frotaNPC=[];let _frotaT=null;
+function frotaSalvar(){clearTimeout(_frotaT);_frotaT=setTimeout(async()=>{const L=G.frotaNPC.map((x,k)=>Object.assign({},x,{f:G.pintura2['npc_'+k]||x.f}));G.frotaNPC=L;if(await netSalvarAjuste('_frota_npc','molde',{lista:L}))toast('Pinturas dos NPCs salvas',1200)},900)}
+function frotaPintar(a){const v=a.v;if(!v||!v.glbRoot||!(a.t==='bus'||a.t==='urb'))return;const L=(G.frotaNPC||[]).filter(x=>x.f&&x.f.c1&&(x.onde||'todos')!=='nenhum'&&((x.onde||'todos')==='todos'||x.onde===(a.t==='urb'?'urb':'rod')));if(!L.length)return;
+ const p=L[(Math.random()*L.length)|0];v.pintNPC=true;v.pintRemote=p.f;try{pinturaSimples(v)}catch(e){}}
+function abrirFrotaNPC(){let el=$('fnpc');if(!el){el=document.createElement('div');el.id='fnpc';document.body.appendChild(el);for(const ev of ['pointerdown','pointerup','touchstart','click','wheel','keydown'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true})}
+ el.className='on';G.fnpcSel=G.fnpcSel||0;G.fnpcMod=G.fnpcMod||'rodoviario_new_g7_1050';desenharFrotaNPC()}
+function desenharFrotaNPC(){const el=$('fnpc');if(!el)return;const L=G.frotaNPC;L.forEach((x,k)=>{if(!G.pintura2['npc_'+k])G.pintura2['npc_'+k]=x.f||(x.f={})});const k=Math.min(G.fnpcSel,Math.max(0,L.length-1)),cur=L[k];
+ const mods=FROTA.filter(b=>(b.tipo==='coach'||b.tipo==='urban')&&!b.oculto&&!naLixeira(b.id)).map(b=>`<option value="${b.id}"${b.id===G.fnpcMod?' selected':''}>${b.nome}</option>`).join('');
+ el.innerHTML=`<div class="fnCard"><div class="fnEd"><div class="row"><h2 style="font-size:21px">🎨 Pinturas dos ônibus NPCs</h2><button class="btn" data-f="x">Fechar</button></div>
+  <p class="note" style="margin:2px 0 8px">Cada ônibus NPC que aparece sorteia uma destas pinturas. Vale para todos os jogadores. As camadas (faixas, nomes, logos) se ajustam a qualquer modelo.</p>
+  <div class="fnL">${L.map((x,i)=>`<button class="${i===k?'on':''}" data-fs="${i}">${x.nome||'Pintura '+(i+1)}</button>`).join('')}<button data-f="nova">＋ Nova pintura</button></div>
+  ${cur?`<div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:8px 0"><label class="pcL">Nome <input data-f="nome" value="${(cur.nome||'').replace(/"/g,'&quot;')}" style="width:160px"></label>
+   <label class="pcL">Usar em <select data-f="onde"><option value="todos"${(cur.onde||'todos')==='todos'?' selected':''}>Todos os ônibus</option><option value="rod"${cur.onde==='rod'?' selected':''}>Só rodoviários (estrada)</option><option value="urb"${cur.onde==='urb'?' selected':''}>Só urbanos (cidade)</option><option value="nenhum"${cur.onde==='nenhum'?' selected':''}>Pausada</option></select></label>
+   <button class="btn" data-f="dup">⧉ Duplicar</button><button class="btn" data-f="del">🗑 Apagar</button></div>
+   <div id="fnP"></div>`:'<p class="note">Nenhuma pintura ainda. Toque em "＋ Nova pintura".</p>'}</div>
+  <div class="fnPrev"><label class="pcL" style="margin-bottom:4px">Ver no modelo <select data-f="mod">${mods}</select></label><div id="fnMini" class="miniBox fix"></div></div></div>`;
+ el.querySelector('[data-f="x"]').onclick=()=>{el.className='';P2CTX=null;miniFechar()};
+ el.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{G.fnpcSel=+b.dataset.fs;desenharFrotaNPC()});
+ el.querySelector('[data-f="nova"]').onclick=()=>{L.push({nome:'Pintura '+(L.length+1),onde:'todos',f:{c1:'#1f5fb8',pat:'inteira',cam:[]}});G.pintura2['npc_'+(L.length-1)]=L[L.length-1].f;G.fnpcSel=L.length-1;frotaSalvar();desenharFrotaNPC()};
+ el.querySelector('[data-f="mod"]').onchange=e=>{G.fnpcMod=e.target.value;MINI.mod=null;desenharFrotaNPC()};
+ if(cur){const id='npc_'+k;el.querySelector('[data-f="nome"]').onchange=e=>{cur.nome=e.target.value;frotaSalvar();desenharFrotaNPC()};el.querySelector('[data-f="onde"]').onchange=e=>{cur.onde=e.target.value;frotaSalvar()};
+  el.querySelector('[data-f="dup"]').onclick=()=>{const c=JSON.parse(JSON.stringify(Object.assign({},cur,{f:G.pintura2[id]})));c.nome=(cur.nome||'Pintura')+' (cópia)';L.push(c);G.pintura2['npc_'+(L.length-1)]=c.f;G.fnpcSel=L.length-1;frotaSalvar();desenharFrotaNPC()};
+  el.querySelector('[data-f="del"]').onclick=()=>{if(!confirm('Apagar a pintura "'+(cur.nome||'')+'"?'))return;L.splice(k,1);for(const kk of Object.keys(G.pintura2))if(/^npc_/.test(kk))delete G.pintura2[kk];L.forEach((x,i)=>G.pintura2['npc_'+i]=x.f);G.fnpcSel=Math.max(0,k-1);frotaSalvar();desenharFrotaNPC()};
+  const P=$('fnP');P.innerHTML=htmlPintura2(id);const box=$('fnMini');P2CTX={id,v:null,redraw:desenharFrotaNPC};
+  miniAbrir(box,id,G.fnpcMod).then(()=>{P2CTX&&(P2CTX.v=MINI.v);if(MINI.v){try{ligarPintura2(P)}catch(e){console.warn('fnpc',e)}}});
+  // os botões funcionam já, mesmo antes da miniatura carregar
+  if(!MINI.v){const ph={glbRoot:null,busId:null,logoMs:[]};P2CTX.v=ph;try{ligarPintura2(P)}catch(e){}}}}
+
+function ligarPintura2(el){const v=P2CTX?P2CTX.v:(G.mode==='drive'?G.active:null);if(!v||(!P2CTX&&!v.busId))return;const id=P2CTX?P2CTX.id:v.busId,f=()=>G.pintura2[id]||(G.pintura2[id]={});
  const q=k=>el.querySelector(`[data-p2="${k}"]`),ler=()=>{const o=f();o.pat=q('pat').value;for(const k of ['c1','c2','c3'])if(q(k))o[k]=q(k).value;const h=el.querySelector('[data-ph]');if(h)o.h=+h.value;return o};
- q('pat').onchange=()=>{f().pat=q('pat').value;renderBusSel()};
- q('pintar').onclick=()=>{ler();salvarP2(id);pinturaSimples(v);toast('Pintado',1200);renderBusSel()};
- for(const k of ['c1','c2','c3'])if(q(k))q(k).oninput=()=>{if(f().c1){ler();pinturaSimples(v)}};
+ q('pat').onchange=()=>{f().pat=q('pat').value;p2Re()};
+ q('pintar').onclick=()=>{ler();salvarP2(id);pinturaSimples(v);toast('Pintado',1200);p2Re()};
+ for(const k of ['c1','c2','c3'])if(q(k))q(k).oninput=()=>{if(f().c1){ler();pinturaSimples(v);miniSync()}};
  {const h=el.querySelector('[data-ph]');if(h)h.oninput=()=>{if(f().c1){ler();pinturaSimples(v)}};if(h)h.onchange=()=>{if(f().c1)salvarP2(id)}}
- q('ver').onclick=()=>{ler();previa3D(id,{titulo:busDef(id).nome,sub:'como está ficando · arraste para girar',f:Object.assign({},f()),nao:'Fechar'})};
- if(q('skinf'))q('skinf').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;const s2=await enviarSkin(id,fl,false);if(s2){f().skin=s2.id;salvarP2(id);await pinturaSimples(v);renderBusSel()}};
- if(q('skdel'))q('skdel').onclick=async()=>{const s2=NET.skins[f().skin];if(!s2||!confirm('Apagar a sua skin "'+s2.nome+'"?'))return;const {error}=await NET.sb.from('skins_oficiais').delete().eq('id',s2.id);if(error){toast(netErro(error),3000);return}delete f().skin;salvarP2(id);await netSkins();pinturaSimples(v);renderBusSel()};
- el.querySelectorAll('[data-sk]').forEach(b=>b.onclick=async()=>{const k=b.dataset.sk;if(!k){delete f().skin;salvarP2(id);pinturaSimples(v);renderBusSel();return}const s2=NET.skins[k];if(!s2)return;
-  const ok=await previa3D(id,{titulo:s2.nome,sub:(s2.oficial!==false?'skin oficial':'sua skin')+' · arraste para girar',f:Object.assign({},f(),{skin:s2.id}),sim:'Usar esta skin',nao:'Voltar'});if(!ok)return;f().skin=s2.id;salvarP2(id);await pinturaSimples(v);toast('Skin aplicada',1500);renderBusSel()});
- q('semcor').onclick=()=>{const o=f();delete o.c1;delete o.c2;delete o.c3;salvarP2(id);pinturaSimples(v);renderBusSel()};
- if(q('semlogo'))q('semlogo').onclick=()=>{delete f().logo;salvarP2(id);pinturaSimples(v).then(()=>renderBusSel())};
+ if(q('ver'))q('ver').onclick=()=>{ler();previa3D(id,{titulo:busDef(id).nome,sub:'como está ficando · arraste para girar',f:Object.assign({},f()),nao:'Fechar'})};
+ if(q('skinf'))q('skinf').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;const s2=await enviarSkin(id,fl,false);if(s2){f().skin=s2.id;salvarP2(id);await pinturaSimples(v);p2Re()}};
+ if(q('skdel'))q('skdel').onclick=async()=>{const s2=NET.skins[f().skin];if(!s2||!confirm('Apagar a sua skin "'+s2.nome+'"?'))return;const {error}=await NET.sb.from('skins_oficiais').delete().eq('id',s2.id);if(error){toast(netErro(error),3000);return}delete f().skin;salvarP2(id);await netSkins();pinturaSimples(v);p2Re()};
+ el.querySelectorAll('[data-sk]').forEach(b=>b.onclick=async()=>{const k=b.dataset.sk;if(!k){delete f().skin;salvarP2(id);pinturaSimples(v);p2Re();return}const s2=NET.skins[k];if(!s2)return;
+  const ok=await previa3D(id,{titulo:s2.nome,sub:(s2.oficial!==false?'skin oficial':'sua skin')+' · arraste para girar',f:Object.assign({},f(),{skin:s2.id}),sim:'Usar esta skin',nao:'Voltar'});if(!ok)return;f().skin=s2.id;salvarP2(id);await pinturaSimples(v);toast('Skin aplicada',1500);p2Re()});
+ q('semcor').onclick=()=>{const o=f();delete o.c1;delete o.c2;delete o.c3;salvarP2(id);pinturaSimples(v);p2Re()};
+ if(q('semlogo'))q('semlogo').onclick=()=>{delete f().logo;salvarP2(id);pinturaSimples(v).then(()=>p2Re())};
  q('logo').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const im=await blobImg(fl),k=Math.min(1,512/Math.max(im.width,im.height)),c=cnv(Math.max(1,im.width*k|0),Math.max(1,im.height*k|0));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
    const b=await new Promise(r=>c.toBlob(r,'image/png'));let url;
    if(NET.user){const path=`logos/${NET.user.id}/${Date.now()}.png`;toast('Enviando o logo…',1500);const up=await NET.sb.storage.from('skins').upload(path,b,{upsert:true,contentType:'image/png'});if(up.error)throw up.error;url=NET.sb.storage.from('skins').getPublicUrl(path).data.publicUrl}
    else{const key='logo_'+id;await IDB.set(key,b);url='idb:'+key;delete LOGOT[url]}
-   Object.assign(f(),{logo:url});salvarP2(id);await pinturaSimples(v);toast('Logo aplicado',1800);renderBusSel()}catch(err){toast('Não enviei o logo: '+netErro(err),4000)}};
+   Object.assign(f(),{logo:url});salvarP2(id);await pinturaSimples(v);toast('Logo aplicado',1800);p2Re()}catch(err){toast('Não enviei o logo: '+netErro(err),4000)}};
  let tm=null;el.querySelectorAll('[data-lg]').forEach(r=>r.oninput=()=>{f()[r.dataset.lg]=+r.value;clearTimeout(tm);tm=setTimeout(()=>{salvarP2(id);aplicarLogo(v,f())},250)});
  try{ligarCamadas(el,v,id)}catch(e){console.warn('camadas ui',e)}}
 /* painel do administrador: skins */
