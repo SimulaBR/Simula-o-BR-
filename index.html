@@ -210,6 +210,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <h4>Seu personagem (quando desce do veículo)</h4><div class="opts" id="persSel"></div>
   <h4>Ajustes</h4>
   <div class="opts">
+    <button class="btn" id="oBaixar">📥 Baixar o jogo (jogar offline)</button>
     <button class="btn" id="oSteer">Direção: volante</button>
     <label class="btn" style="display:inline-flex;gap:8px;align-items:center">Tamanho do volante <input type="range" id="oWheelSz" min="60" max="200" step="5" style="width:120px"><span id="oWheelSzV">100%</span></label>
     <button class="btn" id="oModel">Ônibus: modelo 3D</button>
@@ -234,7 +235,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stL"><h2>Rota Brasil</h2>
   <p class="lead">Simulador de ônibus e caminhão pelas rodovias do Sudeste e Centro-Oeste: São Paulo ligada a 11 cidades. Faça fretes e linhas, abasteça, cuide da manutenção. O dia vira noite e às vezes chove.</p>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
-  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 110 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
+  <p class="note" id="verNota" style="margin-top:10px">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador<br><b style="color:#ffc233">Atualização 111 · 09/12</b><br>Ônibus urbano: "Caio Apache Vip IV" por lael.eugenio, CC-BY-4.0<br>Pedágio: "Posto Pedágio / Toll Station - Rodoanel CCR" por eeuwill, CC-BY-4.0<br>Vidros e grades a partir de desenhos de: Omnibus Designers, Facundo Garcia, Fábio Luiz B. de Oliveira, Luan Flávio, Equipe AGBUS, Gustavo Dalcolmo, Antônio José de Vasc. Jr., Gabriel Freitas Andrade, Giangiulio Cocco, Gabriel Damião, Ailton Santos, Lucas Oliveira, Lucas Barbosa, Caio Luiz, Andrey S., André Gonçalves.</p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -244,7 +245,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c110';
+const VERSAO='2026-12-09c111';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -5455,6 +5456,33 @@ $('oModel').onclick=()=>{G.model=G.model==='glb'?'simple':'glb';try{localStorage
  if(G.model==='glb'){G.modelErr=null;loadBusModel()}else for(const v of [BUS,BUS2,TRUCK,...AI.map(a=>a.v)])useModel(v,false);syncModelBtn()};
 {const ap=p=>{const w=$('wheel');if(w){w.style.transformOrigin='left bottom';w.style.transform=p===100?'':'scale('+(p/100)+')'}const lr=$('lrow');if(lr)lr.style.bottom=(156+Math.max(0,136*(p/100-1)))+'px';$('oWheelSzV').textContent=p+'%'};let p0=100;try{p0=+localStorage.getItem('rb_volTam')||100}catch(e){}$('oWheelSz').value=p0;ap(p0);
  $('oWheelSz').oninput=e=>{const p=+e.target.value;ap(p);try{localStorage.setItem('rb_volTam',p)}catch(e){}}}
+/* baixar o jogo inteiro para o aparelho: ônibus, caminhões, cabines, sons e skins oficiais ficam guardados e abrem sem internet */
+const DL={on:false,cancel:false};
+async function dlLista(){const base=new URL('./',location.href).href,o=[];
+ try{const host=location.hostname,dono=host.endsWith('github.io')?host.split('.')[0]:'SimulaBR',repo=(location.pathname.split('/').filter(Boolean)[0])||'Simula-o-BR-';
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);const r=await fetch(`https://api.github.com/repos/${dono}/${repo}/git/trees/HEAD?recursive=1`,{signal:ac.signal});clearTimeout(tm);if(r.ok){const j=await r.json();
+   for(const t of j.tree||[])if(t.type==='blob'&&/^(modelos|sons|skins_oficiais|icones)\//.test(t.path)&&!/\.(md|txt|sql|py|blend)$/i.test(t.path))o.push({url:base+t.path,size:t.size||0})}}catch(e){}
+ if(!o.length){// sem a lista do GitHub: monta pelo que o jogo conhece
+  for(const d of [...FROTA,...FROTA_CAM]){const pa=d.pasta||(d.tipo==='truck'?'modelos/caminhoes/':PASTA_ONIBUS);for(const suf of ['','_leve','_tras'])o.push({url:new URL(pa+d.id+suf+'.glb',base).href,size:0})}}
+ o.push({url:'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',size:600000},{url:base+'index.html',size:0},{url:base+'manifest.webmanifest',size:0});return o}
+const mb=b=>(b/1048576).toLocaleString('pt-BR',{maximumFractionDigits:0})+' MB';
+async function baixarTudo(){let el=$('dl');if(!el){el=document.createElement('div');el.id='dl';el.style.cssText='position:fixed;inset:0;z-index:90;background:rgba(5,8,12,.82);display:flex;align-items:center;justify-content:center;font-family:Rajdhani,Arial;color:#fff';document.body.appendChild(el);for(const ev of ['pointerdown','touchstart','click'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true})}
+ el.style.display='flex';el.innerHTML=`<div style="background:#12181f;border:1px solid #2c3742;border-radius:14px;padding:18px 20px;width:min(460px,90vw)"><div style="font:700 22px Rajdhani">📥 Baixar o jogo</div><div id="dlTx" style="color:#aab5c0;margin:6px 0 12px">Vendo o que precisa baixar…</div><div style="height:12px;background:#222b34;border-radius:6px;overflow:hidden"><i id="dlBar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb020,#ffd36a)"></i></div><div id="dlN" style="font-size:14px;color:#8b97a3;margin-top:6px"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" id="dlX">Cancelar</button><button class="btn" id="dlGo" style="background:#ffb020;color:#111;display:none">Baixar</button></div></div>`;
+ const tx=$('dlTx'),bar=$('dlBar'),nn=$('dlN');$('dlX').onclick=()=>{DL.cancel=true;el.style.display='none'};
+ if(!('caches' in window)){tx.textContent='Este navegador não deixa guardar arquivos. Instale o jogo pelo Chrome (Adicionar à tela inicial) e tente de novo.';return}
+ const L=await dlLista(),C=await caches.open('simulabr-arquivos-v2');const tem=new Set((await C.keys()).map(r=>r.url.split('?')[0]));const falta=[];let ja=0;for(const f of L){if(tem.has(f.url.split('?')[0]))ja+=f.size;else falta.push(f)}
+ const tot=falta.every(f=>f.size>0)?falta.reduce((a,f)=>a+f.size,0):0;let est='';try{const e=await navigator.storage.estimate();est=` · espaço livre no aparelho: ${mb((e.quota||0)-(e.usage||0))}`}catch(e){}
+ if(!falta.length){tx.innerHTML='✅ Tudo já está no aparelho. O jogo abre sem internet.';bar.style.width='100%';$('dlX').textContent='Fechar';return}
+ tx.innerHTML=`Faltam <b>${falta.length}</b> arquivos (${tot?mb(tot):'tamanho desconhecido'})${ja?` · já guardado: ${mb(ja)}`:''}${est}.<br>Use Wi-Fi. Você pode continuar jogando enquanto baixa.`;
+ const go=$('dlGo');go.style.display='';go.onclick=async()=>{go.style.display='none';DL.cancel=false;DL.on=true;try{await navigator.storage.persist()}catch(e){}
+  let feito=0,bytes=0,erros=0,i=0;const t0=performance.now();
+  const passo=()=>{bar.style.width=Math.round((tot?bytes/tot:feito/falta.length)*100)+'%';const v=bytes/Math.max(1,(performance.now()-t0)/1000);nn.textContent=`${feito} de ${falta.length} arquivos · ${mb(bytes)}${tot?' de '+mb(tot):''}${v>1e4&&tot?' · faltam ~'+Math.ceil((tot-bytes)/v/60)+' min':''}${erros?' · '+erros+' falharam':''}`};
+  const um=async()=>{while(i<falta.length&&!DL.cancel){const f=falta[i++];try{const r=await fetch(f.url,{cache:'no-store'});if(r.ok){const b=await r.blob();await C.put(f.url,new Response(b,{headers:{'Content-Type':r.headers.get('Content-Type')||'application/octet-stream'}}));bytes+=f.size||b.size}else if(r.status!==404)erros++}catch(e){erros++}feito++;passo()}};
+  tx.textContent='Baixando… (pode deixar o jogo aberto)';await Promise.all([um(),um(),um()]);DL.on=false;
+  if(DL.cancel){toast('Download pausado. O que já baixou ficou guardado.',2500);return}
+  try{localStorage.setItem('rb_baixado',Date.now())}catch(e){}bar.style.width='100%';
+  tx.innerHTML=erros?`⚠️ Terminou, mas ${erros} arquivos falharam (internet caiu?). Toque em "Baixar o jogo" de novo para completar.`:'✅ Pronto! O jogo está guardado no aparelho e abre sem internet. Ônibus e caminhões carregam direto da memória.';$('dlX').textContent='Fechar'}}
+$('oBaixar').onclick=()=>{if(DL.on){toast('Já está baixando…');return}baixarTudo()};
 $('oSteer').onclick=()=>{G.steer=G.steer==='wheel'?'arrows':'wheel';document.body.classList.toggle('arr',G.steer==='arrows');$('oSteer').textContent='Direção: '+(G.steer==='wheel'?'volante':'setas');try{localStorage.setItem('rb_steer',G.steer)}catch(e){}};
 function syncRainBtn(){$('oRain').textContent='Chuva: '+(G.rainT?'ligada':'desligada')}
 $('oVeg').onclick=()=>{VEG.pouca=!VEG.pouca;vegAplica()};try{vegAplica()}catch(e){}
