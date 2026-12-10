@@ -287,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 126 · 10/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 127 · 10/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-10c126';
+const VERSAO='2026-12-10c127';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2479,7 +2479,7 @@ function carretaAberta(e){const id='car_aberta_'+e,Lc=e===2?12.6:e===3?14.2:15.6
  {const pc=new THREE.Mesh(new THREE.BoxGeometry(2.3,.14,.08),new THREE.MeshBasicMaterial({map:TX.fx}));pc.position.set(0,.56,zr-.02);g.add(pc);for(const sx of [-.8,.8])bx(.08,.6,.08,esc,sx,.85,zr+.05)}
  for(const sx of [-1,1]){bx(.62,.05,e*esp+.7,esc,sx*1.0,1.13,(rodas[0][0]+rodas[e-1][0])/2,false)}
  for(const sx of [-.9,.9]){const l=bx(.1,1.0,.1,esc,sx,.6,zf-2.4);t.legs.push(l);const p=bx(.28,.04,.28,esc,sx,.1,zf-2.4);t.legs.push(p)}
- montarRodas(g,{wheels:t.wheels,front:[]},{coach:true,rodas:{eixos:rodas.map(r=>[r[0],r[1]]),cy:.55,xo:1.22,xi:.78},duplos:rodas.map(()=>true),ester:rodas.map(()=>0)});
+ montarRodas(g,{wheels:t.wheels,front:[]},{coach:true,carreta:true,rodas:{eixos:rodas.map(r=>[r[0],r[1]]),cy:.55,xo:1.22,xi:.78},duplos:rodas.map(()=>true),ester:rodas.map(()=>0)});
  for(const q of D.tail){const lz=new THREE.Mesh(BOX1,t.mBrake);lz.scale.set(.34,.18,.05);lz.position.set(q[0],q[1],q[2]);g.add(lz)}
  const q=D.tail[0];lampHalos(t.halos,g,t.hm,[['tail',q[0],q[1],q[2]-.08,.9],['tail',-q[0],q[1],q[2]-.08,.9],['il',q[0]+.12,q[1]+.22,q[2]-.08,.6],['ir',-q[0]-.12,q[1]+.22,q[2]-.08,.6]]);
  try{placaPor(g,t,0,.82,zr-.09,false)}catch(e){}
@@ -2494,8 +2494,9 @@ function carretaDeModelo(arq,V){if(V)arq=carretaVar(arq,V);const M=MODELS[arq],D
  t.mBrake=new THREE.MeshLambertMaterial({color:0x7a1010,emissive:0xff2a1a,emissiveIntensity:0});
  const NOVA=CARR_NOVA[arq]&&RODA2;// carreta com pintura metálica e as rodas novas (as mesmas dos rodoviários)
  for(const n of M.nodes){if(NOVA&&n.name.startsWith('roda'))continue;const piv=new THREE.Group();piv.position.fromArray(n.t);gk.add(piv);const sp=new THREE.Group();piv.add(sp);for(const p of n.prims){let mt=M.mats[p.mi]||M.mats[0];if(!mt.transparent)mt.side=THREE.DoubleSide;if(NOVA&&!mt.transparent){CARR_MET[mt.uuid]=CARR_MET[mt.uuid]||metalizar(mt.clone());mt=CARR_MET[mt.uuid]}const m=new THREE.Mesh(p.g,mt);m.castShadow=!m.material.transparent;m.receiveShadow=true;sp.add(m)}if(D.proprias&&!NOVA&&n.name.startsWith('roda'))t.wheels.push(sp)}
- if(NOVA)montarRodas(g,{wheels:t.wheels,front:[]},{coach:true,rodas:{eixos:D.rodas.map(r=>[r[0],r[1]]),cy:D.rodas[0][1],xo:D.rodas[0][2]+.22,xi:D.rodas[0][2]-.22},duplos:D.rodas.map(()=>true),ester:D.rodas.map(()=>0)});
- else if(!D.proprias)montarRodas(g,{wheels:t.wheels,front:[]},{rodas:{eixos:D.rodas,cy:D.rodas[0][1]},ester:D.rodas.map(()=>0)});
+ if(NOVA)montarRodas(g,{wheels:t.wheels,front:[]},{coach:true,carreta:true,rodas:{eixos:D.rodas.map(r=>[r[0],r[1]]),cy:D.rodas[0][1],xo:D.rodas[0][2]+.22,xi:D.rodas[0][2]-.22},duplos:D.rodas.map(()=>true),ester:D.rodas.map(()=>0)});
+ else if(!D.proprias)montarRodas(g,{wheels:t.wheels,front:[]},{carreta:true,duplos:D.rodas.map(()=>true),rodas:{eixos:D.rodas,cy:D.rodas[0][1]},ester:D.rodas.map(()=>0)});
+ else if(RODA2)for(const piv of gk.children){const n=M.nodes[gk.children.indexOf(piv)];if(n&&n.name.startsWith('roda'))try{trocaRoda(piv.children[0],n,'D')}catch(e){}}
  for(const q of D.tail){const e=new THREE.Mesh(BOX1,t.mBrake);e.scale.set(.32,.2,.05);e.position.set(q[0],q[1],q[2]);g.add(e)}
  const q=D.tail[0];lampHalos(t.halos,g,t.hm,[['tail',q[0],q[1],q[2]-.08,.9],['tail',-q[0],q[1],q[2]-.08,.9],['il',q[0]+.12,q[1]+.25,q[2]-.08,.6],['ir',-q[0]-.12,q[1]+.25,q[2]-.08,.6]]);
  try{placaPor(g,t,0,Math.max(.55,q[1]-.4),q[2]-.06,false)}catch(e){}
@@ -2505,7 +2506,7 @@ function tirarArtic(v){if(v.trailer&&v.trailer.artic){const t=v.trailer;v.traile
 function montarArtic(v,def){tirarArtic(v);const M=MODELS[def.id+'_tras'],A=def.prof.artic;if(!M||!A||v.trailer)return;const g=new THREE.Group();scene.add(g);
  const t={halos:[],hm:haloMats(),g,x:0,z:0,h:0,ax:0,az:0,hw:A.hw,hl:A.hl,cz:A.cz,L:A.L,attached:null,loaded:false,empty:false,doors:[],wheels:[],front:[],spin:0,speed:0,steer:0,dieT:-1,legs:[],semPorta:true,artic:true};
  t.mBrake=new THREE.MeshLambertMaterial({color:0x7a1010,emissive:0xff2a1a,emissiveIntensity:0});
- for(const n of M.nodes){const piv=new THREE.Group();piv.position.fromArray(n.t);g.add(piv);const sp=new THREE.Group();piv.add(sp);for(const p of n.prims){const m=new THREE.Mesh(p.g,M.mats[p.mi]||M.mats[0]);if(!m.material.transparent)m.material.side=THREE.DoubleSide;m.castShadow=!m.material.transparent;m.receiveShadow=true;sp.add(m)}if(n.name.startsWith('roda'))t.wheels.push(sp)}
+ for(const n of M.nodes){const piv=new THREE.Group();piv.position.fromArray(n.t);g.add(piv);const sp=new THREE.Group();piv.add(sp);for(const p of n.prims){const m=new THREE.Mesh(p.g,M.mats[p.mi]||M.mats[0]);if(!m.material.transparent)m.material.side=THREE.DoubleSide;m.castShadow=!m.material.transparent;m.receiveShadow=true;sp.add(m)}if(n.name.startsWith('roda')){t.wheels.push(sp);if(RODA2)try{trocaRoda(sp,n,'D')}catch(e){}}}
  const q=A.tail;lampHalos(t.halos,g,t.hm,[['tail',q[0],q[1],q[2]-.05,.9],['tail',-q[0],q[1],q[2]-.05,.9],['il',q[0]+.08,q[1]+.3,q[2]-.05,.6],['ir',-q[0]-.08,q[1]+.3,q[2]-.05,.6]]);
  TR.push(t);const f=fwd(v.h),e=v.eng5!==undefined?v.eng5:def.prof.engate;colocarCarreta(t,v.x+f.x*e,v.z+f.z*e,v.h);t.attached=v;v.trailer=t;sync(t,0);return t}
 /* sanfona do articulado: fole de borracha ligando as duas partes, refeito a cada quadro */
@@ -2647,26 +2648,31 @@ const busOf=tipo=>tipo==='coach'?BUS:tipo==='truck'?TRUCK:BUS2;
 /* roda dos ônibus da frota (um arquivo só para todos) */
 /* rodas novas dos rodoviários (pneu com textura, aro de alumínio, cubo e porcas): dianteira simples, tração dupla, eixo de apoio simples */
 let RODA2=null,RODA2P=null;const ARO2=new THREE.MeshPhongMaterial({color:0xdde1e6,specular:0xffffff,shininess:90}),CUBO2=new THREE.MeshPhongMaterial({color:0x8f959b,specular:0x777777,shininess:50});
-function getRoda2(){return RODA2P||(RODA2P=fetch(PASTA_ONIBUS+'roda_rodoviario.glb?v='+VERSAO).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(parseGLB).then(M=>RODA2=M).catch(e=>{RODA2P=null;console.warn('roda nova',e)}))}
+function getRoda2(){return RODA2P||(RODA2P=fetch(PASTA_ONIBUS+'roda_padrao.glb?v='+VERSAO).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(parseGLB).then(M=>RODA2=M).catch(e=>{RODA2P=null;console.warn('roda nova',e)}))}
 function roda2Mat(mi){const m=RODA2.mats[mi]||RODA2.mats[0];return m.name==='aro'?ARO2:(m.name==='cubo'||m.name==='porca')?CUBO2:m}
 const DISCO2G=new THREE.CylinderGeometry(1,1,.05,28),DISCO2M=new THREE.MeshPhongMaterial({color:0xaab0b6,specular:0xdddddd,shininess:70});
-function roda2Monta(sp,sg,r,xOut,dupla,larg=.3){const W=(dupla&&RODA2.nodes.find(n=>n.name==='roda_dupla'))||RODA2.nodes[0],sx=larg/.604;if(W.name==='roda_dupla')dupla=false;
- const one=(x,flip)=>{for(const p of W.prims){const m=new THREE.Mesh(p.g,roda2Mat(p.mi));if(!p.g.boundingBox)p.g.computeBoundingBox();const mx=p.g.boundingBox.max.x,kx=W.name==='roda'&&mx>.31?.3/mx:1;m.scale.set(flip*sg*sx*kx,r,r);m.position.x=x;m.castShadow=true;m.receiveShadow=true;m.userData.roda2=1;sp.add(m)}};
- const c=xOut-sg*.302*sx;one(c,1);if(dupla)one(c-sg*(larg+.035),-1);
+/* dupla: false = roda normal (cubo para fora) · true = par de rodas com o aro virado (tração) · 'R' = uma roda só com o aro virado */
+function roda2Monta(sp,sg,r,xOut,dupla,larg=.3){const nm=dupla==='R'?'roda_tras':dupla?'roda_dupla':'roda',W=RODA2.nodes.find(n=>n.name===nm)||RODA2.nodes[0],sx=larg/.604;
+ const one=x=>{for(const p of W.prims){const m=new THREE.Mesh(p.g,roda2Mat(p.mi));m.scale.set(sg*sx,r,r);m.position.x=x;m.castShadow=true;m.receiveShadow=true;m.userData.roda2=1;sp.add(m)}};
+ const c=xOut-sg*.302*sx;one(c);
  {const d=new THREE.Mesh(DISCO2G,DISCO2M);d.rotation.z=Math.PI/2;d.scale.set(r*.7,1,r*.7);d.position.x=c-sg*.1;d.userData.roda2=1;sp.add(d)}}
-function eixosRoda(M,todas){const RN=M.nodes.filter(n=>n.name.startsWith('roda')),zq=z=>Math.round(z*3)/3,zs=[...new Set(RN.map(n=>zq(n.t[2])))].sort((a,b)=>b-a),fr=new Set(RN.filter(n=>n.name.includes('dianteira')).map(n=>zq(n.t[2])));
- if(!fr.size&&zs.length)fr.add(zs[0]);const rear=zs.filter(z=>!fr.has(z)),tipo={};for(const z of zs)tipo[z]=fr.has(z)?'S':(todas||rear.length===1||z===rear[0])?'D':'S';return tipo}
+/* regra das rodas: caminhão -> 1º eixo normal, o resto com o aro virado; ônibus -> eixos da frente normais, o 1º eixo de trás virado (tração), os outros normais */
+function eixosRoda(M,todas,cam){const RN=M.nodes.filter(n=>n.name.startsWith('roda')),zq=z=>Math.round(z*3)/3,zs=[...new Set(RN.map(n=>zq(n.t[2])))].sort((a,b)=>b-a),tipo={};
+ if(cam||todas){zs.forEach((z,i)=>tipo[z]=i===0&&!todas?'S':'D');return tipo}
+ const gr=[];for(const z of zs){const g=gr[gr.length-1];if(g&&g[g.length-1]-z<2.2)g.push(z);else gr.push([z])}
+ const fr=new Set([...RN.filter(n=>n.name.includes('dianteira')).map(n=>zq(n.t[2])),...(gr[0]||[])]),rear=zs.filter(z=>!fr.has(z));
+ for(const z of zs)tipo[z]=fr.has(z)?'S':z===rear[0]?'D':'S';return tipo}
 function trocaRoda(sp,n,EIX){const bb=new THREE.Box3();for(const p of n.prims){p.g.computeBoundingBox();bb.union(p.g.boundingBox)}if(bb.isEmpty())return;
- const r=(bb.max.y-bb.min.y)/2,cy=(bb.max.y+bb.min.y)/2,cz=(bb.max.z+bb.min.z)/2,ambos=bb.min.x<-.25&&bb.max.x>.25,lados=ambos?[-1,1]:[n.t[0]<0?-1:1],dupla=EIX[Math.round(n.t[2]*3)/3]==='D';
+ const r=(bb.max.y-bb.min.y)/2,cy=(bb.max.y+bb.min.y)/2,cz=(bb.max.z+bb.min.z)/2,ambos=bb.min.x<-.25&&bb.max.x>.25,lados=ambos?[-1,1]:[n.t[0]<0?-1:1],dupla=(EIX==='D'?'D':EIX[Math.round(n.t[2]*3)/3])==='D';
  for(const ch of sp.children)ch.visible=false;const g=new THREE.Group();g.position.set(0,cy,cz);sp.add(g);
- for(const sg of lados)roda2Monta(g,sg,r*.98,(sg>0?bb.max.x:bb.min.x)-sg*.01,dupla)}
+ for(const sg of lados)roda2Monta(g,sg,r*.98,(sg>0?bb.max.x:bb.min.x)-sg*.01,dupla,Math.min(.34,Math.max(.26,(bb.max.x-bb.min.x)*(ambos?.12:.75))))}
 setTimeout(()=>getRoda2(),0);
 let RODA=null;
 async function getRoda(){if(RODA)return RODA;const r=await fetch(PASTA_ONIBUS+'roda_onibus.glb');if(!r.ok)throw new Error('roda_onibus.glb não encontrado');return RODA=await parseGLB(await r.arrayBuffer())}
 function montarRodas(root,G2,PR){const R=PR.rodas,W=RODA.nodes[0];
  R.eixos.forEach(([z,r,exo,exi],i)=>{const k=PR.ester?PR.ester[i]:(i===0?1:0),xo=exo!==undefined?exo:R.xo,xi=exi!==undefined?exi:R.xi,sx=(xo-xi)/.6,cy=exo!==undefined?r:R.cy;
   for(const sg of [1,-1]){const piv=new THREE.Group();piv.position.set(sg*(xo+xi)/2,cy,z);root.add(piv);const sp=new THREE.Group();piv.add(sp);
-   if(PR.coach&&RODA2){roda2Monta(sp,sg,r,sg*Math.abs(xo-xi)/2,!!(PR.duplos&&PR.duplos[i]),Math.max(.26,Math.abs(xo-xi)))}else{
+   if(RODA2){const du=!!(PR.duplos&&PR.duplos[i]),md=PR.carreta?true:PR.cam?(i===0?false:du?true:'R'):du;roda2Monta(sp,sg,r,sg*Math.abs(xo-xi)/2,md,Math.min(.36,Math.max(.26,Math.abs(xo-xi))))}else{
    for(const p of W.prims){const m=new THREE.Mesh(p.g,RODA.mats[p.mi]||RODA.mats[0]);m.scale.set(sg*sx,r,r);m.castShadow=true;sp.add(m)}
    if(PR.duplos&&PR.duplos[i]){const wd=Math.abs(xo-xi),dx=-sg*(wd+.05);for(const p of W.prims){const m=new THREE.Mesh(p.g,RODA.mats[p.mi]||RODA.mats[0]);m.scale.set(-sg*sx,r,r);m.position.x=dx;m.castShadow=true;sp.add(m)}}}
    G2.wheels.push(sp);if(k){piv.userData.k=k;G2.front.push(piv)}
@@ -2888,7 +2894,7 @@ function applyGLB(v,M,def){const PR={...def.prof};{const F=farolCfg(def.id);if(F
  if(v.glbRoot){v.g.remove(v.glbRoot);v.glbRoot=null}
  const root=new THREE.Group();v.g.add(root);v.glbRoot=root;v.busId=def.id;
  const G2={cabCasco:false,cabPropria:!!PR.cabPropria,wheels:[],front:[],doors:[],glows:[],halos:[],dentro:[],intMesh:[],lant:null,name:def.tipo==='coach'?'ônibus':def.tipo==='truck'?'caminhão':'ônibus urbano',eng5:PR.engate,engY:PR.engY,...def.fis};for(const k of PKEYS)if(PR[k]!==undefined)G2[k]=PR[k];
- PR.coach=def.tipo==='coach';const EIX=(PR.coach||PR.roda2)&&RODA2&&!PR.rodas?eixosRoda(M,PR.roda2==='todas'):null;
+ PR.coach=def.tipo==='coach';PR.cam=def.tipo==='truck';const EIX=RODA2&&!PR.rodas?eixosRoda(M,PR.roda2==='todas',PR.cam):null;
  for(const n of M.nodes){if(PR.rodas&&n.name.startsWith('roda'))continue;const piv=new THREE.Group();piv.position.fromArray(n.t);root.add(piv);const sp=new THREE.Group();piv.add(sp);
   for(const p of n.prims){let mt=M.mats[p.mi]||M.mats[0];if(!mt.transparent&&mt.side!==THREE.DoubleSide){mt.side=THREE.DoubleSide;mt.needsUpdate=true}if(def.prof.vidroEscuro&&def.prof.vidroEscuro.includes(mt.name)){M.vEsc=M.vEsc||{};mt=M.vEsc[mt.name]||(M.vEsc[mt.name]=Object.assign(mt.clone(),{name:mt.name,map:null,transparent:true,opacity:.62}));mt.color.setRGB(.1,.12,.14);mt.needsUpdate=true}const m=new THREE.Mesh(p.g,mt);m.castShadow=!mt.transparent;m.receiveShadow=true;if(n.name==='carroceria')m.userData.corpo=true;if(n.name==='detalhes'){m.userData.detNode=true;if(PR.pintaDet)m.userData.pintaDet=true}if(n.name.startsWith('porta'))m.userData.porta=true;if(n.name==='carroceria_dentro'){G2.dentro.push(m);m.userData.lata=true}if(n.name==='interior'){G2.intMesh.push(m);m.visible=false;m.castShadow=false}sp.add(m);if(n.name.startsWith('porta')&&!mt.transparent){const c=new THREE.Mesh(p.g,PORTA_COSTAS);c.userData.costas=true;sp.add(c)}}
   if(n.name.startsWith('roda')){G2.wheels.push(sp);if(n.name.includes('dianteira'))G2.front.push(piv);
@@ -2941,7 +2947,9 @@ function rodaCentra(sp,piv,root){const inf=sp.children.filter(m=>m.isMesh&&m.geo
  for(const o of inf)if(Math.max(o.dy,o.dz)>best.dy*.3&&Math.abs(o.dy-o.dz)>.12){sp.remove(o.m);o.m.position.add(piv.position);root.add(o.m)}
  const cy=(best.b.max.y+best.b.min.y)/2,cz=(best.b.max.z+best.b.min.z)/2;if(Math.hypot(cy,cz)>.02){piv.position.y+=cy;piv.position.z+=cz;for(const m of sp.children){m.position.y-=cy;m.position.z-=cz}}}
 /* consertos de modelos enviados: B10M veio com as folhas da porta abertas para dentro -> viram portas fechadas que abrem */
-const CONSERTA={urbano_torino_b10m:M=>portasFolha(M,{x0:-1.125,x1:-.69,y0:.26,y1:2.25,xh:-1.095,sem:['Color_D04'],L:.5075,folhas:[{z0:3.795,z1:3.865,hz:3.83,dir:1,nome:'porta_frente_b'},{z0:4.81,z1:4.865,hz:4.845,dir:-1,nome:'porta_frente_a'}]})};
+function rodasSoltas(M,C){const tira=new Set(C.mats);for(const N of M.nodes)N.prims=N.prims.filter(p=>{const mt=M.mats[p.mi];return !(mt&&tira.has(mt.name))});
+ const mi=M.mats.findIndex(m=>m&&tira.has(m.name));for(const [k,z] of C.eixos.entries())for(const sg of [1,-1]){const g=new THREE.BoxGeometry(C.w,C.r*2,C.r*2);M.nodes.push({name:'roda_tras_'+(sg>0?'esq':'dir')+'_'+k,t:[sg*(C.x-C.w/2),C.r,z],prims:[{g,mi:Math.max(0,mi)}]})}}
+const CONSERTA={rodoviario_new_road_380:M=>rodasSoltas(M,{mats:['Material_tripo_part_2','Material_tripo_part_4','Material_tripo_part_7'],eixos:[-2.78,-4.11],r:.53,x:1.34,w:.3}),urbano_torino_b10m:M=>portasFolha(M,{x0:-1.125,x1:-.69,y0:.26,y1:2.25,xh:-1.095,sem:['Color_D04'],L:.5075,folhas:[{z0:3.795,z1:3.865,hz:3.83,dir:1,nome:'porta_frente_b'},{z0:4.81,z1:4.865,hz:4.845,dir:-1,nome:'porta_frente_a'}]})};
 function modConserta(id,M){const F=CONSERTA[String(id).replace(/_leve$/,'')];if(!F||M.consertado)return;M.consertado=true;try{F(M)}catch(e){console.warn('conserta',id,e)}}
 function portasFolha(M,C){const N0=M.nodes.find(n=>n.name==='carroceria')||M.nodes[0],t0=N0.t||[0,0,0];
  for(const F of C.folhas){const cru=[];let len=0;
@@ -2969,8 +2977,8 @@ function loadBusModel(){G.modelErr=null;syncModelBtn();
 /* ônibus da rodoviária (IA): cada um sorteia um rodoviário/dois andares da frota (nunca os da lixeira nem os tirados do jogo) */
 const AI_LEVE={};
 function aiSorteia(){const L=FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&(b.prof.leve||MODELS[b.id]));return npcEscolhe(L)||(naLixeira(G.busSel.coach)?null:G.busSel.coach)}
-function aiLeve(id){const def=busDef(id),k=id+(def.prof.leve?'_leve':'');if(MODELS[k])return(def.tipo==='coach'||def.prof.roda2?getRoda2():Promise.resolve()).then(()=>MODELS[k]);if(AI_LEVE[id])return AI_LEVE[id];
- return AI_LEVE[id]=(def.prof.rodas?getRoda():Promise.resolve()).then(()=>def.tipo==='coach'?getRoda2():null).then(()=>fetch((def.pasta||PASTA_ONIBUS)+k+'.glb')).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(parseGLB).then(M=>{if(!M.nodes.length)throw new Error('vazio');modDuasFaces(k,M);return MODELS[k]=M}).catch(e=>{delete AI_LEVE[id];throw e})}
+function aiLeve(id){const def=busDef(id),k=id+(def.prof.leve?'_leve':'');if(MODELS[k])return getRoda2().then(()=>MODELS[k]);if(AI_LEVE[id])return AI_LEVE[id];
+ return AI_LEVE[id]=(def.prof.rodas?getRoda():Promise.resolve()).then(()=>getRoda2()).then(()=>fetch((def.pasta||PASTA_ONIBUS)+k+'.glb')).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(parseGLB).then(M=>{if(!M.nodes.length)throw new Error('vazio');modDuasFaces(k,M);return MODELS[k]=M}).catch(e=>{delete AI_LEVE[id];throw e})}
 function aiModel(v){if(G.model!=='glb')return;if(!v.aiId||lixo(v.aiId)||naLixeira(v.aiId))v.aiId=aiSorteia();const id=v.aiId,def=busDef(id);if(!def)return;
  const M=MODELS[id+'_leve']||MODELS[id];if(M){if(v.busId!==id||!v.glbRoot){applyGLB(v,M,def);setTimeout(()=>npcJuntar(v),400)}return}
  aiLeve(id).then(M=>{if(AI.some(a=>a.v===v)&&v.aiId===id){applyGLB(v,M,def);setTimeout(()=>npcJuntar(v),400)}}).catch(()=>{})}
@@ -3029,8 +3037,8 @@ function shTamanho(){const cv=$('shCv');if(!cv||!SH.ren)return;const w=cv.client
 function shLoop(){if(!SH.on)return;requestAnimationFrame(shLoop);if(SH.drag===null)SH.ang+=.004;SH.plat.rotation.y=SH.ang;shTamanho();SH.ren.render(SH.scene,SH.cam)}
 function shGrupo(M,pular){const g=new THREE.Group();for(const n of M.nodes){if(n.name==='interior')continue;const piv=new THREE.Group();piv.position.fromArray(n.t);piv.userData.no=n;g.add(piv);
  for(const p of n.prims){const m=new THREE.Mesh(p.g,M.mats[p.mi]||M.mats[0]);if(n.name==='carroceria'||n.name==='carroceria_dentro'||n.name.startsWith('porta'))m.userData.corpoPrev=true;if(n.name==='detalhes')m.userData.detNode=true;piv.add(m)}}return g}
-async function shRodasSkin(g,d,id,M){if(d.prof.rodas){try{await getRoda();montarRodas(g,{wheels:[],front:[]},d.prof)}catch(e){}}
- else if(M&&(d.tipo==='coach'||d.prof.roda2)){try{await getRoda2();const EIX=eixosRoda(M,d.prof.roda2==='todas');for(const piv of g.children){const n=piv.userData.no;if(n&&n.name.startsWith('roda'))trocaRoda(piv,n,EIX)}}catch(e){}}
+async function shRodasSkin(g,d,id,M){if(d.prof.rodas){try{await getRoda();await getRoda2();montarRodas(g,{wheels:[],front:[]},{...d.prof,cam:d.tipo==='truck'})}catch(e){}}
+ else if(M){try{await getRoda2();const EIX=eixosRoda(M,d.prof.roda2==='todas',d.tipo==='truck');for(const piv of g.children){const n=piv.userData.no;if(n&&n.name.startsWith('roda'))trocaRoda(piv,n,EIX)}}catch(e){}}
  try{await detalheVitrine(g,id)}catch(e){}}
 async function shVeiculoReal(id,def,pint){let M=null;try{M=await getModel(def.prof.leve?id+'_leve':id)}catch(e){M=await getModel(id)}if(!M)return null;try{await getRoda2()}catch(e){}if(def.prof.rodas)try{await getRoda()}catch(e){}
  const v=makeVehicle(def.tipo==='truck'?'truck':'bus',0x9aa3ad,true);v.remoto=true;v.vitrine=true;v.pintRemote=pint?JSON.parse(JSON.stringify(pint)):((G.pintura2&&G.pintura2[id])||{});scene.remove(v.g);
