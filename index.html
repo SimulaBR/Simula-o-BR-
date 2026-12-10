@@ -287,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 125 · 09/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 126 · 10/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-09c125';
+const VERSAO='2026-12-10c126';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2905,7 +2905,7 @@ function applyGLB(v,M,def){const PR={...def.prof};{const F=farolCfg(def.id);if(F
   const arcos=[],e=entradaPlug(PR.plug,arcos);root.add(e);for(const a of arcos)root.add(a);for(const d of G2.doors)if(d.plug)d.plug.ent=e}catch(e){console.warn('entrada plug',e)}
  if(PR.rodas&&RODA)montarRodas(root,G2,PR);
  montarLuzes(root,G2,v.hm,def);
- try{const P=placaCfg(def);v.placaMs=[];for(const k of ['t','f']){const q=P[k];if(!q||!q.on)continue;const m=placaPor(root,v,q.x||0,q.y,q.z,k==='f');m.rotation.x=(q.rx||0)*Math.PI/180;m.userData.lado=k;v.placaMs.push(m)}}catch(e){}
+ try{const P=placaCfg(def);v.placaMs=[];for(const k of ['t','f']){const q=P[k];if(!q||!q.on)continue;if(!G.placaArq[def.id]&&!(G.placaPrev&&G.placaPrev.id===def.id)){const z=placaZ(def.id,k,root,q);if(z!=null)q.z=z}const m=placaPor(root,v,q.x||0,q.y,q.z,k==='f');m.rotation.x=(q.rx||0)*Math.PI/180;m.userData.lado=k;v.placaMs.push(m)}}catch(e){}
  {const lc=lantCfgV(v,def);if(lc){try{G2.lant=montarLant(root,lc,def.id)}catch(e){console.warn('lanterna',e)}}}
  if(PR.interior!=='none'){const ig=new THREE.Group();ig.name='interiorProc';ig.position.z=PR.intZ||0;root.add(ig);interior(ig,PR.interior)}
  {let ig=null;for(const ch of root.children){let tem=false;ch.traverse(o=>{if(o.isMesh&&G2.intMesh.includes(o))tem=true});if(tem){ig=ig||new THREE.Group();ig.add(ch)}}
@@ -4049,6 +4049,9 @@ function retrovMonta(root,def,G2){const P=def.prof,F=(P.hl||6)+(P.cz||0);root.up
   const q=new THREE.Mesh(new THREE.PlaneGeometry(e.w*.96,e.h*.96),new THREE.MeshBasicMaterial({map:rt.texture}));q.geometry.attributes.uv.array.forEach((v,i,ar)=>{if(i%2===0)ar[i]=1-v});
   {const z=e.n.clone().normalize(),x=new THREE.Vector3(0,1,0).cross(z).normalize(),y=z.clone().cross(x);q.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z))}q.position.copy(e.n).multiplyScalar(e.fl||.02);
   q.layers.set(7);q.userData.c2=true;e.sg.add(q);e.q=q;e.cam=new THREE.PerspectiveCamera(30,(e.w)/(e.h),.9,260);e.cam.layers.set(0);e.cam.layers.enable(5)}
+ // na 1ª pessoa os braços compridos dos retrovisores atravessavam o para-brisa como colunas: fica só a cabeça do espelho (moldura + vidro)
+ for(const e of R.esp){if(!e.sg)continue;let tirou=false;e.sg.traverse(o=>{if(!o.isMesh||o===e.q||!o.geometry)return;o.geometry.computeBoundingBox();const b=o.geometry.boundingBox;if(Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z)>.9){o.layers.set(5);tirou=true}});
+  if(tirou&&e.q){const cx=new THREE.Mesh(new THREE.BoxGeometry((e.w||.3)+.06,(e.h||.45)+.06,.06),new THREE.MeshStandardMaterial({color:0x15171a,roughness:.5}));cx.position.copy(e.q.position).addScaledVector(e.n,-.045);cx.quaternion.copy(e.q.quaternion);cx.layers.set(7);cx.userData.c2=true;e.sg.add(cx)}}
  return R}
 /* ---------- a cada quadro, só na 1ª pessoa do ônibus com a cabine nova ---------- */
 const C2S={v:null,t:0,cluT:0,lado:0,prevB:null,wet:0,itiK:''};
@@ -4147,6 +4150,12 @@ function fecharSusp(){const p=$('suspP');if(p)p.classList.remove('on');G.suspCam
 G.placaArq=G.placaArq||{};
 function placaPadrao(def){const PR=def.prof||{},L=PR.lamps||{},tl=(L.tail||[])[0],hd=(L.head||[])[0];
  return{t:tl?{on:!PR.semPlaca,x:0,y:+Math.max(.5,tl[1]-.42).toFixed(3),z:+(tl[2]-.03).toFixed(3),rx:0}:null,f:hd?{on:!PR.semPlaca,x:0,y:+Math.max(.45,hd[1]-.25).toFixed(3),z:+(hd[2]+.03).toFixed(3),rx:0}:null}}
+/* placa automática encostada na lataria: mede onde está a superfície (para-choque) na altura da placa; guardado por modelo */
+const PLZ={};
+function placaZ(id,k,root,q){const key=id+'|'+k;if(key in PLZ)return PLZ[key];let z=null;try{root.updateMatrixWorld(true);const s=k==='f'?1:-1,o=new THREE.Vector3(q.x||0,q.y,q.z+s*2.5).applyMatrix4(root.matrixWorld),
+  d=new THREE.Vector3(0,0,-s).transformDirection(root.matrixWorld),rc=new THREE.Raycaster(o,d,0,4),alvos=[];
+  root.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.placa&&!(m.material&&m.material.transparent)&&!m.userData.c2)alvos.push(m)});
+  const h=rc.intersectObjects(alvos,false)[0];if(h){const p=root.worldToLocal(h.point.clone());if(Math.abs(p.z-q.z)<1.6)z=+(p.z+s*.025).toFixed(3)}}catch(e){}PLZ[key]=z;return z}
 function placaCfg(def){const p=placaPadrao(def),a=(G.placaPrev&&G.placaPrev.id===def.id?G.placaPrev.d:null)||G.placaArq[def.id];if(!a)return p;const o={};for(const k of ['t','f'])o[k]=a[k]?Object.assign({},p[k]||{x:0,y:.6,z:k==='t'?-5:5,rx:0},a[k]):p[k];return o}
 function placaAplicaV(v){const def=busDef(v.busId);if(!def||!v.placaMs)return;const P=placaCfg(def);
  for(const k of ['t','f']){const q=P[k];let m=v.placaMs.find(m=>m.userData.lado===k);if(!q){if(m)m.visible=false;continue}
