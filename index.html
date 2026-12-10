@@ -287,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 130 · 10/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 131 · 10/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-10c130';
+const VERSAO='2026-12-10c131';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -3559,7 +3559,7 @@ async function netTrocar(r){if(G.carregando&&performance.now()-(G.carregandoT||0
 /* ---- ajustes do administrador (valem para todos) ---- */
 G.farolArq={};G.farolLocal=(()=>{try{return JSON.parse(localStorage.getItem('sb_farol_aj')||'{}')}catch(e){return{}}})();
 async function netAjustes(){if(!NET.sb)return;const {data,error}=await NET.sb.from('ajustes').select('*');if(error||!data)return;
- for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_recompensa'){G.recMult=clamp(+((a.dados&&a.dados.mult)||1),.5,2.5);try{if(!G.job)genJobs()}catch(e){}continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}try{lixoNPC()}catch(e){}continue}if(a.modelo==='_frota_npc'){G.frotaNPC=(a.dados&&a.dados.lista)||[];frotaPadrao();continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='placa'){G.placaArq[a.modelo]=a.dados;try{placaReaplicar(a.modelo)}catch(e){}}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
+ for(const a of data){if(a.modelo==='_placas'){G.placasCfg=a.dados;desenharSinais();continue}if(a.modelo.startsWith('_placa_')){const id=a.modelo.slice(7);G.placaArq[id]=a.dados;try{placaReaplicar(id)}catch(e){}continue}if(a.modelo.startsWith('_som_')){G.somCfg[a.modelo.slice(5)]=a.dados||{};continue}if(a.modelo==='_recompensa'){G.recMult=clamp(+((a.dados&&a.dados.mult)||1),.5,2.5);try{if(!G.job)genJobs()}catch(e){}continue}if(a.modelo==='_lixeira'){G.lixeira=(a.dados&&a.dados.ids)||[];try{lixoCheck()}catch(e){}try{lixoNPC()}catch(e){}continue}if(a.modelo==='_frota_npc'){G.frotaNPC=(a.dados&&a.dados.lista)||[];frotaPadrao();continue}if(a.tipo==='lanterna'){G.lantArq[a.modelo]=a.dados;if(!G.lantLocal[a.modelo])refazLantId(a.modelo)}else if(a.tipo==='farol'&&a.dados&&a.dados.pontos){G.luzArq[a.modelo]=a.dados;if(!G.luzLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='farol'){G.farolArq[a.modelo]=a.dados;if(!G.farolLocal[a.modelo])reaplicarModelo(a.modelo)}else if(a.tipo==='suspensao'){G.suspArq[a.modelo]=a.dados;aplicarSuspId(a.modelo)}else if(a.tipo==='placa'){G.placaArq[a.modelo]=a.dados;try{placaReaplicar(a.modelo)}catch(e){}}else if(a.tipo==='molde'){G.moldeAj=G.moldeAj||{};G.moldeAj[a.modelo]=a.dados;const v=G.active;if(v&&v.busId===a.modelo&&v.pintU)setAj(v.pintU,ajMoldeDe(a.modelo))}}}
 async function netSalvarAjuste(modelo,tipo,dados){if(!NET.user||!ehAdm())return false;
  const {error}=await NET.sb.from('ajustes').upsert({modelo,tipo,dados,atualizado_em:new Date().toISOString(),atualizado_por:NET.user.id});if(error){toast('Não salvei no servidor: '+netErro(error),4000);return false}return true}
 
@@ -4255,7 +4255,7 @@ function abrirPlacas(){const v=G.active;if(!v||!v.busId||!v.glbRoot){toast('Entr
  p.querySelectorAll('[data-pver]').forEach(b=>b.onclick=()=>{G.placaCam={lado:b.dataset.pver,t0:performance.now()}});
  p.querySelector('[data-px]').onclick=()=>{p.classList.remove('on');G.placaCam=null;G.placaPrev=null;placaReaplicar(id)};
  p.querySelector('[data-ppad]').onclick=()=>{G.placaPrev={id,d:placaPadrao(def)};delete G.placaArq[id];abrirPlacas();ap()};
- p.querySelector('[data-psalva]').onclick=async()=>{const d=JSON.parse(JSON.stringify(D));G.placaArq[id]=d;const ok=await netSalvarAjuste(id,'placa',d);toast(ok?'Placas salvas para todos':'Não salvei no servidor (ficou só aqui)',2500)};
+ p.querySelector('[data-psalva]').onclick=async()=>{const d=JSON.parse(JSON.stringify(D));G.placaArq[id]=d;const ok=await netSalvarAjuste('_placa_'+id,'suspensao',d);toast(ok?'Placas salvas para todos':'Não salvei no servidor (ficou só aqui)',2500)};
  p.classList.add('on');G.placaCam={lado:'t',t0:performance.now()};ap()}
 function ligarSusp(el){el.querySelectorAll('[data-su]').forEach(i=>{const v=G.active;if(!v||!v.busId)return;const id=v.busId,k=i.dataset.su;
  i.oninput=()=>{const f=G.pintura2[id]||(G.pintura2[id]={}),s=f.susp||(f.susp={});s[k]=(+i.value)/100;el.querySelector(`[data-sv="${k}"]`).textContent=i.value+' cm';aplicarSuspId(id)};
