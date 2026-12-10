@@ -287,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 127 · 10/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 128 · 10/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-10c127';
+const VERSAO='2026-12-10c128';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2330,6 +2330,26 @@ function chaoAlt(x,z){let h=0;if(naRodR(x,z))return 0;
 /* amortecedor: as rodas seguem o chão (lombada, meio-fio) e a carroceria balança em cima delas (mola + amortecedor);
    acelerar levanta a frente, frear abaixa, a curva inclina para fora (mais quanto mais rápido); subir ou descer o meio-fio
    dá um tranco só do lado da roda, a carroceria sacode e assenta. Batida forte no meio-fio machuca o pneu daquela roda. */
+/* poeira: roda fora do asfalto (acostamento e terra) fora das cidades levanta nuvem cor de areia; com chuva quase nada */
+let TERRA_G=null;
+function terraEm(x,z){if(!TERRA_G){TERRA_G=new Map();for(const r of ROADS)for(let i=0;i<r.pts.length;i++){const q=r.pts[i],k=Math.floor(q[0]/20)*100000+Math.floor(q[1]/20);let a=TERRA_G.get(k);if(!a)TERRA_G.set(k,a=[]);a.push([q[0],q[1],r.w/2])}}
+ if(CIT.some(c=>Math.abs(x-c.x)<c.H+6&&Math.abs(z-c.z)<c.H+6)||(Math.abs(x)<366&&Math.abs(z)<366))return false;try{if(naZonaRD(x,z,2))return false;if(typeof pertoLote==='function'&&pertoLote(x,z))return false}catch(e){}
+ const i=Math.floor(x/20),j=Math.floor(z/20);let m=1e9;for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++){const L=TERRA_G.get(a*100000+b);if(!L)continue;for(const q of L){const e=Math.hypot(q[0]-x,q[1]-z)-q[2];if(e<m)m=e}}
+ return m>.3&&m<40}
+const POE={pool:[],ativos:[],tex:null};
+function poeTex(){if(POE.tex)return POE.tex;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.45,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
+ for(let k=0;k<26;k++){g.fillStyle=`rgba(255,255,255,${.05+Math.random()*.1})`;g.beginPath();g.arc(14+Math.random()*36,14+Math.random()*36,3+Math.random()*7,0,7);g.fill()}return POE.tex=new THREE.CanvasTexture(c)}
+function poeSolta(x,y,z,vx,vz,forca){let p=POE.pool.pop();if(!p){if(POE.ativos.length>=130)return;const m=new THREE.SpriteMaterial({map:poeTex(),transparent:true,depthWrite:false,color:0xc8b28a});p={s:new THREE.Sprite(m)};p.s.renderOrder=3}
+ p.s.position.set(x,y,z);p.vx=vx;p.vz=vz;p.vy=.8+Math.random()*.9;p.t=0;p.vida=1.7+Math.random()*1.3;p.f=forca;p.r=Math.random()*6;p.s.material.rotation=p.r;scene.add(p.s);POE.ativos.push(p)}
+function poeiraUpd(dt){const v=G.mode==='drive'?G.active:null,chuva=G.rain||0,luz=.3+.7*(G.day==null?1:G.day);
+ if(v&&v.wb&&Math.abs(v.speed||0)>2.2){const av=Math.abs(v.speed),f=fwd(v.h),zt=(v.cz||0)-v.wb/2,zf=(v.cz||0)+v.wb/2,hw=(v.hw||1.25)+.05;let terra=false;
+  for(const sg of [-1,1]){const tr=toW(v,sg*hw,zt),fr=toW(v,sg*hw,zf),nt=terraEm(tr.x,tr.z),nf=terraEm(fr.x,fr.z);if(nt||nf)terra=true;
+   for(const [w,on] of [[tr,nt],[fr,nf&&!nt]]){if(!on)continue;v._poeAc=(v._poeAc||0)+dt*Math.min(av,26)*1.9*(1.05-chuva*.8)*(on===nf&&w===fr?.5:1);
+    while(v._poeAc>1){v._poeAc-=1;const tras=-Math.sign(v.speed)*(1.5+Math.random()*1.5);poeSolta(w.x+(Math.random()-.5)*.8,.35,w.z+(Math.random()-.5)*.8,f.x*tras+(Math.random()-.5)*.8+sg*f.z*.4,f.z*tras+(Math.random()-.5)*.8-sg*f.x*.4,Math.min(1,av/16)*(1-chuva*.7))}}}
+  v._terra=terra}else if(v)v._terra=false;
+ for(let i=POE.ativos.length-1;i>=0;i--){const p=POE.ativos[i];p.t+=dt;const k=p.t/p.vida;if(k>=1){scene.remove(p.s);POE.ativos.splice(i,1);POE.pool.push(p);continue}
+  p.s.position.x+=p.vx*dt;p.s.position.z+=p.vz*dt;p.s.position.y+=p.vy*dt;p.vx*=1-dt*1.2;p.vz*=1-dt*1.2;p.vy*=1-dt*.6;
+  const sz=(1.1+k*5.2)*(.55+.45*p.f);p.s.scale.set(sz,sz*.85,1);p.s.material.opacity=.62*p.f*Math.min(1,k*5)*(1-k)**1.3;p.s.material.color.setRGB(.86*luz,.77*luz,.6*luz);p.s.material.rotation=p.r+k*.6}}
 function suspDin(o,dt){if(!o.g||!o.wb||!dt)return;dt=Math.min(dt,.05);if(o.g.rotation.order!=='YXZ')o.g.rotation.order='YXZ';
  const f=fwd(o.h),rx=f.z,rz=-f.x,a=o.wb/2,t=(o.hw||1.2)*.85,c0=o.cz||0,cx=o.x+f.x*c0,cz=o.z+f.z*c0,sp=o.speed||0,av=Math.abs(sp);
  const H=(u,v)=>chaoAlt(cx+f.x*u+rx*v,cz+f.z*u+rz*v),alvo=[H(a,t),H(a,-t),H(-a,t),H(-a,-t)];if(o.pnBaixa&&o.pnId===o.busId)for(let i=0;i<4;i++)alvo[i]-=o.pnBaixa[i];
@@ -2349,10 +2369,13 @@ function suspDin(o,dt){if(!o.g||!o.wb||!dt)return;dt=Math.min(dt,.05);if(o.g.rot
  const sus=o.glbRoot&&o.glbRoot.userData.susp;if(!sus)return;const b=sus.userData.b||(sus.userData.b={rx:sus.rotation.x,y:sus.position.y});
  if(S.y===0&&S.p===0&&S.r===0){S.y=gy;S.p=gp;S.r=gr}
  const ac=clamp((sp-S.ps)/dt,-9,9);S.ps=sp;
- const lat=clamp(sp*sp/o.wb*Math.tan(o.steer||0),-9,9),pesado=o.type==='truck'?.75:1,alto=o.top&&o.top>4?1.2:1;
- const tp=gp-ac*.0062*pesado,tr=gr+lat*.0095*pesado*alto;
- S.vy+=(72*(gy-S.y)-6.2*S.vy)*dt;S.y+=S.vy*dt;S.vp+=(58*(tp-S.p)-5.6*S.vp)*dt;S.p+=S.vp*dt;S.vr+=(50*(tr-S.r)-5.4*S.vr)*dt;S.r+=S.vr*dt;
- sus.position.y=b.y+clamp(S.y-gy,-.14,.14)-(o.carga||0)*.05;sus.rotation.x=b.rx+clamp(S.p-gp,-.075,.075);sus.rotation.z=clamp(S.r-gr,-.08,.08)}
+ const lat=clamp(sp*sp/o.wb*Math.tan(o.steer||0),-9,9);
+ /* suspensão a ar: ônibus ~1 Hz (os pesados e de dois andares mais lentos), caminhão mais firme; amortecimento baixo = afunda, volta e balança uma ou duas vezes */
+ if(!S.par||S.parId!==o.busId){const d=busDef(o.busId)||{},cam=o.type==='truck',pe=d.peso||(cam?16:18),alto=(o.top||3.5)>4,f=cam?1.3:Math.max(.85,1.12-(pe-15)*.012-(alto?.08:0)),w=2*Math.PI*f,z=cam?.42:.3;
+  S.par={kY:w*w,cY:2*z*w,kP:(w*.95)**2,cP:2*z*w*.95,kR:(w*.85)**2,cR:2*(z+.03)*w*.85,gP:cam?.0055:.0078,gR:(cam?.008:.012)*(alto?1.25:1)};S.parId=o.busId}
+ const Q=S.par,tp=gp-ac*Q.gP,tr=gr+lat*Q.gR,ru=o._terra?1:.15,vm=Math.min(av,25);
+ S.vy+=(Q.kY*(gy-S.y)-Q.cY*S.vy+(Math.random()-.5)*vm*.9*ru)*dt;S.y+=S.vy*dt;S.vp+=(Q.kP*(tp-S.p)-Q.cP*S.vp+(Math.random()-.5)*vm*.12*ru)*dt;S.p+=S.vp*dt;S.vr+=(Q.kR*(tr-S.r)-Q.cR*S.vr+(Math.random()-.5)*vm*.25*ru)*dt;S.r+=S.vr*dt;
+ sus.position.y=b.y+clamp(S.y-gy,-.14,.14)-(o.carga||0)*.05;sus.rotation.x=b.rx+clamp(S.p-gp,-.075,.075);sus.rotation.z=clamp(S.r-gr,-.09,.09)}
 /* cerca da Rodoviária Central (entradas dos lados e na frente) */
 function cercaRodoviaria(){const B=MBk(),c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.strokeStyle='#a7adb3';q.lineWidth=3;q.beginPath();q.moveTo(0,0);q.lineTo(64,64);q.moveTo(64,0);q.lineTo(0,64);q.stroke();
   const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;const tela=new THREE.MeshLambertMaterial({map:tx,transparent:true,alphaTest:.3,side:THREE.DoubleSide});
@@ -5499,34 +5522,59 @@ function pickNear(list,F,pos=o=>o){const w=list.map(o=>1/(1+dist(F,pos(o))/350))
 const LINHAS_P=[['sp',['rj','nt','mc'],'vt'],['vt',['mc','nt','rj'],'sp'],['sp',['cp','rp','ud'],'bs'],['bs',['ud','rp','cp'],'sp'],['sp',['cp','rp','ud'],'gy'],['gy',['ud','rp','cp'],'sp'],
  ['ct',['st'],'rj'],['rj',['st'],'ct'],['bh',['cp'],'sp'],['sp',['cp'],'bh'],['st',['sp','cp'],'rp'],['rp',['cp','sp'],'st'],['ct',['st','sp'],'cp'],['nt',['rj','sp'],'cp']];
 const estDe=id=>id==='sp'?STATIONS.findIndex(s=>s.cid===-1):STATIONS.findIndex(s=>s.cid===cid(id)&&s.desemb);
-function linhaParadas(F){const L=LINHAS_P.map(l=>[estDe(l[0]),l[1].map(estDe),estDe(l[2])]).filter(l=>l[0]>=0&&l[2]>=0&&l[1].every(x=>x>=0&&STATIONS[x]));if(!L.length)return null;
+function linhaParadas(F,cap=46){const L=LINHAS_P.map(l=>[estDe(l[0]),l[1].map(estDe),estDe(l[2])]).filter(l=>l[0]>=0&&l[2]>=0&&l[1].every(x=>x>=0&&STATIONS[x]));if(!L.length)return null;
  const ordem=L.map(l=>[l,dist(F,STATIONS[l[0]].ctr)]).sort((a,b)=>a[1]-b[1]),l=(Math.random()<.7?ordem[0]:ordem[(Math.random()*Math.min(4,ordem.length))|0])[0];
  const seq=[...l[1],l[2]];let d=0,pa=STATIONS[l[0]].ctr;for(const k of seq){d+=dist(pa,STATIONS[k].ctr);pa=STATIONS[k].ctr}
- const pax=20+((Math.random()*16)|0),desc=[],sobe=[];let a=pax;for(let i=0;i<l[1].length;i++){const x=Math.max(2,Math.round(a*(.25+Math.random()*.3)));desc.push(x);a-=x;const y=Math.min(46-a,4+((Math.random()*12)|0));sobe.push(y);a+=y}
+ const pax=Math.round(cap*(.45+Math.random()*.35)),desc=[],sobe=[];let a=pax;for(let i=0;i<l[1].length;i++){const x=Math.max(2,Math.round(a*(.25+Math.random()*.3)));desc.push(x);a-=x;const y=Math.min(cap-a,4+((Math.random()*12)|0));sobe.push(y);a+=y}
  const tot=pax+sobe.reduce((q,x)=>q+x,0);
  return{kind:'bus',tipo:'rod',s:l[0],t:l[2],seq,desc,sobe,d,pax,lug:false,line:'Linha '+(2000+((Math.random()*800)|0))+' (paradas)',pay:Math.round((tot*26+d*1.25+l[1].length*450)/10)*10}}
+/* lugares de cada ônibus (o número de passageiros dos trabalhos respeita o tamanho: ônibus maior leva mais gente e ganha mais) */
+function lugares(d){if(!d)return 44;const p=d.prof||{};if(p.lugares)return p.lugares;if(/^dd_/.test(d.id))return /4 eixos/.test(d.desc||'')?64:58;if(/^articulado_/.test(d.id))return 90;if(/^micro_/.test(d.id))return 24;if(d.tipo==='urban')return 44;return /3 eixos/.test(d.desc||'')?46:44}
+/* classe para os trabalhos: rod (ônibus de viagem), urb (urbanos, micros, articulados), cav (cavalo com carreta), bau (caminhão baú sem engate) */
+function jobCls(v){v=v||BUS;if(v.type==='truck')return ehRigido(v)?'bau':'cav';const d=busDef(v.busId);return d&&d.tipo==='coach'?'rod':'urb'}
+const CARR_TAM={bau:1,bau_branco:1,bau_cinza:1.1,bau_cinza3:1.1,bau_cinza4:1.18,grade3:1,grade5:1.2,bitrem:1.3,cimento:1.12,aberta2:.9,aberta3:1,aberta4:1.1};
+const carrBau=t=>/^bau/.test(t);
+const LOJAS_E=['Mercado','Farmácia','Padaria','Loja de roupas','Restaurante','Material de construção','Papelaria','Loja de eletrônicos','Pet shop','Açougue','Hortifrúti','Loja de móveis','Ótica','Autopeças','Lanchonete','Floricultura'];
+/* paradas de frete: empresas de outras cidades que ficam no caminho entre a origem e o destino */
+function paradasFrete(o,dd,max){const O=CP[o],D=CP[dd],dOD=dist(O,D),usadas=new Set([O.cid,D.cid]),c=[];
+ for(let k=0;k<CP.length;k++){const X=CP[k];if(k===o||k===dd||X.dep||usadas.has(X.cid))continue;if(dist(O,X)+dist(X,D)<dOD*1.2+200)c.push(k)}
+ c.sort(()=>Math.random()-.5);const out=[];for(const k of c){if(out.length>=max)break;if(out.some(q=>CP[q].cid===CP[k].cid))continue;out.push(k)}
+ return out.sort((a,b)=>dist(O,CP[a])-dist(O,CP[b]))}
+/* intermunicipal do urbano: sai da rodoviária, para em pontos da cidade, segue pela estrada sem parar, para em pontos da outra cidade e termina na rodoviária de lá */
+function interUrb(F,cap){const s=pickNear(STATIONS,F,o=>o.ctr),A=STATIONS[s],outras=STATIONS.map((x,k)=>k).filter(k=>STATIONS[k].cid!==A.cid).sort((a,b)=>dist(A.ctr,STATIONS[a].ctr)-dist(A.ctr,STATIONS[b].ctr));if(!outras.length)return null;
+ const t=outras[(Math.random()*Math.min(2,outras.length))|0],B=STATIONS[t],pA=STOPS.map((p,k)=>k).filter(k=>stopCid(STOPS[k])===A.cid),pB=STOPS.map((p,k)=>k).filter(k=>stopCid(STOPS[k])===B.cid);
+ const tira=(L,n)=>{const o=[];L=L.slice();while(o.length<n&&L.length)o.push(L.splice((Math.random()*L.length)|0,1)[0]);return o};
+ const a=tira(pA,1+((Math.random()*2)|0)).sort((x,y)=>dist(A.ctr,STOPS[x])-dist(A.ctr,STOPS[y])),b=tira(pB,2).sort((x,y)=>dist(B.ctr,STOPS[y])-dist(B.ctr,STOPS[x])),pp=[...a,...b];if(!pp.length)return null;
+ let d=0,pa=A.ctr;for(const k of pp){d+=dist(pa,STOPS[k]);pa=STOPS[k]}d+=dist(pa,B.ctr);
+ const pax=Math.round(cap*(.35+Math.random()*.3)),pdesc=[],psobe=[];let n=pax;for(const k of pp){const naA=a.includes(k),x=Math.min(n,naA?((Math.random()*3)|0):Math.round(n*(.2+Math.random()*.25)));n-=x;const y=Math.min(cap-n,naA?3+((Math.random()*8)|0):(Math.random()*3)|0);n+=y;pdesc.push(x);psobe.push(y)}
+ const tot=pax+psobe.reduce((q,x)=>q+x,0);
+ return{kind:'bus',tipo:'rod',inter:true,s,t,seq:[t],pp,pdesc,psobe,d,pax,lug:false,line:'Intermunicipal '+(300+((Math.random()*90)|0)),pay:Math.round((tot*24+d*1.2+pp.length*120)/10)*10}}
 function genJobs(){G.jobs=[];const F=G.mode==='drive'?G.active:P,ORI=CP.map((p,i)=>i).filter(i=>CP[i].slots),DST=CP.map((p,i)=>i).filter(i=>!CP[i].dep);
- for(let i=0;i<3;i++){const c=CARGO[(Math.random()*CARGO.length)|0],o=ORI[pickNear(ORI,F,k=>CP[k])],O=CP[o];
-  let cand=DST.filter(k=>k!==o&&CP[k].cid!==O.cid);if(!cand.length||Math.random()<.3)cand=DST.filter(k=>k!==o);const dd=cand[(Math.random()*cand.length)|0],d=dist(O,CP[dd]);
-  G.jobs.push({kind:'truck',cargo:c[0],fragile:c[1],tipo:c[3]||'bau',o,dd,d,pay:Math.round((650+Math.min(d,400)*2.4+d*1.05)*c[2]/10)*10})}
- for(let i=0;i<2;i++){const ori=CP.map((p,k)=>k).filter(k=>CP[k].slots),o=ori[pickNear(ori,F,k=>CP[k])],O=CP[o],cid0=O.cid,loc=i===0;
+ const V=(G.mode==='drive'&&G.active)||(PV.includes(G.active)&&G.active)||BUS,cls=jobCls(V),bd=V.type==='bus'?busDef(V.busId):null,cap=lugares(bd);G.jobsCls=cls+'|'+(V.busId||'');
+ if(cls==='cav')for(let i=0;i<4;i++){const c=CARGO[(Math.random()*CARGO.length)|0],o=ORI[pickNear(ORI,F,k=>CP[k])],O=CP[o],tipo=c[3]||'bau';
+  let cand=DST.filter(k=>k!==o&&CP[k].cid!==O.cid);if(!cand.length||Math.random()<.3)cand=DST.filter(k=>k!==o);const dd=cand[(Math.random()*cand.length)|0];
+  // metade dos fretes vem com paradas no caminho: baú até 4 (como a linha de ônibus), carreta aberta até 3
+  const pp=i%2===1?paradasFrete(o,dd,1+((Math.random()*(carrBau(tipo)?4:3))|0)):[];let d=0,pa=O;for(const k of pp){d+=dist(pa,CP[k]);pa=CP[k]}d+=dist(pa,CP[dd]);
+  G.jobs.push({kind:'truck',cargo:c[0],fragile:c[1],tipo,o,dd,d,pp,pay:Math.min(19000,Math.round((650+Math.min(d,400)*2.4+d*1.05+pp.length*350)*c[2]*(CARR_TAM[tipo]||1)/10)*10)})}
+ if(cls==='bau')for(let i=0;i<3;i++){const ori=CP.map((p,k)=>k).filter(k=>CP[k].slots),o=ori[pickNear(ori,F,k=>CP[k])],O=CP[o],cid0=O.cid,loc=i<2;
   let cid1=cid0;if(!loc){const outras=[-1,...CIT.map((c,k)=>k)].filter(k=>k!==cid0);cid1=outras[(Math.random()*outras.length)|0]}
-  const lug=[...STOPS.filter(p=>stopCid(p)===cid1).map(p=>({x:p.x,z:p.z,n:'Ponto '+p.n})),...CP.filter((p,k)=>p.cid===cid1&&k!==o).map(p=>({x:p.x,z:p.z,n:p.n}))];if(lug.length<2)continue;
+  const lug=[...STOPS.filter(p=>stopCid(p)===cid1).map(p=>({x:p.x,z:p.z,n:LOJAS_E[(Math.random()*LOJAS_E.length)|0]+' · '+p.n})),...CP.filter((p,k)=>p.cid===cid1&&k!==o).map(p=>({x:p.x,z:p.z,n:p.n}))];if(lug.length<2)continue;
   const n=Math.min(lug.length,loc?3+((Math.random()*2)|0):1+((Math.random()*2)|0)),par=[];while(par.length<n){const k=(Math.random()*lug.length)|0;par.push(lug.splice(k,1)[0])}
   let d=0,pa=O;for(const p of par){d+=dist(pa,p);pa=p}const c=CARGO[(Math.random()*CARGO.length)|0];
-  G.jobs.push({kind:'entrega',cidN:cid1<0?'São Paulo':CIT[cid1].n,local:loc,cargo:c[0],o,paradas:par,d,pay:Math.round((300+par.length*90+d*(loc?2.2:1.5))*c[2]/10)*10})}
- for(let i=0;i<2;i++){const s=pickNear(STATIONS,F,o=>o.ctr),st=STATIONS[s],cand=STOPS.map((p,k)=>k).filter(k=>stopCid(STOPS[k])===st.cid);if(!cand.length)continue;
-  const k=cand[(Math.random()*cand.length)|0],d=dist(st.ctr,STOPS[k]),pax=8+((Math.random()*18)|0);
+  G.jobs.push({kind:'entrega',cidN:cid1<0?'São Paulo':CIT[cid1].n,local:loc,cargo:c[0],o,paradas:par,d,pay:Math.round((300+par.length*90+d*(loc?2.2:1.5))*c[2]*(V.busId&&(busDef(V.busId)||{prof:{}}).prof.pequeno?.85:1)/10)*10})}
+ if(cls==='urb'){for(let i=0;i<3;i++){const s=pickNear(STATIONS,F,o=>o.ctr),st=STATIONS[s],cand=STOPS.map((p,k)=>k).filter(k=>stopCid(STOPS[k])===st.cid);if(!cand.length)continue;
+  const k=cand[(Math.random()*cand.length)|0],d=dist(st.ctr,STOPS[k]),pax=Math.max(6,Math.round(cap*(.25+Math.random()*.5)));
   G.jobs.push({kind:'bus',tipo:'urb',s,k,d,pax,lug:false,line:'Linha '+(100+((Math.random()*80)|0)),pay:Math.round((pax*22+d*1.3)/10)*10})}
- for(let i=0;i<2;i++){const s=pickNear(STATIONS,F,o=>o.ctr);let t=s;while(t===s)t=(Math.random()*STATIONS.length)|0;
-  const d=dist(STATIONS[s].ctr,STATIONS[t].ctr),pax=18+((Math.random()*24)|0),lug=Math.random()<.65;
+  try{const it=interUrb(F,cap);if(it)G.jobs.push(it)}catch(e){console.warn('inter',e)}}
+ if(cls==='rod')for(let i=0;i<3;i++){const s=pickNear(STATIONS,F,o=>o.ctr);let t=s;while(t===s)t=(Math.random()*STATIONS.length)|0;
+  const d=dist(STATIONS[s].ctr,STATIONS[t].ctr),pax=Math.round(cap*(.45+Math.random()*.5)),lug=Math.random()<.65;
   G.jobs.push({kind:'bus',tipo:'rod',s,t,d,pax,lug:false,line:'Viagem '+(1000+((Math.random()*900)|0)),pay:Math.round((pax*26+d*1.05+(lug?200:0))/10)*10})}
- try{const lp=linhaParadas(F);if(lp)G.jobs.push(lp)}catch(e){console.warn('linha',e)}
+ if(cls==='rod')try{const lp=linhaParadas(F,cap);if(lp)G.jobs.push(lp)}catch(e){console.warn('linha',e)}
  renderJobs()}
 const jobDest=j=>j.tipo==='rod'?STATIONS[j.t].n+(j.seq&&j.seq.length>1?' · via '+j.seq.slice(0,-1).map(k=>STATIONS[k].n.replace(/^(Rodoviária|Terminal Rodoviário)( de| do| da)? /,'')).join(', '):''):'Ponto '+STOPS[j.k].n;
 function renderJobs(){const jt=$('jt'),jb=$('jb');jt.innerHTML='';jb.innerHTML='';
  G.jobs.forEach((j,i)=>{const b=document.createElement('button');b.className='job';
-  b.innerHTML=j.kind==='entrega'?`<span>🚚 ${j.local?'Entregas na cidade':'Entregas em '+j.cidN} · ${j.cargo} · ${j.paradas.length} parada${j.paradas.length>1?'s':''}<small>Caminhão baú · sai de ${cpNome(CP[j.o])} · ${fmtD(j.d)}</small></span><b>${brl(j.pay)}</b>`:j.kind==='truck'?`<span>${j.cargo}${j.fragile?' · frágil':''} · carreta ${(CARR_TIPOS[j.tipo]||CARR_TIPOS.bau).n}<small>${cpNome(CP[j.o])} → ${cpNome(CP[j.dd])} · ${fmtD(j.d)}</small></span><b>${brl(j.pay)}</b>`:`<span>${j.line} · ${j.pax} passageiros<small>${STATIONS[j.s].n} → ${jobDest(j)} · ${fmtD(j.d)}${j.lug?' · com bagagem':''}</small></span><b>~${brl(j.pay)}</b>`;
+  b.innerHTML=j.kind==='entrega'?`<span>🚚 ${j.local?'Entregas na cidade':'Entregas em '+j.cidN} · ${j.cargo} · ${j.paradas.length} parada${j.paradas.length>1?'s':''}<small>Caminhão baú · sai de ${cpNome(CP[j.o])} · ${fmtD(j.d)}</small></span><b>${brl(j.pay)}</b>`:j.kind==='truck'?`<span>${j.cargo}${j.fragile?' · frágil':''} · carreta ${(CARR_TIPOS[j.tipo]||CARR_TIPOS.bau).n}${j.pp&&j.pp.length?' · '+j.pp.length+' parada'+(j.pp.length>1?'s':''):''}<small>${cpNome(CP[j.o])} → ${j.pp&&j.pp.length?'via '+j.pp.map(k=>CIT[CP[k].cid]?CIT[CP[k].cid].n:'São Paulo').join(', ')+' → ':''}${cpNome(CP[j.dd])} · ${fmtD(j.d)}</small></span><b>${brl(j.pay)}</b>`:`<span>${j.line} · ${j.pax} passageiros<small>${STATIONS[j.s].n} → ${jobDest(j)}${j.pp?' · '+j.pp.length+' pontos':''} · ${fmtD(j.d)}${j.lug?' · com bagagem':''}</small></span><b>~${brl(j.pay)}</b>`;
   b.onclick=()=>{if(performance.now()-(G.menuT||0)<600)return;accept(i)};(j.kind==='truck'||j.kind==='entrega'?jt:jb).appendChild(b)})}
 const slotFree=s=>!TR.some(t=>dist(t,s)<6||dist(toW(t,0,t.cz||-5.25),toW(s,0,-6))<6)&&!PV.some(v=>dist(v,toW(s,0,-5))<7);
 function accept(i){if(G.job){toast('Termine ou cancele o trabalho atual');return}const j=Object.assign({},G.jobs[i],{hits:0,cdmg:0,prog:0});
@@ -5535,8 +5583,8 @@ function accept(i){if(G.job){toast('Termine ou cancele o trabalho atual');return
   if(!slot){const e=TR.find(t=>!t.attached&&dist(t,O)<120);if(e){removeTrailer(e);slot=O.slots.find(slotFree)}}
   if(!slot){toast(`Pátio de ${O.n} cheio. Tire o veículo da frente das vagas.`);return}
   const t=novaCarreta(j.tipo,[0xe9e4da,0xc8312e,0x2c6fb0,0x3f6b33,0x5b6670][(Math.random()*5)|0]);colocarCarreta(t,slot.x,slot.z,slot.h);j.trailer=t;j.stage='pickup';
-  j.title=`Frete: ${j.cargo} → ${CP[j.dd].n}`;toast(`Frete aceito! A carreta está em ${cpNome(O)}`,3200)}
- else{j.stage='toBay';j.bay=-1;j.dbay=-1;j.waiting=[];j.boarded=0;j.off=0;j.lp=0;j.lp2=0;j.bt=0;j.cur=j.s;j.si=0;j.alvoB=j.pax;j.abordo=0;j.title=`${j.line} → ${STATIONS[j.t]?jobDest(j).split(' · via')[0]:jobDest(j)}`;if(!j.seq&&j.tipo==='rod')j.seq=[j.t];
+  j.pi=0;j.title=`Frete: ${j.cargo} → ${CP[j.dd].n}`+(j.pp&&j.pp.length?` (${j.pp.length} parada${j.pp.length>1?'s':''})`:'');toast(`Frete aceito! A carreta está em ${cpNome(O)}`,3200)}
+ else{j.stage='toBay';j.bay=-1;j.dbay=-1;j.waiting=[];j.boarded=0;j.off=0;j.lp=0;j.lp2=0;j.bt=0;j.cur=j.s;j.si=0;j.pi=0;j.alvoB=j.pax;j.abordo=0;j.title=`${j.line} → ${STATIONS[j.t]?jobDest(j).split(' · via')[0]:jobDest(j)}`;if(!j.seq&&j.tipo==='rod')j.seq=[j.t];
   toast(`Linha aceita! Vá até a ${STATIONS[j.s].n} e pare de frente em qualquer plataforma livre`,3600)}
  G.job=j;G.jobs.splice(i,1);renderJobs();toggleMenu(false)}
 function soltaBaia(st,i){if(i>=0&&st.occ[i]==='player')st.occ[i]=null}
@@ -5559,10 +5607,13 @@ function jobUpdate(dt){const j=G.job;
   const p=j.paradas[j.i],d=dist(v,p);
   if(d<14&&stopped(v)){j.prog=Math.min(1,j.prog+dt/4);if(j.prog>=1){j.prog=0;j.i++;blip(880,.08,.06);if(j.i>=j.paradas.length){payOut(j,j.pay*(.6+.4*v.body/100),'Entregas concluídas!');return}toast(`Entrega ${j.i}/${j.paradas.length} feita · próxima: ${j.paradas[j.i].n}`,2400)}}
   ui(j.title,d<14?(stopped(v)?`Descarregando em ${p.n}…`:'Pare para descarregar'):`Parada ${j.i+1}/${j.paradas.length}: ${p.n} · ${fmtD(d)}`,j.prog);return}
- if(j.kind==='truck'){const t=j.trailer,O=CP[j.o],W=CP[j.dd],c=toW(t,0,t.cz!==undefined?t.cz:-5.25),d=Math.hypot(c.x-W.x,c.z-W.z);
+ if(j.kind==='truck'){const t=j.trailer,O=CP[j.o],nPP=j.pp?j.pp.length:0,meio=(j.pi||0)<nPP,W=meio?CP[j.pp[j.pi]]:CP[j.dd],c=toW(t,0,t.cz!==undefined?t.cz:-5.25),d=Math.hypot(c.x-W.x,c.z-W.z);
+  if(j.stage==='parcial'){if(d>16){j.stage=t.attached?'deliver':'pickup';return}const open=t.semPorta||!carrBau(j.tipo)||doorsFull(t,'rear'),still=!t.attached||stopped(t.attached);
+   if(open&&still)j.prog=Math.min(1,j.prog+dt/5);ui(j.title,open?(still?`Parada ${j.pi+1}/${nPP}: descarregando parte da carga…`:'Pare para descarregar'):`Parada ${j.pi+1}/${nPP}: abra as portas traseiras ${key('T','Bagag.')}`,j.prog);
+   if(j.prog>=1){j.prog=0;j.pi++;j.stage='deliver';blip(880,.08,.06);toast(j.pi<nPP?`Parada ${j.pi}/${nPP} feita · próxima: ${cpNome(CP[j.pp[j.pi]])}`:`Paradas feitas! ${carrBau(j.tipo)?'Feche as portas e l':'L'}eve o resto até ${cpNome(CP[j.dd])}`,3000)}return}
   if(j.stage==='pickup'){if(t.attached===TRUCK){j.stage='deliver';toast('Carreta engatada! Leve até '+cpNome(W))}
    const dt2=G.mode==='drive'&&G.active===TRUCK?dist(TRUCK,t):null;ui(j.title,G.active!==TRUCK||G.mode!=='drive'?`Pegue o caminhão e vá até ${cpNome(O)}`:dt2>60?`Vá até ${cpNome(O)} · ${fmtD(dt2)}`:`Dê ré até alinhar com a carreta e aperte ${key('J','Engatar')}${dt2<25?' · '+fmtD(dt2):''}`)}
-  else if(j.stage==='deliver'){if(d<10&&(!t.attached||stopped(t.attached)))j.stage='unload';else if(!t.attached)j.stage='pickup';ui(j.title,`Leve a carreta até ${cpNome(W)} · ${fmtD(d)}`)}
+  else if(j.stage==='deliver'){if(d<(meio?14:10)&&(!t.attached||stopped(t.attached))){j.stage=meio?'parcial':'unload';j.prog=0}else if(!t.attached)j.stage='pickup';ui(j.title,meio?`Parada ${j.pi+1}/${nPP}: ${cpNome(W)} · ${fmtD(d)}`:`Leve a carreta até ${cpNome(W)} · ${fmtD(d)}`)}
   else if(j.stage==='unload'){if(d>12){j.stage=t.attached?'deliver':'pickup';return}const open=t.semPorta||doorsFull(t,'rear'),still=!t.attached||stopped(t.attached);
    if(open&&still)j.prog=Math.min(1,j.prog+dt/6);
    ui(j.title,open?(still?'Descarregando…':'Pare para descarregar'):`Abra as portas traseiras da carreta ${key('T','Bagag.')}`,j.prog);
@@ -5579,22 +5630,31 @@ function jobUpdate(dt){const j=G.job;
    toast(`Plataforma ${bi+1} — embarque liberado`,1600)}
   ui(j.title,!cand?'Pegue um ônibus (☰ → Garagem)':`Pare de frente em qualquer plataforma livre da ${st.n} · ${fmtD(dist(b,st.ctr))}`)}
  else if(j.stage==='board'){if(!inPose(b,st.bays[j.bay])){soltaBaia(st,j.bay);j.stage='toBay';return}const door=true;
-  if(door&&stopped(b)){j.bt-=dt;if(j.bt<=0&&j.waiting.length){j.bt=.7;const p=j.waiting.shift();p.mode='board'}}
+  if(door&&stopped(b)){j.bt-=dt;if(j.bt<=0&&j.waiting.length){j.bt=Math.max(.25,Math.min(.7,28/Math.max(1,j.alvoB)));const p=j.waiting.shift();p.mode='board'}}
   if(lug&&doorsFull(b,'lug')&&stopped(b))j.lp=Math.min(1,j.lp+dt/7);
   let msg=!stopped(b)?`Plataforma ${j.bay+1} · pare o ônibus`:`Embarcando ${j.boarded}/${j.alvoB}`;if(lug&&j.lp<1)msg+=doorsFull(b,'lug')?' · carregando malas':` · abra o bagageiro ${key('T','Bagag.')}`;
   ui(j.title,msg,(j.boarded/j.alvoB+(lug?j.lp:0))/(lug?2:1));
   if(j.boarded>=j.alvoB&&(!lug||j.lp>=1)){j.stage='close';j.abordo=j.alvoB-(j.desceuTot||0);toast('Todos a bordo!')}}
  else if(j.stage==='close'){ui(j.title,lug?`Feche o bagageiro e siga para ${dst?'a '+dst.n:'o ponto '+S.n}`:`Siga para ${dst?'a '+dst.n:'o ponto '+S.n}`);if(!doorsOpen(b,'lug'))j.stage='go'}
  else if(j.stage==='go'){if(j.bay>=0&&st.occ[j.bay]==='player'&&dist(b,st.bays[j.bay])>18)soltaBaia(st,j.bay);
+  if(j.pp&&(j.pi||0)<j.pp.length){const P=STOPS[j.pp[j.pi]],d=dist(b,P);
+   if(d<10&&stopped(b)){j.stage='ponto';if(j.pIni!==j.pi){j.pIni=j.pi;j.pOff=0;j.pOffA=Math.min(j.abordo,j.pdesc[j.pi]);j.pOnA=j.psobe[j.pi];j.pB0=j.boarded;j.bt=0;j.waiting=[];
+     for(let q=0;q<j.pOnA;q++){const m=person(SHIRTS[q%SHIRTS.length]);const pe={m,x:P.shx+(Math.random()-.5)*4,z:P.shz+(Math.random()-.5)*1.5,y:0,mode:'wait',job:j,st:null,ph:Math.random()*6,h:Math.random()*6};PAX.push(pe);j.waiting.push(pe)}}}
+   ui(j.title,`Ponto ${j.pi+1}/${j.pp.length}: ${P.n} · ${fmtD(d)}`);return}
   if(dst){const bi=baiaOnde(dst,b,'d');if(bi>=0&&stopped(b)&&(!dst.occ[bi]||dst.occ[bi]==='player')){j.dbay=bi;dst.occ[bi]='player';j.stage='drop';toast(`Plataforma ${bi+1} — desembarque`,1500)}
     if(j.stage==='drop'){j.off=0;j.alvoD=fim?j.abordo:Math.min(j.abordo,j.desc[j.si])}
    ui(j.title,`${trecho}siga para a ${dst.n} e pare em qualquer plataforma livre · ${fmtD(dist(b,dst.ctr))}`)}
   else{const d=dist(b,S);if(d<10&&stopped(b))j.stage='drop';ui(j.title,`Siga para o ponto ${S.n} · ${fmtD(d)}`)}}
+ else if(j.stage==='ponto'){const P=STOPS[j.pp[j.pi]];if(dist(b,P)>12){j.stage='go';return}
+  if(stopped(b)){j.bt-=dt;if(j.bt<=0){if(j.pOff<j.pOffA){j.pOff++;j.bt=.5;const q=toW(b,dp[0],dp[1]),m=person(SHIRTS[j.pOff%SHIRTS.length]);PAX.push({m,x:q.x,z:q.z,y:0,mode:'leave',st:null,tx:P.shx+(Math.random()-.5)*5,tz:P.shz+(Math.random()-.5)*2,ph:0,h:0,life:8})}
+   else if(j.waiting.length){j.bt=.6;const pe=j.waiting.shift();pe.mode='board'}}}
+  const sub=j.boarded-j.pB0;ui(j.title,!stopped(b)?'Pare o ônibus no ponto':`Ponto ${j.pi+1}/${j.pp.length}: ${j.pOff<j.pOffA?`descendo ${j.pOff}/${j.pOffA}`:`subindo ${sub}/${j.pOnA}`}`,(j.pOff+sub)/Math.max(1,j.pOffA+j.pOnA));
+  if(j.pOff>=j.pOffA&&sub>=j.pOnA){j.abordo+=j.pOnA-j.pOffA;j.pi++;j.stage='go';blip(880,.08,.06);toast(j.pi<j.pp.length?`Próximo ponto: ${STOPS[j.pp[j.pi]].n}`:`Siga para a ${STATIONS[j.t].n}`,2200)}}
  else if(j.stage==='drop'){
   if(dst?!inPose(b,dst.bays[j.dbay]):dist(b,S)>12){if(dst)soltaBaia(dst,j.dbay);j.stage='go';return}
   const door=true;
   const alvoD=dst?(j.alvoD!=null?j.alvoD:j.pax):j.pax;
-  if(door&&stopped(b)&&j.off<alvoD){j.bt-=dt;if(j.bt<=0){j.bt=.55;j.off++;const q=toW(b,dp[0],dp[1]),m=person(SHIRTS[j.off%SHIRTS.length]);
+  if(door&&stopped(b)&&j.off<alvoD){j.bt-=dt;if(j.bt<=0){j.bt=Math.max(.2,Math.min(.55,22/Math.max(1,alvoD)));j.off++;const q=toW(b,dp[0],dp[1]),m=person(SHIRTS[j.off%SHIRTS.length]);
    const tg=dst?dst.pax(j.dbay):{x:S.shx+(Math.random()-.5)*4,z:S.shz+(Math.random()-.5)*2};PAX.push({m,x:q.x,z:q.z,y:0,mode:'leave',st:dst,tx:tg.x,tz:tg.z,ph:0,h:0,life:9})}}
   if(lug&&fim&&doorsFull(b,'lug')&&stopped(b))j.lp2=Math.min(1,j.lp2+dt/6);
   let msg=!stopped(b)?`Pare o ônibus`:`${trecho}desembarcando ${j.off}/${alvoD}`;if(lug&&fim&&j.lp2<1)msg+=doorsFull(b,'lug')?' · descarregando malas':` · abra o bagageiro ${key('T','Bagag.')}`;
@@ -5603,7 +5663,7 @@ function jobUpdate(dt){const j=G.job;
    j.abordo-=alvoD;j.desceuTot=(j.desceuTot||0)+alvoD;const k=j.seq[j.si];j.cur=k;j.bay=j.dbay;j.dbay=-1;j.alvoB=j.boarded+j.sobe[j.si];j.si++;j.waiting=[];j.stage='board';
    for(let q=0;q<j.sobe[j.si-1];q++){const m=person(SHIRTS[q%SHIRTS.length]),pp=dst.pax(j.bay);const p={m,x:pp.x,z:pp.z,y:.25,mode:'wait',job:j,st:dst,ph:Math.random()*6,h:Math.random()*6};PAX.push(p);j.waiting.push(p)}
    toast(`${alvoD} desceram · ${j.sobe[j.si-1]} vão embarcar aqui`,2600);return}
-  if(j.off>=alvoD&&(!lug||j.lp2>=1)){if(dst)soltaBaia(dst,j.dbay);const base=(j.seq&&j.seq.length>1?j.pay:j.tipo==='rod'?j.pax*26+j.d*1.05+(lug?200:0):j.pax*22+j.d*1.3)*(.6+.4*b.body/100);payOut(j,base,j.seq&&j.seq.length>1?`Linha concluída (${j.seq.length-1} paradas)!`:'Viagem concluída!')}}}
+  if(j.off>=alvoD&&(!lug||j.lp2>=1)){if(dst)soltaBaia(dst,j.dbay);const base=j.pay*(.6+.4*b.body/100);payOut(j,base,j.seq&&j.seq.length>1?`Linha concluída (${j.seq.length-1} paradas)!`:j.inter?`Intermunicipal concluída (${j.pp.length} pontos)!`:'Viagem concluída!')}}}
 function paxUpdate(dt){for(const p of PAX.slice()){let tx,tz,sp=1.7;
  if(p.mode==='wait'){p.ph+=dt;p.m.position.set(p.x,p.y,p.z);p.m.rotation.y=p.h+Math.sin(p.ph*.3)*.4;animPessoa(p.m,0,dt);continue}
  if(p.mode==='board'){const bb=p.job.bus||BUS,dd=bb.door||[-1.9,5.2],q=toW(bb,dd[0],dd[1]);tx=q.x;tz=q.z}else{tx=p.tx;tz=p.tz;p.life-=dt}
@@ -5648,12 +5708,15 @@ const ROTA_COR={job:'#ffc233',man:'#c77dff'};
 function pontosVermelhos(){const j=G.job,o=[];if(!j)return o;
  if(j.kind==='bus'&&j.tipo==='urb'&&STOPS[j.k])o.push({x:STOPS[j.k].x,z:STOPS[j.k].z,n:'1'});
  if(j.kind==='entrega')j.paradas.forEach((p,i)=>{if(i>=j.i)o.push({x:p.x,z:p.z,n:String(i+1)})});
+ if(j.kind==='bus'&&j.pp)j.pp.forEach((k,i)=>{if(i>=(j.pi||0)&&STOPS[k])o.push({x:STOPS[k].x,z:STOPS[k].z,n:String(i+1)})});
+ if(j.kind==='truck'&&j.pp)j.pp.forEach((k,i)=>{if(i>=(j.pi||0))o.push({x:CP[k].x,z:CP[k].z,n:String(i+1)})});
  return o}
 function jobTarget(){const j=G.job;if(!j)return null;
  if(j.kind==='entrega')return j.stage==='load'?CP[j.o]:j.paradas[j.i]||null;
- if(j.kind==='truck'){if(j.stage==='pickup')return toW(j.trailer,0,1);if(j.stage==='deliver'||j.stage==='unload')return CP[j.dd];return null}
+ if(j.kind==='truck'){if(j.stage==='pickup')return toW(j.trailer,0,1);if(j.stage==='deliver'||j.stage==='unload'||j.stage==='parcial')return j.pp&&(j.pi||0)<j.pp.length?CP[j.pp[j.pi]]:CP[j.dd];return null}
  const st=STATIONS[j.cur!=null?j.cur:j.s],b=j.bus||BUS;
  if(j.stage==='toBay')return bayLivreMaisPerto(st,b,b,'e')||st.ctr;if(j.stage==='board')return st.bays[j.bay];
+ if(j.pp&&(j.pi||0)<j.pp.length&&(j.stage==='go'||j.stage==='ponto'||j.stage==='close'))return STOPS[j.pp[j.pi]];
  if(j.tipo==='rod'){const dst=STATIONS[j.seq?j.seq[j.si]:j.t];if(j.stage==='drop')return dst.bays[j.dbay];return dist(b,dst.ctr)<160?(bayLivreMaisPerto(dst,b,b,'d')||dst.ctr):dst.ctr}
  return STOPS[j.k]}
 
@@ -5797,8 +5860,8 @@ $('mclose').onclick=()=>toggleMenu(false);
 function menuAba(t){G.menuAba=t;document.querySelectorAll('#menu .mTabs button').forEach(b=>b.classList.toggle('on',b.dataset.mt===t));document.querySelectorAll('#menu .mTab').forEach(d=>d.style.display=d.dataset.mt===t?'':'none');const c=$('menu').querySelector('.card');if(c)c.scrollTop=0}
 document.querySelectorAll('#menu .mTabs button').forEach(b=>b.onclick=()=>menuAba(b.dataset.mt));
 /* trabalhos conforme o veículo: caminhão vê fretes e entregas, ônibus vê linhas */
-function trabFiltro(){const v=G.active,cam=!!v&&v.type==='truck';$('secT').style.display=cam?'':'none';$('secB').style.display=cam?'none':'';
- $('trabNota').textContent=cam?'Você está de caminhão: aparecem só fretes e entregas. Para linhas de ônibus, troque de veículo na Garagem.':'Você está de ônibus: aparecem só as linhas. Para fretes, troque para um caminhão na Garagem.'}
+function trabFiltro(){const v=G.active,cam=!!v&&v.type==='truck';if(!G.job&&G.jobsCls!==jobCls(v||BUS)+'|'+((v||BUS).busId||''))genJobs();$('secT').style.display=cam?'':'none';$('secB').style.display=cam?'none':'';
+ $('trabNota').textContent=cam?'Você está de caminhão: aparecem só fretes e entregas. Para linhas de ônibus, troque de veículo na Garagem.':(jobCls(v||BUS)==='urb'?'Ônibus urbano: linhas da cidade e no máximo uma intermunicipal. Para viagens longas, use um rodoviário.':'Ônibus de viagem: viagens diretas e linhas com paradas nas cidades do caminho.')}
 $('oSteer').textContent='Direção: '+(G.steer==='wheel'?'volante':'setas');
 $('oModel').onclick=()=>{G.model=G.model==='glb'?'simple':'glb';try{localStorage.setItem('rb_model',G.model)}catch(e){}
  if(G.model==='glb'){G.modelErr=null;loadBusModel()}else for(const v of [BUS,BUS2,TRUCK,...AI.map(a=>a.v)])useModel(v,false);syncModelBtn()};
@@ -6140,7 +6203,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
  if(G.mode==='drive')drive(G.active,dt,I);else walk(dt,I);
  for(const v of PV)if(G.mode!=='drive'||v!==G.active)settle(v,dt);
  for(const t of TR){if(t.solto&&(t.attached||!samples(t.solto).some(p=>inBox(p,t))&&!samples(t).some(p=>inBox(p,t.solto))))t.solto=null;if(!t.attached)t.speed=0;if(t.dieT>0&&!t.attached){t.dieT-=dt;if(t.dieT<=0)removeTrailer(t)}}
- aiUpdate(dt);npcUpd(dt);try{vgUpd(dt)}catch(e){console.warn('vg',e)}jobUpdate(dt);paxUpdate(dt);
+ aiUpdate(dt);npcUpd(dt);try{vgUpd(dt)}catch(e){console.warn('vg',e)}jobUpdate(dt);paxUpdate(dt);try{poeiraUpd(dt)}catch(e){}
  for(const v of PV)sync(v,dt);for(const t of TR)sync(t,dt);for(const v of PV)if(v.trailer&&v.trailer.artic||v.sanf)sanfona(v);try{onlTick(dt)}catch(e){console.warn('online',e)}try{fumaca(dt)}catch(e){}try{spray(dt)}catch(e){}try{brilhoUpd()}catch(e){if(!G._brE){G._brE=1;console.warn('brilho',e)}}{const v=G.active;if(v&&v.limp&&v.limp.length){G.limpF=(G.limpF||0)+(G.wiper?dt*(G.wiper===2?8.6:5.2):0);const on=G.wiper||Math.cos(G.limpF)<.999;if(!G.wiper&&on)G.limpF+=dt*5.2;if(!G.wiper&&Math.cos(G.limpF)>.995)G.limpF=0;const a=(1-Math.cos(G.limpF))/2;
   for(const pv of v.limp){if(pv.userData.modo==='cima')pv.rotation.z=-Math.sin(G.limpF)*.55;else if(pv.userData.modo==='baixo'&&pv.children[0]&&pv.children[0].geometry===LIMP_G)pv.rotation.z=1.32-a*1.55;else pv.rotation.z=-a*1.45}}}for(const a of AI)sync(a.v,dt);for(const n of CNPC)sync(n.v,dt);
  const F=G.mode==='drive'?G.active:P,tgt=jobTarget();
