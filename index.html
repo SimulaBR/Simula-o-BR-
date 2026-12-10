@@ -287,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 129 · 10/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 130 · 10/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-10c129';
+const VERSAO='2026-12-10c130';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -381,7 +381,17 @@ for(let i=0;i<190;i++){const a=rnd()*Math.PI*2,r=262+rnd()*70;const x=Math.cos(a
  TREES.forEach((p,i)=>{const s=.8+rnd()*.6;o.scale.set(s,s,s);o.position.set(p[0],1.2*s,p[1]);o.updateMatrix();ti.setMatrixAt(i,o.matrix);o.position.set(p[0],(2.4+2.4)*s,p[1]);o.updateMatrix();ci.setMatrixAt(i,o.matrix);solid(p[0],p[1],.45,.45,true)});
  ti.castShadow=ci.castShadow=true;scene.add(ti,ci)}
 const LAMPM=new THREE.MeshLambertMaterial({color:0x777777,emissive:0xffd38a,emissiveIntensity:0});
-const LUZPOS=[],BUMPS=[],CALC=.15; // luz dos postes no chão, quebra-molas, altura da calçada
+const LUZPOS=[],BUMPS=[],CALC=.15;
+/* quebra-molas: lombada arredondada (12 cm, 1,8 m) com faixas amarelas e pretas por cima do relevo; uma malha por cidade */
+const LOMB={p:[],c:[]};
+function lombAdd(L,b){const NU=10,cA=[.95,.76,.18],cB=[.11,.11,.11],y=u=>.012+b.h*Math.cos(u/b.half*Math.PI/2),P=(u,v,yy)=>b.ax==='x'?[b.x+u,yy,b.z+v]:[b.z+0,0,0];
+ for(let t=0;t<6;t++){const v0=-b.w+t*b.w/3,v1=v0+b.w/3,cor=t%2?cB:cA;
+  for(let i=0;i<NU;i++){const u0=-b.half+i*2*b.half/NU,u1=u0+2*b.half/NU,q=(u,v)=>b.ax==='x'?[b.x+u,y(u),b.z+v]:[b.x+v,y(u),b.z+u];
+   const a=q(u0,v0),bb=q(u1,v0),cc=q(u1,v1),d=q(u0,v1);for(const pt of [a,bb,cc,a,cc,d]){L.p.push(...pt);L.c.push(...cor)}}}}
+function lombMesh(L){if(!L.p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(L.p.splice(0),3));g.setAttribute('color',new THREE.Float32BufferAttribute(L.c.splice(0),3));g.computeVertexNormals();
+ const nm=g.attributes.normal;let up=0;for(let i=0;i<nm.count;i++)up+=nm.getY(i);if(up<0){const P=g.attributes.position.array;for(let i=0;i<P.length;i+=9)for(let k=0;k<3;k++){const t=P[i+3+k];P[i+3+k]=P[i+6+k];P[i+6+k]=t}g.computeVertexNormals()}
+ const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.receiveShadow=true;scene.add(m)}
+function lombEm(x,z){for(const b of BUMPS){const u=b.ax==='x'?x-b.x:z-b.z,v=b.ax==='x'?z-b.z:x-b.x;if(Math.abs(u)<b.half&&Math.abs(v)<b.w)return b.h*Math.cos(u/b.half*Math.PI/2)}return 0} // luz dos postes no chão, quebra-molas, altura da calçada
 {const lp=[];for(const r of RD)for(let p=-236;p<=236;p+=32){if(RD.some(q=>Math.abs(p-q)<12))continue;lp.push([p,r+8.6],[r+8.6,p])}
  const pi=new THREE.InstancedMesh(new THREE.CylinderGeometry(.1,.14,7,6),mat(0x50555b),lp.length),hi=new THREE.InstancedMesh(new THREE.BoxGeometry(.9,.22,.5),LAMPM,lp.length),o=new THREE.Object3D();
  lp.forEach((p,i)=>{LUZPOS.push([p[0]+(Math.abs(p[0]-Math.round(p[0]/120)*120-8.6)<.1?-3.5:0),p[1]+(Math.abs(p[1]-Math.round(p[1]/120)*120-8.6)<.1?-3.5:0)]);o.position.set(p[0],3.5,p[1]);o.updateMatrix();pi.setMatrixAt(i,o.matrix);o.position.set(p[0],7,p[1]);o.updateMatrix();hi.setMatrixAt(i,o.matrix)});scene.add(pi,hi)}
@@ -1822,8 +1832,8 @@ function cidade(c){const g=new THREE.Group();scene.add(g);c.g=g;const B=MBk(),BW
  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const bx=c.x+(i-N/2+.5)*P,bz=c.z+(j-N/2+.5)*P,ring=Math.max(Math.abs(i-(N-1)/2),Math.abs(j-(N-1)/2))/((N-1)/2);
   const rd=ehRod(c,i,j),us=rd?'rodov':(CITYCFG[c.id]&&CITYCFG[c.id].uso?CITYCFG[c.id].uso(i,j,N):null);const b={bx,bz,ring,i,j};if(ring<.5&&!us)cen.push(b);if(!rd){mbAdd(B,UB,bx,CALC/2,bz,0,CHAO[T],CIDB,CALC,CIDB);mbAdd(B,UB,bx,CALC/2,bz,0,0xb9b6ad,CIDB+.04,CALC-.01,CIDB+.04)}b.uso=us;c.blocks=c.blocks||[];c.blocks.push(b)}
  for(let i=0;i<=N;i++)for(let k=0;k<N;k++){if((i+k)%2)continue;const o=(i-N/2)*P,m=(k-N/2+.5)*P;
-  for(const ax of ['x','z']){const x=ax==='x'?c.x+m:c.x+o,z=ax==='x'?c.z+o:c.z+m;if(naRodR(x,z,4))continue;BUMPS.push({x,z,ax,half:1.8,w:CIDS/2,h:.1});
-   for(let t=0;t<6;t++){const v=-CIDS/2+CIDS/12+t*CIDS/6;mbAdd(B,UB,ax==='x'?x:x+v,.07,ax==='x'?z+v:z,0,t%2?0x1d1d1d:0xf2c12e,ax==='x'?3.6:CIDS/6,.1,ax==='x'?CIDS/6:3.6)}}}
+  for(const ax of ['x','z']){const x=ax==='x'?c.x+m:c.x+o,z=ax==='x'?c.z+o:c.z+m;if(naRodR(x,z,4))continue;const bq={x,z,ax,half:.9,w:CIDS/2,h:.12};BUMPS.push(bq);lombAdd(LOMB,bq)}}
+ lombMesh(LOMB);
  const praca=cen.length?cen[(WR()*cen.length)|0]:null;if(praca)praca.uso='praca';
  if(T==='litoral'&&c.id==='rj'){const fv=c.blocks.filter(b=>b.ring>.9&&!b.uso&&b.j<2&&b.i>0);fv.slice(0,2).forEach(b=>b.uso='favela')}
  const livreR=(x,z,r)=>!res.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]+r);
@@ -2350,7 +2360,44 @@ function poeiraUpd(dt){const v=G.mode==='drive'?G.active:null,chuva=G.rain||0,lu
  for(let i=POE.ativos.length-1;i>=0;i--){const p=POE.ativos[i];p.t+=dt;const k=p.t/p.vida;if(k>=1){scene.remove(p.s);POE.ativos.splice(i,1);POE.pool.push(p);continue}
   p.s.position.x+=p.vx*dt;p.s.position.z+=p.vz*dt;p.s.position.y+=p.vy*dt;p.vx*=1-dt*1.2;p.vz*=1-dt*1.2;p.vy*=1-dt*.6;
   const sz=(1.1+k*5.2)*(.55+.45*p.f);p.s.scale.set(sz,sz*.85,1);p.s.material.opacity=.62*p.f*Math.min(1,k*5)*(1-k)**1.3;p.s.material.color.setRGB(.86*luz,.77*luz,.6*luz);p.s.material.rotation=p.r+k*.6}}
+/* eixos do veículo (posição de cada roda no próprio veículo), guardados por modelo */
+function suspEixosDe(o){const id=o.busId+'|'+o.wheels.length;if(o._eixId===id)return o._eix;o._eixId=id;o._eix=null;if(!o.wheels||o.wheels.length<4)return null;
+ o.g.updateMatrixWorld(true);const v3=new THREE.Vector3(),pts=[];for(const w of o.wheels){w.getWorldPosition(v3);const l=toL(o,v3.x,v3.z);if(w.userData.y0===undefined)w.userData.y0=w.position.y;pts.push({w,x:l.x,z:l.z})}
+ pts.sort((a,b)=>b.z-a.z);const ax=[];for(const p of pts){let a=ax.find(q=>Math.abs(q.z-p.z)<.45);if(!a)ax.push(a={z:p.z,ws:[]});a.ws.push(p)}
+ if(ax.length<2)return null;const cs=[];ax.forEach((a,i)=>{const hw=Math.max(.8,...a.ws.map(p=>Math.abs(p.x)));for(const sg of [1,-1])cs.push({z:a.z,x:sg*hw,eixo:i,ws:a.ws.filter(p=>Math.sign(p.x||1)===sg).map(p=>p.w)})});
+ return o._eix={ax,cs}}
+/* tipo Euro Truck: cada roda tem sua mola e amortecedor; no quebra-molas a frente sobe primeiro e depois cada eixo de trás, na sua vez */
+function suspEixos(o,dt,E,sus){const f=fwd(o.h),sp=o.speed||0,av=Math.abs(sp),C=E.cs,n=C.length;
+ const S=o.spE&&o.spE.id===o._eixId?o.spE:(o.spE={id:o._eixId,cw:null,Y:0,A:0,B:0,Yv:0,Av:0,Bv:0,ps:sp,lomb:0,ini:1});
+ const gs=C.map(c=>{const w=toW(o,c.x,c.z);return chaoAlt(w.x,w.z)});if(o.pnBaixa&&o.pnId===o.busId)C.forEach((c,i)=>{const k=(c.eixo===0?0:2)+(c.x>0?0:1);gs[i]-=o.pnBaixa[k]||0});
+ if(!S.cw){S.cw=gs.slice();S.g0=gs.slice()}
+ const kw=Math.min(1,dt*(4+av/.25)),dcw=new Array(n);
+ for(let i=0;i<n;i++){const dh=gs[i]-S.g0[i];S.g0[i]=gs[i];if(Math.abs(dh)>.05&&av>1.2&&!S.ini){if(o===G.active&&G.mode==='drive')G.shake=Math.max(G.shake||0,Math.min(.55,Math.abs(dh)*av*.22));if(dh>.08&&av*3.6>25)try{pneuBatida(o,C[i].eixo===0?(C[i].x>0?0:1):(C[i].x>0?2:3),av*3.6)}catch(e){}}
+  const a=S.cw[i];S.cw[i]+=(gs[i]-S.cw[i])*kw;dcw[i]=(S.cw[i]-a)/dt}
+ // plano do chão pelas rodas (o veículo inteiro segue esse plano; a carroceria balança em cima dele)
+ let zm=0,xm=0,hm=0;for(let i=0;i<n;i++){zm+=C[i].z;xm+=C[i].x;hm+=S.cw[i]}zm/=n;xm/=n;hm/=n;let szz=0,szh=0,sxx=0,sxh=0;for(let i=0;i<n;i++){const dz=C[i].z-zm,dx=C[i].x-xm,dh=S.cw[i]-hm;szz+=dz*dz;szh+=dz*dh;sxx+=dx*dx;sxh+=dx*dh}
+ const sz=szz?szh/szz:0,sx=sxx?sxh/sxx:0,pl=i=>hm+(C[i].z-zm)*sz+(C[i].x-xm)*sx;
+ o.g.position.y=hm-zm*sz;o.g.rotation.x=-Math.atan(sz);o.g.rotation.z=Math.atan(sx);
+ // molas: dianteira mais macia, traseiras mais firmes; caminhão carregado mais firme
+ if(!S.par){const d=busDef(o.busId)||{},cam=o.type==='truck',pe=d.peso||(cam?16:18),alto=(o.top||3.5)>4,fq=cam?1.3:Math.max(.85,1.12-(pe-15)*.012-(alto?.08:0)),w=2*Math.PI*fq,z=cam?.4:.3;
+  const pw=C.map(c=>c.eixo===0?.85:1.1),sw=pw.reduce((a,b)=>a+b,0),k=pw.map(x=>w*w*x/sw);let Ia=0,Ib=0;for(let i=0;i<n;i++){Ia+=k[i]*(C[i].z-zm)**2;Ib+=k[i]*(C[i].x-xm)**2}
+  S.par={k,c:k.map(x=>x*2*z/w),Ia:Ia/((w*.95)**2),Ib:Ib/((w*.85)**2),wp:w*.95,wr:w*.85,gP:cam?.0055:.0078,gR:(cam?.008:.012)*(alto?1.25:1)}}
+ const Q=S.par;if(S.ini){S.Y=hm;S.A=sz;S.B=sx;S.ini=0}
+ const ac=clamp((sp-S.ps)/dt,-9,9);S.ps=sp;const lat=clamp(sp*sp/o.wb*Math.tan(o.steer||0),-9,9),ru=o._terra?1:.15,vm=Math.min(av,25),cg=(o.carga||0);
+ const nsub=dt>.02?2:1,h=dt/nsub;
+ for(let st=0;st<nsub;st++){let FY=0,FA=0,FB=0;for(let i=0;i<n;i++){const dz=C[i].z-zm,dx=C[i].x-xm,hb=S.Y+dz*S.A+dx*S.B,vb=S.Yv+dz*S.Av+dx*S.Bv,F=Q.k[i]*(1+cg*.4)*(S.cw[i]-hb)+Q.c[i]*(dcw[i]-vb);FY+=F;FA+=F*dz;FB+=F*dx}
+  S.Yv+=(FY+(Math.random()-.5)*vm*.9*ru)*h;S.Av+=(FA/Q.Ia+ac*Q.gP*Q.wp*Q.wp+(Math.random()-.5)*vm*.012*ru)*h;S.Bv+=(FB/Q.Ib+lat*Q.gR*Q.wr*Q.wr+(Math.random()-.5)*vm*.025*ru)*h;
+  S.Y+=S.Yv*h;S.A+=S.Av*h;S.B+=S.Bv*h}
+ const b=sus.userData.b||(sus.userData.b={rx:sus.rotation.x,y:sus.position.y});
+ sus.position.y=b.y+clamp(S.Y-hm,-.16,.16)-cg*.05;sus.rotation.x=b.rx+clamp(-(Math.atan(S.A)-Math.atan(sz)),-.08,.08);sus.rotation.z=clamp(Math.atan(S.B)-Math.atan(sx),-.09,.09);
+ // as rodas sobem e descem de verdade (entram no para-lama)
+ for(let i=0;i<n;i++){const dv=clamp(S.cw[i]-pl(i),-.13,.13);for(const w of C[i].ws)w.position.y=w.userData.y0+dv}
+ // quebra-molas: tranco conforme a velocidade; com passageiros, acima de 25 km/h eles reclamam (desconto no pagamento)
+ S.lomb=Math.max(0,S.lomb-dt);const fr=toW(o,0,C[0].z),lb=lombEm(fr.x,fr.z);
+ if(lb>.02&&av>2&&S.lomb<=0){S.lomb=1.2;if(o===G.active&&G.mode==='drive'){G.shake=Math.max(G.shake||0,Math.min(.6,(av-2)*.045));const j=G.job;
+   if(j&&j.kind==='bus'&&j.bus===o&&(j.abordo||j.boarded)>0&&j.stage!=='board'&&av*3.6>25){j.multa=(j.multa||0)+40;toast('😠 Passageiros reclamaram do quebra-molas · −R$ 40',2400)}}}}
 function suspDin(o,dt){if(!o.g||!o.wb||!dt)return;dt=Math.min(dt,.05);if(o.g.rotation.order!=='YXZ')o.g.rotation.order='YXZ';
+ if(PV.includes(o)&&o.glbRoot&&o.glbRoot.userData.susp){const E=suspEixosDe(o);if(E){suspEixos(o,dt,E,o.glbRoot.userData.susp);return}}
  const f=fwd(o.h),rx=f.z,rz=-f.x,a=o.wb/2,t=(o.hw||1.2)*.85,c0=o.cz||0,cx=o.x+f.x*c0,cz=o.z+f.z*c0,sp=o.speed||0,av=Math.abs(sp);
  const H=(u,v)=>chaoAlt(cx+f.x*u+rx*v,cz+f.z*u+rz*v),alvo=[H(a,t),H(a,-t),H(-a,t),H(-a,-t)];if(o.pnBaixa&&o.pnId===o.busId)for(let i=0;i<4;i++)alvo[i]-=o.pnBaixa[i];
  const S=o.sp||(o.sp={y:0,vy:0,p:0,vp:0,r:0,vr:0,ps:sp,w:alvo.slice(),w0:alvo.slice(),init:1});
@@ -5609,7 +5656,7 @@ function cancelJob(){const j=G.job;if(!j){toast('Nenhum trabalho ativo');return}
  G.job=null;toast('Trabalho cancelado');if(G.jobs.length<4)genJobs()}
 function inBay(v,b){return inPose(v,bayPose(b))}
 let JUI={t:'',p:'',g:-1};const ui=(t,p,g=-1)=>{JUI={t,p,g}};
-function payOut(j,base,extra){try{const vv=(j.kind==='bus'&&j.bus)||G.active;if(vv&&PV.includes(vv))pnViagem(vv)}catch(e){}const pay=Math.max(base*.3,Math.round(base-j.hits*30));G.money+=pay;netGanho(j,pay);G.job=null;save();toast(`${extra} +${brl(pay)}`,3500);blip(880,.1,.08);setTimeout(()=>blip(1320,.12,.08),120);if(G.jobs.length<4)genJobs()}
+function payOut(j,base,extra){try{const vv=(j.kind==='bus'&&j.bus)||G.active;if(vv&&PV.includes(vv))pnViagem(vv)}catch(e){}const pay=Math.max(base*.3,Math.round(base-j.hits*30-(j.multa||0)));G.money+=pay;netGanho(j,pay);G.job=null;save();toast(`${extra} +${brl(pay)}`,3500);blip(880,.1,.08);setTimeout(()=>blip(1320,.12,.08),120);if(G.jobs.length<4)genJobs()}
 const baiaOnde=(st,b,modo)=>st.bays.findIndex((p,i)=>inPose(b,p)&&baiaTipo(st,i,modo));
 function jobUpdate(dt){const j=G.job;
  if(!j){ui('Sem trabalho',`Escolha um frete ou linha em ${TOUCH?'☰ → Trabalhos':'[B]'}`);return}
