@@ -319,3 +319,4 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - **📻 Rádio** (segurar o botão, ou tecla U): todo mundo da sala no mesmo canal ouve, em qualquer lugar do mapa, com som de rádio (chiado e clique ao apertar e soltar).
 - Menu ☰ → **📻 Rádio e voz**: escolher o canal (1 a 9 ou um código, ex.: VIACAO-SUL), microfone aberto (só voz de perto), silenciar todos e volume de cada jogador. Os botões 🎙 e 📻 só aparecem quando você está numa sala online.
 - A voz vai direto de celular para celular (a mesma ligação do online); o Supabase não recebe áudio. Só manda dados enquanto o botão está apertado.
+- **Audace**: a pintura e a skin agora só pegam na lataria (material "pintura"); faróis, lanternas e cromados ficam com a cor deles.
