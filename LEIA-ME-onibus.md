@@ -303,3 +303,4 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - **MASP na Av. Paulista**: quadra ao lado do Tietê, com o vão livre, os quatro pilares e as duas vigas vermelhas no alto, a caixa de vidro pendurada e placas "AV. PAULISTA".
 - Os abrigos dos pontos de ônibus do centro, o Tietê, a oficina, o posto, o depósito e os armazéns ficaram onde estavam.
 - **Céu** (gráfico alto): degradê de verdade (azul mais forte no alto, claro no horizonte), halo do sol no fim de tarde e vinheta leve nas bordas da tela. Custo praticamente zero. No gráfico leve fica como antes.
+- **Correção**: os carros do trânsito agora sobem nas pontes e viadutos como os ônibus de NPC (antes podiam aparecer no nível da água embaixo da ponte) e inclinam na rampa.

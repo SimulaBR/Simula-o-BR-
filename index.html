@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-11e';
+const VERSAO='2026-12-11f';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1854,10 +1854,10 @@ function carrosDesenhar(){if(!CARR3D||!CARR3D.pronto)return;const F=G.mode==='dr
  CARR_T-=1/60;if(CARR_T<=0){CARR_T=1.5;CARR_EST_V=carrosEstPerto(F)}
  const noite=G.day<.4,cont=CARR3D.m.map(()=>0);
  CARR3D.mats.farol.color.setHex(noite?0xfff4d6:0xb8bcc0);
- const put=(m,x,y,z,h,cor,brk)=>{const M=CARR3D.m[m];if(!M)return;const i=cont[m];if(i>=139)return;cont[m]++;_cm4.compose(_cv.set(x,y,z),_cq.setFromEuler(_ce.set(0,h,0)),_cs);
+ const put=(m,x,y,z,h,cor,brk,pa)=>{const M=CARR3D.m[m];if(!M)return;const i=cont[m];if(i>=139)return;cont[m]++;_cm4.compose(_cv.set(x,y,z),_cq.setFromEuler(_ce.set(pa||0,h,0,'YXZ')),_cs);
   for(const k in M){M[k].setMatrixAt(i,_cm4)}if(M.pintura)M.pintura.setColorAt(i,_cc.setHex(cor));if(M.lanterna)M.lanterna.setColorAt(i,_cc.setHex(brk?0xff2412:noite?0xb5150e:0x5c0d0a))};
  for(const c of CARR_EST_V)put(c.m,c.x,c.y,c.z,c.h,c.c,false);
- for(const a of CARROS_TR){const v=a.v;if(Math.abs(v.x-F.x)+Math.abs(v.z-F.z)>500)continue;put(v.m,v.x,(v._py||0)+.02,v.z,v.h,v.c,v.brk)}
+ for(const a of CARROS_TR){const v=a.v;if(Math.abs(v.x-F.x)+Math.abs(v.z-F.z)>500)continue;put(v.m,v.x,(v._py||0)+.02,v.z,v.h,v.c,v.brk,v._pa)}
  CARR3D.m.forEach((M,i)=>{if(!M)return;for(const k in M){M[k].count=cont[i];M[k].instanceMatrix.needsUpdate=true;if(M[k].instanceColor)M[k].instanceColor.needsUpdate=true}})}
 /* trânsito de carros: nascem longe de você dentro da cidade, rodam pelo GPS na faixa da direita e trocam de destino ao chegar */
 const CARR_N=12;let CARR_SP=0;
@@ -1881,7 +1881,10 @@ function carrosUpd(dt){if(!ROADS.length||!GPS&&typeof gpsMontar!=='function')ret
   if(vm===0&&a.spd<.1)a.parado=(a.parado||0)+dt;else a.parado=0;
   if(a.parado>60&&longe>60){CARROS_TR.splice(CARROS_TR.indexOf(a),1);continue}
   a.s+=a.spd*dt;if(a.s>=q.L){a.k++;a.s=0}
-  vgPos(a,dt);v._py=elevY(v.x,v.z,v._py||0)}}
+  vgPos(a,dt);carroAltura(v,dt)}}
+/* altura do carro igual à dos ônibus de NPC: segue a pista elevada (ponte, viaduto) pelo sentido em que anda, sem degrau, e inclina na rampa */
+function carroAltura(v,dt){if(!ELEV.length){v._py=0;v._pa=0;return}const py0=v._py||0;let py=elevY(v.x,v.z,py0,v.h);if(Math.abs(py-py0)>.25&&Math.abs(py-py0)<1.2)py=py0+(py-py0)*Math.min(1,dt*12);if(Math.abs(py)<.01)py=0;v._py=py;
+ if(py>0||v._pa){const f=fwd(v.h),ya=elevY(v.x+f.x*1.4,v.z+f.z*1.4,py,v.h),yb=elevY(v.x-f.x*1.4,v.z-f.z*1.4,py,v.h),alvo=Math.abs(ya-yb)<1.5?Math.atan2(yb-ya,2.8):0;v._pa=(v._pa||0)+(alvo-(v._pa||0))*Math.min(1,dt*6);if(Math.abs(v._pa)<.002)v._pa=0}}
 function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
  VG_T-=dt;if(VG_T<=0){VG_T=2.5;const nb=VIAG.filter(a=>a.t==='bus').length,nt=VIAG.filter(a=>a.t==='truck').length,ini=!VIAG.length;try{vgUrbSpawn()}catch(e){console.warn('urbanos',e)}
   try{const fb=VG_N.bus-nb,ft=VG_N.truck-nt;// no começo enche rápido (já em viagem); depois vai saindo das rodoviárias/pátios
