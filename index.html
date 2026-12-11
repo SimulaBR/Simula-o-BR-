@@ -287,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 132 · 10/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 133 · 10/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-10c132';
+const VERSAO='2026-12-10c133';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2392,7 +2392,7 @@ function suspEixos(o,dt,E,sus){const f=fwd(o.h),sp=o.speed||0,av=Math.abs(sp),C=
   S.Yv+=(FY+(Math.random()-.5)*vm*.9*ru)*h;S.Av+=(FA/Q.Ia+ac*Q.gP*Q.wp*Q.wp+(Math.random()-.5)*vm*.012*ru)*h;S.Bv+=(FB/Q.Ib+lat*Q.gR*Q.wr*Q.wr+(Math.random()-.5)*vm*.025*ru)*h;
   S.Y+=S.Yv*h;S.A+=S.Av*h;S.B+=S.Bv*h}
  const b=sus.userData.b||(sus.userData.b={rx:sus.rotation.x,y:sus.position.y});
- sus.position.y=b.y+clamp(S.Y-hm,-.16,.16)-cg*.05;sus.rotation.x=b.rx+clamp(-(Math.atan(S.A)-Math.atan(sz)),-.08,.08);sus.rotation.z=clamp(Math.atan(S.B)-Math.atan(sx),-.09,.09);
+ sus.position.y=b.y+clamp(S.Y-hm,-.12,.12)-cg*.05;sus.rotation.x=b.rx+clamp(-(Math.atan(S.A)-Math.atan(sz)),-.04,.04);sus.rotation.z=clamp(Math.atan(S.B)-Math.atan(sx),-.06,.06);
  // as rodas sobem e descem de verdade (entram no para-lama)
  for(let i=0;i<n;i++){const dv=clamp(S.cw[i]-pl(i),-.13,.13);for(const w of C[i].ws)w.position.y=w.userData.y0+dv}
  // quebra-molas: tranco conforme a velocidade; com passageiros, acima de 25 km/h eles reclamam (desconto no pagamento)
@@ -2998,7 +2998,7 @@ function applyGLB(v,M,def){const PR={...def.prof};{const F=farolCfg(def.id);if(F
  if(!G2.limp||!G2.limp.length){G2.limp=[];const cab=root.getObjectByName('cabineG7'),I=CAB_INFO.truck;let base,px,y,z;
   if(cab&&def.tipo==='truck'){base=cab;y=-.62;z=I.zf-.1;px=[.78,-.22]}else{base=root;const F=(PR.hl||6)+(PR.cz||0),st=PR.seat||[.6,2,F-1.5],hw=PR.hw||1.2;y=st[1]-.78;z=F-.12;px=[hw*.62,-hw*.18]}
   for(const x of px){const pv=new THREE.Group();pv.position.set(x,y,z);pv.userData.modo='baixo';const b=new THREE.Mesh(LIMP_G,LIMP_M);b.visible=false;pv.add(b);base.add(pv);G2.limp.push(pv);G2.intMesh.push(b)}}
- {const sus=new THREE.Group();const keep=new Set(G2.wheels.map(w=>w.parent));for(const ch of root.children.slice())if(!keep.has(ch)){root.remove(ch);sus.add(ch)}root.add(sus);root.userData.susp=sus;aplicarSusp(v,def)}
+ {const sus=new THREE.Group();const keep=new Set(G2.wheels.map(w=>w.parent));for(const ch of root.children.slice())if(!keep.has(ch)){root.remove(ch);sus.add(ch)}root.add(sus);root.userData.susp=sus;aplicarSusp(v,def);try{placaAplicaV(v)}catch(e){}}
  if(def.prof.artic){v.eng5=def.prof.engate;montarArtic(v,def)}else tirarArtic(v);
  if(def.prof.rigido&&v.trailer&&!v.trailer.artic){const t=v.trailer;v.trailer=null;t.attached=null;t.speed=0;t.legs.forEach(l=>l.visible=true)}
  v.setGLB=G2;if(!v.setProc){v.setProc={glows:null,cockOff:[0,0,0],lant:null,dentro:null,corpo:null};for(const k of PKEYS)if(v.setProc[k]===undefined)v.setProc[k]=v[k]}
@@ -4243,8 +4243,8 @@ function placaZ(id,k,root,q){const key=id+'|'+k;if(key in PLZ)return PLZ[key];le
   const h=rc.intersectObjects(alvos,false)[0];if(h){const p=root.worldToLocal(h.point.clone());if(Math.abs(p.z-q.z)<1.6)z=+(p.z+s*.025).toFixed(3)}}catch(e){}PLZ[key]=z;return z}
 function placaCfg(def){const p=placaPadrao(def),a=(G.placaPrev&&G.placaPrev.id===def.id?G.placaPrev.d:null)||G.placaArq[def.id];if(!a)return p;const o={};for(const k of ['t','f'])o[k]=a[k]?Object.assign({},p[k]||{x:0,y:.6,z:k==='t'?-5:5,rx:0},a[k]):p[k];return o}
 function placaAplicaV(v){const def=busDef(v.busId);if(!def||!v.placaMs)return;const P=placaCfg(def);
- for(const k of ['t','f']){const q=P[k];let m=v.placaMs.find(m=>m.userData.lado===k);if(!q){if(m)m.visible=false;continue}
-  if(!m&&q.on&&v.glbRoot){m=placaPor(v.glbRoot,v,q.x||0,q.y,q.z,k==='f');m.userData.lado=k;v.placaMs.push(m)}if(!m)continue;m.visible=!!q.on;m.position.set(q.x||0,q.y,q.z);m.rotation.x=(q.rx||0)*Math.PI/180}}
+ const auto=!G.placaArq[def.id]&&!(G.placaPrev&&G.placaPrev.id===def.id);for(const k of ['t','f']){const q=P[k];if(q&&auto&&PLZ[def.id+'|'+k]!=null)q.z=PLZ[def.id+'|'+k];let m=v.placaMs.find(m=>m.userData.lado===k);if(!q){if(m)m.visible=false;continue}
+  if(!m&&q.on&&v.glbRoot){m=placaPor(v.glbRoot,v,q.x||0,q.y,q.z,k==='f');m.userData.lado=k;v.placaMs.push(m)}if(!m)continue;m.visible=!!q.on;placaPoe(v.glbRoot,m,q.x||0,q.y,q.z,q.rx||0)}}
 function placaReaplicar(id){for(const v of [...PV,...VIAG.map(a=>a.v),...AI.map(a=>a.v)])if(v&&v.busId===id)try{placaAplicaV(v)}catch(e){}}
 function abrirPlacas(){const v=G.active;if(!v||!v.busId||!v.glbRoot){toast('Entre num veículo 3D para ajustar as placas',2500);return}const id=v.busId,def=busDef(id);
  G.placaPrev={id,d:JSON.parse(JSON.stringify(placaCfg(def)))};const D=G.placaPrev.d;for(const k of ['t','f'])if(!D[k])D[k]={on:false,x:0,y:.6,z:k==='t'?-(def.prof.hl||5):(def.prof.hl||5),rx:0};
@@ -5852,7 +5852,11 @@ function placaNova(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ',r=n=>L[(Math.random()*L.
 const PLACA_G=new THREE.PlaneGeometry(.4,.13);
 function placaPor(root,o,x,y,z,frente){if(!o.placaTxt)o.placaTxt=placaNova();let t=PLACAS.find(p=>p.txt===o.placaTxt);if(!t){if(PLACAS.length>40)PLACAS.shift();t={txt:o.placaTxt,tex:placaTex(o.placaTxt)};PLACAS.push(t)}
  const m=o.placaM||(o.placaM=new THREE.MeshPhongMaterial({map:t.tex,emissiveMap:t.tex,emissive:0xffffff,emissiveIntensity:0,shininess:60,specular:0x666666,polygonOffset:true,polygonOffsetFactor:-2}));
- const p=new THREE.Mesh(PLACA_G,m);p.position.set(x,y,z);p.rotation.y=frente?0:Math.PI;p.userData.placa=true;root.add(p);return p}
+ const p=new THREE.Mesh(PLACA_G,m);p.rotation.y=frente?0:Math.PI;p.userData.placa=true;placaPoe(root,p,x,y,z,0);return p}
+/* coordenadas da placa são do veículo; a carroceria (susp) tem altura/inclinação base da suspensão: converte para ela */
+function placaPoe(root,p,x,y,z,rxGraus){const sus=root.userData&&root.userData.susp,par=sus||root;if(p.parent!==par){if(p.parent)p.parent.remove(p);par.add(p)}
+ let by=0,br=0;if(sus){const b=sus.userData.b;by=b?b.y:sus.position.y;br=b?b.rx:sus.rotation.x}
+ const Y=y-by,c=Math.cos(br),s2=Math.sin(br);p.position.set(x,Y*c+z*s2,-Y*s2+z*c);p.rotation.x=(rxGraus||0)*Math.PI/180-br}
 function sync(o,dt){o.g.position.set(o.x,0,o.z);o.g.rotation.y=o.h;const rx0=o.g.rotation.x;if(o.wb)suspDin(o,dt);else if(o.L){o.g.position.y=chaoAlt(o.ax,o.az)*.5}
  {const py0=o._py||0;let py=ELEV.length?elevY(o.x,o.z,py0,o.h):0;if(Math.abs(py-py0)>.25&&Math.abs(py-py0)<1.2)py=py0+(py-py0)*Math.min(1,(dt||.016)*12);if(Math.abs(py)<.01)py=0;o._py=py;let pa=0;
   // como suspensão de verdade: inclinação medida entre os eixos (8 m) e amortecida; altura da carroceria segue sem degraus
