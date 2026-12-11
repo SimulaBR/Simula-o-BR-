@@ -320,3 +320,24 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Menu ☰ → **📻 Rádio e voz**: escolher o canal (1 a 9 ou um código, ex.: VIACAO-SUL), microfone aberto (só voz de perto), silenciar todos e volume de cada jogador. Os botões 🎙 e 📻 só aparecem quando você está numa sala online.
 - A voz vai direto de celular para celular (a mesma ligação do online); o Supabase não recebe áudio. Só manda dados enquanto o botão está apertado.
 - **Audace**: a pintura e a skin agora só pegam na lataria (material "pintura"); faróis, lanternas e cromados ficam com a cor deles.
+
+## Atualização 138 — caminhões
+- **Skins de caminhão:** cada caminhão com imagem de lataria (Actros, Tector, Isuzu, 1113, Kenworth, Hino, Iveco Stralis, Actros prancha, VW Delivery) recebe skin do próprio molde. Na garagem: "Skin do caminhão" e "⬇ Baixar molde". A skin troca só a imagem da lataria (`prof.skinMat` escolhe o material; sem ele, o maior material com imagem). 1ª pessoa não muda.
+- **Cor da cabine:** FH 750, Scania S730 e a cabine do VW Delivery pintam por cor (`prof.corMat`).
+- **5 caminhões novos** em `modelos/caminhoes/`: `cav_fh750`, `cav_s730`, `cav_stralis` (+`_tras`), `cav_actros_prancha` (+`_tras`), `cam_delivery`.
+- **Carreta própria** (`prof.artic.fixa`): Iveco (carga seca aberta) e Actros (prancha rebaixada) não engatam outra carreta e só recebem fretes da carreta deles (`CARGA_FIXA`). Fretes: vai até a origem, carrega parado, leva ao destino.
+- **Engate realista:** a carreta anda só na direção em que aponta; de ré ela dobra e precisa de correção no volante. Passou de ~60° = canivete (para e avisa). Articulados de ônibus continuam como antes.
+- **Direção:** +8% de esterço e menos perda de giro em baixa velocidade.
+- **Rodovias com nome real:** SP-330 Via Anhanguera, BR-050 (Uberlândia/Brasília), BR-381 Fernão Dias, SP-348 Bandeirantes, SP-150 Via Anchieta, BR-116 Via Dutra e Régis Bittencourt, BR-101 Rio–Vitória, RJ-168 Rodovia do Petróleo.
+- **Placas de distância** (a cada ~900 m, nos dois sentidos, com as distâncias do jogo) e **marcos de km** contados a partir de São Paulo. Placas não ficam na frente de entradas (`naEntrada`).
+- Árvores na frente das entradas e saídas das rodoviárias e pátios foram tiradas.
+
+## Atualização 139 — estradas de terra, puxar e abastecer
+- **Estradas de terra** (`TERRA_DEF`): Fazenda Boa Vista (sai da SP-330, Ribeirão Preto), Mineradora Serra Azul (sai da BR-381, BH) e Sítio Barra Funda (sai da RJ-168, Macaé). Cada uma tem pátio com fretes no fim, placa marrom na BR e aparece no mapa e no GPS.
+  - Buracos (`BURACOS`, entram em `chaoAlt`), morros (mesmo sistema das serras, `ELEV`), atoleiros (`r.lama`) e o rio barrento com trilha marcada por estacas (`RIOS`).
+  - Atoleiro: parar ou acelerar demais no barro enche `v.atol`; em 1 o veículo atola. Rio: fora da trilha passa de 0,75 m e afunda (`v.atolado='rio'`); acima de 1,3 m o motor apaga.
+  - Guincho fora de estrada custa R$ 550 e solta o veículo.
+- **Puxar** (online, `pxTick`, mensagens `{px:…}` no canal direto): pedido → aceite → corda presa na frente/traseira, puxa para frente ou para trás, até 2 puxando, folga e arrasta no chão, arrebenta se esticar demais. Quem é puxado solta quando quiser. Quem puxa gasta ~20% mais enquanto a corda estica (mais se o outro estiver atolado). Atolado também sai com empurrão de outro jogador encostando devagar.
+- **Abastecer** enche aos poucos (~25 s do vazio ao cheio), com o motor desligado; dá para parar no meio e paga só o que entrou.
+- **Meio-fio:** só avisa quando a roda sobe de verdade na calçada (não conta quebra-molas); passageiros reclamam, sem desconto. Quebra-molas também não desconta mais.
+- **Sinal vermelho:** passar da faixa com o sinal fechado = multa de R$ 150.
