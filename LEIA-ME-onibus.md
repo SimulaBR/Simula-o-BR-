@@ -284,3 +284,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - **Buzina** (`sons/buzina_forte.wav`): a buzina grande vale para todos (caminhões, rodoviários e urbanos). Toque rápido dá uma buzinada curta; segurando, ela continua até soltar.
 - **Som de freio andando**: o freio automático que segura a velocidade no limite da marcha estava contando como pedal de freio. Agora o chiado e a luz de freio só acendem com o pedal ou com o freio de mão.
 - **Bagageiro**: botão removido. A tecla T continua abrindo as portas das carretas.
+
+## Carros de verdade (11/12)
+- Três modelos leves em `modelos/carros/` (Ford Taurus, Datsun e Mercedes GLB), feitos a partir dos arquivos enviados: cada um ficou com uns 11 mil triângulos e menos de 1 MB (os originais tinham até 2 milhões e 86 MB).
+- **Estacionados**: os blocos que faziam papel de carro (estacionamento das rodoviárias, paradas de estrada, viaduto de Brasília, shopping e quarteirões) agora são esses carros, com cores variadas. O resto do mapa não mudou de lugar.
+- **Trânsito**: até 12 carros rodando pela cidade onde você está, na faixa da direita, com a mesma regra dos ônibus de NPC (freiam atrás de quem está na frente, param no semáforo, dão preferência e esperam o jogador e os jogadores online). Os ônibus de NPC também respeitam os carros. Você bate nos carros como bate nos outros veículos.
+- Luz: farol aceso à noite e luz de freio quando o carro freia.
+- Desenho leve: todos os carros de um modelo saem numa chamada só (InstancedMesh), então a quantidade quase não pesa.
