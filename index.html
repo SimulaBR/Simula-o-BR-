@@ -287,7 +287,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 131 · 10/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 132 · 10/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +297,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-10c131';
+const VERSAO='2026-12-10c132';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2369,7 +2369,10 @@ function suspEixosDe(o){const id=o.busId+'|'+o.wheels.length;if(o._eixId===id)re
 /* tipo Euro Truck: cada roda tem sua mola e amortecedor; no quebra-molas a frente sobe primeiro e depois cada eixo de trás, na sua vez */
 function suspEixos(o,dt,E,sus){const f=fwd(o.h),sp=o.speed||0,av=Math.abs(sp),C=E.cs,n=C.length;
  const S=o.spE&&o.spE.id===o._eixId?o.spE:(o.spE={id:o._eixId,cw:null,Y:0,A:0,B:0,Yv:0,Av:0,Bv:0,ps:sp,lomb:0,ini:1});
- const gs=C.map(c=>{const w=toW(o,c.x,c.z);return chaoAlt(w.x,w.z)});if(o.pnBaixa&&o.pnId===o.busId)C.forEach((c,i)=>{const k=(c.eixo===0?0:2)+(c.x>0?0:1);gs[i]-=o.pnBaixa[k]||0});
+ const gs=C.map(c=>{const w=toW(o,c.x,c.z);return chaoAlt(w.x,w.z)});
+ {const pn=o.pnId===o.busId&&o.pn,nE=E.ax.length;C.forEach((c,i)=>{let dr=0,ach=1;if(pn){const L=pn.filter(q=>q.e===c.eixo&&Math.sign(q.lado)===Math.sign(c.x||1)),est=L.filter(q=>q.est).length;
+   if(est){const tudo=est>=L.length;dr=tudo?.14:.05;ach=tudo?.78:.92}}else if(o.pnBaixa&&o.pnId===o.busId){dr=o.pnBaixa[(c.eixo===0?0:2)+(c.x>0?0:1)]||0;ach=dr>.05?.82:dr?.93:1}
+  gs[i]-=dr;for(const w of c.ws){const pv=w.parent;if(pv){pv.scale.y+=(ach-pv.scale.y)*.2;pv.scale.x+=((ach<1?1.05:1)-pv.scale.x)*.2}}})}
  if(!S.cw){S.cw=gs.slice();S.g0=gs.slice()}
  const kw=Math.min(1,dt*(4+av/.25)),dcw=new Array(n);
  for(let i=0;i<n;i++){const dh=gs[i]-S.g0[i];S.g0[i]=gs[i];if(Math.abs(dh)>.05&&av>1.2&&!S.ini){if(o===G.active&&G.mode==='drive')G.shake=Math.max(G.shake||0,Math.min(.55,Math.abs(dh)*av*.22));if(dh>.08&&av*3.6>25)try{pneuBatida(o,C[i].eixo===0?(C[i].x>0?0:1):(C[i].x>0?2:3),av*3.6)}catch(e){}}
@@ -2740,9 +2743,11 @@ setTimeout(()=>getRoda2(),0);
 let RODA=null;
 async function getRoda(){if(RODA)return RODA;const r=await fetch(PASTA_ONIBUS+'roda_onibus.glb');if(!r.ok)throw new Error('roda_onibus.glb não encontrado');return RODA=await parseGLB(await r.arrayBuffer())}
 function montarRodas(root,G2,PR){const R=PR.rodas,W=RODA.nodes[0];
+ // ônibus: eixos da frente normais, 1º eixo de trás com o par virado (tração), os outros normais
+ const zsO=R.eixos.map(e=>e[0]).sort((a,b)=>b-a),grO=[];for(const z of zsO){const g=grO[grO.length-1];if(g&&g[g.length-1]-z<2.2)g.push(z);else grO.push([z])}const frO=new Set(grO[0]||[]),trO=zsO.find(z=>!frO.has(z));
  R.eixos.forEach(([z,r,exo,exi],i)=>{const k=PR.ester?PR.ester[i]:(i===0?1:0),xo=exo!==undefined?exo:R.xo,xi=exi!==undefined?exi:R.xi,sx=(xo-xi)/.6,cy=exo!==undefined?r:R.cy;
   for(const sg of [1,-1]){const piv=new THREE.Group();piv.position.set(sg*(xo+xi)/2,cy,z);root.add(piv);const sp=new THREE.Group();piv.add(sp);
-   if(RODA2){const du=!!(PR.duplos&&PR.duplos[i]),md=PR.carreta?true:PR.cam?(i===0?false:du?true:'R'):du;roda2Monta(sp,sg,r,sg*Math.abs(xo-xi)/2,md,Math.min(.36,Math.max(.26,Math.abs(xo-xi))))}else{
+   if(RODA2){const du=!!(PR.duplos&&PR.duplos[i]),md=PR.carreta?true:PR.cam?(i===0?false:du?true:'R'):(z===trO);roda2Monta(sp,sg,r,sg*Math.abs(xo-xi)/2,md,Math.min(.36,Math.max(.26,Math.abs(xo-xi))))}else{
    for(const p of W.prims){const m=new THREE.Mesh(p.g,RODA.mats[p.mi]||RODA.mats[0]);m.scale.set(sg*sx,r,r);m.castShadow=true;sp.add(m)}
    if(PR.duplos&&PR.duplos[i]){const wd=Math.abs(xo-xi),dx=-sg*(wd+.05);for(const p of W.prims){const m=new THREE.Mesh(p.g,RODA.mats[p.mi]||RODA.mats[0]);m.scale.set(-sg*sx,r,r);m.position.x=dx;m.castShadow=true;sp.add(m)}}}
    G2.wheels.push(sp);if(k){piv.userData.k=k;G2.front.push(piv)}
