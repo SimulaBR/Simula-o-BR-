@@ -291,3 +291,15 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - **Trânsito**: até 12 carros rodando pela cidade onde você está, na faixa da direita, com a mesma regra dos ônibus de NPC (freiam atrás de quem está na frente, param no semáforo, dão preferência e esperam o jogador e os jogadores online). Os ônibus de NPC também respeitam os carros. Você bate nos carros como bate nos outros veículos.
 - Luz: farol aceso à noite e luz de freio quando o carro freia.
 - Desenho leve: todos os carros de um modelo saem numa chamada só (InstancedMesh), então a quantidade quase não pesa.
+
+## Entradas das rodoviárias, Tietê e Novo Rio (11/12)
+- **Entradas mais largas em todas as 12 rodoviárias das cidades**: a boca de entrada e a de saída agora têm uns 16 m de largura e 12 m de fundo antes da cancela (antes eram ~9 m logo na esquina). A cancela foi para dentro (o ônibus termina a curva antes dela), o muro lateral começa depois da boca e a plataforma de desembarque (D1 e D2) andou 6 m para dentro. Conferido: nenhum obstáculo com colisão na boca de nenhuma delas.
+- **Tietê mais fiel**: brises horizontais de concreto nas fachadas, abóbadas de iluminação no teto, marquise das plataformas com placa "PLATAFORMAS DE EMBARQUE" e o **Metrô Portuguesa-Tietê** no elevado da Linha 1-Azul (estação, trem parado e passarela até o terminal), por cima da rua de trás. As vagas e o caminho dos ônibus não mudaram.
+- **Novo Rio mais fiel**: prédio de 4 andares com térreo de vidro, faixas brancas de laje e janelas corridas, letreiro azul "RODOVIÁRIA NOVO RIO" no alto e marquise na entrada. Os pilares azul e branco e as placas das plataformas continuam.
+- **Renomeado**: o Rodoviário clássico 09 agora se chama **G7 Viaggio 1050** (mesmo id, skins e ajustes continuam).
+
+## São Paulo cidade grande e céu mais real (11/12)
+- **São Paulo**: as quadras do centro viraram quadras cheias de prédios altos (de 16 a ~130 m, com térreo, faixas, platibanda e caixa d'água), e o anel em volta do centro (onde antes só tinha árvore) virou uma fila de arranha-céus. As rodovias continuam saindo pelos corredores do meio. Tudo numa malha só (pesa pouco) e com colisão.
+- **MASP na Av. Paulista**: quadra ao lado do Tietê, com o vão livre, os quatro pilares e as duas vigas vermelhas no alto, a caixa de vidro pendurada e placas "AV. PAULISTA".
+- Os abrigos dos pontos de ônibus do centro, o Tietê, a oficina, o posto, o depósito e os armazéns ficaram onde estavam.
+- **Céu** (gráfico alto): degradê de verdade (azul mais forte no alto, claro no horizonte), halo do sol no fim de tarde e vinheta leve nas bordas da tela. Custo praticamente zero. No gráfico leve fica como antes.
