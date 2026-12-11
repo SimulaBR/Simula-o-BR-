@@ -220,6 +220,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <div id="spdp" class="hud"><span id="spd">0</span><small>km/h</small><span id="gearS">D</span><span id="warns"></span></div>
 
 <div id="drv">
+  <div id="vozB" style="position:fixed;left:14px;bottom:200px;display:flex;gap:6px;z-index:3"><button class="sb" id="tVP" style="display:none;width:48px" aria-label="Falar perto">🎙</button><button class="sb" id="tVR" style="display:none;width:48px" aria-label="Rádio">📻</button></div>
   <div id="lrow"><button class="sb" data-a="indL" id="tIL">◀</button><button class="sb" data-a="haz" id="tHZ" aria-label="Alerta" style="color:#e74c3c">⚠</button><button class="sb" data-a="lights" id="tHL" aria-label="Farol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5C6 5 4 8 4 12s2 7 7 7c2 0 3-3 3-7s-1-7-3-7z"/><path d="M17 8h4M17 12h4M17 16h4"/></svg></button><button class="sb" data-a="indR" id="tIR">▶</button></div>
   <div id="wheel"><div id="wrim"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(20,23,27,.85)" stroke-width="13"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M8 52h26M66 52h26M50 66v27" stroke="rgba(20,23,27,.85)" stroke-width="10"/><rect x="46" y="2" width="8" height="12" rx="2" fill="#ffb020"/></svg></div><button id="horn">BUZINA</button></div>
   <div id="arrows"><div class="ped" id="sl">◀</div><div class="ped" id="sr">▶</div></div>
@@ -267,7 +268,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
     <button class="btn" id="oTime">Avançar 3 horas</button>
     <button class="btn" id="oSound">Som: ligado</button>
     <button class="btn" id="oInstall" style="display:none">📲 Instalar no celular</button>
-    <button class="btn" id="oMapa">🗺️ Mapa do mundo</button>
+    <button class="btn" id="oVoz">📻 Rádio e voz</button><button class="btn" id="oMapa">🗺️ Mapa do mundo</button>
     <button class="btn" id="oAdm" style="display:none;background:#5a3f7d">🛠 Administrador</button>
     <button class="btn" id="oTow">Chamar guincho (R$ 300)</button>
     <button class="btn" id="oSoc">⛽ Socorro: 10% de diesel (R$ 450)</button>
@@ -287,7 +288,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 134 · 10/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 136 · 11/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -297,7 +298,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-11f';
+const VERSAO='2026-12-11j';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -3600,7 +3601,7 @@ async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)}${xpOn()?' · '+(+NET.perfil.xp||0).toLocaleString('pt-BR')+' XP':''} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
  $('auSair').onclick=async()=>{await NET.sb.auth.signOut();location.reload()};$('play').style.display='';
- const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 49) · sua conta fica salva no servidor'}
+ const n=$('verNota');if(n)n.firstChild.textContent='Versão de teste 0.9 (atualização 49) · sua conta fica salva no servidor · '}
 /* primeiro veículo: escolhido no início, de graça */
 function telaPrimeiro(){const el=$('auth'),ops=Object.values(NET.cat).filter(c=>c.tipo!=='carreta'&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))&&busDef(c.id));
  el.innerHTML=`<h4>Escolha seu primeiro veículo (grátis)</h4><p class="note" style="margin:0 0 6px">Depois você compra outros e troca nas garagens (<b style="color:#ffb020">O</b> no mapa).</p>`+
@@ -3777,6 +3778,12 @@ function desenharSons(el){G.admSom=G.admSom||(G.active&&G.active.busId)||FROTA[0
   const padN=k==='troca'?'(efeito do jogo)':k==='buzina'?'buzina_forte.wav':SONS_PRONTOS.includes(pad+'_'+k)?pad+'_'+k:'(nenhum)';
   h+=`<div class="admV" data-k="${k}"><b style="min-width:190px">${nome}</b><select data-s="sel"><option value=""${!at?' selected':''}>Padrão: ${padN}</option><option value="-"${at==='-'?' selected':''}>(sem som)</option>${lst.map(x=>`<option value="${esc(x)}"${x===at?' selected':''}>${esc(nomeDe(x))}</option>`).join('')}</select>
    <button class="btn" data-s="ouvir">▶</button><label class="btn" style="cursor:pointer">📁 Enviar<input type="file" accept="audio/*,.mp3,.wav,.ogg" data-s="arq" style="display:none"></label></div>`}
+ {const pfA=motPerfil(def),vv=Math.round((C.vol==null?1:+C.vol)*100),gg=+C.grave||0;
+  h+=`<div style="border:1px solid #3a4250;border-radius:10px;padding:8px;margin:0 0 10px"><b style="font-size:17px">📍 Posição do motor</b>
+  <p class="note" style="margin:4px 0">Muda de onde o som vem e como ele soa: dianteiro (alto e áspero, perto do motorista), central (grave, embaixo do piso no meio) ou traseiro (grave, abafado e distante). De fora, o som sai do ponto do motor.</p>
+  <div class="admV"><b style="min-width:190px">Posição</b><select data-s="mpos"><option value="">Padrão (${pfA?MOTP[pfA].nome:'caminhão: sem efeito'})</option>${Object.entries(MOTP).map(([k,o])=>`<option value="${k}"${C.pos===k?' selected':''}>${o.nome}</option>`).join('')}</select></div>
+  <div class="admV"><b style="min-width:190px">Volume do motor</b><input type="range" min="0" max="150" value="${vv}" data-s="mvol" style="flex:1"><span data-s="mvv">${vv}%</span></div>
+  <div class="admV"><b style="min-width:190px">Grave</b><input type="range" min="-6" max="12" value="${gg}" data-s="mgr" style="flex:1"><span data-s="mgv">${gg>0?'+':''}${gg} dB</span></div></div>`}
  const gv=Math.round((C.giro==null?.5:C.giro)*100);
  h+=`<div class="admV"><b style="min-width:190px">Giro alto na troca</b><input type="range" min="0" max="100" value="${gv}" data-s="giro" style="flex:1"><span data-s="gv">${gv}%</span></div>
   <p class="note" style="margin:2px 0 8px">Quando troca a marcha com o motor muito acelerado, o giro dá um pico rápido antes de cair. 0% desliga o efeito.</p>
@@ -3801,6 +3808,9 @@ function desenharSons(el){G.admSom=G.admSom||(G.active&&G.active.busId)||FROTA[0
  {const rt=el.querySelector('[data-s=rtest]');if(rt){const lst=()=>(C.rpm||[]).slice().sort((a,b)=>a.r-b.r);
   rt.oninput=()=>{RPMT.x=+rt.value/100;if(!RPMT.L.length||RPMT.iv===null)rpmTeste(lst(),false);else if(RPMT.var){RPMT.var=false;rpmTeste(lst(),false)}};
   el.querySelector('[data-s=rvar]').onclick=()=>{somOuvir(null);RPMT.var=true;rpmTeste(lst(),true)}}}
+ {const ps=el.querySelector('[data-s=mpos]'),mv=el.querySelector('[data-s=mvol]'),mg=el.querySelector('[data-s=mgr]');
+  ps.onchange=()=>{if(ps.value)C.pos=ps.value;else delete C.pos};mv.oninput=()=>{C.vol=+mv.value/100;el.querySelector('[data-s=mvv]').textContent=mv.value+'%'};
+  mg.oninput=()=>{C.grave=+mg.value;el.querySelector('[data-s=mgv]').textContent=(mg.value>0?'+':'')+mg.value+' dB'}}
  const gi=el.querySelector('[data-s=giro]');gi.oninput=()=>{C.giro=+gi.value/100;el.querySelector('[data-s=gv]').textContent=gi.value+'%';aplicar()};
  el.querySelectorAll('.admV[data-k]').forEach(row=>{const k=row.dataset.k,sel=row.querySelector('[data-s=sel]');
   sel.onchange=()=>{P[k]=sel.value;if(!sel.value)delete P[k];aplicar();somOuvir(somNomes(def)[k],k==='lenta'||k==='alto')};
@@ -4653,7 +4663,7 @@ const meuId=()=>NET.user&&NET.user.id;
 function onlFlags(v){return (v.on&&v.eng<25?128:0)|(v.lights?1:0)|(v.lights===2?2:0)|(v.brk?4:0)|(v.indL?8:0)|(v.indR?16:0)|(v.haz?32:0)|(v.on?64:0)}
 function onlEstado(){const v=G.mode==='drive'?G.active:null,o=v||P,t=v&&v.trailer&&v.trailer.artic?v.trailer:null;
  return [Date.now(),+o.x.toFixed(2),+o.z.toFixed(2),+(o.h||0).toFixed(3),v?+(v.speed||0).toFixed(2):0,v?+(v.steer||0).toFixed(3):0,v?onlFlags(v):0,t?+t.h.toFixed(3):0,v?1:0]}
-function onlInfo(){const v=G.mode==='drive'?G.active:null,id=v&&v.busId;return{nome:(NET.perfil&&NET.perfil.usuario)||'Jogador',busId:id||null,pint:id?(G.pintura2[id]||{}):{}}}
+function onlInfo(){const v=G.mode==='drive'?G.active:null,id=v&&v.busId;return{nome:(NET.perfil&&NET.perfil.usuario)||'Jogador',busId:id||null,pint:id?(G.pintura2[id]||{}):{},radio:VOZ.canal||''}}
 /* ---- lista, criar, entrar e sair ---- */
 async function onlListar(){if(!NET.user)return;try{const {data,error}=await NET.sb.from('salas_lista').select('*').order('jogadores',{ascending:false}).limit(40);if(error)throw error;ONL.lista=(data||[]).filter(r=>r.jogadores>0)}catch(e){ONL.erro=netErro(e)}onlRender()}
 async function onlCriar(nome,senha,lim){try{const {data,error}=await NET.sb.rpc('criar_sala',{p_nome:nome,p_senha:senha||null,p_limite:lim});if(error)throw error;await onlConectar({id:data,nome,limite:lim,dono:meuId()});toast('Sala criada: '+nome,2200)}catch(e){toast('Não criei a sala: '+netErro(e),3500)}}
@@ -4674,16 +4684,74 @@ async function onlConectar(sala){if(ONL.sala)await onlSair();ONL.sala=sala;const
 function onlNovo(uid,meta){const p={uid,info:{},buf:[],v:null,pc:null,dc:null,cand:[]};ONL.peers.set(uid,p);onlInfoPeer(p,meta);onlPC(p);return p}
 function onlPC(p){const pc=new RTCPeerConnection({iceServers:ONL.ICE});p.pc=pc;
  pc.onicecandidate=e=>{if(e.candidate)onlEnviaSinal(p.uid,'ice',e.candidate.toJSON())};
- pc.ondatachannel=e=>onlDC(p,e.channel);
+ pc.ondatachannel=e=>onlDC(p,e.channel);pc.ontrack=e=>{try{if(e.track.kind==='audio')vozRecebe(p,e.track)}catch(_){}};
  pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'){p.falhou=true;onlHud()}}}
-function onlDC(p,dc){p.dc=dc;dc.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.i)onlInfoPeer(p,m.i);else onlRecebe(p,m)}catch(_){}};dc.onopen=()=>{dc.send(JSON.stringify({i:onlInfo()}));onlHud()};dc.onclose=()=>onlHud()}
-async function onlOferta(p){const dc=p.pc.createDataChannel('pos',{ordered:false,maxRetransmits:0});onlDC(p,dc);const of=await p.pc.createOffer();await p.pc.setLocalDescription(of);onlEnviaSinal(p.uid,'offer',p.pc.localDescription.toJSON())}
+function onlDC(p,dc){p.dc=dc;dc.onmessage=e=>{try{const m=JSON.parse(e.data);if(m&&m.vz!==undefined)vozModo(p,m.vz);else if(m.i)onlInfoPeer(p,m.i);else onlRecebe(p,m)}catch(_){}};dc.onopen=()=>{dc.send(JSON.stringify({i:onlInfo()}));onlHud()};dc.onclose=()=>onlHud()}
+async function onlOferta(p){const dc=p.pc.createDataChannel('pos',{ordered:false,maxRetransmits:0});onlDC(p,dc);try{p.vz=p.pc.addTransceiver('audio',{direction:'sendrecv'})}catch(e){}const of=await p.pc.createOffer();await p.pc.setLocalDescription(of);onlEnviaSinal(p.uid,'offer',p.pc.localDescription.toJSON())}
 function onlEnviaSinal(to,type,data){if(ONL.ch)ONL.ch.send({type:'broadcast',event:'sig',payload:{de:meuId(),to,type,data}})}
 async function onlSinal(m){let p=ONL.peers.get(m.de);if(!p)p=onlNovo(m.de,{});const pc=p.pc;
- try{if(m.type==='offer'){await pc.setRemoteDescription(m.data);const an=await pc.createAnswer();await pc.setLocalDescription(an);onlEnviaSinal(p.uid,'answer',pc.localDescription.toJSON());for(const c of p.cand.splice(0))await pc.addIceCandidate(c)}
+ try{if(m.type==='offer'){await pc.setRemoteDescription(m.data);try{const tr=pc.getTransceivers().find(t=>t.receiver&&t.receiver.track&&t.receiver.track.kind==='audio');if(tr){tr.direction='sendrecv';p.vz=tr}}catch(e){}const an=await pc.createAnswer();await pc.setLocalDescription(an);onlEnviaSinal(p.uid,'answer',pc.localDescription.toJSON());for(const c of p.cand.splice(0))await pc.addIceCandidate(c)}
   else if(m.type==='answer'){await pc.setRemoteDescription(m.data);for(const c of p.cand.splice(0))await pc.addIceCandidate(c)}
   else if(m.type==='ice'){if(pc.remoteDescription)await pc.addIceCandidate(m.data);else p.cand.push(m.data)}}catch(e){console.warn('webrtc',e)}}
-function onlTirar(p){ONL.peers.delete(p.uid);try{p.dc&&p.dc.close();p.pc&&p.pc.close()}catch(e){}if(p.v){if(p.v.trailer&&p.v.trailer.artic)tirarArtic(p.v);if(p.v.sanf){scene.remove(p.v.sanf);p.v.sanf=null}scene.remove(p.v.g);if(p.v.logoMs)for(const m of p.v.logoMs)if(m.parent)m.parent.remove(m)}}
+function onlTirar(p){ONL.peers.delete(p.uid);try{vozTira(p)}catch(e){}try{p.dc&&p.dc.close();p.pc&&p.pc.close()}catch(e){}if(p.v){if(p.v.trailer&&p.v.trailer.artic)tirarArtic(p.v);if(p.v.sanf){scene.remove(p.v.sanf);p.v.sanf=null}scene.remove(p.v.g);if(p.v.logoMs)for(const m of p.v.logoMs)if(m.parent)m.parent.remove(m)}}
+/* ==================== VOZ: falar perto e rádio ====================
+   A voz vai direto de celular para celular (mesma ligação do online); o servidor não recebe áudio.
+   🎙 Falar perto: só quem está a até 70 m ouve, e o som vem do lado do ônibus de quem fala.
+   📻 Rádio: todo mundo da sala no mesmo canal ouve, em qualquer distância, com som de rádio (chiado e clique).
+   Só manda áudio enquanto o botão está apertado (ou no microfone aberto, só a voz de perto). */
+const VOZ={mic:null,pedindo:false,modo:null,canal:(()=>{try{return localStorage.getItem('sb_radio')||''}catch(e){return''}})(),aberto:false,mudo:false,vol:{},alvos:new Set(),t:0,PERTO:70};
+async function vozMic(){if(VOZ.mic)return VOZ.mic;if(VOZ.pedindo)return null;VOZ.pedindo=true;
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});VOZ.mic=st.getAudioTracks()[0];return VOZ.mic}
+ catch(e){toast('Sem acesso ao microfone: libere o microfone para este site nas configurações do navegador',4000);return null}finally{VOZ.pedindo=false}}
+function vozClique(on){if(!AC||!G.noise)return;const t=AC.currentTime;try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=G.noise;f.type='bandpass';f.frequency.value=on?2600:1800;f.Q.value=2;g.gain.value=0;s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random());g.gain.setTargetAtTime(.16,t,.004);g.gain.setTargetAtTime(0,t+.05,.03);s.stop(t+.3)}catch(e){}}
+function vozPeerPerto(p){const me=G.mode==='drive'?G.active:P,o=p.v;if(!me||!o||!o.g||!o.g.visible)return false;return Math.hypot(o.x-me.x,o.z-me.z)<VOZ.PERTO}
+function vozAlvosCalc(){const a=new Set();if(!VOZ.modo)return a;for(const p of ONL.peers.values()){if(!p.vz||!p.vz.sender)continue;if(VOZ.modo==='radio'?(VOZ.canal&&p.info&&p.info.radio===VOZ.canal):vozPeerPerto(p))a.add(p)}return a}
+function vozEnviaModo(p,m){try{if(p.dc&&p.dc.readyState==='open')p.dc.send(JSON.stringify({vz:m}))}catch(e){}}
+function vozAplica(){const novo=vozAlvosCalc(),m=VOZ.modo?{modo:VOZ.modo,canal:VOZ.modo==='radio'?VOZ.canal:''}:null;
+ for(const p of ONL.peers.values()){const quer=novo.has(p),tinha=VOZ.alvos.has(p);if(quer===tinha)continue;try{p.vz.sender.replaceTrack(quer?VOZ.mic:null)}catch(e){}vozEnviaModo(p,quer?m:null)}
+ VOZ.alvos=novo;vozHud()}
+async function vozFalar(modo,on){if(!ONL.sala){if(on)toast('A voz funciona no online: entre numa sala (menu ☰ → Online)',3000);return}
+ if(on){if(modo==='radio'&&!VOZ.canal){toast('Escolha o canal do rádio no menu ☰ → 📻 Rádio e voz',3000);return}if(!AC)try{initAudio()}catch(e){}const mic=await vozMic();if(!mic)return;
+  if(VOZ.modo&&VOZ.modo!==modo){VOZ.modo=null;vozAplica()}VOZ.modo=modo;if(modo==='radio')vozClique(true);vozAplica()}
+ else{if(VOZ.modo!==modo)return;if(VOZ.aberto&&modo==='perto')return;if(modo==='radio')vozClique(false);VOZ.modo=null;vozAplica();if(VOZ.aberto){VOZ.modo='perto';vozAplica()}}}
+/* receber: cada jogador tem um caminho "perto" (3D, sai do ônibus dele) e um "rádio" (filtro de rádio + chiado) */
+function vozRecebe(p,track){if(!AC)try{initAudio()}catch(e){}if(!AC)return;vozTira(p);const st=new MediaStream([track]);const el=new Audio();el.muted=true;el.srcObject=st;el.play().catch(()=>{});
+ const src=AC.createMediaStreamSource(st),gP=AC.createGain(),gR=AC.createGain();gP.gain.value=0;gR.gain.value=0;
+ const pn=AC.createPanner?AC.createPanner():null;if(pn){pn.panningModel='equalpower';pn.distanceModel='inverse';pn.refDistance=6;pn.rolloffFactor=1;src.connect(gP);gP.connect(pn);pn.connect(master)}else{src.connect(gP);gP.connect(master)}
+ const hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),ws=AC.createWaveShaper();hp.type='highpass';hp.frequency.value=420;lp.type='lowpass';lp.frequency.value=2900;ws.curve=motCurva(.6);
+ src.connect(hp);hp.connect(lp);lp.connect(ws);ws.connect(gR);gR.connect(master);
+ let ch=null;if(G.noise){ch=AC.createBufferSource();ch.buffer=G.noise;ch.loop=true;const cf=AC.createBiquadFilter(),cg=AC.createGain();cf.type='bandpass';cf.frequency.value=2200;cf.Q.value=.7;cg.gain.value=0;ch.connect(cf);cf.connect(cg);cg.connect(master);ch.start();ch.cg=cg}
+ p.voz={el,src,gP,gR,pn,ch,modo:null}}
+function vozModo(p,m){if(!p.voz)return;const V=p.voz,antes=V.modo;V.modo=m&&m.modo||null;V.canal=m&&m.canal||'';
+ if(V.modo==='radio'&&V.canal===VOZ.canal&&antes!=='radio')vozClique(true);if(antes==='radio'&&V.modo!=='radio'&&V.canal!==undefined)vozClique(false);vozHud()}
+function vozTira(p){const V=p.voz;if(!V)return;try{V.el.srcObject=null;V.src.disconnect();V.gP.disconnect();V.gR.disconnect();if(V.pn)V.pn.disconnect();if(V.ch){V.ch.stop();V.ch.cg.disconnect()}}catch(e){}p.voz=null}
+function vozUpd(dt){VOZ.t-=dt;if(VOZ.t<=0){VOZ.t=.5;try{vozHud()}catch(e){}if(VOZ.modo&&ONL.sala)vozAplica()}if(!AC||!ONL.sala)return;const t=AC.currentTime;
+ for(const p of ONL.peers.values()){const V=p.voz;if(!V)continue;const vol=VOZ.mudo?0:(VOZ.vol[p.uid]==null?1:VOZ.vol[p.uid]);
+  const perto=V.modo==='perto'&&vozPeerPerto(p),radio=V.modo==='radio'&&V.canal&&V.canal===VOZ.canal;
+  V.gP.gain.setTargetAtTime(perto?1.4*vol:0,t,.05);V.gR.gain.setTargetAtTime(radio?1.6*vol:0,t,.03);if(V.ch)V.ch.cg.gain.setTargetAtTime(radio?.018*vol:0,t,.05);
+  if(V.pn&&p.v){const y=(p.v._py||0)+2;if(V.pn.positionX){V.pn.positionX.value=p.v.x;V.pn.positionY.value=y;V.pn.positionZ.value=p.v.z}else V.pn.setPosition(p.v.x,y,p.v.z)}}
+ // ouvinte na câmera (também usado pelo som do motor)
+ const L=AC.listener,cp=camera.position,f=new THREE.Vector3();camera.getWorldDirection(f);
+ if(L.positionX){L.positionX.value=cp.x;L.positionY.value=cp.y;L.positionZ.value=cp.z;L.forwardX.value=f.x;L.forwardY.value=f.y;L.forwardZ.value=f.z;L.upX.value=0;L.upY.value=1;L.upZ.value=0}else{L.setPosition(cp.x,cp.y,cp.z);L.setOrientation(f.x,f.y,f.z,0,1,0)}}
+function vozHud(){const a=$('tVP'),b=$('tVR');if(a){a.style.display=ONL.sala?'':'none';a.classList.toggle('on',VOZ.modo==='perto')}if(b){b.style.display=ONL.sala?'':'none';b.classList.toggle('on',VOZ.modo==='radio')}
+ const fal=[...ONL.peers.values()].filter(p=>p.voz&&p.voz.modo&&(p.voz.modo==='perto'?vozPeerPerto(p):p.voz.canal===VOZ.canal)).map(p=>(p.voz.modo==='radio'?'📻 ':'🎙 ')+(p.info.nome||'Jogador'));
+ let d=$('vozFala');if(!d){d=document.createElement('div');d.id='vozFala';d.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:6;background:rgba(10,12,16,.72);color:#ffc233;font:700 14px Rajdhani,Arial,sans-serif;padding:4px 12px;border-radius:12px;pointer-events:none;display:none';document.body.appendChild(d)}
+ d.textContent=fal.join(' · ');d.style.display=fal.length?'':'none'}
+function vozPainel(){let d=$('vozPn');if(d){d.remove();return}d=document.createElement('div');d.id='vozPn';d.className='card';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;max-width:92vw;width:440px;max-height:80vh;overflow:auto';
+ const ps=[...ONL.peers.values()];
+ d.innerHTML=`<div class="row"><h2 style="font-size:20px">📻 Rádio e voz</h2><button class="btn" data-v="x">Fechar</button></div>
+ <p class="note">🎙 <b>Falar perto</b>: segure o botão e quem está a até ${VOZ.PERTO} m ouve, vindo do lado do seu ônibus. 📻 <b>Rádio</b>: segure e todo mundo da sala no mesmo canal ouve, em qualquer lugar do mapa. A voz vai direto entre os celulares; o servidor não recebe áudio.</p>
+ <div class="admV"><b style="min-width:120px">Canal</b><input data-v="canal" maxlength="20" placeholder="ex.: VIACAO-SUL ou 1" value="${esc(VOZ.canal)}" style="flex:1;font-size:16px"><button class="btn pri" data-v="ok">Usar</button></div>
+ <div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="btn" data-c="${n}">${n}</button>`).join('')}<button class="btn" data-c="">Desligar rádio</button></div>
+ <div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px;margin-top:8px"><button class="btn" data-v="aberto">${VOZ.aberto?'✓ ':''}Microfone aberto (só perto)</button><button class="btn" data-v="mudo">${VOZ.mudo?'✓ ':''}Silenciar todos</button></div>
+ <b style="display:block;margin-top:10px">Jogadores na sala</b>${ps.length?ps.map(p=>{const v=Math.round((VOZ.vol[p.uid]==null?1:VOZ.vol[p.uid])*100);return `<div class="admV"><span style="min-width:120px">${esc(p.info.nome||'Jogador')}${p.info.radio&&p.info.radio===VOZ.canal?' 📻':''}</span><input type="range" min="0" max="150" value="${v}" data-u="${esc(p.uid)}" style="flex:1"><span>${v}%</span></div>`}).join(''):'<p class="note">Ninguém na sala ainda.</p>'}`;
+ document.body.appendChild(d);
+ const canal=c=>{VOZ.canal=String(c||'').trim().toUpperCase().slice(0,20);try{localStorage.setItem('sb_radio',VOZ.canal)}catch(e){}for(const p of ONL.peers.values())try{if(p.dc&&p.dc.readyState==='open')p.dc.send(JSON.stringify({i:onlInfo()}))}catch(e){}toast(VOZ.canal?'📻 Rádio no canal '+VOZ.canal:'Rádio desligado',1800);d.remove();vozPainel()};
+ d.querySelector('[data-v=x]').onclick=()=>d.remove();d.querySelector('[data-v=ok]').onclick=()=>canal(d.querySelector('[data-v=canal]').value);
+ d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>canal(b.dataset.c));
+ d.querySelector('[data-v=aberto]').onclick=async()=>{VOZ.aberto=!VOZ.aberto;if(VOZ.aberto){const m=await vozMic();if(!m){VOZ.aberto=false}else if(!VOZ.modo){VOZ.modo='perto';vozAplica()}}else if(VOZ.modo==='perto'){VOZ.modo=null;vozAplica()}d.remove();vozPainel()};
+ d.querySelector('[data-v=mudo]').onclick=()=>{VOZ.mudo=!VOZ.mudo;d.remove();vozPainel()};
+ d.querySelectorAll('[data-u]').forEach(r=>r.oninput=()=>{VOZ.vol[r.dataset.u]=+r.value/100;r.nextElementSibling.textContent=r.value+'%'})}
 /* ---- veículo dos outros jogadores ---- */
 function onlInfoPeer(p,i){if(!i)return;const antes=p.info.busId,pintAntes=JSON.stringify(p.info.pint||{});p.info=Object.assign({},p.info,i);
  if(p.info.busId!==antes||!p.v){onlVeiculo(p)}else if(JSON.stringify(p.info.pint||{})!==pintAntes&&p.v){p.v.pintRemote=p.info.pint;pinturaSimples(p.v)}
@@ -4698,7 +4766,7 @@ function onlRotulo(p){const v=p.v;if(!v)return;if(v.rot){v.g.remove(v.rot);v.rot
  const t=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(4,.75,1);s.renderOrder=9;s.position.set(0,(v.top||3.4)+1.3,0);v.g.add(s);v.rot=s}
 function onlRecebe(p,s){if(!Array.isArray(s))return;p.buf.push({t:performance.now(),s});if(p.buf.length>12)p.buf.shift();p.ult=performance.now()}
 const angLerp=(a,b,k)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*k};
-function onlTick(dt){if(!ONL.sala)return;const agora=performance.now();
+function onlTick(dt){try{vozUpd(dt)}catch(e){}if(!ONL.sala){if(VOZ.modo){VOZ.modo=null;VOZ.alvos=new Set()}return}const agora=performance.now();
  // envia: 10 por segundo direto; quem não tem ligação direta recebe pelo Supabase a cada 2 s
  ONL.tEnv-=dt;if(ONL.tEnv<=0){ONL.tEnv=.1;const s=JSON.stringify(onlEstado());for(const p of ONL.peers.values())if(p.dc&&p.dc.readyState==='open')try{p.dc.send(s)}catch(e){}}
  ONL.tFall-=dt;if(ONL.tFall<=0){ONL.tFall=2;if([...ONL.peers.values()].some(p=>!(p.dc&&p.dc.readyState==='open'))&&ONL.ch)ONL.ch.send({type:'broadcast',event:'pos',payload:{de:meuId(),s:onlEstado()}})}
@@ -6086,6 +6154,11 @@ $('oGraf').onclick=()=>{GFX.alto=!GFX.alto;gfxAplica();toast(GFX.alto?'Gráfico 
 $('oRain').onclick=()=>{G.rainT=G.rainT?0:1;G.wNext=4;syncRainBtn()};
 $('oTime').onclick=()=>{G.time=(G.time+3)%24;toast('Agora são '+clock(),1200)};
 $('oGear').onclick=()=>setAuto(!G.auto);
+$('oVoz').onclick=()=>{if(G.menu)toggleMenu(false);vozPainel()};
+for(const [id,modo] of [['tVP','perto'],['tVR','radio']]){const b=$(id);const dn=e=>{e.preventDefault();e.stopPropagation();vozFalar(modo,true)},up=e=>{e.preventDefault();e.stopPropagation();vozFalar(modo,false)};
+ b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)}
+addEventListener('keydown',e=>{if(e.repeat||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;if(e.code==='KeyV')vozFalar('perto',true);if(e.code==='KeyU')vozFalar('radio',true)});
+addEventListener('keyup',e=>{if(e.code==='KeyV')vozFalar('perto',false);if(e.code==='KeyU')vozFalar('radio',false)});
 $('oSound').onclick=()=>{G.sound=!G.sound;if(master)master.gain.value=G.sound?.7:0;$('oSound').textContent='Som: '+(G.sound?'ligado':'desligado')};
 $('oSoc').onclick=()=>{if(G.mode!=='drive'){toast('Entre no veículo para pedir socorro');return}const v=G.active;if(v.fuel>=15){toast('Ainda tem combustível: vá até um posto (P)');return}
  if(G.money<450){toast('Dinheiro insuficiente');return}G.money-=450;netGasto(450,'Socorro (combustível)');toggleMenu(false);toast('Socorro a caminho…',2500);
@@ -6173,6 +6246,29 @@ const SND={},SNDp={};
 function loadSnd(n){if(!n)return Promise.resolve(null);if(SNDp[n])return SNDp[n];if(n in SND)return Promise.resolve(SND[n]);
  return SNDp[n]=fetch(/^(https?:|blob:)/.test(n)?n:'sons/'+n+(n.includes('.')?'':'.mp3')).then(r=>{if(!r.ok)throw new Error(n);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej)))
   .then(b=>{SND[n]=b;delete SNDp[n];return b}).catch(e=>{delete SNDp[n];SND[n]=null;console.warn('som não carregou:',n);return null})}
+/* ---------- som do motor pela posição do motor: dianteiro (urbanos), central (Viaggio 800, G7 Viaggio 1050, Audace), traseiro (rodoviários)
+   cadeia: entrada -> grave (lowshelf) -> aspereza (highshelf + leve distorção) -> abafado (lowpass) -> volume -> posição 3D (sai do ponto do motor) */
+const MOTP={dianteiro:{nome:'Dianteiro',z:1,y:.8,x:.35,dentro:{lp:7000,gr:2,as:5,dist:.35,vol:1.15},fora:{lp:6000,gr:2,as:3,dist:.25,vol:1}},
+ central:{nome:'Central',z:0,y:.35,x:0,dentro:{lp:1500,gr:7,as:-2,dist:.08,vol:.9},fora:{lp:3200,gr:5,as:0,dist:.08,vol:1}},
+ traseiro:{nome:'Traseiro',z:-1,y:1,x:0,dentro:{lp:800,gr:6,as:-6,dist:0,vol:.85},fora:{lp:2600,gr:4,as:0,dist:.05,vol:1.05}}};
+const MOT_CENTRAL=new Set(['rodoviario_viaggio_800','rodoviario_09','rodoviario_audace']);
+function motPerfil(def){const c=(G.somCfg[def.id]||{}).pos;if(c&&MOTP[c])return c;if(def.tipo==='truck')return null;return def.tipo==='urban'?'dianteiro':MOT_CENTRAL.has(def.id)?'central':'traseiro'}
+function motCadeia(){if(MOT.cad)return MOT.cad.ent;const c={};c.ent=AC.createGain();c.gr=AC.createBiquadFilter();c.gr.type='lowshelf';c.gr.frequency.value=140;
+ c.as=AC.createBiquadFilter();c.as.type='highshelf';c.as.frequency.value=2200;c.ws=AC.createWaveShaper();c.lp=AC.createBiquadFilter();c.lp.type='lowpass';c.lp.Q.value=.5;c.lp.frequency.value=20000;
+ c.vol=AC.createGain();c.pn=AC.createPanner?AC.createPanner():null;
+ if(c.pn){c.pn.panningModel='equalpower';c.pn.distanceModel='inverse';c.pn.refDistance=4;c.pn.rolloffFactor=.7;c.pn.maxDistance=400}
+ c.ent.connect(c.gr);c.gr.connect(c.as);c.as.connect(c.ws);c.ws.connect(c.lp);c.lp.connect(c.vol);if(c.pn){c.vol.connect(c.pn);c.pn.connect(master)}else c.vol.connect(master);c.dist=-1;MOT.cad=c;return c.ent}
+function motCurva(a){const n=1024,k=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;k[i]=a>0?Math.tanh(x*(1+a*4))/Math.tanh(1+a*4):x}return k}
+const _lp=(p,x,y,z)=>{if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z)};
+function motCadeiaUpd(v,def,t){const c=MOT.cad;if(!c)return;const pf=motPerfil(def),cfg=G.somCfg[def.id]||{},dentro=G.cam===1;
+ const P=pf?MOTP[pf][dentro?'dentro':'fora']:{lp:20000,gr:0,as:0,dist:0,vol:1},vol=(cfg.vol==null?1:+cfg.vol)*P.vol*(dentro||!pf?1:2.4),gr=P.gr+(+cfg.grave||0);
+ c.lp.frequency.setTargetAtTime(P.lp,t,.15);c.gr.gain.setTargetAtTime(gr,t,.15);c.as.gain.setTargetAtTime(P.as,t,.15);c.vol.gain.setTargetAtTime(vol,t,.12);
+ if(c.dist!==P.dist){c.dist=P.dist;c.ws.curve=P.dist>0?motCurva(P.dist):null}
+ const L=AC.listener,cp=camera.position,f=new THREE.Vector3();camera.getWorldDirection(f);
+ if(L.positionX){L.positionX.value=cp.x;L.positionY.value=cp.y;L.positionZ.value=cp.z;L.forwardX.value=f.x;L.forwardY.value=f.y;L.forwardZ.value=f.z;L.upX.value=0;L.upY.value=1;L.upZ.value=0}
+ else{L.setPosition(cp.x,cp.y,cp.z);L.setOrientation(f.x,f.y,f.z,0,1,0)}
+ if(!c.pn)return;if(!pf){_lp(c.pn,cp.x,cp.y,cp.z);return}
+ const M=MOTP[pf],hl=(def.comp||12)/2,lz=M.z>0?hl-1.3:M.z<0?-hl+1.1:0,w=toW(v,M.x,lz);_lp(c.pn,w.x,(v._py||0)+M.y,w.z)}
 const MOT={set:null,lenta:null,alto:null,freio:null,gl:null,ga:null,gf:null,re:null,gr:null,on:false,tOn:-9,gear:0,tTroca:-9,ac:null,tAc:-9,rd:null,tRd:-9,thr0:0};
 const SOM_MOTOR=null;
 /* sons configuráveis pelo administrador (por veículo): cada parte usa um arquivo da pasta sons/ ou um enviado */
@@ -6184,9 +6280,9 @@ function somNomes(def){const c=(G.somCfg[def.id]||{}).partes||{},p=SOM_MOTOR||de
  o.giro=cf.giro;if(o.giro==null)o.giro=.5;o.key=def.id+'|'+JSON.stringify(c)+'|'+o.rpm.map(x=>x.r+'@'+x.u).join();return o}  /* null = som de cada veículo (o antigo, onibusN) */
 function loopSrc(buf,g,margem){const s=AC.createBufferSource();s.buffer=buf;s.loop=true;if(margem){s.loopStart=.1;s.loopEnd=buf.duration-.1}s.connect(g);s.start(0,margem?.1:0);return s}
 function motorSet(p,N){if(MOT.set===p)return;motorStop();MOT.set=p;N=N||{lenta:p+'_lenta',alto:p+'_alto',partida:p+'_partida'};
- if(!MOT.gl){MOT.gl=AC.createGain();MOT.ga=AC.createGain();MOT.gr=AC.createGain();MOT.gf=AC.createGain();for(const g of [MOT.gl,MOT.ga,MOT.gr,MOT.gf]){g.gain.value=0;g.connect(master)}}
+ if(!MOT.gl){MOT.gl=AC.createGain();MOT.ga=AC.createGain();MOT.gr=AC.createGain();MOT.gf=AC.createGain();const ent=motCadeia();for(const g of [MOT.gl,MOT.ga]){g.gain.value=0;g.connect(ent)}for(const g of [MOT.gr,MOT.gf]){g.gain.value=0;g.connect(master)}}
  const usaRpm=!!(N.rpm&&N.rpm.length);MOT.rs=[];
- if(usaRpm){if(!MOT.gm){MOT.gm=AC.createGain();MOT.gm.gain.value=1;MOT.gm.connect(master)}Promise.all(N.rpm.map(x=>loadSnd(x.u))).then(bs=>{if(MOT.set!==p)return;MOT.rs=rpmMontar(bs,N.rpm,MOT.gm)})}
+ if(usaRpm){if(!MOT.gm){MOT.gm=AC.createGain();MOT.gm.gain.value=1;MOT.gm.connect(motCadeia())}Promise.all(N.rpm.map(x=>loadSnd(x.u))).then(bs=>{if(MOT.set!==p)return;MOT.rs=rpmMontar(bs,N.rpm,MOT.gm)})}
  Promise.all([N.lenta&&!usaRpm?loadSnd(N.lenta):null,N.alto&&!usaRpm?loadSnd(N.alto):null,loadSnd('marcha_re'),loadSnd('freio_tambor')]).then(([l,a,r,f])=>{if(MOT.set!==p)return;
   if(l)MOT.lenta=loopSrc(l,MOT.gl,true);if(a)MOT.alto=loopSrc(a,MOT.ga,true);if(r&&!MOT.re)MOT.re=loopSrc(r,MOT.gr);if(f&&!MOT.freio)MOT.freio=loopSrc(f,MOT.gf,true)});
  for(const k of ['partida','acelera','reducao','turbo','desliga','troca','buzina'])if(N[k])loadSnd(N[k])}
@@ -6205,7 +6301,7 @@ function buzina(on){BUZ.on=on;if(!AC)return;const t=AC.currentTime;
   const k=buzinaTipo(),A=BUZ_ARQ[k],b=SND[A.n];if(!b){loadSnd(A.n);BUZ.sint=true;BUZ.s=null;return}BUZ.sint=false;
   const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;s.loopStart=A.a;s.loopEnd=b.duration;g.gain.value=A.vol;s.connect(g);g.connect(master);s.start(t);Object.assign(BUZ,{s,g,t0:t,k})}
  else{BUZ.sint=false;if(!BUZ.s)return;const A=BUZ_ARQ[BUZ.k],te=Math.max(t,BUZ.t0+A.min);BUZ.g.gain.setTargetAtTime(0,te,.045);BUZ.s.stop(te+.4);BUZ.s=null}}
-function tocar(n,vol=.7,rate=1){const b=SND[n];if(!b){loadSnd(n);return null}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(master);s.start();return {s,g,fim:AC.currentTime+b.duration/rate}}
+function tocar(n,vol=.7,rate=1,dest){const b=SND[n];if(!b){loadSnd(n);return null}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(dest||master);s.start();return {s,g,fim:AC.currentTime+b.duration/rate}}
 function somTroca(N){if(!AC)return;if(N&&N.troca){tocar(N.troca,.7);return}if(!G.noise)return;const t=AC.currentTime;
  try{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=G.noise;f.type='lowpass';f.frequency.value=260;g.gain.value=.16;s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random());g.gain.setTargetAtTime(0,t+.025,.025);s.stop(t+.25)}catch(e){}}
 function somPorta(){if(!AC||!G.noise)return;const t=AC.currentTime;
@@ -6213,18 +6309,18 @@ function somPorta(){if(!AC||!G.noise)return;const t=AC.currentTime;
   a.start(t,Math.random());ga.gain.setTargetAtTime(.09,t,.03);ga.gain.setTargetAtTime(0,t+.35,.15);a.stop(t+1.2)}catch(e){}}
 function audioOnibus(t){const v=G.mode==='drive'?G.active:null,bus=v&&(v.type==='bus'||v.type==='truck')&&G.model==='glb'&&v.busId,def=bus&&busDef(v.busId);
  if(!def){if(MOT.gl){for(const g of [MOT.gl,MOT.ga,MOT.gr,MOT.gf])g.gain.setTargetAtTime(0,t,.1)}MOT.on=false;return false}
- const N=somNomes(def),tom=def.tom||1;MOT.N=N;motorSet(N.key,N);
- if(v.on&&!MOT.on){MOT.tOn=t;if(N.partida)tocar(N.partida,.8,tom)}
- if(!v.on&&MOT.on){if(N.desliga&&SND[N.desliga])tocar(N.desliga,.8,tom);pararSom(MOT.ac);pararSom(MOT.rd);MOT.ac=MOT.rd=null}
+ const N=somNomes(def),tom=def.tom||1;MOT.N=N;motorSet(N.key,N);motCadeia();try{motCadeiaUpd(v,def,t)}catch(e){}
+ if(v.on&&!MOT.on){MOT.tOn=t;if(N.partida)tocar(N.partida,.8,tom,motCadeia())}
+ if(!v.on&&MOT.on){if(N.desliga&&SND[N.desliga])tocar(N.desliga,.8,tom,motCadeia());pararSom(MOT.ac);pararSom(MOT.rd);MOT.ac=MOT.rd=null}
  MOT.on=v.on;
  if(v.gear!==MOT.gear){if(v.gear>0&&MOT.gear>0&&v.on){MOT.tTroca=t;MOT.rTroca=clamp((v.rpm-750)/Math.max(1,v.redline-750),0,1);somTroca(N)}MOT.gear=v.gear}
  const liga=v.on?Math.min(1,Math.max(0,(t-MOT.tOn-((N.acelera&&SND[N.acelera])?2.6:.9))/((N.acelera&&SND[N.acelera])?.9:.6))):0;
  const r=clamp((v.rpm-750)/Math.max(1,v.redline-750),0,1),parado=1-Math.min(1,Math.max(0,(r-.02)/.12)),vel=Math.abs(v.speed);
  /* parado: pisou e soltou = ronco de acelerar; andando em giro alto e soltou = redução */
  const pisou=v.thr>.55&&MOT.thr0<=.55,soltou=v.thr<.1&&MOT.thr0>=.4;MOT.thr0=v.thr;
- if((N.acelera&&SND[N.acelera])&&v.on&&liga>=1&&pisou&&vel<.6&&t-MOT.tAc>3){pararSom(MOT.ac);MOT.ac=tocar(N.acelera,.85,tom);MOT.tAc=t}
+ if((N.acelera&&SND[N.acelera])&&v.on&&liga>=1&&pisou&&vel<.6&&t-MOT.tAc>3){pararSom(MOT.ac);MOT.ac=tocar(N.acelera,.85,tom,motCadeia());MOT.tAc=t}
  if(MOT.ac&&(t>MOT.ac.fim||vel>2)){if(vel>2)pararSom(MOT.ac);MOT.ac=null}
- if((N.reducao&&SND[N.reducao])&&v.on&&soltou&&vel>5&&r>.4&&t-MOT.tRd>5){pararSom(MOT.rd);MOT.rd=tocar(N.reducao,.8,tom*(.85+.25*r));MOT.tRd=t}
+ if((N.reducao&&SND[N.reducao])&&v.on&&soltou&&vel>5&&r>.4&&t-MOT.tRd>5){pararSom(MOT.rd);MOT.rd=tocar(N.reducao,.8,tom*(.85+.25*r),motCadeia());MOT.tRd=t}
  if(MOT.rd&&(t>MOT.rd.fim||v.thr>.35)){if(v.thr>.35)pararSom(MOT.rd);MOT.rd=null}
  /* ronco: parado e pisou (freio, freio de mão ou neutro) o giro sobe e cai ao soltar */
  const segura=vel<.6&&(v.hb||v.brk||v.gear===0||(G.auto&&v.sel==='N'));const alvoR=v.on&&liga>=1&&segura?v.thr:0;{const dtr=Math.min(.2,Math.max(0,t-(MOT.tR||t)));MOT.tR=t;const k=1-Math.exp(-dtr/(alvoR>(MOT.rev||0)?.3:.7));MOT.rev=(MOT.rev||0)+(alvoR-(MOT.rev||0))*k}const rv=MOT.rev;
@@ -6233,8 +6329,8 @@ function audioOnibus(t){const v=G.mode==='drive'?G.active:null,bus=v&&(v.type===
  if(MOT.rs&&MOT.rs.length){MOT.gl.gain.setTargetAtTime(0,t,.06);MOT.ga.gain.setTargetAtTime(0,t,.06);MOT.rpmR=rpmMix(MOT.rs,rr+pico*.25,liga*(.4+.25*rr+.3*Math.max(v.thr,rv))*resp*(umSo?.15:1),t)}else{
  MOT.gl.gain.setTargetAtTime(liga*.5*pr*(MOT.ac?.15:1),t,.06);
  MOT.ga.gain.setTargetAtTime(liga*(.22+.38*rr+.15*Math.max(v.thr,rv))*(1-pr)*resp*(umSo?.12:1),t,.05)}
- if(MOT.lenta)MOT.lenta.playbackRate.setTargetAtTime((1+.12*v.thr*pr)*tom,t,.1);
- if(MOT.alto)MOT.alto.playbackRate.setTargetAtTime((.74+.5*rr+.035*Math.max(0,v.gear)+.35*pico)*tom,t,pico?.015:.05);
+ if(MOT.lenta)MOT.lenta.playbackRate.setTargetAtTime((1+.12*v.thr*pr)*tom,t,.16);
+ if(MOT.alto)MOT.alto.playbackRate.setTargetAtTime((.74+.5*rr+.035*Math.max(0,v.gear)+.35*pico)*tom,t,pico?.015:.11);
  const re=v.on&&(v.gear<0||(G.auto&&v.sel==='R'));MOT.gr.gain.setTargetAtTime(re?.22:0,t,.03);
  /* freio: o "tambor" só quando freia andando */
  const fr=v.brk&&vel>1.2?Math.min(1,vel/14):0;MOT.gf.gain.setTargetAtTime(fr*.22,t,.12);if(MOT.freio)MOT.freio.playbackRate.setTargetAtTime(.8+.4*Math.min(1,vel/20),t,.2);

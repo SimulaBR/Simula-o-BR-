@@ -304,3 +304,18 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Os abrigos dos pontos de ônibus do centro, o Tietê, a oficina, o posto, o depósito e os armazéns ficaram onde estavam.
 - **Céu** (gráfico alto): degradê de verdade (azul mais forte no alto, claro no horizonte), halo do sol no fim de tarde e vinheta leve nas bordas da tela. Custo praticamente zero. No gráfico leve fica como antes.
 - **Correção**: os carros do trânsito agora sobem nas pontes e viadutos como os ônibus de NPC (antes podiam aparecer no nível da água embaixo da ponte) e inclinam na rampa.
+
+## Som do motor pela posição do motor (11/12)
+- Os sons de sempre (lenta, giro alto, ronco ao pisar e soltar parado, partida, redução) passam por uma cadeia nova: grave, aspereza, abafado, volume e **posição 3D** (o som sai do ponto do motor).
+- **Dianteiro** (urbanos, micros e articulados): por dentro o mais alto e áspero, vindo da frente, perto do motorista.
+- **Central** (Viaggio 800, G7 Viaggio 1050 e Audace): grave, volume médio, vindo de baixo do piso no meio do ônibus.
+- **Traseiro** (demais rodoviários): grave, abafado e distante, vindo da traseira.
+- Câmera de fora: o som sai do ponto do motor e muda de lado quando a câmera gira; de fora fica menos abafado. O ronco sobe e desce com rampa mais suave.
+- Caminhões ficam como antes.
+- **Painel do admin → Sons**: "📍 Posição do motor" (Padrão, Dianteiro, Central ou Traseiro), "Volume do motor" (0–150%) e "Grave" (−6 a +12 dB), por ônibus. Muda na hora com o motor ligado; "Salvar para todos" grava junto com os outros sons.
+
+## Rádio e voz (11/12)
+- **🎙 Falar perto** (segurar o botão, ou tecla V): quem está a até 70 m ouve, com o som vindo do lado do seu ônibus.
+- **📻 Rádio** (segurar o botão, ou tecla U): todo mundo da sala no mesmo canal ouve, em qualquer lugar do mapa, com som de rádio (chiado e clique ao apertar e soltar).
+- Menu ☰ → **📻 Rádio e voz**: escolher o canal (1 a 9 ou um código, ex.: VIACAO-SUL), microfone aberto (só voz de perto), silenciar todos e volume de cada jogador. Os botões 🎙 e 📻 só aparecem quando você está numa sala online.
+- A voz vai direto de celular para celular (a mesma ligação do online); o Supabase não recebe áudio. Só manda dados enquanto o botão está apertado.
