@@ -362,3 +362,6 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Garagem: o trucado aparece se QUALQUER carroceria do modelo estiver liberada no catálogo (ou se o jogador tiver uma); antes só aparecia se a primeira (baú) estivesse salva.
 - Carretas: o cavalo volta a dobrar até ~83° em relação à carreta andando para frente (não arrasta mais a carreta nas curvas fechadas). Canivete só dando ré e passando de ~75°, com aviso antes (~63°).
 - Luzes de longe: tirado o brilho extra (pontos de luz soltos que não batiam com as lanternas). Agora só as lanternas do próprio veículo, um pouco mais fortes à noite.
+
+## Atualização 143
+- Skins dos caminhões: além de "⬇ Baixar molde", agora tem "📤 Enviar skin" na seção do caminhão (Garagem → Pintura e ajustes, dentro do caminhão). A imagem vai direto na lataria (mesmo tamanho do molde), aparece no caminhão antes de enviar; admin envia como oficial (para todos), jogador como skin própria.
