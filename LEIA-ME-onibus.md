@@ -356,3 +356,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Carga (`prof.carga`): paletes de caixas com filme no baú; tijolo, telha, sacaria com lona ou feixes de madeira na carga seca; monte de areia/brita/minério/terra na caçamba (tomba junto).
 - Entregas dos trucados (`cgEntrega`): baú e carga seca precisam abrir portas/guardas; a empilhadeira (feita no jogo) leva palete por palete. Caçamba: retroescavadeira (feita no jogo) enche por cima; no destino bascula até o fim e o material escorre e forma monte no chão. Caçamba levantada limita a velocidade.
 - Online: portas, guardas, caçamba e carga vão no `onlInfo.mov`; empilhadeira, retroescavadeira e monte no chão vão junto da posição (`onlEstado()[9]`, `maqEstado`/`maqRemota`) e aparecem para quem está até 250 m.
+
+## Atualização 142
+- **Garagem travada (141):** a função que acha o veículo do jogador (`meuDe`) chamava ela mesma sem parar quando o jogador estava online, e a vitrine ficava vazia. Corrigido.
+- Garagem: o trucado aparece se QUALQUER carroceria do modelo estiver liberada no catálogo (ou se o jogador tiver uma); antes só aparecia se a primeira (baú) estivesse salva.
+- Carretas: o cavalo volta a dobrar até ~83° em relação à carreta andando para frente (não arrasta mais a carreta nas curvas fechadas). Canivete só dando ré e passando de ~75°, com aviso antes (~63°).
+- Luzes de longe: tirado o brilho extra (pontos de luz soltos que não batiam com as lanternas). Agora só as lanternas do próprio veículo, um pouco mais fortes à noite.
