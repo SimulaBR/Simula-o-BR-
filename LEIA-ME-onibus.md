@@ -365,3 +365,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 
 ## Atualização 143
 - Skins dos caminhões: além de "⬇ Baixar molde", agora tem "📤 Enviar skin" na seção do caminhão (Garagem → Pintura e ajustes, dentro do caminhão). A imagem vai direto na lataria (mesmo tamanho do molde), aparece no caminhão antes de enviar; admin envia como oficial (para todos), jogador como skin própria.
+
+## Atualização 144 — molde de 5 vistas nos caminhões, vidros e faróis
+- Skin dos caminhões: o molde agora é o caminhão visto de 5 lados (esquerda, direita, frente, traseira e teto). Pinte por cima, sem mudar o tamanho da imagem, e envie: o jogo encaixa a pintura na lataria. O molde antigo (a textura) continua aceito.
+- Vidros e faróis dos caminhões ficam separados da lataria por caixas: não recebem a skin nem a cor da cabine.
+- Administrador → Ajustes que valem para todos → 🪟 Vidros e faróis dos caminhões: entre no caminhão e ajuste as caixas vendo na hora. Nos trucados vale para todas as carrocerias do mesmo modelo.
+- Caixas corrigidas de fábrica nos 6 trucados (para-brisa do VW Constellation, faróis do 4144, 1620, Cargo e outros) e caixas novas para Actros, Tector, 1113, Isuzu, Stralis, Actros prancha, Kenworth e os 4 cavalos antigos.
+- Não precisa rodar SQL: o ajuste é salvo na tabela de ajustes que já existe.
+
