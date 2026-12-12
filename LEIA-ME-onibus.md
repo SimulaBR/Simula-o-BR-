@@ -383,3 +383,7 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 146
 - Botão "🚪 Abrir porta" (tecla F) com o ônibus parado, no G8 1200, Invictus 1200, G8 1800 DD e Torino 2022. A ação de portas estava desligada no jogo e o 145 não tinha como abrir a porta.
 
+## Atualização 147 — 2º lote de portas e bagageiros
+- DD Invictus (duas portas deslizando para a roda, bagageiro horizontal sobe, vertical com dobradiça), Elegance 380 e New Road 380 (porta desliza, 3 bagageiros de cada lado sobem), Viaggio 800 (porta da frente e porta do meio com poltrona de cadeirante, bagageiros sobem) e Torino VW (3 portas sanfona: subida, plataforma de cadeirante sem degraus e descida).
+- New G7 1050 tirado do jogo (lista `REMOV`, igual ao G7 1200 e ao 4 eixos).
+

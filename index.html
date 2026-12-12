@@ -288,7 +288,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 146 · 12/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 147 · 12/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -298,7 +298,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-12g';
+const VERSAO='2026-12-12h';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -3047,7 +3047,7 @@ const busDef=id=>FROTA.find(b=>b.id===id);
 /* lixeira do administrador: veículos que ninguém vê (só o administrador) */
 setInterval(()=>{try{lixoCheck()}catch(e){}},5000);
 G.lixeira=[];/* tirados do jogo (para todos, inclusive o administrador) */
-const REMOV=new Set(['rodoviario_g7','rodoviario_4e']);
+const REMOV=new Set(['rodoviario_g7','rodoviario_4e','rodoviario_new_g7_1050']);
 const naLixeira=id=>(G.lixeira||[]).includes(id),lixo=id=>REMOV.has(id)||(naLixeira(id)&&!(typeof ehAdm==='function'&&ehAdm()));
 function lixoCheck(){const v=G.active;if(!v||!v.busId||!lixo(v.busId)||G.mode!=='drive')return;const d=busDef(v.busId);if(!d)return;
  const r=NET.user&&(NET.meus||[]).find(x=>!lixo(x.modelo)&&busDef(x.modelo)&&busDef(x.modelo).tipo===d.tipo);
@@ -3055,7 +3055,7 @@ function lixoCheck(){const v=G.active;if(!v||!v.busId||!lixo(v.busId)||G.mode!==
  const alt=FROTA.find(b=>b.tipo===d.tipo&&!b.oculto&&!lixo(b.id));if(alt&&!NET.user)escolherOnibus(alt.id)}
 const ler=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 G.busSel={coach:ler('sb_onibus_rod','rodoviario_new_g7_1050'),urban:ler('sb_onibus_urb','urbano_ecoss'),truck:ler('sb_caminhao','cav_cinza')};if(!busDef(G.busSel.truck))G.busSel.truck='cav_cinza';
-if(!busDef(G.busSel.coach)||REMOV.has(G.busSel.coach))G.busSel.coach='rodoviario_new_g7_1050';if(!busDef(G.busSel.urban))G.busSel.urban='urbano_ecoss';
+if(!busDef(G.busSel.coach)||REMOV.has(G.busSel.coach))G.busSel.coach='rodoviario_g8_1200';if(!busDef(G.busSel.urban))G.busSel.urban='urbano_ecoss';
 const busOf=tipo=>tipo==='coach'?BUS:tipo==='truck'?TRUCK:BUS2;
 
 /* roda dos ônibus da frota (um arquivo só para todos) */
@@ -3380,7 +3380,19 @@ const PORTAS_CFG={
  urbano_torino_2022:[{t:'porta',tipo:'sanfona',lado:-1,z:[-1.87,-.61],y:[.36,2.68]},{t:'porta',tipo:'sanfona',lado:-1,z:[-6.48,-5.15],y:[.3,2.67]}],
  dd_g8_1800:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.9,-1.1],y:[.51,2.26]},
   {t:'bag',tipo:'sobe',lado:-1,z:[-6.41,-5.13],y:[.53,1.36]},{t:'bag',tipo:'sobe',lado:-1,z:[-9.6,-8.38],y:[.55,1.4]},
-  {t:'bag',tipo:'dobradica',lado:-1,z:[-13.36,-12.62],y:[.5,2.36]},{t:'bag',tipo:'dobradica',lado:-1,z:[-14.45,-13.55],y:[.57,1.37]}]};
+  {t:'bag',tipo:'dobradica',lado:-1,z:[-13.36,-12.62],y:[.5,2.36]},{t:'bag',tipo:'dobradica',lado:-1,z:[-14.45,-13.55],y:[.57,1.37]}],
+ dd_invictus:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.64,-.99],y:[.49,2.19]},{t:'porta',tipo:'desliza',lado:-1,z:[-6.7,-5.45],y:[.41,2.23]},
+  {t:'bag',tipo:'sobe',lado:-1,z:[-12.41,-10.89],y:[1.51,2.26]},{t:'bag',tipo:'dobradica',lado:-1,z:[-13.25,-12.62],y:[.45,2.31]}],
+ rodoviario_elegance_380:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.47,-.67],y:[.49,2.52]},
+  {t:'bag',tipo:'sobe',lado:-1,z:[-4.92,-3.47],y:[.5,1.71]},{t:'bag',tipo:'sobe',lado:-1,z:[-6.24,-5.15],y:[.48,1.71]},{t:'bag',tipo:'sobe',lado:-1,z:[-8.13,-6.45],y:[.48,1.69]},
+  {t:'bag',tipo:'sobe',lado:1,z:[-4.91,-3.69],y:[.5,1.7]},{t:'bag',tipo:'sobe',lado:1,z:[-6.34,-5.11],y:[.48,1.71]},{t:'bag',tipo:'sobe',lado:1,z:[-8.28,-6.56],y:[.49,1.71]}],
+ rodoviario_viaggio_800:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.27,-.63],y:[.48,2.56]},{t:'porta',tipo:'desliza',lado:-1,z:[-5.63,-4.61],y:[.52,2.83],assento:1},
+  {t:'bag',tipo:'sobe',lado:-1,z:[-9.92,-9.07],y:[.56,1.23]},{t:'bag',tipo:'sobe',lado:-1,z:[-11.09,-10.14],y:[.51,1.19]},
+  {t:'bag',tipo:'sobe',lado:1,z:[-9.96,-9.08],y:[.52,1.22]},{t:'bag',tipo:'sobe',lado:1,z:[-11.4,-10.14],y:[.59,1.22]}],
+ rodoviario_new_road_380:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.6,-.8],y:[.47,2.41]},
+  {t:'bag',tipo:'sobe',lado:-1,z:[-4.99,-3.77],y:[.48,1.52]},{t:'bag',tipo:'sobe',lado:-1,z:[-6.62,-5.24],y:[.47,1.52]},{t:'bag',tipo:'sobe',lado:-1,z:[-8.03,-6.89],y:[.48,1.53]},
+  {t:'bag',tipo:'sobe',lado:1,z:[-4.99,-3.76],y:[.47,1.53]},{t:'bag',tipo:'sobe',lado:1,z:[-6.63,-5.21],y:[.47,1.54]},{t:'bag',tipo:'sobe',lado:1,z:[-8.05,-6.83],y:[.45,1.54]}],
+ urbano_torino_vw:[{t:'porta',tipo:'sanfona',lado:-1,z:[-1.65,-.65],y:[.56,2.64]},{t:'porta',tipo:'sanfona',lado:-1,z:[-6.24,-5.23],y:[.53,2.66],plataforma:1},{t:'porta',tipo:'sanfona',lado:-1,z:[-10.54,-9.5],y:[.48,2.64]}]};
 /* recorta no modelo (uma vez): triângulos da casca de fora dentro da marcação viram a folha; os que cruzam a borda são cortados na linha certa */
 function portasCortar(M,cfg){const corpo=M.nodes.filter(n=>n.name==='carroceria'||n.name==='carroceria_dentro');if(!corpo.length||!cfg||!cfg.length)return;
  const ntri=n=>n.prims.reduce((a,p)=>a+((p.g.index?p.g.index.count:p.g.attributes.position.count)/3|0),0),base=corpo.reduce((a,n)=>ntri(n)>ntri(a)?n:a),tb=base.t||[0,0,0];
@@ -3447,11 +3459,12 @@ function portasMontar(v,G2,root){if(!G2.vaos||!G2.vaos.length)return;const e=x=>
    const [r1,r2]=dob(q[0],q[1],folha[0],folha[1]),[f1,f2]=dob(q[4],q[3],folha[3],folha[2]);d.mov2.dob=[[r1,r2,-s*1.38],[f1,f2,s*1.38]]}
   // o vão: caixa vista por dentro (a face de fora não aparece), com a cabine pintada
   const D=o.t==='bag'?Math.min(1.1,X-.15):(o.assento?1.1:1.05),bx=new THREE.BoxGeometry(D,h-.01,w-.01),porta=o.t!=='bag';
-  const fundo=lam(vaoTex(o.assento?'cadeirante':porta?'parede':'bag')),lado=lam(vaoTex(porta?'parede':'bag'),0xd0d0d0),piso=lam(vaoTex(porta?'piso':'bag'),0xbbbbbb),teto=lam(vaoTex(porta?'teto':'bag'));
+  const fundo=lam(vaoTex(o.assento||o.plataforma?'cadeirante':porta?'parede':'bag')),lado=lam(vaoTex(porta?'parede':'bag'),0xd0d0d0),piso=lam(vaoTex(porta?'piso':'bag'),0xbbbbbb),teto=lam(vaoTex(porta?'teto':'bag'));
   for(const m of [fundo,lado,piso,teto])m.side=THREE.BackSide;const mats=s<0?[fundo,lado,teto,piso,lado,lado]:[lado,fundo,teto,piso,lado,lado];
   const G=new THREE.Group();G.name='vaoPorta';G.visible=false;const cx=new THREE.Mesh(bx,mats);cx.position.set(s*(X-D/2),(o.Y0+o.Y1)/2,zc);cx.receiveShadow=true;G.add(cx);
   const caixa=(a,b,c,m,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),m);q.position.set(x,y,z);q.receiveShadow=true;G.add(q);return q};
-  if(porta&&!o.assento){// degraus até o piso de dentro e corrimãos nos batentes
+  if(o.plataforma){caixa(.06,.012,w-.04,ama,s*(X-.06),o.Y0+.006,zc)}
+  if(porta&&!o.assento&&!o.plataforma){// degraus até o piso de dentro e corrimãos nos batentes
    const urb=o.tipo==='sanfona',sub=urb?.32:Math.min(1.2,h*.5),nd=Math.max(1,Math.round(sub/.3)),r=sub/nd,pr=Math.min(.3,(D-.25)/nd);
    for(let k=0;k<nd;k++){const xa=X-.04-k*pr,top=o.Y0+r*(k+1);caixa(D-(X-xa),top-o.Y0,w-.04,deg,s*(xa-(D-(X-xa))/2),(o.Y0+top)/2,zc);caixa(.05,.012,w-.04,ama,s*(xa-.025),top+.006,zc)}
    for(const z of [o.Z0+.08,o.Z1-.08]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,h*.8,8),aco);p.position.set(s*(X-.12),o.Y0+h*.5,z);G.add(p)}}
