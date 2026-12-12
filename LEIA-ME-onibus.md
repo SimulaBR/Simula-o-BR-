@@ -396,3 +396,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 
 - Para-brisas e vidros traseiros marcados mantêm a curva do modelo (só as laterais ficam lisas); reflexo do vidro mais suave.
 - Viaggio 800: novo recorte da porta dianteira e da porta do meio (cadeirante), conforme a marcação nova; bagageiros mantidos.
+
+## Atualização 149 — vidros novos em todos os marcados
+- Cada marcação azul vira uma placa de vidro nova seguindo a carroceria em volta (lisa nas janelas, curva no para-brisa/traseira). Serve também para modelos com janela "de buraco" (New Road N10 360). A lataria no lugar do vidro sai; limpador fica. Pedaço que ficaria para fora da carroceria não entra.
+- Para-brisa e vidro traseiro: G7 Viaggio 1050, G6 Paradiso 1200 e New Road N10 360 (este desenhado por aproximação). Janelas laterais do New Road N10 380 14,5 m pela marcação nova.
+- Bagageiros sobem só até a linha das janelas; portas que sobem não passam do teto (porta do meio do G8 1200).
+- Logos e adesivos em cima de porta/bagageiro recortado andam com a peça.
+- Memória: modelo de ônibus que ninguém usa há mais de 1 minuto sai da memória (recarrega se precisar).
+- Nomes que aparecem no jogo vêm do catálogo do admin: renomear lá (New Road N10 360, New Road N10 380 14,5 m, G6 Paradiso 1200).
