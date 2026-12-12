@@ -349,3 +349,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
   - Garagem: "Cor da cabine" (`prof.corMat`) e "Cor da carroceria" (`prof.corMat2`).
   - `prof.carroc` decide as entregas: baú (as de sempre), carga seca (material de construção, madeira…), caçamba (areia, brita, minério; carrega muito na Mineradora), chassi sem entregas.
 - **Estradas de terra:** trilhas de pneu, mato no meio e nas beiras, pedras; atoleiro com sulcos e barro molhado brilhando e poças que refletem; rio com água correndo, espuma no vau e pedras nas margens; respingos de barro e água das rodas; capim 3D e pasto detalhado; mata fechada dos dois lados com 12 m livres (mais nas curvas). Gráfico leve: sem capim 3D e mata mais rala.
+
+## Atualização 141 — carroceria que se mexe, carga de verdade e máquinas
+- Os 19 trucados foram refeitos com as peças móveis separadas: `bau_porta_e/d` (giram na dobradiça), `guarda_e1..4`, `guarda_d1..4`, `guarda_tras` (tombam), `cacamba` (pino traseiro) + `tampa` + `cil_base/cil_e1/cil_e2` (cilindro telescópico). Portas e guardas usam o sistema de portas do jogo (grupos `rear` e `grade`). Tecla/botão T.
+- Garagem: um caminhão por modelo (`prof.grupo`) com o seletor "Carroceria"; quem tem um tem todas as carrocerias do modelo (`meuDe`). A cor da cabine vai junto na troca.
+- Carga (`prof.carga`): paletes de caixas com filme no baú; tijolo, telha, sacaria com lona ou feixes de madeira na carga seca; monte de areia/brita/minério/terra na caçamba (tomba junto).
+- Entregas dos trucados (`cgEntrega`): baú e carga seca precisam abrir portas/guardas; a empilhadeira (feita no jogo) leva palete por palete. Caçamba: retroescavadeira (feita no jogo) enche por cima; no destino bascula até o fim e o material escorre e forma monte no chão. Caçamba levantada limita a velocidade.
+- Online: portas, guardas, caçamba e carga vão no `onlInfo.mov`; empilhadeira, retroescavadeira e monte no chão vão junto da posição (`onlEstado()[9]`, `maqEstado`/`maqRemota`) e aparecem para quem está até 250 m.
