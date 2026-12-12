@@ -288,7 +288,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 145 · 12/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 146 · 12/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -298,7 +298,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-12f';
+const VERSAO='2026-12-12g';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -6511,7 +6511,7 @@ function act(a,down){
  case 'menu':if($('wmap').classList.contains('on'))abrirMapa(false);else toggleMenu();break;
  case 'mapa':abrirMapa();break;
  case 'enter':if(v)exitVeh();else{const n=nearVeh();n?enterVeh(n):toast('Chegue perto da porta de um veículo')}break;
- case 'doors':break;
+ case 'doors':if(v&&v.type==='bus'&&v.doors&&v.doors.some(d=>d.mov2&&d.grp==='main'))toggleDoors(v,'main');break;
  case 'trunk':if(v&&v.mov){movT(v);break}if(v){if(v.type==='bus'){if(v.doors&&v.doors.some(d=>d.grp==='bag'))toggleDoors(v,'bag')}else if(v.trailer){if(v.trailer.semPorta)toast('Essa carreta não tem portas: é só parar na área de descarga');else toggleDoors(v.trailer,'rear')}else toast('Sem carreta engatada')}else{const n=nearTrunk();n?toggleDoors(n.o,n.g):toast('Chegue perto do bagageiro ou da traseira da carreta')}break;
  case 'hitch':v&&v.type==='truck'?hitch(v):toast('Entre no caminhão para engatar');break;
  case 'susp':abrirSusp();break;
@@ -7023,6 +7023,7 @@ function prompts(){const out=[],add=(a,k,t)=>out.push(`<button data-a="${a}">${T
  const v=G.active,st=Math.abs(v.speed)<.4,j=G.job;
  if(!v.on)add('ign','I','Ligar motor');
  if(v.mov){const l=movRotulo(v);if(l)add('trunk','T',l)}
+ if(v.type==='bus'&&st&&v.doors&&v.doors.some(d=>d.mov2&&d.grp==='main'))add('doors','F',doorsOpen(v,'main')?'🚪 Fechar porta':'🚪 Abrir porta');
  if(v.type==='bus'&&st&&v.doors&&v.doors.some(d=>d.grp==='bag'))add('trunk','T',doorsOpen(v,'bag')?'🧳 Fechar bagageiros':'🧳 Abrir bagageiros');
  if(ONL.sala){if(PUX.meus.length||PUX.puxo.size)add('soltaCorda','X','🪢 Soltar corda');else if(pxAlvo())add('puxar','X','🪢 Puxar');}
  if(st){const c=costs(v);if(pertoDe(v,FUEL))add('act','G',G.abast&&G.abast.v===v?'Parar ('+Math.round(v.fuel)+'%)':c.fuel<5?'Tanque cheio':'Abastecer '+brl(c.fuel));if(pertoDe(v,SHOP)){add('act','G',c.fix<5?'Veículo em ordem':'Consertar '+brl(c.fix));if(v.busId&&G.model==='glb')add('susp','U','🔧 Suspensão')}}

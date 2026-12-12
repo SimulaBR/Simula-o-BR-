@@ -380,3 +380,6 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Botão "🧳 Abrir bagageiros" (tecla T) só com o ônibus parado; fecham sozinhos ao andar. Portas e bagageiros aparecem para os outros jogadores no online.
 - As marcações ficam no código (`PORTAS_CFG`), em metros a partir da frente.
 
+## Atualização 146
+- Botão "🚪 Abrir porta" (tecla F) com o ônibus parado, no G8 1200, Invictus 1200, G8 1800 DD e Torino 2022. A ação de portas estava desligada no jogo e o 145 não tinha como abrir a porta.
+
