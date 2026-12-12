@@ -373,3 +373,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Caixas corrigidas de fábrica nos 6 trucados (para-brisa do VW Constellation, faróis do 4144, 1620, Cargo e outros) e caixas novas para Actros, Tector, 1113, Isuzu, Stralis, Actros prancha, Kenworth e os 4 cavalos antigos.
 - Não precisa rodar SQL: o ajuste é salvo na tabela de ajustes que já existe.
 
+## Atualização 145 — portas e bagageiros recortados da lataria
+- G8 1200, Invictus 1200, G8 1800 DD e Torino 2022: portas e bagageiros recortados da lataria pelas marcações nas fotos (a folha leva pintura, skin e o vidro desenhado). No vão, cabine pintada: degraus com faixa amarela e corrimão nas portas, fundo escuro com malas nos bagageiros.
+- Porta da frente dos rodoviários: sai e desliza para a roda dianteira. Torino: sanfona nas duas portas do lado direito (as do lado esquerdo ficam fechadas).
+- Bagageiros: saem e deslizam para cima; os dois traseiros do DD abrem com dobradiça. Porta do meio do G8 1200 sobe como os bagageiros e mostra a poltrona para cadeirante.
+- Botão "🧳 Abrir bagageiros" (tecla T) só com o ônibus parado; fecham sozinhos ao andar. Portas e bagageiros aparecem para os outros jogadores no online.
+- As marcações ficam no código (`PORTAS_CFG`), em metros a partir da frente.
+

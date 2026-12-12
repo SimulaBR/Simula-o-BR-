@@ -288,7 +288,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 144 · 12/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 145 · 12/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -298,7 +298,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-12e';
+const VERSAO='2026-12-12f';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -3321,6 +3321,7 @@ function applyGLB(v,M,def){const PR={...def.prof};{const F=farolCfg(def.id);if(F
   else if(PR.plug&&(n.name.includes('plug')||n.name===PR.plug.no)){const Q=PR.plug,sx=Math.sign(n.t[0])||-1;if(Q.no)try{plugSepara(sp,piv,root,sx,Q.dentro||.12)}catch(e){console.warn('porta plug',e)}G2.doors.push({piv,plug:{sx,fora:Q.fora||.12,desl:(Q.larg||.9)*1.03+.05,ent:null,int:null},p0:piv.position.clone(),grp:'main',cur:0,tgt:0})}
   else if(n.name.startsWith('bau_porta'))G2.doors.push({piv,axis:'y',ang:n.name.endsWith('_e')?-2.8:2.8,grp:'rear',cur:0,tgt:0});
   else if(n.name.startsWith('guarda_'))G2.doors.push({piv,axis:n.name==='guarda_tras'?'x':'z',ang:n.name==='guarda_tras'?-1.62:(n.name[7]==='e'?-1.62:1.62),grp:'grade',cur:0,tgt:0});
+  else if(n.vao)(G2.vaos||(G2.vaos=[])).push({piv,sp,n});
   else if(n.name.startsWith('porta'))G2.doors.push({piv,axis:'y',ang:n.name.endsWith('_a')?-1.3:n.name.endsWith('_b')?1.3:1.25,grp:'main',cur:0,tgt:0});}
  if(PR.plug&&PR.plug.interior){for(const d of G2.doors)if(d.plug)d.plug.int=G2.intMesh;try{plugAjusta(root,G2,PR.plug)}catch(e){console.warn('ajuste porta',e)}}
  else if(PR.plug)try{// por dentro a casca fica cinza claro (parede e teto), não com o desenho de fora
@@ -3343,7 +3344,7 @@ function applyGLB(v,M,def){const PR={...def.prof};{const F=farolCfg(def.id);if(F
  {const sus=new THREE.Group();const keep=new Set(G2.wheels.map(w=>w.parent));for(const ch of root.children.slice())if(!keep.has(ch)){root.remove(ch);sus.add(ch)}root.add(sus);root.userData.susp=sus;aplicarSusp(v,def);try{placaAplicaV(v)}catch(e){}}
  if(def.prof.artic){v.eng5=def.prof.engate;montarArtic(v,def)}else tirarArtic(v);
  if(def.prof.rigido&&v.trailer&&!v.trailer.artic){const t=v.trailer;v.trailer=null;t.attached=null;t.speed=0;t.legs.forEach(l=>l.visible=true)}
- v.setGLB=G2;try{movMontar(v,def)}catch(e){console.warn('carroceria',e)}try{vidMontar(v,def)}catch(e){console.warn('vidros',e)}if(!v.setProc){v.setProc={glows:null,cockOff:[0,0,0],lant:null,dentro:null,corpo:null};for(const k of PKEYS)if(v.setProc[k]===undefined)v.setProc[k]=v[k]}
+ v.setGLB=G2;try{portasMontar(v,G2,root)}catch(e){console.warn('portas',e)}try{movMontar(v,def)}catch(e){console.warn('carroceria',e)}try{vidMontar(v,def)}catch(e){console.warn('vidros',e)}if(!v.setProc){v.setProc={glows:null,cockOff:[0,0,0],lant:null,dentro:null,corpo:null};for(const k of PKEYS)if(v.setProc[k]===undefined)v.setProc[k]=v[k]}
  {const cs=[];root.traverse(o=>{if(o.isMesh&&o.geometry.attributes.skinuv&&!o.userData.costas)cs.push(o)});
   if(cs.length){const base=cs[0].material,U={uTransp:{value:0},uFp:{value:new THREE.Vector3(0,-999,0)},uFd:{value:new THREE.Vector3(0,0,1)},uSkAj:{value:new THREE.Vector4(0,0,1,1)},skinMap:{value:TEX1},uSkin:{value:0},uVidro:{value:1},vidMask:{value:TEX1},uMask:{value:0},uCorpo:{value:new THREE.Color(1,1,1)},uCorpo2:{value:new THREE.Color(1,1,1)},uCorpo3:{value:new THREE.Color(1,1,1)},uCorpo4:{value:new THREE.Color(1,1,1)},vidMap:{value:TEX1},detMap:{value:TEX1},luzMap:{value:TEX1},uVid:{value:0},uDet:{value:0},uFr:{value:new THREE.Vector4()},uLt:{value:new THREE.Vector4()},uFarol:{value:0},uSetaE:{value:0},uSetaD:{value:0},uLetr:{value:0},drlMap:{value:TEX1},uDRL:{value:0}},mat=matCorpo(base,U);for(const o of cs)o.material=mat;G2.corpo={mat,orig:base.map,U};if(DETR[def.id]||def.prof.vidro||MOLDE2.has(def.id))mascaraVidro(def.id).then(t=>{U.vidMask.value=t;U.uMask.value=1}).catch(()=>{})}else G2.corpo=null}
  {const vm=new Set();root.traverse(o=>{if(o.isMesh&&o.material&&o.material.transparent&&o.material.opacity<.9&&!o.userData.logo){vm.add(o.material);if(o.material.userData.op0==null)o.material.userData.op0=o.material.opacity}});v.vidMats=[...vm]}
@@ -3366,8 +3367,108 @@ function rodaCentra(sp,piv,root){const inf=sp.children.filter(m=>m.isMesh&&m.geo
 /* consertos de modelos enviados: B10M veio com as folhas da porta abertas para dentro -> viram portas fechadas que abrem */
 function rodasSoltas(M,C){const tira=new Set(C.mats);for(const N of M.nodes)N.prims=N.prims.filter(p=>{const mt=M.mats[p.mi];return !(mt&&tira.has(mt.name))});
  const mi=M.mats.findIndex(m=>m&&tira.has(m.name));for(const [k,z] of C.eixos.entries())for(const sg of [1,-1]){const g=new THREE.BoxGeometry(C.w,C.r*2,C.r*2);M.nodes.push({name:'roda_tras_'+(sg>0?'esq':'dir')+'_'+k,t:[sg*(C.x-C.w/2),C.r,z],prims:[{g,mi:Math.max(0,mi)}]})}}
+/* ===== portas e bagageiros recortados da lataria (marcados nas fotos): a folha leva a pintura e o vidro desenhado; no vão, uma cabine pintada =====
+   z: metros a partir da frente (negativo para trás) · y: altura · lado -1 = direito (portas), 1 = esquerdo
+   tipo: desliza (sai e desliza para a roda dianteira) · sanfona (dobra ao meio, para dentro) · sobe (sai e desliza para cima) · dobradica (abre para fora) */
+const PORTAS_CFG={
+ rodoviario_g8_1200:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.95,-1.2],y:[.44,1.98]},{t:'porta',tipo:'sobe',lado:-1,z:[-5.17,-3.87],y:[.51,2.33],grp:'bag',assento:1},
+  {t:'bag',tipo:'sobe',lado:-1,z:[-6.91,-5.43],y:[.37,1.94]},{t:'bag',tipo:'sobe',lado:-1,z:[-8.46,-7.1],y:[.38,1.96]},
+  {t:'bag',tipo:'sobe',lado:1,z:[-4.89,-3.7],y:[.41,1.94]},{t:'bag',tipo:'sobe',lado:1,z:[-6.8,-5.08],y:[.44,1.94]},{t:'bag',tipo:'sobe',lado:1,z:[-8.49,-7.01],y:[.44,1.94]}],
+ rodoviario_invictus_1200:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.64,-.74],y:[.4,2.64]},
+  {t:'bag',tipo:'sobe',lado:-1,z:[-6,-4.74],y:[.46,1.54]},{t:'bag',tipo:'sobe',lado:-1,z:[-7.64,-6.21],y:[.45,1.56]},{t:'bag',tipo:'sobe',lado:-1,z:[-9.03,-7.83],y:[.45,1.53]},
+  {t:'bag',tipo:'sobe',lado:1,z:[-6.01,-4.79],y:[.44,1.5]},{t:'bag',tipo:'sobe',lado:1,z:[-7.7,-6.24],y:[.43,1.52]},{t:'bag',tipo:'sobe',lado:1,z:[-9.42,-7.9],y:[.45,1.55]}],
+ urbano_torino_2022:[{t:'porta',tipo:'sanfona',lado:-1,z:[-1.87,-.61],y:[.36,2.68]},{t:'porta',tipo:'sanfona',lado:-1,z:[-6.48,-5.15],y:[.3,2.67]}],
+ dd_g8_1800:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.9,-1.1],y:[.51,2.26]},
+  {t:'bag',tipo:'sobe',lado:-1,z:[-6.41,-5.13],y:[.53,1.36]},{t:'bag',tipo:'sobe',lado:-1,z:[-9.6,-8.38],y:[.55,1.4]},
+  {t:'bag',tipo:'dobradica',lado:-1,z:[-13.36,-12.62],y:[.5,2.36]},{t:'bag',tipo:'dobradica',lado:-1,z:[-14.45,-13.55],y:[.57,1.37]}]};
+/* recorta no modelo (uma vez): triângulos da casca de fora dentro da marcação viram a folha; os que cruzam a borda são cortados na linha certa */
+function portasCortar(M,cfg){const corpo=M.nodes.filter(n=>n.name==='carroceria'||n.name==='carroceria_dentro');if(!corpo.length||!cfg||!cfg.length)return;
+ const ntri=n=>n.prims.reduce((a,p)=>a+((p.g.index?p.g.index.count:p.g.attributes.position.count)/3|0),0),base=corpo.reduce((a,n)=>ntri(n)>ntri(a)?n:a),tb=base.t||[0,0,0];
+ // a porta antiga do modelo volta a ser lataria (a nova sai da marcação)
+ for(const n of [...M.nodes])if(n.name==='porta_frente'){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g.clone();g.translate(t[0]-tb[0],t[1]-tb[1],t[2]-tb[2]);base.prims.push({g,mi:p.mi})}M.nodes.splice(M.nodes.indexOf(n),1)}
+ let zF=-1e9;for(const n of corpo){const t=n.t||[0,0,0];for(const p of n.prims){p.g.computeBoundingBox();zF=Math.max(zF,p.g.boundingBox.max.z+t[2])}}
+ const O=cfg.map((c,i)=>({c,i,s:c.lado,Z0:zF+c.z[0],Z1:zF+c.z[1],Y0:c.y[0],Y1:c.y[1],cel:new Map(),cand:[]}));const ck=(z,y)=>Math.floor(z/.05)*100003+Math.floor(y/.05);
+ // 1ª passada: em cada quadradinho de 5 cm, qual é a superfície mais de fora
+ for(const n of corpo){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g,P=g.attributes.position.array,I=g.index?g.index.array:null,nt=(I?I.length:P.length/3)/3|0;
+  for(let q=0;q<nt;q++){const a=I?I[q*3]:q*3,b=I?I[q*3+1]:q*3+1,c=I?I[q*3+2]:q*3+2,cx=(P[a*3]+P[b*3]+P[c*3])/3+t[0],cy=(P[a*3+1]+P[b*3+1]+P[c*3+1])/3+t[1],cz=(P[a*3+2]+P[b*3+2]+P[c*3+2])/3+t[2];
+   for(const o of O){if(cz<o.Z0-.08||cz>o.Z1+.08||cy<o.Y0-.08||cy>o.Y1+.08||cx*o.s<.3)continue;const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),xs=cx*o.s,m=o.cel.get(k);if(m===undefined||xs>m)o.cel.set(k,xs);o.cand.push([n,p,q,xs,cz,cy])}}}}
+ const novos=new Map(),pecas=O.map(()=>new Map());
+ const corta=(poly,ax,v)=>{const A=[],B=[];for(let i=0;i<poly.length;i++){const Pp=poly[i],Q=poly[(i+1)%poly.length],dp=Pp[ax]-v,dq=Q[ax]-v;if(dp<=0)A.push(Pp);if(dp>=0)B.push(Pp);
+   if((dp<0&&dq>0)||(dp>0&&dq<0)){const tt=dp/(dp-dq),R=new Float64Array(Pp.length);for(let k=0;k<Pp.length;k++)R[k]=Pp[k]+(Q[k]-Pp[k])*tt;A.push(R);B.push(R)}}return[A.length>=3?A:null,B.length>=3?B:null]};
+ const usados=new Set();
+ for(const o of O){const xsv=[...o.cel.values()].sort((a,b)=>a-b);o.X=xsv.length?xsv[xsv.length>>1]:1.25;
+  const cortes=o.c.tipo==='sanfona'?[1,2,3].map(k=>o.Z0+(o.Z1-o.Z0)*k/4):[];
+  for(const [n,p,q,xs,cz,cy] of o.cand){const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),mx=o.cel.get(k);if(mx===undefined||xs<mx-.1)continue;
+   const chave=p.g.uuid+':'+q;if(usados.has(chave))continue;
+   const g=p.g,t=n.t||[0,0,0],nomes=Object.keys(g.attributes),I=g.index?g.index.array:null,ids=[0,1,2].map(j=>I?I[q*3+j]:q*3+j);
+   // o triângulo precisa estar todo na casca de fora (nada que entra no ônibus)
+   if(ids.some(i=>g.attributes.position.array[i*3]*o.s+t[0]*o.s<mx-.22))continue;
+   let mnz=1e9,mxz=-1e9,mny=1e9,mxy=-1e9;for(const i of ids){const z=g.attributes.position.array[i*3+2]+t[2],y=g.attributes.position.array[i*3+1]+t[1];mnz=Math.min(mnz,z);mxz=Math.max(mxz,z);mny=Math.min(mny,y);mxy=Math.max(mxy,y)}
+   if(mxz<=o.Z0||mnz>=o.Z1||mxy<=o.Y0||mny>=o.Y1)continue;usados.add(chave);
+   const vert=i=>{const r=[];for(const nm of nomes){const A=g.attributes[nm],s=A.itemSize;for(let c=0;c<s;c++)r.push(A.array[i*s+c]+(nm==='position'?t[c]:0))}return Float64Array.from(r)};
+   let resto=ids.map(vert);const fora=[];let a,b;
+   [a,resto]=resto?corta(resto,2,o.Z0):[null,null];if(a)fora.push(a);if(resto){[resto,b]=corta(resto,2,o.Z1);if(b)fora.push(b)}
+   if(resto){[a,resto]=corta(resto,1,o.Y0);if(a)fora.push(a)}if(resto){[resto,b]=corta(resto,1,o.Y1);if(b)fora.push(b)}
+   // tira o triângulo original
+   if(I){I[q*3+1]=I[q*3];I[q*3+2]=I[q*3];g.index.needsUpdate=true}else{const P=g.attributes.position.array;for(const j of [1,2])for(let c=0;c<3;c++)P[(q*3+j)*3+c]=P[q*9+c];g.attributes.position.needsUpdate=true}
+   const kn=p.g.uuid;if(!novos.has(kn))novos.set(kn,{n,p,nomes,sz:nomes.map(nm=>g.attributes[nm].itemSize),v:[]});const NV=novos.get(kn);
+   for(const pf of fora)for(let j=1;j+1<pf.length;j++)for(const w of [pf[0],pf[j],pf[j+1]]){const r=Float64Array.from(w);r[0]-=t[0];r[1]-=t[1];r[2]-=t[2];NV.v.push(r)}
+   if(resto){let partes=[resto];for(const zc of cortes){const nx=[];for(const pp of partes){const [lo,hi]=corta(pp,2,zc);if(lo)nx.push(lo);if(hi)nx.push(hi)}partes=nx}
+    for(const pp of partes){let mz=0;for(const w of pp)mz+=w[2];mz/=pp.length;const pn=cortes.filter(zc=>mz>zc).length,kk=pn+'|'+p.mi+'|'+nomes.join(',');
+     if(!pecas[o.i].has(kk))pecas[o.i].set(kk,{pn,mi:p.mi,nomes,sz:nomes.map(nm=>g.attributes[nm].itemSize),v:[]});const PE=pecas[o.i].get(kk);for(let j=1;j+1<pp.length;j++)PE.v.push(pp[0],pp[j],pp[j+1])}}}}
+ const monta=(nomes,sz,vs)=>{const g=new THREE.BufferGeometry(),tot=sz.reduce((a,b)=>a+b,0);let off=0;nomes.forEach((nm,k)=>{const s=sz[k],A=new Float32Array(vs.length*s);for(let i=0;i<vs.length;i++)for(let c=0;c<s;c++)A[i*s+c]=vs[i][off+c];
+   if(nm==='normal')for(let i=0;i<vs.length;i++){const l=Math.hypot(A[i*3],A[i*3+1],A[i*3+2])||1;A[i*3]/=l;A[i*3+1]/=l;A[i*3+2]/=l}g.setAttribute(nm,new THREE.BufferAttribute(A,s));off+=s});void tot;g.computeBoundingSphere();return g};
+ for(const NV of novos.values())if(NV.v.length)NV.n.prims.push({g:monta(NV.nomes,NV.sz,NV.v),mi:NV.p.mi});
+ for(const o of O){const ps=[...pecas[o.i].values()].filter(x=>x.v.length);if(!ps.length)continue;
+  M.nodes.push({name:'porta_vao'+o.i,t:[0,0,0],vao:{...o.c,s:o.s,Z0:o.Z0,Z1:o.Z1,Y0:o.Y0,Y1:o.Y1,X:o.X,zF},prims:ps.map(x=>({g:monta(x.nomes,x.sz,x.v),mi:x.mi,painel:x.pn}))})}
+ M.portasCortadas=true}
+/* depois de montar o veículo: põe cada folha no seu eixo, monta o vão pintado e registra a porta */
+const VAO_TEX={};
+function vaoTex(tipo){if(VAO_TEX[tipo])return VAO_TEX[tipo];const c=cnv(256,256),g=c.getContext('2d');
+ if(tipo==='parede'){const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#cfd2d4');gr.addColorStop(.55,'#b8bcbf');gr.addColorStop(.56,'#5b6064');gr.addColorStop(1,'#43474b');g.fillStyle=gr;g.fillRect(0,0,256,256);
+  g.fillStyle='#8f9498';g.fillRect(0,120,256,10);g.strokeStyle='#e8eaec';g.lineWidth=7;g.beginPath();g.moveTo(40,256);g.lineTo(40,40);g.lineTo(216,40);g.lineTo(216,256);g.stroke();g.strokeStyle='#9aa0a5';g.lineWidth=2;g.stroke()}
+ else if(tipo==='bag'){g.fillStyle='#3b3f44';g.fillRect(0,0,256,256);for(let i=0;i<2600;i++){const v=50+Math.random()*28|0;g.fillStyle=`rgb(${v},${v+2},${v+5})`;g.fillRect(Math.random()*256,Math.random()*256,2,2)}g.fillStyle='#2b2e32';for(let x=0;x<256;x+=64)g.fillRect(x,0,3,256)}
+ else if(tipo==='piso'){g.fillStyle='#34373b';g.fillRect(0,0,256,256);g.fillStyle='#2a2d30';for(let y=0;y<256;y+=16)g.fillRect(0,y,256,5)}
+ else if(tipo==='teto'){g.fillStyle='#d9dcde';g.fillRect(0,0,256,256);g.fillStyle='#fffbe8';g.fillRect(0,100,256,56)}
+ else if(tipo==='cadeirante'){g.fillStyle='#cfd2d4';g.fillRect(0,0,256,256);g.fillStyle='#1d5fb0';g.fillRect(64,40,128,128);g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=9;g.beginPath();g.arc(128,62,10,0,7);g.fill();
+  g.beginPath();g.moveTo(124,78);g.lineTo(120,118);g.lineTo(152,118);g.lineTo(162,146);g.stroke();g.beginPath();g.arc(118,128,26,.3,5.2);g.stroke();g.fillStyle='#5b6064';g.fillRect(0,190,256,66)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return VAO_TEX[tipo]=t}
+function portasMontar(v,G2,root){if(!G2.vaos||!G2.vaos.length)return;const e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ const lam=(map,c)=>new THREE.MeshLambertMaterial({map:map||null,color:c||0xffffff}),aco=new THREE.MeshPhongMaterial({color:0xc9ced4,specular:0xffffff,shininess:80}),ama=new THREE.MeshLambertMaterial({color:0xf2c200,emissive:0x2a2000}),deg=new THREE.MeshLambertMaterial({color:0x2c2f33});
+ for(const {piv,sp,n} of G2.vaos){const o=n.vao,s=o.s,X=o.X,w=o.Z1-o.Z0,h=o.Y1-o.Y0,zc=(o.Z0+o.Z1)/2;
+  const d={piv,grp:o.grp||(o.t==='bag'?'bag':'main'),cur:0,tgt:0,mov2:{tipo:o.tipo,s}};
+  if(o.tipo==='desliza')Object.assign(d.mov2,{fora:.09,desl:w+.06});
+  else if(o.tipo==='sobe')Object.assign(d.mov2,{fora:.07,sob:Math.max(.3,Math.min(h+.04,(G2.top||4)-o.Y1-.06))});
+  else if(o.tipo==='dobradica'){piv.position.set(s*X,0,o.Z1);sp.position.set(-s*X,0,-o.Z1);d.mov2.ang=-s*1.7}
+  else if(o.tipo==='sanfona'){// 4 folhas: as de trás dobram no batente de trás, as da frente no batente da frente
+   const q=[o.Z0,o.Z0+w/4,zc,o.Z0+w*3/4,o.Z1],pn=m=>{const p=n.prims.find(p=>p.g===m.geometry);return p?p.painel:0},ms=[...sp.children].filter(m=>m.isMesh),folha=[[],[],[],[]];for(const m of ms)folha[pn(m)].push(m);
+   const dob=(zj,zm,a,b)=>{const h1=new THREE.Group();h1.position.set(s*X,0,zj);const s1=new THREE.Group();s1.position.set(-s*X,0,-zj);h1.add(s1);for(const m of a)s1.add(m);
+    const h2=new THREE.Group();h2.position.set(s*X,0,zm);const s2=new THREE.Group();s2.position.set(-s*X,0,-zm);h2.add(s2);s1.add(h2);for(const m of b)s2.add(m);sp.add(h1);return[h1,h2]};
+   const [r1,r2]=dob(q[0],q[1],folha[0],folha[1]),[f1,f2]=dob(q[4],q[3],folha[3],folha[2]);d.mov2.dob=[[r1,r2,-s*1.38],[f1,f2,s*1.38]]}
+  // o vão: caixa vista por dentro (a face de fora não aparece), com a cabine pintada
+  const D=o.t==='bag'?Math.min(1.1,X-.15):(o.assento?1.1:1.05),bx=new THREE.BoxGeometry(D,h-.01,w-.01),porta=o.t!=='bag';
+  const fundo=lam(vaoTex(o.assento?'cadeirante':porta?'parede':'bag')),lado=lam(vaoTex(porta?'parede':'bag'),0xd0d0d0),piso=lam(vaoTex(porta?'piso':'bag'),0xbbbbbb),teto=lam(vaoTex(porta?'teto':'bag'));
+  for(const m of [fundo,lado,piso,teto])m.side=THREE.BackSide;const mats=s<0?[fundo,lado,teto,piso,lado,lado]:[lado,fundo,teto,piso,lado,lado];
+  const G=new THREE.Group();G.name='vaoPorta';G.visible=false;const cx=new THREE.Mesh(bx,mats);cx.position.set(s*(X-D/2),(o.Y0+o.Y1)/2,zc);cx.receiveShadow=true;G.add(cx);
+  const caixa=(a,b,c,m,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),m);q.position.set(x,y,z);q.receiveShadow=true;G.add(q);return q};
+  if(porta&&!o.assento){// degraus até o piso de dentro e corrimãos nos batentes
+   const urb=o.tipo==='sanfona',sub=urb?.32:Math.min(1.2,h*.5),nd=Math.max(1,Math.round(sub/.3)),r=sub/nd,pr=Math.min(.3,(D-.25)/nd);
+   for(let k=0;k<nd;k++){const xa=X-.04-k*pr,top=o.Y0+r*(k+1);caixa(D-(X-xa),top-o.Y0,w-.04,deg,s*(xa-(D-(X-xa))/2),(o.Y0+top)/2,zc);caixa(.05,.012,w-.04,ama,s*(xa-.025),top+.006,zc)}
+   for(const z of [o.Z0+.08,o.Z1-.08]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,h*.8,8),aco);p.position.set(s*(X-.12),o.Y0+h*.5,z);G.add(p)}}
+  if(o.assento){// poltrona de viagem no nível do piso, olhando para a frente
+   const ps=new THREE.MeshLambertMaterial({color:0x2a3f73}),pl=new THREE.MeshLambertMaterial({color:0x22252a}),xs=s*(X-.6),y0=o.Y0;
+   caixa(.5,.14,.5,ps,xs,y0+.45,zc);caixa(.5,.72,.14,ps,xs,y0+.86,zc-.27).rotation.x=-.18;caixa(.4,.22,.12,ps,xs,y0+1.32,zc-.33).rotation.x=-.18;caixa(.44,.4,.4,pl,xs,y0+.2,zc);
+   for(const sg of [-1,1])caixa(.06,.06,.42,pl,xs+sg*.27,y0+.64,zc-.02)}
+  if(o.t==='bag'){const cores=[0x7a1f24,0x1f3d6b,0x2e5a36,0x555555];for(let i=0;i<2;i++){const lw=.42+Math.random()*.15,lh=.55+Math.random()*.15;if(lh>h-.1)continue;caixa(.24,lh,lw,new THREE.MeshLambertMaterial({color:cores[(o.Z0*7+i)&3]}),s*(X-D+.2+i*.3),o.Y0+lh/2,zc+(i?.28:-.25)*w/1.4)}}
+  G.traverse(m=>{if(m.isMesh)m.castShadow=false});root.add(G);d.vaoG=G;G2.doors.push(d)}}
+function portaMove(d){const t=d.cur,M=d.mov2,s=M.s,e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ if(M.tipo==='desliza')d.piv.position.set(s*M.fora*e(t/.3),0,-M.desl*e((t-.3)/.7));
+ else if(M.tipo==='sobe')d.piv.position.set(s*M.fora*e(t/.25),M.sob*e((t-.25)/.75),0);
+ else if(M.tipo==='dobradica')d.piv.rotation.y=M.ang*e(t);
+ else if(M.tipo==='sanfona')for(const [h1,h2,a] of M.dob){h1.rotation.y=a*e(t);h2.rotation.y=-2*a*e(t)}
+ if(d.vaoG)d.vaoG.visible=t>.01}
 const CONSERTA={rodoviario_new_road_380:M=>rodasSoltas(M,{mats:['Material_tripo_part_2','Material_tripo_part_4','Material_tripo_part_7'],eixos:[-2.78,-4.11],r:.53,x:1.34,w:.3}),urbano_torino_b10m:M=>portasFolha(M,{x0:-1.125,x1:-.69,y0:.26,y1:2.25,xh:-1.095,sem:['Color_D04'],L:.5075,folhas:[{z0:3.795,z1:3.865,hz:3.83,dir:1,nome:'porta_frente_b'},{z0:4.81,z1:4.865,hz:4.845,dir:-1,nome:'porta_frente_a'}]})};
-function modConserta(id,M){const F=CONSERTA[String(id).replace(/_leve$/,'')];if(!F||M.consertado)return;M.consertado=true;try{F(M)}catch(e){console.warn('conserta',id,e)}}
+function modConserta(id,M){const k=String(id).replace(/_leve$/,''),F=CONSERTA[k];if(M.consertado)return;M.consertado=true;if(F)try{F(M)}catch(e){console.warn('conserta',id,e)}if(PORTAS_CFG[k]&&k===String(id))try{portasCortar(M,PORTAS_CFG[k])}catch(e){console.warn('portas',id,e)}}
 function portasFolha(M,C){const N0=M.nodes.find(n=>n.name==='carroceria')||M.nodes[0],t0=N0.t||[0,0,0];
  for(const F of C.folhas){const cru=[];let len=0;
   for(const p of N0.prims){const mt=M.mats[p.mi];if(mt&&C.sem.includes(mt.name))continue;const g=p.g,P=g.attributes.position,Nm=g.attributes.normal,U=g.attributes.uv,I=g.index,nt=(I?I.count:P.count)/3;
@@ -5101,7 +5202,7 @@ const meuId=()=>NET.user&&NET.user.id;
 function onlFlags(v){return (v.on&&v.eng<25?128:0)|(v.lights?1:0)|(v.lights===2?2:0)|(v.brk?4:0)|(v.indL?8:0)|(v.indR?16:0)|(v.haz?32:0)|(v.on?64:0)}
 function onlEstado(){const v=G.mode==='drive'?G.active:null,o=v||P,t=v&&v.trailer&&v.trailer.artic?v.trailer:null;
  return [Date.now(),+o.x.toFixed(2),+o.z.toFixed(2),+(o.h||0).toFixed(3),v?+(v.speed||0).toFixed(2):0,v?+(v.steer||0).toFixed(3):0,v?onlFlags(v):0,t?+t.h.toFixed(3):0,v?1:0,(()=>{try{return maqEstado()}catch(e){return 0}})()]}
-function onlInfo(){const v=G.mode==='drive'?G.active:null,id=v&&v.busId;return{nome:(NET.perfil&&NET.perfil.usuario)||'Jogador',busId:id||null,pint:id?(G.pintura2[id]||{}):{},radio:VOZ.canal||'',mov:(()=>{try{return movEstado(v)}catch(e){return null}})(),reb:(()=>{try{return PUX.meus.length?PUX.meus.map(l=>[l.p.uid,l.pB,l.pA,l.L]):null}catch(e){return null}})()}}
+function onlInfo(){const v=G.mode==='drive'?G.active:null,id=v&&v.busId;return{nome:(NET.perfil&&NET.perfil.usuario)||'Jogador',busId:id||null,pint:id?(G.pintura2[id]||{}):{},radio:VOZ.canal||'',pt:v&&v.doors&&v.doors.some(d=>d.mov2)?[v.doors.some(d=>d.grp==='main'&&d.tgt>0)?1:0,v.doors.some(d=>d.grp==='bag'&&d.tgt>0)?1:0]:null,mov:(()=>{try{return movEstado(v)}catch(e){return null}})(),reb:(()=>{try{return PUX.meus.length?PUX.meus.map(l=>[l.p.uid,l.pB,l.pA,l.L]):null}catch(e){return null}})()}}
 /* ---- lista, criar, entrar e sair ---- */
 async function onlListar(){if(!NET.user)return;try{const {data,error}=await NET.sb.from('salas_lista').select('*').order('jogadores',{ascending:false}).limit(40);if(error)throw error;ONL.lista=(data||[]).filter(r=>r.jogadores>0)}catch(e){ONL.erro=netErro(e)}onlRender()}
 async function onlCriar(nome,senha,lim){try{const {data,error}=await NET.sb.rpc('criar_sala',{p_nome:nome,p_senha:senha||null,p_limite:lim});if(error)throw error;await onlConectar({id:data,nome,limite:lim,dono:meuId()});toast('Sala criada: '+nome,2200)}catch(e){toast('Não criei a sala: '+netErro(e),3500)}}
@@ -5457,7 +5558,7 @@ function maqRemTira(p){const R=p.maq;if(!R)return;for(const k of ['e','r','mt','
 /* ---- veículo dos outros jogadores ---- */
 function onlInfoPeer(p,i){if(!i)return;const antes=p.info.busId,pintAntes=JSON.stringify(p.info.pint||{});p.info=Object.assign({},p.info,i);
  if(p.info.busId!==antes||!p.v){onlVeiculo(p)}else if(JSON.stringify(p.info.pint||{})!==pintAntes&&p.v){p.v.pintRemote=p.info.pint;pinturaSimples(p.v)}
- if(p.v)onlRotulo(p);if(p.v&&p.info.mov)try{movRemoto(p.v,p.info.mov)}catch(e){}}
+ if(p.v)onlRotulo(p);if(p.v&&p.info.mov)try{movRemoto(p.v,p.info.mov)}catch(e){}if(p.v&&p.info.pt&&p.v.doors)for(const d of p.v.doors)if(d.mov2)d.tgt=d.grp==='bag'?p.info.pt[1]:p.info.pt[0]}
 function onlVeiculo(p){if(p.v){if(p.v.trailer&&p.v.trailer.artic)tirarArtic(p.v);scene.remove(p.v.g);p.v=null}
  const def=p.info.busId&&busDef(p.info.busId);if(!def){p.v=null;return}
  const v=makeVehicle(def.tipo==='truck'?'truck':'bus',0x9aa3ad,true);v.remoto=true;v.pintRemote=p.info.pint||{};p.v=v;v.g.visible=false;
@@ -6381,7 +6482,7 @@ function exitVeh(){const v=G.active;if(Math.abs(v.speed)>.8){toast('Pare o veíc
 
 /* ---------- ações ---------- */
 function toggleDoors(o,grp){if(o.attached!==undefined?Math.abs(o.speed)>1.5:Math.abs(o.speed)>1.5){toast('Pare o veículo primeiro');return}
- const ds=o.doors.filter(d=>d.grp===grp);const open=!ds.some(d=>d.tgt);ds.forEach(d=>d.tgt=open?1:0);if(o.type==='bus'&&o.busId&&G.model==='glb'&&ds.length)somPorta();else blip(open?520:380,.07)}
+ const ds=o.doors.filter(d=>d.grp===grp);const open=!ds.some(d=>d.tgt);ds.forEach(d=>d.tgt=open?1:0);try{if(o===G.active)movInfo()}catch(e){}if(o.type==='bus'&&o.busId&&G.model==='glb'&&ds.length)somPorta();else blip(open?520:380,.07)}
 function hitch(v){if(v.busId&&(busDef(v.busId)||{prof:{}}).prof.rigido){toast('Este caminhão não tem engate');return}if(v.trailer){if(Math.abs(v.speed)>.5){toast('Pare para soltar a carreta');return}
   const t=v.trailer;t.attached=null;v.trailer=null;t.solto=v;for(const k in t.hm)t.hm[k].opacity=0;t.speed=0;t.legs.forEach(l=>l.visible=true);blip(300,.1);toast('Carreta solta');if(t.empty)t.dieT=4;return}
  const f=fwd(v.h),e=v.eng5!==undefined?v.eng5:-1.6,hp={x:v.x+f.x*e,z:v.z+f.z*e};let best=null,bd=3.2;
@@ -6411,7 +6512,7 @@ function act(a,down){
  case 'mapa':abrirMapa();break;
  case 'enter':if(v)exitVeh();else{const n=nearVeh();n?enterVeh(n):toast('Chegue perto da porta de um veículo')}break;
  case 'doors':break;
- case 'trunk':if(v&&v.mov){movT(v);break}if(v){if(v.type==='bus'){}else if(v.trailer){if(v.trailer.semPorta)toast('Essa carreta não tem portas: é só parar na área de descarga');else toggleDoors(v.trailer,'rear')}else toast('Sem carreta engatada')}else{const n=nearTrunk();n?toggleDoors(n.o,n.g):toast('Chegue perto do bagageiro ou da traseira da carreta')}break;
+ case 'trunk':if(v&&v.mov){movT(v);break}if(v){if(v.type==='bus'){if(v.doors&&v.doors.some(d=>d.grp==='bag'))toggleDoors(v,'bag')}else if(v.trailer){if(v.trailer.semPorta)toast('Essa carreta não tem portas: é só parar na área de descarga');else toggleDoors(v.trailer,'rear')}else toast('Sem carreta engatada')}else{const n=nearTrunk();n?toggleDoors(n.o,n.g):toast('Chegue perto do bagageiro ou da traseira da carreta')}break;
  case 'hitch':v&&v.type==='truck'?hitch(v):toast('Entre no caminhão para engatar');break;
  case 'susp':abrirSusp();break;
  case 'act':doAction();break;
@@ -6782,7 +6883,7 @@ function sync(o,dt){o.g.position.set(o.x,0,o.z);if(o.mov)try{movUpd(o,dt)}catch(
  if(o.busId&&!o.trailer&&o.g.visible&&o.glbRoot&&o.glbRoot.visible&&Math.abs(o.x)<1e4){const d=busDef(o.busId);if(d&&d.prof.artic&&MODELS[d.id+'_tras'])montarArtic(o,d)}
  if(o.corpo&&o.corpo.U.uDet.value){const U=o.corpo.U;U.uFarol.value=o.lights?(o.lights===2?1.25:.9):0;U.uSetaE.value=(o.indL||o.haz)&&G.blink?1:0;U.uSetaD.value=(o.indR||o.haz)&&G.blink?1:0;U.uLetr.value=.3+.7*clamp(1-G.day*1.4,0,1);U.uDRL.value=U.temDRL&&o.on?(o.lights?.55:.9):0}
  if(o.type==='bus'&&Math.abs(o.speed||0)>2)for(const d of o.doors)if(d.grp==='main')d.tgt=0;
- for(const d of o.doors){d.cur+=(d.tgt-d.cur)*Math.min(1,dt*3.5);if(d.plug){const t=d.cur,e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},Q=d.plug;// 30%: sai da lataria; 70%: desliza para trás
+ if(Math.abs(o.speed||0)>1.5&&o.doors.some(d=>d.grp==='bag'&&d.tgt))for(const d of o.doors)if(d.grp==='bag')d.tgt=0;for(const d of o.doors){d.cur+=(d.tgt-d.cur)*Math.min(1,dt*(d.mov2?2:3.5));if(d.mov2)portaMove(d);else if(d.plug){const t=d.cur,e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},Q=d.plug;// 30%: sai da lataria; 70%: desliza para trás
    d.piv.position.set(d.p0.x+Q.sx*Q.fora*e(t/.3),d.p0.y,d.p0.z-Q.desl*e((t-.3)/.7));if(Q.ent)Q.ent.visible=t>.015}else d.piv.rotation[d.axis]=d.cur*d.ang}
  {const dc=camera.position.distanceTo(o.g.position),fk=clamp(dc/18,1,3.6);for(const s of o.halos){s.visible=s.material.opacity>.01;if(s.visible){const b=s.userData.b0||(s.userData.b0=[s.scale.x,s.scale.y]);if(s.userData.b&&(s.userData.b[0]!==s.userData.bb0||s.userData.b[1]!==s.userData.bb1)){s.userData.b0=[s.userData.b[0],s.userData.b[1]];s.userData.bb0=s.userData.b[0];s.userData.bb1=s.userData.b[1]}s.scale.set(s.userData.b0[0]*fk,s.userData.b0[1]*fk,1)}}}
  o.spin+=(o.speed||0)*dt/.5;for(const w of o.wheels)w.rotation.x=o.spin;for(const f of o.front)f.rotation.y=(o.steer||0)*(f.userData.k!==undefined?f.userData.k:1);
@@ -6922,6 +7023,7 @@ function prompts(){const out=[],add=(a,k,t)=>out.push(`<button data-a="${a}">${T
  const v=G.active,st=Math.abs(v.speed)<.4,j=G.job;
  if(!v.on)add('ign','I','Ligar motor');
  if(v.mov){const l=movRotulo(v);if(l)add('trunk','T',l)}
+ if(v.type==='bus'&&st&&v.doors&&v.doors.some(d=>d.grp==='bag'))add('trunk','T',doorsOpen(v,'bag')?'🧳 Fechar bagageiros':'🧳 Abrir bagageiros');
  if(ONL.sala){if(PUX.meus.length||PUX.puxo.size)add('soltaCorda','X','🪢 Soltar corda');else if(pxAlvo())add('puxar','X','🪢 Puxar');}
  if(st){const c=costs(v);if(pertoDe(v,FUEL))add('act','G',G.abast&&G.abast.v===v?'Parar ('+Math.round(v.fuel)+'%)':c.fuel<5?'Tanque cheio':'Abastecer '+brl(c.fuel));if(pertoDe(v,SHOP)){add('act','G',c.fix<5?'Veículo em ordem':'Consertar '+brl(c.fix));if(v.busId&&G.model==='glb')add('susp','U','🔧 Suspensão')}}
  
