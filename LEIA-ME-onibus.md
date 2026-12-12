@@ -341,3 +341,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - **Abastecer** enche aos poucos (~25 s do vazio ao cheio), com o motor desligado; dá para parar no meio e paga só o que entrou.
 - **Meio-fio:** só avisa quando a roda sobe de verdade na calçada (não conta quebra-molas); passageiros reclamam, sem desconto. Quebra-molas também não desconta mais.
 - **Sinal vermelho:** passar da faixa com o sinal fechado = multa de R$ 150.
+
+## Atualização 140 — trucados, skins e estradas de terra caprichadas
+- **Ecoss:** a grade da frente usava o material `testes` (mesma imagem da pintura) que ficava fora da pintura; entrou em `pintaMat`.
+- **Skins nos cavalos antigos** (azul, cinza, laranja, verde): mesmo esquema de skin/molde dos outros caminhões.
+- **19 trucados novos** (`cam_mb1113_*`, `cam_mb1518_*`, `cam_mb1620_*`, `cam_mb4144_*`, `cam_cargo_*`, `cam_vwbob_*`): baú, carga seca, caçamba (1113 também caçamba curta) e chassi. Rodas originais tiradas (o jogo põe as dele), vidros e faróis separados da cabine (`vidro_cab`, `farol_cab`), ~1 MB cada.
+  - Garagem: "Cor da cabine" (`prof.corMat`) e "Cor da carroceria" (`prof.corMat2`).
+  - `prof.carroc` decide as entregas: baú (as de sempre), carga seca (material de construção, madeira…), caçamba (areia, brita, minério; carrega muito na Mineradora), chassi sem entregas.
+- **Estradas de terra:** trilhas de pneu, mato no meio e nas beiras, pedras; atoleiro com sulcos e barro molhado brilhando e poças que refletem; rio com água correndo, espuma no vau e pedras nas margens; respingos de barro e água das rodas; capim 3D e pasto detalhado; mata fechada dos dois lados com 12 m livres (mais nas curvas). Gráfico leve: sem capim 3D e mata mais rala.
