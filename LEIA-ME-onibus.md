@@ -387,3 +387,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - DD Invictus (duas portas deslizando para a roda, bagageiro horizontal sobe, vertical com dobradiça), Elegance 380 e New Road 380 (porta desliza, 3 bagageiros de cada lado sobem), Viaggio 800 (porta da frente e porta do meio com poltrona de cadeirante, bagageiros sobem) e Torino VW (3 portas sanfona: subida, plataforma de cadeirante sem degraus e descida).
 - New G7 1050 tirado do jogo (lista `REMOV`, igual ao G7 1200 e ao 4 eixos).
 
+## Atualização 148 — vidros marcados, 3º lote de portas e escondidos de volta
+- Vidros pintados de azul nas fotos (G8 1200, Invictus 1200, Elegance 380, Viaggio 800, New Road 380, Spectrum Road, G8 1800 DD, DD Invictus, DD New Road N10, Rodoviário 09 e 03; laterais, frente e traseira): a área vira vidro escuro liso, sem pintura e sem os relevos do modelo. Na porta, o vidro anda junto. Dados em `VIDROS_CFG`.
+- Portas e bagageiros: Audace, Spectrum Road, Tribus 2, DD New Road N10 (bagageiro alto abre para cima), Ecoss, Torino BYD, Mega Plus, Torino B10M, Micro Senior G6, Articulado C7, Gran Viale, Rodoviário 09, 2 eixos, New Road N10 380 14,5 m e Rodoviário 03. Bagageiros de rodoviário nos dois lados.
+- Urbanos de 3 portas: subida, plataforma de cadeirante e saída. Urbano clássico abre as portas próprias do modelo.
+- Portas e bagageiros se afastam 10 cm da lataria antes de deslizar. Peças coladas (vidros, lanternas) que caem no recorte andam com a porta.
+- Voltaram ao jogo: Urbano clássico, Rodoviário 09, "Rodoviário New Road N10 360" (antigo 2 eixos, com vidros marcados), "Rodoviário G6 Paradiso 1200" (antigo 03) e o antigo "Rodoviário 3 eixos", agora "Rodoviário New Road N10 380 14,5 m".
+
+- Para-brisas e vidros traseiros marcados mantêm a curva do modelo (só as laterais ficam lisas); reflexo do vidro mais suave.
+- Viaggio 800: novo recorte da porta dianteira e da porta do meio (cadeirante), conforme a marcação nova; bagageiros mantidos.
