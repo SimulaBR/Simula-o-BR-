@@ -499,3 +499,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Chuva no para-brisa dos exclusivos agora fica no vidro (gotas que se juntam e escorrem; andando, o vento empurra); o limpador varre.
 - Invictus DD: o pisca traseiro acende na lente branca (a mesma da ré), em âmbar; a parte âmbar de baixo não pisca mais.
 - Vem em 7 pacotes (162 a 162g). Suba **todos**.
+
+## Atualização 163 — chuva no para-brisa de verdade, NPCs com exclusivos, a pé, embarque com porta aberta, caçamba
+- Chuva: as gotas ficam em cima do próprio para-brisa de cada exclusivo (G6, G7 1050/1200, K380, Invictus DD) e o limpador do modelo apaga exatamente por onde passa.
+- NPCs usam os exclusivos com uma skin sorteada entre as do modelo (às vezes com a roda alternativa no K380).
+- A pé: o joystick aponta para onde andar em relação à câmera; o boneco vira na hora, anda e corre um pouco mais rápido; a câmera não gira junto e volta para trás dele sozinha.
+- Viagens de ônibus: os passageiros só embarcam/desembarcam com a porta aberta; as malas só com os bagageiros abertos (ônibus com bagageiro que abre). Nos pontos de ônibus urbano, também precisa abrir a porta.
+- Caçamba: bascular a caçamba carregada fora do ponto de entrega derruba a carga no chão (some em 6 s) e a entrega é perdida. (Baú e carga seca já pediam portas/guardas abertas para carregar e descarregar.)
