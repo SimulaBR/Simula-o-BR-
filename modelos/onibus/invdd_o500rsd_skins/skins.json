@@ -1,0 +1,136 @@
+{
+ "formato": "slots",
+ "padrao": "original",
+ "skins": [
+  {
+   "id": "original",
+   "nome": "Original",
+   "texturas": {},
+   "vars": {},
+   "mini": "mini_original.webp"
+  },
+  {
+   "id": "amarelinho",
+   "nome": "Amarelinho",
+   "texturas": {
+    "farbschema_pintura": "amarelinho.webp",
+    "farbschema_aro_f_alum": "aro_f_cubo_verm.jpg",
+    "farbschema_aro_t_alum": "aro_t_cubo_verm.jpg",
+    "farbschema_janelas_int": "vidro_amarelinho.webp",
+    "farbschema_parabrisa_int": "parabrisa_amarelinho_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_amarelinho_ext.webp",
+    "farbschema_cortinas": "cortina_amarelinho.jpg"
+   },
+   "vars": {},
+   "mini": "mini_amarelinho.webp"
+  },
+  {
+   "id": "expresso_itamarati",
+   "nome": "Expresso Itamarati",
+   "texturas": {
+    "farbschema_pintura": "expresso_itamarati.webp",
+    "farbschema_janelas_int": "vidro_expresso_itamarati.webp",
+    "farbschema_parabrisa_int": "parabrisa_amarelinho_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_amarelinho_ext.webp"
+   },
+   "vars": {
+    "rodas_de_aco": 1.0,
+    "sem_logo_mb_frente": 1.0
+   },
+   "mini": "mini_expresso_itamarati.webp"
+  },
+  {
+   "id": "expresso_uniao",
+   "nome": "Expresso Uniao",
+   "texturas": {
+    "farbschema_pintura": "expresso_uniao.webp",
+    "farbschema_janelas_int": "vidro_expresso_uniao.webp",
+    "farbschema_parabrisa_int": "parabrisa_amarelinho_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_amarelinho_ext.webp"
+   },
+   "vars": {
+    "rodas_de_aco": 1.0,
+    "sem_logo_mb": 1.0,
+    "sem_logo_mb_frente": 1.0
+   },
+   "mini": "mini_expresso_uniao.webp"
+  },
+  {
+   "id": "princesa_do_norte",
+   "nome": "Princesa Do Norte",
+   "texturas": {
+    "farbschema_pintura": "princesa_do_norte.webp",
+    "farbschema_janelas_int": "vidro_expresso_uniao.webp",
+    "farbschema_parabrisa_int": "parabrisa_amarelinho_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_amarelinho_ext.webp"
+   },
+   "vars": {
+    "rodas_de_aco": 1.0,
+    "sem_logo_mb_frente": 1.0
+   },
+   "mini": "mini_princesa_do_norte.webp"
+  },
+  {
+   "id": "expresso_uniao_2",
+   "nome": "Expresso Uniao 2",
+   "texturas": {
+    "farbschema_pintura": "v2_expresso_uniao.webp",
+    "farbschema_aro_f_alum": "aro_f_cubo_preto.jpg",
+    "farbschema_aro_t_alum": "aro_t_cubo_preto.jpg",
+    "farbschema_janelas_int": "vidro_expresso_uniao.webp",
+    "farbschema_parabrisa_int": "parabrisa_penha_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_penha_ext.webp"
+   },
+   "vars": {
+    "sem_logo_mb": 1.0,
+    "sem_logo_mb_frente": 1.0
+   },
+   "mini": "mini_expresso_uniao_2.webp"
+  },
+  {
+   "id": "penha",
+   "nome": "Penha",
+   "texturas": {
+    "farbschema_pintura": "penha.webp",
+    "farbschema_aro_f_alum": "aro_f_cubo_preto.jpg",
+    "farbschema_aro_t_alum": "aro_t_cubo_preto.jpg",
+    "farbschema_janelas_int": "vidro_penha.webp",
+    "farbschema_parabrisa_int": "parabrisa_penha_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_penha_ext.webp"
+   },
+   "vars": {},
+   "mini": "mini_penha.webp"
+  },
+  {
+   "id": "sampaio_frequencia",
+   "nome": "Sampaio Frequencia",
+   "texturas": {
+    "farbschema_pintura": "sampaio_frequencia.webp",
+    "farbschema_janelas_int": "vidro_sampaio_frequencia.webp",
+    "farbschema_parabrisa_int": "parabrisa_penha_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_penha_ext.webp"
+   },
+   "vars": {
+    "rodas_de_aco": 1.0,
+    "sem_logo_mb_frente": 1.0
+   },
+   "mini": "mini_sampaio_frequencia.webp"
+  },
+  {
+   "id": "sampaio_girafa",
+   "nome": "Sampaio Girafa",
+   "texturas": {
+    "farbschema_pintura": "sampaio_girafa.webp",
+    "farbschema_aro_f_alum": "aro_f_cubo_preto.jpg",
+    "farbschema_aro_t_alum": "aro_t_cubo_preto.jpg",
+    "farbschema_janelas_int": "vidro_sampaio_girafa.webp",
+    "farbschema_parabrisa_int": "parabrisa_girafa_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_girafa_ext.webp"
+   },
+   "vars": {
+    "sem_logo_mb_frente": 1.0
+   },
+   "mini": "mini_sampaio_girafa.webp"
+  }
+ ]
+}
