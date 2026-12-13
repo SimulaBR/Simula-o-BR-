@@ -469,3 +469,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 
 ## Atualização 158 — luzes do Paradiso G6
 - As lanternas e faróis do G6 (que vinham colados na lataria) foram separados pela cor da textura e agora acendem: farol, lanterna, luz de freio de cima, ré e setas.
+
+## Atualização 159 — bagageiros do K380 nos dois lados, vazados
+- Os 3 bagageiros do Paradiso G6 1200 Scania K380 foram espelhados para o lado esquerdo.
+- Sem a caixa cinza no vão: a parede de dentro do bagageiro sai no recorte, então com os dois lados abertos dá para ver de um lado ao outro (igual aos G7).
+- Só o `index.html` mudou.

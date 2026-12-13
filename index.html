@@ -293,7 +293,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 158 · 13/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 159 · 13/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -303,7 +303,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-13h';
+const VERSAO='2026-12-13i';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -3403,7 +3403,7 @@ function rodasSoltas(M,C){const tira=new Set(C.mats);for(const N of M.nodes)N.pr
    z: metros a partir da frente (negativo para trás) · y: altura · lado -1 = direito (portas), 1 = esquerdo
    tipo: desliza (sai e desliza para a roda dianteira) · sanfona (dobra ao meio, para dentro) · sobe (sai e desliza para cima) · dobradica (abre para fora) */
 const PORTAS_CFG={
- rodoviario_g6_k380:[{t:'bag',tipo:'sobe',lado:-1,z:[-8.58,-6.85],y:[.59,1.72]},{t:'bag',tipo:'sobe',lado:-1,z:[-6.62,-5.09],y:[.59,1.72]},{t:'bag',tipo:'sobe',lado:-1,z:[-4.87,-3.78],y:[.59,1.72]}],
+ rodoviario_g6_k380:[{t:'bag',tipo:'sobe',lado:-1,z:[-8.58,-6.85],y:[.59,1.72],semVao:1,atravessa:1},{t:'bag',tipo:'sobe',lado:-1,z:[-6.62,-5.09],y:[.59,1.72],semVao:1,atravessa:1},{t:'bag',tipo:'sobe',lado:-1,z:[-4.87,-3.78],y:[.59,1.72],semVao:1,atravessa:1},{t:'bag',tipo:'sobe',lado:1,z:[-8.58,-6.85],y:[.59,1.72],semVao:1,atravessa:1},{t:'bag',tipo:'sobe',lado:1,z:[-6.62,-5.09],y:[.59,1.72],semVao:1,atravessa:1},{t:'bag',tipo:'sobe',lado:1,z:[-4.87,-3.78],y:[.59,1.72],semVao:1,atravessa:1}],
  rodoviario_03:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.4,-.55],y:[.31,2.5],interior:1,semVao:1}],
  rodoviario_g8_1200:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.95,-1.2],y:[.44,1.98]},{t:'porta',tipo:'sobe',lado:-1,z:[-5.17,-3.87],y:[.51,2.33],grp:'bag',assento:1},
   {t:'bag',tipo:'sobe',lado:-1,z:[-6.91,-5.43],y:[.37,1.94]},{t:'bag',tipo:'sobe',lado:-1,z:[-8.46,-7.1],y:[.38,1.96]},
@@ -3450,22 +3450,23 @@ function portasCortar(M,cfg){const tudo=cfg&&cfg.some(c=>c.interior),corpo=M.nod
  for(const n of [...M.nodes])if(/^porta/.test(n.name)&&!n.vao){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g.clone();g.translate(t[0]-tb[0],t[1]-tb[1],t[2]-tb[2]);base.prims.push({g,mi:p.mi})}M.nodes.splice(M.nodes.indexOf(n),1)}
  let zF=-1e9;for(const n of corpo){const t=n.t||[0,0,0];for(const p of n.prims){p.g.computeBoundingBox();zF=Math.max(zF,p.g.boundingBox.max.z+t[2])}}
  const VID=cfg.filter(c=>c.t==='vidro').concat(M.__vidExtra||[]);cfg=cfg.filter(c=>c.t==='porta'||c.t==='bag');
- const O=cfg.map((c,i)=>({c,i,s:c.lado,Z0:zF+c.z[0],Z1:zF+c.z[1],Y0:c.y[0],Y1:c.y[1],cel:new Map(),cN:[],cP:[],cQ:[],cX:[],cZ:[],cY:[],topY:-1e9}));const ck=(z,y)=>Math.floor(z/.05)*100003+Math.floor(y/.05);
+ const atv=cfg.some(c=>c.atravessa),O=cfg.map((c,i)=>({c,i,s:c.lado,Z0:zF+c.z[0],Z1:zF+c.z[1],Y0:c.y[0],Y1:c.y[1],cel:new Map(),cN:[],cP:[],cQ:[],cX:[],cZ:[],cY:[],topY:-1e9}));const ck=(z,y)=>Math.floor(z/.05)*100003+Math.floor(y/.05);
  // 1ª passada: em cada quadradinho de 5 cm, qual é a superfície mais de fora
  for(const n of corpo){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g,P=g.attributes.position.array,I=g.index?g.index.array:null,nt=(I?I.length:P.length/3)/3|0;
   for(let q=0;q<nt;q++){const a=I?I[q*3]:q*3,b=I?I[q*3+1]:q*3+1,c=I?I[q*3+2]:q*3+2,cx=(P[a*3]+P[b*3]+P[c*3])/3+t[0],cy=(P[a*3+1]+P[b*3+1]+P[c*3+1])/3+t[1],cz=(P[a*3+2]+P[b*3+2]+P[c*3+2])/3+t[2];
-   for(const o of O){if(cz>o.Z0&&cz<o.Z1&&cy>o.topY&&cx*o.s>.3)o.topY=cy;if(cz<o.Z0-.08||cz>o.Z1+.08||cy<o.Y0-.08||cy>o.Y1+.08||cx*o.s<.3)continue;const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),xs=cx*o.s,m=o.cel.get(k);if(m===undefined||xs>m)o.cel.set(k,xs);o.cN.push(n);o.cP.push(p);o.cQ.push(q);o.cX.push(xs);o.cZ.push(cz);o.cY.push(cy)}}}}
+   let tz0=1e9,tz1=-1e9,ty0=1e9,ty1=-1e9;if(atv){for(const i of [a,b,c]){const z=P[i*3+2]+t[2],y=P[i*3+1]+t[1];if(z<tz0)tz0=z;if(z>tz1)tz1=z;if(y<ty0)ty0=y;if(y>ty1)ty1=y}}
+   for(const o of O){if(cz>o.Z0&&cz<o.Z1&&cy>o.topY&&cx*o.s>.3)o.topY=cy;if(o.c.atravessa?(tz1<o.Z0||tz0>o.Z1||ty1<o.Y0||ty0>o.Y1||cx*o.s<.3):(cz<o.Z0-.08||cz>o.Z1+.08||cy<o.Y0-.08||cy>o.Y1+.08||cx*o.s<.3))continue;const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),xs=cx*o.s,m=o.cel.get(k);if(m===undefined||xs>m)o.cel.set(k,xs);o.cN.push(n);o.cP.push(p);o.cQ.push(q);o.cX.push(xs);o.cZ.push(cz);o.cY.push(cy)}}}}
  const novos=new Map(),pecas=O.map(()=>new Map());
  const corta=(poly,ax,v)=>{const A=[],B=[];for(let i=0;i<poly.length;i++){const Pp=poly[i],Q=poly[(i+1)%poly.length],dp=Pp[ax]-v,dq=Q[ax]-v;if(dp<=0)A.push(Pp);if(dp>=0)B.push(Pp);
    if((dp<0&&dq>0)||(dp>0&&dq<0)){const tt=dp/(dp-dq),R=new Float64Array(Pp.length);for(let k=0;k<Pp.length;k++)R[k]=Pp[k]+(Q[k]-Pp[k])*tt;A.push(R);B.push(R)}}return[A.length>=3?A:null,B.length>=3?B:null]};
  const usados=new Set();
  for(const o of O){const xsv=[...o.cel.values()].sort((a,b)=>a-b);o.X=xsv.length?xsv[xsv.length>>1]:1.25;
   const cortes=o.c.tipo==='sanfona'?[1,2,3].map(k=>o.Z0+(o.Z1-o.Z0)*k/4):[];
-  for(let ci=0;ci<o.cP.length;ci++){const n=o.cN[ci],p=o.cP[ci],q=o.cQ[ci],xs=o.cX[ci],cz=o.cZ[ci],cy=o.cY[ci];const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),mx=o.cel.get(k);if(mx===undefined||xs<mx-.1)continue;
+  for(let ci=0;ci<o.cP.length;ci++){const n=o.cN[ci],p=o.cP[ci],q=o.cQ[ci],xs=o.cX[ci],cz=o.cZ[ci],cy=o.cY[ci];const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),mx=o.cel.get(k);if(mx===undefined||xs<mx-(o.c.atravessa?9:.1))continue;
    const chave=p.g.uuid+':'+q;if(usados.has(chave))continue;
    const g=p.g,t=n.t||[0,0,0],nomes=Object.keys(g.attributes),I=g.index?g.index.array:null,ids=[0,1,2].map(j=>I?I[q*3+j]:q*3+j);
    // o triângulo precisa estar todo na casca de fora (nada que entra no ônibus)
-   if(ids.some(i=>g.attributes.position.array[i*3]*o.s+t[0]*o.s<mx-.22))continue;
+   if(ids.some(i=>g.attributes.position.array[i*3]*o.s+t[0]*o.s<mx-(o.c.atravessa?9:.22)))continue;
    let mnz=1e9,mxz=-1e9,mny=1e9,mxy=-1e9;for(const i of ids){const z=g.attributes.position.array[i*3+2]+t[2],y=g.attributes.position.array[i*3+1]+t[1];mnz=Math.min(mnz,z);mxz=Math.max(mxz,z);mny=Math.min(mny,y);mxy=Math.max(mxy,y)}
    if(mxz<=o.Z0||mnz>=o.Z1||mxy<=o.Y0||mny>=o.Y1)continue;usados.add(chave);
    const vert=i=>{const r=[];for(const nm of nomes){const A=g.attributes[nm],s=A.itemSize;for(let c=0;c<s;c++)r.push(A.array[i*s+c]+(nm==='position'?t[c]:0))}return Float64Array.from(r)};
@@ -3476,6 +3477,7 @@ function portasCortar(M,cfg){const tudo=cfg&&cfg.some(c=>c.interior),corpo=M.nod
    if(I){I[q*3+1]=I[q*3];I[q*3+2]=I[q*3];g.index.needsUpdate=true}else{const P=g.attributes.position.array;for(const j of [1,2])for(let c=0;c<3;c++)P[(q*3+j)*3+c]=P[q*9+c];g.attributes.position.needsUpdate=true}
    const kn=p.g.uuid;if(!novos.has(kn))novos.set(kn,{n,p,nomes,sz:nomes.map(nm=>g.attributes[nm].itemSize),v:[]});const NV=novos.get(kn);
    for(const pf of fora)for(let j=1;j+1<pf.length;j++)for(const w of [pf[0],pf[j],pf[j+1]]){const r=Float64Array.from(w);r[0]-=t[0];r[1]-=t[1];r[2]-=t[2];NV.v.push(r)}
+   if(resto&&o.c.atravessa&&xs<mx-.3)resto=null;// parede de dentro do bagageiro: some (dá para ver do outro lado)
    if(resto){let partes=[resto];for(const zc of cortes){const nx=[];for(const pp of partes){const [lo,hi]=corta(pp,2,zc);if(lo)nx.push(lo);if(hi)nx.push(hi)}partes=nx}
     for(const pp of partes){let mz=0;for(const w of pp)mz+=w[2];mz/=pp.length;const pn=cortes.filter(zc=>mz>zc).length,kk=pn+'|'+p.mi+'|'+nomes.join(',');
      if(!pecas[o.i].has(kk))pecas[o.i].set(kk,{pn,mi:p.mi,nomes,sz:nomes.map(nm=>g.attributes[nm].itemSize),v:[]});const PE=pecas[o.i].get(kk);for(let j=1;j+1<pp.length;j++)PE.v.push(pp[0],pp[j],pp[j+1])}}}}
@@ -3631,7 +3633,7 @@ function suavizaNormais(M,zonas){let z0=1e9,z1=-1e9;for(const n of M.nodes){cons
   for(const [p,t] of lista){const g=p.g,P=g.attributes.position.array,N=g.attributes.normal.array;for(let v=0;v<P.length/3;v++){const x=P[v*3]+t[0],y=P[v*3+1]+t[1],z=P[v*3+2]+t[2];if(!den(z))continue;let sx=0,sy=0,sz=0;
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let l=-1;l<=1;l++){const c=cel.get(ck(x+i*C,y+j*C,z+l*C));if(c){sx+=c[0];sy+=c[1];sz+=c[2]}}
     const L=Math.hypot(sx,sy,sz);if(L<1e-9)continue;const ox=N[v*3],oy=N[v*3+1],oz=N[v*3+2];let mx=sx/L,my=sy/L,mz=sz/L;if(mx*ox+my*oy+mz*oz<-.2){mx=-mx;my=-my;mz=-mz}N[v*3]=mx;N[v*3+1]=my;N[v*3+2]=mz}g.attributes.normal.needsUpdate=true}}}
-function modConserta(id,M){const k=String(id).replace(/_leve$/,''),F=CONSERTA[k];if(M.consertado)return;M.consertado=true;{const df=busDef(k);if(df&&df.prof&&df.prof.exclusivo){if(PORTAS_CFG[k]&&k===String(id))try{portasCortar(M,PORTAS_CFG[k])}catch(e){console.warn('portas',id,e)}return}}if(NORMAIS_SUAVES[k])try{suavizaNormais(M,NORMAIS_SUAVES[k])}catch(e){console.warn('normais',e)}if(F&&!(PORTAS_CFG[k]&&k==='urbano_torino_b10m'))try{F(M)}catch(e){console.warn('conserta',id,e)}if((PORTAS_CFG[k]||vidrosDe(k))&&k===String(id))try{M.__vidExtra=vidrosDe(k)||[];portasCortar(M,PORTAS_CFG[k]||[{t:'nada'}])}catch(e){console.warn('portas',id,e)}}
+function modConserta(id,M){const k=String(id).replace(/_leve$/,''),F=CONSERTA[k];if(M.consertado)return;M.consertado=true;{const df=busDef(k);if(df&&df.prof&&df.prof.exclusivo){if(PORTAS_CFG[k]&&k===String(id))try{const cf=PORTAS_CFG[k];if(cf.some(c=>c.atravessa))for(const c of cf)portasCortar(M,[c]);else portasCortar(M,cf)}catch(e){console.warn('portas',id,e)}return}}if(NORMAIS_SUAVES[k])try{suavizaNormais(M,NORMAIS_SUAVES[k])}catch(e){console.warn('normais',e)}if(F&&!(PORTAS_CFG[k]&&k==='urbano_torino_b10m'))try{F(M)}catch(e){console.warn('conserta',id,e)}if((PORTAS_CFG[k]||vidrosDe(k))&&k===String(id))try{M.__vidExtra=vidrosDe(k)||[];portasCortar(M,PORTAS_CFG[k]||[{t:'nada'}])}catch(e){console.warn('portas',id,e)}}
 function portasFolha(M,C){const N0=M.nodes.find(n=>n.name==='carroceria')||M.nodes[0],t0=N0.t||[0,0,0];
  for(const F of C.folhas){const cru=[];let len=0;
   for(const p of N0.prims){const mt=M.mats[p.mi];if(mt&&C.sem.includes(mt.name))continue;const g=p.g,P=g.attributes.position,Nm=g.attributes.normal,U=g.attributes.uv,I=g.index,nt=(I?I.count:P.count)/3;
