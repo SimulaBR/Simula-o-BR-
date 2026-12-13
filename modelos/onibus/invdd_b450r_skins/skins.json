@@ -1,0 +1,78 @@
+{
+ "formato": "slots",
+ "padrao": "original",
+ "skins": [
+  {
+   "id": "original",
+   "nome": "Original",
+   "texturas": {},
+   "vars": {},
+   "mini": "mini_original.webp"
+  },
+  {
+   "id": "itapemirim",
+   "nome": "Itapemirim",
+   "texturas": {
+    "farbschema_pintura": "itapemirim.webp",
+    "farbschema_janelas_int": "vidro_itapemirim.webp",
+    "farbschema_aro_f_alum": "aro_f_cubo_preto.jpg",
+    "farbschema_aro_t_alum": "aro_t_cubo_preto.jpg",
+    "farbschema_parabrisa_int": "parabrisa_itapemirim_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_itapemirim_ext.webp"
+   },
+   "vars": {
+    "sem_logosVolvoLateral": 1.0,
+    "sem_logosVolvoFrontal": 1.0
+   },
+   "mini": "mini_itapemirim.webp"
+  },
+  {
+   "id": "real_expresso",
+   "nome": "Real Expresso",
+   "texturas": {
+    "farbschema_pintura": "real_expresso.webp",
+    "farbschema_janelas_int": "vidro_real_expresso.webp",
+    "farbschema_parabrisa_int": "parabrisa_realexpresso_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_realexpresso_ext.webp",
+    "farbschema_poltronas_superiores": "poltronas_real_expresso.jpg",
+    "farbschema_poltronas_inferiores": "poltronas_leito_real_expresso.jpg"
+   },
+   "vars": {
+    "sem_logosVolvoFrontal": 1.0
+   },
+   "mini": "mini_real_expresso.webp"
+  },
+  {
+   "id": "itapemirim_2",
+   "nome": "Itapemirim 2",
+   "texturas": {
+    "farbschema_pintura": "v2_itapemirim.webp",
+    "farbschema_janelas_int": "vidro_itapemirim.webp",
+    "farbschema_aro_f_alum": "aro_f_cubo_preto.jpg",
+    "farbschema_aro_t_alum": "aro_t_cubo_preto.jpg",
+    "farbschema_parabrisa_int": "parabrisa_itapemirim_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_itapemirim_ext.webp"
+   },
+   "vars": {
+    "sem_logosVolvoLateral": 1.0,
+    "sem_logosVolvoFrontal": 1.0
+   },
+   "mini": "mini_itapemirim_2.webp"
+  },
+  {
+   "id": "garcia_ficticio",
+   "nome": "Garcia Ficticio",
+   "texturas": {
+    "farbschema_pintura": "garcia.webp",
+    "farbschema_janelas_int": "vidro_garcia.webp",
+    "farbschema_parabrisa_int": "parabrisa_amarelinho_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_amarelinho_ext.webp"
+   },
+   "vars": {
+    "sem_logosVolvoLateral": 1.0,
+    "sem_logosVolvoFrontal": 1.0
+   },
+   "mini": "mini_garcia_ficticio.webp"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "formato": "slots",
+ "padrao": "original",
+ "skins": [
+  {
+   "id": "original",
+   "nome": "Original",
+   "texturas": {},
+   "vars": {},
+   "mini": "mini_original.webp"
+  },
+  {
+   "id": "itapemirim",
+   "nome": "Itapemirim",
+   "texturas": {
+    "farbschema_pintura": "itapemirim.webp",
+    "farbschema_janelas_int": "vidro_itapemirim.webp",
+    "farbschema_aro_f_alum": "aro_f_cubo_preto.jpg",
+    "farbschema_aro_t_alum": "aro_t_cubo_preto.jpg",
+    "farbschema_parabrisa_int": "parabrisa_itapemirim_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_itapemirim_ext.webp"
+   },
+   "vars": {
+    "sem_logosVolvoLateral": 1.0,
+    "sem_logosVolvoFrontal": 1.0
+   },
+   "mini": "mini_itapemirim.webp"
+  },
+  {
+   "id": "real_expresso",
+   "nome": "Real Expresso",
+   "texturas": {
+    "farbschema_pintura": "real_expresso.webp",
+    "farbschema_janelas_int": "vidro_real_expresso.webp",
+    "farbschema_parabrisa_int": "parabrisa_realexpresso_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_realexpresso_ext.webp",
+    "farbschema_poltronas_superiores": "poltronas_real_expresso.jpg",
+    "farbschema_poltronas_inferiores": "poltronas_leito_real_expresso.jpg"
+   },
+   "vars": {
+    "sem_logosVolvoFrontal": 1.0
+   },
+   "mini": "mini_real_expresso.webp"
+  },
+  {
+   "id": "expresso_adamantina",
+   "nome": "Expresso Adamantina",
+   "texturas": {
+    "farbschema_pintura": "expresso_adamantina.webp",
+    "farbschema_janelas_int": "vidro_adamantina.webp",
+    "farbschema_aro_f_alum": "aro_f_adamantina.jpg",
+    "farbschema_aro_t_alum": "aro_t_adamantina.jpg",
+    "farbschema_parabrisa_int": "parabrisa_adamantina_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_adamantina_ext.webp",
+    "farbschema_poltronas_superiores": "poltronas_adamantina.jpg",
+    "farbschema_poltronas_inferiores": "poltronas_leito_adamantina.jpg",
+    "farbschema_cortinas": "cortina_cinza.jpg"
+   },
+   "vars": {
+    "sem_logosVolvoFrontal": 1.0
+   },
+   "mini": "mini_expresso_adamantina.webp"
+  }
+ ]
+}
