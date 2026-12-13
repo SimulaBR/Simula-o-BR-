@@ -493,3 +493,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Quebra-molas com tinta que aparece de dia e de noite.
 - Placas de trânsito sempre iluminadas.
 - Guard-rail: a checagem de "tem estrada aqui" agora mede até o trecho da estrada (antes só até os pontos, e em reta comprida o guard-rail fechava entradas); folga maior na boca das entradas.
+
+## Atualização 162 — retrovisores, chuva no vidro e piscas do Invictus DD
+- Retrovisores dos exclusivos funcionam na visão da cabine: o vidro do espelho do modelo mostra uma câmera virada para trás (um espelho por quadro, imagem pequena para não pesar).
+- Chuva no para-brisa dos exclusivos agora fica no vidro (gotas que se juntam e escorrem; andando, o vento empurra); o limpador varre.
+- Invictus DD: o pisca traseiro acende na lente branca (a mesma da ré), em âmbar; a parte âmbar de baixo não pisca mais.
+- Vem em 7 pacotes (162 a 162g). Suba **todos**.
