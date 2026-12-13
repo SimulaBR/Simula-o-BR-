@@ -474,3 +474,13 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Os 3 bagageiros do Paradiso G6 1200 Scania K380 foram espelhados para o lado esquerdo.
 - Sem a caixa cinza no vão: a parede de dentro do bagageiro sai no recorte, então com os dois lados abertos dá para ver de um lado ao outro (igual aos G7).
 - Só o `index.html` mudou.
+
+## Atualização 160 — Comil Invictus DD (6 chassis), faróis, chuva no para-brisa
+- **Comil Invictus DD** em 6 versões exclusivas: Volvo B420R (no lugar do antigo "Dois andares Invictus DD", `dd_invictus`), Volvo B450R, Scania K400 6x2, Scania K440 8x2, Mercedes O500RSD e O500RSDD (`dd_invictus_*`). Skins das pastas _1 e _2 juntas em `modelos/onibus/invdd_*_skins/`.
+- Animações do modelo: porta, bagageiros dos dois lados, tampa do motor, portas da cabine, janela, banheiro, divisória do salão, maleiro interno, para-sóis e limpadores. Botões no menu ⋮.
+- Luzes do modelo acendem (farol, lanterna, freio, ré, setas). No 8x2 e no RSDD o segundo eixo dianteiro também vira.
+- Faróis de todos os exclusivos acendem em branco (antes só reforçavam a textura, quase não aparecia de dia). G7: a lente do farol também acende.
+- Janela do motorista aberta: som de fora (motor e chuva) mais alto na cabine.
+- Chuva no para-brisa na visão da cabine dos exclusivos; o limpador limpa.
+- Para aparecerem na loja online, libere os 5 novos no painel do administrador (Beta/Público).
+- Vem em vários pacotes (160 a 160h). Suba **todos**.
