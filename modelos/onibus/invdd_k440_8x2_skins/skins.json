@@ -1,0 +1,93 @@
+{
+ "formato": "slots",
+ "padrao": "original",
+ "skins": [
+  {
+   "id": "original",
+   "nome": "Original",
+   "texturas": {},
+   "vars": {},
+   "mini": "mini_original.webp"
+  },
+  {
+   "id": "gontijo",
+   "nome": "Gontijo",
+   "texturas": {
+    "farbschema_pintura": "gontijo.webp",
+    "farbschema_parabrisa_int": "parabrisa_gontijo_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_gontijo_ext.webp",
+    "farbschema_cortinas": "cortina_gontijo.jpg"
+   },
+   "vars": {
+    "sem_logosscania": 1.0,
+    "sem_logoscaniafrente_d": 1.0
+   },
+   "mini": "mini_gontijo.webp"
+  },
+  {
+   "id": "reunidas_paulista",
+   "nome": "Reunidas Paulista",
+   "texturas": {
+    "farbschema_pintura": "reunidas_paulista.webp",
+    "farbschema_janelas_int": "vidro_reunidas_paulista.webp",
+    "farbschema_parabrisa_int": "parabrisa_reunidas_p_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_reunidas_p_ext.webp",
+    "farbschema_poltronas_superiores": "poltronas_reunidas.jpg",
+    "farbschema_poltronas_inferiores": "poltronas_leito_reunidas.jpg",
+    "farbschema_cortinas": "cortina_reunidas_p.jpg"
+   },
+   "vars": {
+    "sem_logosscania": 1.0,
+    "sem_logoscaniafrente_d": 1.0
+   },
+   "mini": "mini_reunidas_paulista.webp"
+  },
+  {
+   "id": "riodoce",
+   "nome": "Riodoce",
+   "texturas": {
+    "farbschema_pintura": "riodoce.webp",
+    "farbschema_janelas_int": "vidro_riodoce.webp",
+    "farbschema_parabrisa_int": "parabrisa_riodoce_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_riodoce_ext.webp"
+   },
+   "vars": {
+    "sem_logoscaniafrente_d": 1.0
+   },
+   "mini": "mini_riodoce.webp"
+  },
+  {
+   "id": "1001",
+   "nome": "1001",
+   "texturas": {
+    "farbschema_pintura": "1001.webp",
+    "farbschema_parabrisa_int": "parabrisa_1001_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_1001_ext.webp"
+   },
+   "vars": {
+    "sem_logosscania": 1.0,
+    "sem_logoscaniafrente_d": 1.0
+   },
+   "mini": "mini_1001.webp"
+  },
+  {
+   "id": "santa_cruz",
+   "nome": "Santa Cruz",
+   "texturas": {
+    "farbschema_pintura": "santa_cruz.webp",
+    "farbschema_janelas_int": "vidro_sta_cruz.webp",
+    "farbschema_parabrisa_int": "parabrisa_sta_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_sta_ext.webp",
+    "farbschema_poltronas_superiores": "poltronas_sta_cruz.jpg",
+    "farbschema_poltronas_inferiores": "poltronas_leito_sta_cruz.jpg",
+    "farbschema_tecido_portapacotes": "porta_pacotes_sta_cruz.jpg",
+    "farbschema_cortinas": "cortina_sta_cruz_p.jpg"
+   },
+   "vars": {
+    "sem_logosscania": 1.0,
+    "sem_logoscaniafrente_d": 1.0
+   },
+   "mini": "mini_santa_cruz.webp"
+  }
+ ]
+}

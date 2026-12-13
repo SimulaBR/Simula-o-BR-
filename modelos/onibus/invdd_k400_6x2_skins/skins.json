@@ -1,0 +1,49 @@
+{
+ "formato": "slots",
+ "padrao": "original",
+ "skins": [
+  {
+   "id": "original",
+   "nome": "Original",
+   "texturas": {},
+   "vars": {},
+   "mini": "mini_original.webp"
+  },
+  {
+   "id": "cetro",
+   "nome": "Cetro",
+   "texturas": {
+    "farbschema_pintura": "cetro.webp",
+    "farbschema_aro_f_aco": "aro_f_aco_sc_cubopreto.jpg",
+    "farbschema_aro_t_aco": "aro_t_aco_sc_cubopreto.jpg",
+    "farbschema_janelas_int": "vidro_cetro.webp",
+    "farbschema_parabrisa_int": "parabrisa_cetro_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_cetro_ext.webp",
+    "farbschema_poltronas_superiores": "poltronas_cetro.jpg",
+    "farbschema_poltronas_inferiores": "poltronas_leito_cetro.jpg",
+    "farbschema_tecido_portapacotes": "porta_pacotes_cetro.jpg",
+    "farbschema_cortinas": "cortina_cetro.jpg"
+   },
+   "vars": {
+    "rodas_de_aco": 1.0
+   },
+   "mini": "mini_cetro.webp"
+  },
+  {
+   "id": "reunidas",
+   "nome": "Reunidas",
+   "texturas": {
+    "farbschema_pintura": "reunidas.webp",
+    "farbschema_janelas_int": "vidro_reunidas.webp",
+    "farbschema_parabrisa_int": "parabrisa_reunidas_int.webp",
+    "farbschema_parabrisa_ext": "parabrisa_reunidas_ext.webp"
+   },
+   "vars": {
+    "sem_logosscania": 1.0,
+    "sem_logoscaniafrente_d": 1.0,
+    "rodas_de_aco": 1.0
+   },
+   "mini": "mini_reunidas.webp"
+  }
+ ]
+}
