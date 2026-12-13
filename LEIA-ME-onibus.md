@@ -404,3 +404,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Logos e adesivos em cima de porta/bagageiro recortado andam com a peça.
 - Memória: modelo de ônibus que ninguém usa há mais de 1 minuto sai da memória (recarrega se precisar).
 - Nomes que aparecem no jogo vêm do catálogo do admin: renomear lá (New Road N10 360, New Road N10 380 14,5 m, G6 Paradiso 1200).
+
+## Atualização 150 — jogo fechando sozinho (memória)
+- Abrir ônibus: um modelo grande por vez (antes os 3 veículos e os NPCs abriam juntos); o veículo que você dirige abre primeiro. O mesmo modelo pedido duas vezes ao mesmo tempo abre uma vez só.
+- Leitura do arquivo .glb sem cópias desnecessárias (pico de memória bem menor ao trocar de ônibus); recorte de portas e vidros com menos memória.
+- Ao trocar de ônibus, o modelo anterior sai da memória logo depois (se ninguém mais usa). Limpeza geral: modelo sem uso há 20 s sai.
+- Vitrine (garagem): ao fechar, a tela 3D dela é desligada e libera a memória de vídeo; abre de novo normalmente.
+- Visual dos veículos não muda (nada passou para versão leve).

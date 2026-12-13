@@ -288,7 +288,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 149 · 12/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 150 · 12/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -298,7 +298,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-12j';
+const VERSAO='2026-12-12k';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2953,21 +2953,21 @@ G.active=TRUCK;
 
 /* modelo GLB do ônibus */
 async function parseGLB(ab){const dv=new DataView(ab);if(dv.getUint32(0,true)!==0x46546C67)throw new Error('O arquivo não é um GLB');
- let o=12,json=null,bin=null;while(o+8<=ab.byteLength){const len=dv.getUint32(o,true),type=dv.getUint32(o+4,true),ch=ab.slice(o+8,o+8+len);if(type===0x4E4F534A)json=JSON.parse(new TextDecoder().decode(ch));else if(type===0x004E4942)bin=ch;o+=8+len}
- if(!json||!bin)throw new Error('GLB incompleto');return buildModel(json,bin,'')}
+ let o=12,json=null,bo=-1;while(o+8<=ab.byteLength){const len=dv.getUint32(o,true),type=dv.getUint32(o+4,true);if(type===0x4E4F534A)json=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,o+8,len)));else if(type===0x004E4942)bo=o+8;o+=8+len}
+ if(!json||bo<0)throw new Error('GLB incompleto');return buildModel(json,ab,'',bo)}
 async function parseGLTF(json,base){const u=json.buffers[0].uri;let bin;
  if(u.startsWith('data:')){const s=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);bin=a.buffer}else bin=await (await fetch(base+u)).arrayBuffer();
  return buildModel(json,bin,base)}
-async function buildModel(json,bin,base){
+async function buildModel(json,bin,base,bo){bo=bo||0;
  const CT={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
- const acc=i=>{const a=json.accessors[i],bv=json.bufferViews[a.bufferView],T=CT[a.componentType],n=NC[a.type],off=(bv.byteOffset||0)+(a.byteOffset||0);const r=new T(bin.slice(off,off+a.count*n*T.BYTES_PER_ELEMENT));
+ const acc=i=>{const a=json.accessors[i],bv=json.bufferViews[a.bufferView],T=CT[a.componentType],n=NC[a.type],off=(bv.byteOffset||0)+(a.byteOffset||0)+bo,cnv=a.extras&&(a.extras.oct||a.extras.q);/* sem cópias desnecessárias do arquivo (pico de memória ao abrir o ônibus) */const r=cnv&&off%T.BYTES_PER_ELEMENT===0?new T(bin,off,a.count*n):new T(bin.slice(off,off+a.count*n*T.BYTES_PER_ELEMENT));
   if(a.extras&&a.extras.oct){const o=new Float32Array(a.count*3);for(let v=0;v<a.count;v++){let x=r[v*2]/127.5-1,y=r[v*2+1]/127.5-1,z=1-Math.abs(x)-Math.abs(y);if(z<0){const t=x;x=(1-Math.abs(y))*(t>=0?1:-1);y=(1-Math.abs(t))*(y>=0?1:-1)}const l=Math.hypot(x,y,z)||1;o[v*3]=x/l;o[v*3+1]=y/l;o[v*3+2]=z/l}return o}
   if(!(a.extras&&a.extras.q))return r;
   // modelo compactado (v0.10): inteiro -> float usando offset/escala guardados no extras.q
   const q=a.extras.q,k=q.length/2,o=new Float32Array(a.count*k);for(let v=0;v<a.count;v++)for(let c=0;c<k;c++)o[v*k+c]=q[c]+r[v*n+c]*q[k+c];return o};
  const texC={};
  const getTex=async i=>{if(texC[i])return texC[i];const im=json.images[json.textures[i].source];let blob;
-  if(im.uri)blob=await (await fetch(base+im.uri)).blob();else{const bv=json.bufferViews[im.bufferView],off=bv.byteOffset||0;blob=new Blob([bin.slice(off,off+bv.byteLength)],{type:im.mimeType||'image/png'})}
+  if(im.uri)blob=await (await fetch(base+im.uri)).blob();else{const bv=json.bufferViews[im.bufferView],off=(bv.byteOffset||0)+bo;blob=new Blob([new Uint8Array(bin,off,bv.byteLength)],{type:im.mimeType||'image/png'})}
   const url=URL.createObjectURL(blob);const img=await new Promise((res,rej)=>{const k=new Image();k.onload=()=>res(k);k.onerror=()=>rej(new Error('imagem'));k.src=url});
   const t=new THREE.Texture(img);t.flipY=false;t.anisotropy=4;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;return texC[i]=t};
  const mats=[];
@@ -3361,13 +3361,17 @@ function liberarModelos(){const now=performance.now(),G2K=new Map();
  for(const [k,M] of Object.entries(MODELS)){if(!M||!M.nodes)continue;const b=k.replace(/_(leve|tras)$/,'');if(!busDef(b))continue;for(const n of M.nodes)for(const p of n.prims)G2K.set(p.g,k)}
  const uso=new Set();const ver=o=>{if(o)o.traverse(m=>{if(m.isMesh&&m.geometry){const k=G2K.get(m.geometry);if(k)uso.add(k)}})};ver(scene);try{if(SH&&SH.scene)ver(SH.scene)}catch(e){}
  try{for(const t of ['coach','urban','truck']){const id=G.busSel&&G.busSel[t];if(id){uso.add(id);uso.add(id+'_tras')}}if(G.carregando)uso.add(G.carregando)}catch(e){}
- let n=0;for(const k of [...G2K.values()].filter((x,i,a)=>a.indexOf(x)===i)){if(uso.has(k)){MODELS_T[k]=now;continue}if(!MODELS_T[k]){MODELS_T[k]=now;continue}if(now-MODELS_T[k]<60000)continue;
+ let n=0;for(const k of [...G2K.values()].filter((x,i,a)=>a.indexOf(x)===i)){if(uso.has(k)){MODELS_T[k]=now;continue}if(!MODELS_T[k]){MODELS_T[k]=now;continue}if(now-MODELS_T[k]<20000)continue;
   const M=MODELS[k];delete MODELS[k];delete MODELS_T[k];try{delete AI_LEVE[k.replace(/_leve$/,'')]}catch(e){}n++;
   try{for(const nd of M.nodes)for(const p of nd.prims)p.g.dispose();for(const mt of M.mats||[])if(mt){for(const q of ['map','normalMap','emissiveMap','roughnessMap','metalnessMap','aoMap'])if(mt[q]&&mt[q].dispose)mt[q].dispose();mt.dispose()}}catch(e){}}
  if(n)console.log('modelos liberados',n)}
 setInterval(()=>{try{liberarModelos()}catch(e){console.warn('liberar',e)}},30000);
-async function getModel(id){if(MODELS[id])return MODELS[id];const df=busDef(id)||(/_tras$/.test(id)?busDef(id.slice(0,-5)):null),f=(df&&df.pasta||PASTA_ONIBUS)+id+'.glb',r=await fetch(f);if(!r.ok)throw new Error(f+' não encontrado');
- const M=await parseGLB(await r.arrayBuffer());if(!M.nodes.length)throw new Error('modelo vazio');modDuasFaces(id,M);return MODELS[id]=M}
+/* memória: um modelo grande por vez (abrir vários juntos estourava a memória do celular e o jogo fechava) */
+let PARSE_Q=Promise.resolve();const MODELS_P={};
+function parseFila(buf,depois){const run=PARSE_Q.then(async()=>{const M=await parseGLB(buf);if(depois)depois(M);return M});PARSE_Q=run.then(()=>new Promise(r=>setTimeout(r,30)),()=>{});return run}
+function getModel(id){if(MODELS[id])return Promise.resolve(MODELS[id]);if(MODELS_P[id])return MODELS_P[id];const pr=getModel0(id);MODELS_P[id]=pr;const fim=()=>{delete MODELS_P[id]};pr.then(fim,fim);return pr}
+async function getModel0(id){if(MODELS[id])return MODELS[id];const df=busDef(id)||(/_tras$/.test(id)?busDef(id.slice(0,-5)):null),f=(df&&df.pasta||PASTA_ONIBUS)+id+'.glb',r=await fetch(f);if(!r.ok)throw new Error(f+' não encontrado');
+ const M=await parseFila(await r.arrayBuffer(),M=>{if(M.nodes.length)modDuasFaces(id,M)});if(!M.nodes.length)throw new Error('modelo vazio');return MODELS[id]=M}
 /* modelos com faces viradas ao contrário (ficavam meio transparentes): desenha os dois lados */
 const DUAS_FACES=new Set(['cam_1113','cam_isuzu']);/* rodas: centraliza no eixo de giro e tira peças que não giram (para-lama, feixe de mola) */
 function rodaCentra(sp,piv,root){const inf=sp.children.filter(m=>m.isMesh&&m.geometry).map(m=>{m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;return {m,b,dy:b.max.y-b.min.y,dz:b.max.z-b.min.z}});
@@ -3429,18 +3433,18 @@ function portasCortar(M,cfg){const corpo=M.nodes.filter(n=>n.name==='carroceria'
  for(const n of [...M.nodes])if(/^porta/.test(n.name)&&!n.vao){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g.clone();g.translate(t[0]-tb[0],t[1]-tb[1],t[2]-tb[2]);base.prims.push({g,mi:p.mi})}M.nodes.splice(M.nodes.indexOf(n),1)}
  let zF=-1e9;for(const n of corpo){const t=n.t||[0,0,0];for(const p of n.prims){p.g.computeBoundingBox();zF=Math.max(zF,p.g.boundingBox.max.z+t[2])}}
  const VID=cfg.filter(c=>c.t==='vidro').concat(M.__vidExtra||[]);cfg=cfg.filter(c=>c.t==='porta'||c.t==='bag');
- const O=cfg.map((c,i)=>({c,i,s:c.lado,Z0:zF+c.z[0],Z1:zF+c.z[1],Y0:c.y[0],Y1:c.y[1],cel:new Map(),cand:[],topY:-1e9}));const ck=(z,y)=>Math.floor(z/.05)*100003+Math.floor(y/.05);
+ const O=cfg.map((c,i)=>({c,i,s:c.lado,Z0:zF+c.z[0],Z1:zF+c.z[1],Y0:c.y[0],Y1:c.y[1],cel:new Map(),cN:[],cP:[],cQ:[],cX:[],cZ:[],cY:[],topY:-1e9}));const ck=(z,y)=>Math.floor(z/.05)*100003+Math.floor(y/.05);
  // 1ª passada: em cada quadradinho de 5 cm, qual é a superfície mais de fora
  for(const n of corpo){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g,P=g.attributes.position.array,I=g.index?g.index.array:null,nt=(I?I.length:P.length/3)/3|0;
   for(let q=0;q<nt;q++){const a=I?I[q*3]:q*3,b=I?I[q*3+1]:q*3+1,c=I?I[q*3+2]:q*3+2,cx=(P[a*3]+P[b*3]+P[c*3])/3+t[0],cy=(P[a*3+1]+P[b*3+1]+P[c*3+1])/3+t[1],cz=(P[a*3+2]+P[b*3+2]+P[c*3+2])/3+t[2];
-   for(const o of O){if(cz>o.Z0&&cz<o.Z1&&cy>o.topY&&cx*o.s>.3)o.topY=cy;if(cz<o.Z0-.08||cz>o.Z1+.08||cy<o.Y0-.08||cy>o.Y1+.08||cx*o.s<.3)continue;const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),xs=cx*o.s,m=o.cel.get(k);if(m===undefined||xs>m)o.cel.set(k,xs);o.cand.push([n,p,q,xs,cz,cy])}}}}
+   for(const o of O){if(cz>o.Z0&&cz<o.Z1&&cy>o.topY&&cx*o.s>.3)o.topY=cy;if(cz<o.Z0-.08||cz>o.Z1+.08||cy<o.Y0-.08||cy>o.Y1+.08||cx*o.s<.3)continue;const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),xs=cx*o.s,m=o.cel.get(k);if(m===undefined||xs>m)o.cel.set(k,xs);o.cN.push(n);o.cP.push(p);o.cQ.push(q);o.cX.push(xs);o.cZ.push(cz);o.cY.push(cy)}}}}
  const novos=new Map(),pecas=O.map(()=>new Map());
  const corta=(poly,ax,v)=>{const A=[],B=[];for(let i=0;i<poly.length;i++){const Pp=poly[i],Q=poly[(i+1)%poly.length],dp=Pp[ax]-v,dq=Q[ax]-v;if(dp<=0)A.push(Pp);if(dp>=0)B.push(Pp);
    if((dp<0&&dq>0)||(dp>0&&dq<0)){const tt=dp/(dp-dq),R=new Float64Array(Pp.length);for(let k=0;k<Pp.length;k++)R[k]=Pp[k]+(Q[k]-Pp[k])*tt;A.push(R);B.push(R)}}return[A.length>=3?A:null,B.length>=3?B:null]};
  const usados=new Set();
  for(const o of O){const xsv=[...o.cel.values()].sort((a,b)=>a-b);o.X=xsv.length?xsv[xsv.length>>1]:1.25;
   const cortes=o.c.tipo==='sanfona'?[1,2,3].map(k=>o.Z0+(o.Z1-o.Z0)*k/4):[];
-  for(const [n,p,q,xs,cz,cy] of o.cand){const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),mx=o.cel.get(k);if(mx===undefined||xs<mx-.1)continue;
+  for(let ci=0;ci<o.cP.length;ci++){const n=o.cN[ci],p=o.cP[ci],q=o.cQ[ci],xs=o.cX[ci],cz=o.cZ[ci],cy=o.cY[ci];const k=ck(Math.min(o.Z1,Math.max(o.Z0,cz)),Math.min(o.Y1,Math.max(o.Y0,cy))),mx=o.cel.get(k);if(mx===undefined||xs<mx-.1)continue;
    const chave=p.g.uuid+':'+q;if(usados.has(chave))continue;
    const g=p.g,t=n.t||[0,0,0],nomes=Object.keys(g.attributes),I=g.index?g.index.array:null,ids=[0,1,2].map(j=>I?I[q*3+j]:q*3+j);
    // o triângulo precisa estar todo na casca de fora (nada que entra no ônibus)
@@ -3478,9 +3482,9 @@ function vidrosMarcados(M,nodes,VID,zF){const mat=new THREE.MeshPhongMaterial({c
  const GR={f:[],t:[],'-1':[],'1':[]};
  for(const V of VID){const f=V.face||V.f,s=V.lado!=null?V.lado:V.l,pol=V.pol||V.p;if(!pol||pol.length<3)continue;const P=f?pol.map(q=>[q[0],q[1]]):pol.map(q=>[q[0]+zF,q[1]]);
   let ar=0;for(let i=0,j=P.length-1;i<P.length;j=i++)ar+=(P[j][0]-P[i][0])*(P[j][1]+P[i][1]);if(Math.abs(ar/2)<.006)continue;
-  const o={P,f,s,a0:Math.min(...P.map(q=>q[0])),a1:Math.max(...P.map(q=>q[0])),b0:Math.min(...P.map(q=>q[1])),b1:Math.max(...P.map(q=>q[1])),cel:new Map(),cand:[]};o.ac=(o.a0+o.a1)/2;o.bc=(o.b0+o.b1)/2;GR[f||String(s)].push(o)}
+  const o={P,f,s,a0:Math.min(...P.map(q=>q[0])),a1:Math.max(...P.map(q=>q[0])),b0:Math.min(...P.map(q=>q[1])),b1:Math.max(...P.map(q=>q[1])),cel:new Map(),cP:[],cQ:[],cD:[],cA:[],cB:[]};o.ac=(o.a0+o.a1)/2;o.bc=(o.b0+o.b1)/2;GR[f||String(s)].push(o)}
  const ck=(a,b)=>Math.floor(a/.05)*100003+Math.floor(b/.05),MG=.3,
-  testa=(L,a,b,dep,p,q)=>{for(const o of L){if(a<o.a0-MG||a>o.a1+MG||b<o.b0-MG||b>o.b1+MG)continue;const den=dentro(o.P,a,b),k=ck(a,b)*2+(den?1:0),m=o.cel.get(k);if(m===undefined||dep>m[0])o.cel.set(k,[dep,a,b,den]);if(den)o.cand.push([p,q,dep,a,b])}};
+  testa=(L,a,b,dep,p,q)=>{for(const o of L){if(a<o.a0-MG||a>o.a1+MG||b<o.b0-MG||b>o.b1+MG)continue;const den=dentro(o.P,a,b),k=ck(a,b)*2+(den?1:0),m=o.cel.get(k);if(m===undefined)o.cel.set(k,[dep,a,b,den]);else if(dep>m[0]){m[0]=dep;m[1]=a;m[2]=b}if(den){o.cP.push(p);o.cQ.push(q);o.cD.push(dep);o.cA.push(a);o.cB.push(b)}}};
  for(const n of nodes){const t=n.t||[0,0,0];for(const p of n.prims){if(p.vidro)continue;const g=p.g,P=g.attributes.position.array,I=g.index?g.index.array:null,nt=(I?I.length:P.length/3)/3|0;
   for(let q=0;q<nt;q++){const a=I?I[q*3]:q*3,b=I?I[q*3+1]:q*3+1,c=I?I[q*3+2]:q*3+2;if(a===b&&b===c)continue;const cx=(P[a*3]+P[b*3]+P[c*3])/3+t[0],cy=(P[a*3+1]+P[b*3+1]+P[c*3+1])/3+t[1],cz=(P[a*3+2]+P[b*3+2]+P[c*3+2])/3+t[2];
    if(GR.f.length&&cz>zF-1.8)testa(GR.f,cx,cy,cz,p,q);if(GR.t.length&&cz<zB+1.8)testa(GR.t,cx,cy,-cz,p,q);
@@ -3513,7 +3517,7 @@ function vidrosMarcados(M,nodes,VID,zF){const mat=new THREE.MeshPhongMaterial({c
 }
   const temCorpo=(a,b)=>{if(lado){/* o vidro não pode ficar saltado para fora da carroceria (curva do teto, para-brisa que dobra); buraco de janela (bem fundo) continua recebendo vidro */const pt=a>zF-.9||a<zB+.9,i=Math.floor(a/.05),j=Math.floor(b/.05);let mx=-1e9;for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const k=(i+di)*100003+(j+dj);for(const c of [o.cel.get(k*2+1),o.cel.get(k*2)])if(c&&c[0]>mx)mx=c[0]}if(mx<-1e8)return !pt;const d=sup(a,b);return !(d>mx+.04&&(pt||d<mx+.12))}const i=Math.floor(a/.05),j=Math.floor(b/.05);for(let di=-2;di<=2;di++)for(let dj=-2;dj<=2;dj++)if(GRD.has(gk(i+di,j+dj)))return true;return false};
   // sai a lataria que está no lugar do vidro (o que fica bem na frente, como limpador, e o interior lá dentro continuam)
-  for(const [p,q,dep,a,b] of o.cand){if(lado&&!temCorpo(a,b))continue;const sd=sup(a,b),cm=o.cel.get(ck(a,b)*2+1);let fora=cm&&dep>=cm[0]-.08;if(fora&&lado){const g=p.g,PP=g.attributes.position.array,I=g.index?g.index.array:null,id=[0,1,2].map(j=>I?I[q*3+j]:q*3+j),v=id.map(i=>[PP[i*3],PP[i*3+1],PP[i*3+2]]),u=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]],w=[v[2][0]-v[0][0],v[2][1]-v[0][1],v[2][2]-v[0][2]],nx=u[1]*w[2]-u[2]*w[1],ny=u[2]*w[0]-u[0]*w[2],nz=u[0]*w[1]-u[1]*w[0];fora=Math.abs(nx)>.5*Math.hypot(nx,ny,nz)}else if(fora){/* frente/traseira: peça grande da casca de fora sai (limpador é fino e fica) */const g=p.g,PP=g.attributes.position.array,I=g.index?g.index.array:null,id=[0,1,2].map(j=>I?I[q*3+j]:q*3+j),v=id.map(i=>[PP[i*3],PP[i*3+1],PP[i*3+2]]),u=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]],w=[v[2][0]-v[0][0],v[2][1]-v[0][1],v[2][2]-v[0][2]];fora=Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])/2>.0025&&dep<sd+.15}if(!fora&&(dep>sd+(lado?.16:.05)||dep<sd-.3))continue;if(!remove.has(p))remove.set(p,new Set());remove.get(p).add(q)}
+  for(let ci=0;ci<o.cP.length;ci++){const p=o.cP[ci],q=o.cQ[ci],dep=o.cD[ci],a=o.cA[ci],b=o.cB[ci];if(lado&&!temCorpo(a,b))continue;const sd=sup(a,b),cm=o.cel.get(ck(a,b)*2+1);let fora=cm&&dep>=cm[0]-.08;if(fora&&lado){const g=p.g,PP=g.attributes.position.array,I=g.index?g.index.array:null,id=[0,1,2].map(j=>I?I[q*3+j]:q*3+j),v=id.map(i=>[PP[i*3],PP[i*3+1],PP[i*3+2]]),u=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]],w=[v[2][0]-v[0][0],v[2][1]-v[0][1],v[2][2]-v[0][2]],nx=u[1]*w[2]-u[2]*w[1],ny=u[2]*w[0]-u[0]*w[2],nz=u[0]*w[1]-u[1]*w[0];fora=Math.abs(nx)>.5*Math.hypot(nx,ny,nz)}else if(fora){/* frente/traseira: peça grande da casca de fora sai (limpador é fino e fica) */const g=p.g,PP=g.attributes.position.array,I=g.index?g.index.array:null,id=[0,1,2].map(j=>I?I[q*3+j]:q*3+j),v=id.map(i=>[PP[i*3],PP[i*3+1],PP[i*3+2]]),u=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]],w=[v[2][0]-v[0][0],v[2][1]-v[0][1],v[2][2]-v[0][2]];fora=Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])/2>.0025&&dep<sd+.15}if(!fora&&(dep>sd+(lado?.16:.05)||dep<sd-.3))continue;if(!remove.has(p))remove.set(p,new Set());remove.get(p).add(q)}
   // placa: triângulos da marcação, divididos em pedaços pequenos e nas linhas das portas
   let tris=[];try{const V2=o.P.map(q=>new THREE.Vector2(q[0],q[1])),T=THREE.ShapeUtils.triangulateShape(V2,[]);for(const [i,j,k] of T)tris.push([o.P[i],o.P[j],o.P[k]])}catch(e){continue}
   const LM=lado?.7:.18,sub=t=>{const e=[0,1,2].map(i=>Math.hypot(t[(i+1)%3][0]-t[i][0],t[(i+1)%3][1]-t[i][1])),m=e.indexOf(Math.max(...e));if(e[m]<=LM)return[t];const a=t[m],b=t[(m+1)%3],c=t[(m+2)%3],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];return sub([a,mid,c]).concat(sub([mid,b,c]))};
@@ -3604,18 +3608,20 @@ function portasFolha(M,C){const N0=M.nodes.find(n=>n.name==='carroceria')||M.nod
 function modDuasFaces(id,M){modConserta(id,M);if(!DUAS_FACES.has(String(id).replace(/_leve$/,'')))return;for(const m of M.mats||[])if(m){m.side=THREE.DoubleSide;m.needsUpdate=true}}
 async function carregarOnibus(id){const def=busDef(id);if(def.prof.rodas)await getRoda();if(def.tipo==='coach')await getRoda2();await getCab(def.tipo);const M=await getModel(id);if(def.prof.artic)await getModel(id+'_tras');
  // versão leve (~15%) para os ônibus parados/IA; carrega em segundo plano
- if(def.prof.leve&&!MODELS[id+'_leve'])fetch((def.pasta||PASTA_ONIBUS)+id+'_leve.glb').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&parseGLB(b)).then(L=>{if(L&&L.nodes.length)MODELS[id+'_leve']=L}).catch(()=>{});
+ if(def.prof.leve&&!MODELS[id+'_leve'])fetch((def.pasta||PASTA_ONIBUS)+id+'_leve.glb').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&parseFila(b)).then(L=>{if(L&&L.nodes.length)MODELS[id+'_leve']=L}).catch(()=>{});
  return M}
 /* coloca o ônibus escolhido no veículo do jogador (e nos ônibus da rodoviária, se for rodoviário) */
 function loadBusModel(){G.modelErr=null;syncModelBtn();
- Promise.all(['coach','urban','truck'].map(t=>{const id=G.busSel[t];return carregarOnibus(id).then(M=>{if(G.model!=='glb'||G.busSel[t]!==id)return;const def=busDef(id);
-   applyGLB(busOf(t),M,def);if(t==='coach')for(const a of AI)aiModel(a.v)})}))
+ let erro=null;const ord=['coach','urban','truck'].sort((a,b)=>(G.active===busOf(b))-(G.active===busOf(a)));let ch=Promise.resolve();
+ for(const t of ord)ch=ch.then(()=>{const id=G.busSel[t];return carregarOnibus(id).then(M=>{if(G.model!=='glb'||G.busSel[t]!==id)return;const def=busDef(id);
+   applyGLB(busOf(t),M,def);if(t==='coach')for(const a of AI)aiModel(a.v)})}).catch(e=>{if(!erro)erro=e});
+ ch.then(()=>{if(erro)throw erro})
  .then(()=>{G.busOk=true;syncModelBtn();renderBusSel()}).catch(e=>{G.busOk=true;G.modelErr=e.message||String(e);syncModelBtn();toast('Não consegui carregar o ônibus 3D: '+G.modelErr,5000)})}
 /* ônibus da rodoviária (IA): cada um sorteia um rodoviário/dois andares da frota (nunca os da lixeira nem os tirados do jogo) */
 const AI_LEVE={};
 function aiSorteia(){const L=FROTA.filter(b=>b.tipo==='coach'&&!b.oculto&&!naLixeira(b.id)&&!REMOV.has(b.id)&&(b.prof.leve||MODELS[b.id]));return npcEscolhe(L)||(naLixeira(G.busSel.coach)?null:G.busSel.coach)}
 function aiLeve(id){const def=busDef(id),k=id+(def.prof.leve?'_leve':'');if(MODELS[k])return getRoda2().then(()=>MODELS[k]);if(AI_LEVE[id])return AI_LEVE[id];
- return AI_LEVE[id]=(def.prof.rodas?getRoda():Promise.resolve()).then(()=>getRoda2()).then(()=>fetch((def.pasta||PASTA_ONIBUS)+k+'.glb')).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(parseGLB).then(M=>{if(!M.nodes.length)throw new Error('vazio');modDuasFaces(k,M);return MODELS[k]=M}).catch(e=>{delete AI_LEVE[id];throw e})}
+ return AI_LEVE[id]=(def.prof.rodas?getRoda():Promise.resolve()).then(()=>getRoda2()).then(()=>fetch((def.pasta||PASTA_ONIBUS)+k+'.glb')).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>parseFila(b)).then(M=>{if(!M.nodes.length)throw new Error('vazio');modDuasFaces(k,M);return MODELS[k]=M}).catch(e=>{delete AI_LEVE[id];throw e})}
 function aiModel(v){if(G.model!=='glb')return;if(!v.aiId||lixo(v.aiId)||naLixeira(v.aiId))v.aiId=aiSorteia();const id=v.aiId,def=busDef(id);if(!def)return;
  const M=MODELS[id+'_leve']||MODELS[id];if(M){if(v.busId!==id||!v.glbRoot){applyGLB(v,M,def);setTimeout(()=>npcJuntar(v),400)}return}
  aiLeve(id).then(M=>{if(AI.some(a=>a.v===v)&&v.aiId===id){applyGLB(v,M,def);setTimeout(()=>npcJuntar(v),400)}}).catch(()=>{})}
@@ -3626,8 +3632,9 @@ function escolherOnibus(id){const def=busDef(id),t=def.tipo,v=busOf(t);if(!netTr
  if(t==='truck'&&v.trailer&&Math.abs(v.speed)>.3){toast('Pare antes de trocar');return}
  G.busSel[t]=id;try{localStorage.setItem(t==='coach'?'sb_onibus_rod':t==='truck'?'sb_caminhao':'sb_onibus_urb',id)}catch(e){}
  G.carregando=id;G.carregandoT=performance.now();renderBusSel();toast('Carregando '+def.nome+'…',1500);
+ {const ant=v.busId;if(ant&&ant!==id&&!MODELS[id]&&![BUS,BUS2,TRUCK].some(o=>o!==v&&o.busId===ant)){MODELS_T[ant]=1;MODELS_T[ant+'_tras']=1}}
  carregarOnibus(id).then(M=>{G.carregando=null;if(G.busSel[t]!==id)return;if(G.model!=='glb'){G.model='glb';try{localStorage.setItem('rb_model','glb')}catch(e){}}
-   v.doors.forEach(d=>{d.tgt=0;d.cur=0});applyGLB(v,M,def);
+   const velho=v.busId;v.doors.forEach(d=>{d.tgt=0;d.cur=0});applyGLB(v,M,def);if(velho&&velho!==id){MODELS_T[velho]=1;setTimeout(()=>{try{liberarModelos()}catch(e){}},3000)}
    for(const o of [BUS,BUS2,TRUCK])if(o!==v&&o.glbRoot)useModel(o,true);
    renderBusSel();syncModelBtn();if(!(G.mode==='drive'&&G.active===v))switchTo(v);else toast('Agora você está no '+def.nome,1600)}).catch(e=>{console.warn('carregar',e);if(G.carregando===id)G.carregando=null;toast('Não consegui carregar '+def.nome+'. Tente de novo.',3000);try{renderBusSel()}catch(_){}})
   .catch(e=>{G.carregando=null;renderBusSel();toast('Não consegui carregar '+def.nome+': '+(e.message||e),5000)})}
@@ -3656,6 +3663,8 @@ function shItens(cat){const C=SH_CATS.find(c=>c[0]===cat),on=!!NET.user,out=[];
   const r=on&&meuDe(d.id),c=on&&NET.cat[d.id];
   if(on){if(!r&&!(c&&(c.status==='publico'||(ehAdm()&&c.status==='beta'))))continue}else if(d.oculto)continue;
   out.push({id:d.id,d,nome:d.prof&&d.prof.grupo?d.prof.grupoNome+' · '+variantes(d.id).length+' carrocerias':(c&&c.nome)||d.nome,r,c})}return out}
+function shCvEventos(cv){cv.addEventListener('pointerdown',e=>{SH.drag=e.clientX;SH.sw={x:e.clientX,t:performance.now()};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointerup',e=>{const w=SH.sw;SH.sw=null;if(!w)return;const dx=e.clientX-w.x,dt=performance.now()-w.t;if(Math.abs(dx)>70&&dt<450){const L=shItens(SH.cat);if(L.length){SH.i=(SH.i+(dx<0?1:-1)+L.length)%L.length;shMostrar()}}});cv.addEventListener('pointermove',e=>{if(SH.drag!==null){SH.ang+=(e.clientX-SH.drag)*.01;SH.drag=e.clientX}});
+  cv.addEventListener('pointerup',()=>SH.drag=null);cv.addEventListener('pointercancel',()=>SH.drag=null)}
 function abrirShowroom(cat){if(G.menu)toggleMenu(false);let el=$('show');
  if(!el){el=document.createElement('div');el.id='show';document.body.appendChild(el);
   for(const ev of ['pointerdown','pointerup','touchstart','click','keydown'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
@@ -3665,15 +3674,17 @@ function abrirShowroom(cat){if(G.menu)toggleMenu(false);let el=$('show');
    <div class="shBot"><div><div class="shNome" id="shNome"></div><div class="shDesc" id="shDesc"></div></div><div class="bars" id="shBars"></div><div class="shBtns" id="shBtns"></div></div>`;
   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SH.cat=b.dataset.c;SH.i=0;shMostrar()});
   el.querySelector('[data-x]').onclick=fecharShowroom;el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const L=shItens(SH.cat);if(!L.length)return;SH.i=(SH.i+ +b.dataset.d+L.length)%L.length;shMostrar()});
-  const cv=$('shCv');cv.addEventListener('pointerdown',e=>{SH.drag=e.clientX;SH.sw={x:e.clientX,t:performance.now()};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointerup',e=>{const w=SH.sw;SH.sw=null;if(!w)return;const dx=e.clientX-w.x,dt=performance.now()-w.t;if(Math.abs(dx)>70&&dt<450){const L=shItens(SH.cat);if(L.length){SH.i=(SH.i+(dx<0?1:-1)+L.length)%L.length;shMostrar()}}});cv.addEventListener('pointermove',e=>{if(SH.drag!==null){SH.ang+=(e.clientX-SH.drag)*.01;SH.drag=e.clientX}});
-  cv.addEventListener('pointerup',()=>SH.drag=null);cv.addEventListener('pointercancel',()=>SH.drag=null)}
+  shCvEventos($('shCv'))}
  if(!SH.ren){SH.ren=new THREE.WebGLRenderer({canvas:$('shCv'),antialias:true});SH.ren.setPixelRatio(Math.min(2,devicePixelRatio||1));SH.scene=new THREE.Scene();SH.cam=new THREE.PerspectiveCamera(32,1,.1,400);
   SH.scene.add(new THREE.HemisphereLight(0xdfe8ff,0x20262c,.9));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(8,14,10);SH.scene.add(dl);const dl2=new THREE.DirectionalLight(0x9fc6ff,.4);dl2.position.set(-10,6,-8);SH.scene.add(dl2);
   SH.plat=new THREE.Group();const disco=new THREE.Mesh(new THREE.CylinderGeometry(10,10.4,.35,64),new THREE.MeshPhongMaterial({color:0x2a313a,shininess:60,specular:0x445566}));disco.position.y=-.18;SH.plat.add(disco);
   const aro=new THREE.Mesh(new THREE.TorusGeometry(10.2,.07,8,96),new THREE.MeshBasicMaterial({color:0x3fa9ff}));aro.rotation.x=Math.PI/2;aro.position.y=.01;SH.plat.add(aro);
   const brilho=new THREE.Mesh(new THREE.CircleGeometry(12,48),new THREE.MeshBasicMaterial({color:0x2f7fd0,transparent:true,opacity:.25,depthWrite:false}));brilho.rotation.x=-Math.PI/2;brilho.position.y=-.34;SH.plat.add(brilho);SH.scene.add(SH.plat)}
  SH.cat=cat||SH.cat;SH.on=true;el.classList.add('on');shTamanho();shMostrar();requestAnimationFrame(shLoop)}
-function fecharShowroom(){SH.on=false;const el=$('show');if(el)el.classList.remove('on')}
+function fecharShowroom(){SH.on=false;const el=$('show');if(el)el.classList.remove('on');
+ /* a vitrine tem a própria tela 3D: ao fechar, libera tudo que ela guardava na memória de vídeo do celular */
+ try{if(SH.grp&&SH.plat){SH.plat.remove(SH.grp);SH.grp=null}if(SH.ren){SH.ren.renderLists.dispose();SH.ren.dispose();try{SH.ren.forceContextLoss()}catch(e){}SH.ren=null;SH.scene=null;SH.plat=null;const ov=$('shCv');if(ov){const nc=document.createElement('canvas');nc.id='shCv';nc.className=ov.className;ov.replaceWith(nc);shCvEventos(nc)}}}catch(e){console.warn('vitrine',e)}
+ setTimeout(()=>{try{liberarModelos()}catch(e){}},2000)}
 function shTamanho(){const cv=$('shCv');if(!cv||!SH.ren)return;const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight*.6;SH.ren.setSize(w,h,false);SH.cam.aspect=w/h;SH.cam.updateProjectionMatrix()}
 function shLoop(){if(!SH.on)return;requestAnimationFrame(shLoop);if(SH.drag===null)SH.ang+=.004;SH.plat.rotation.y=SH.ang;shTamanho();SH.ren.render(SH.scene,SH.cam)}
 function shGrupo(M,pular){const g=new THREE.Group();for(const n of M.nodes){if(n.name==='interior')continue;const piv=new THREE.Group();piv.position.fromArray(n.t);piv.userData.no=n;g.add(piv);
@@ -3718,7 +3729,7 @@ async function shMostrar(){const el=$('show');if(!el)return;el.querySelectorAll(
  if(B.querySelector('[data-p]'))B.querySelector('[data-p]').onclick=()=>{fecharShowroom();G.abaGar=d.tipo==='truck'?'cam':'oni';toggleMenu(true);renderBusSel();menuAba('gar');setTimeout(()=>{const e=$('pinturaSec');if(e)e.scrollIntoView({block:'start'})},60)};
  const tok=++SH.tok;$('shLoad').textContent='Carregando…';let g=null;try{g=await shModelo(it)}catch(e){}if(tok!==SH.tok)return;$('shLoad').textContent=g?'':'Sem prévia 3D';if(!g)return;
  const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());g.position.x-=c.x;g.position.z-=c.z;g.position.y-=bb.min.y;
- const k=Math.min(1,18/Math.max(sz.z,sz.x));g.scale.setScalar(k);SH.grp=g;SH.plat.add(g);const L2=Math.max(sz.z,sz.x)*k,H=sz.y*k;
+ if(!SH.on||!SH.plat)return;const k=Math.min(1,18/Math.max(sz.z,sz.x));g.scale.setScalar(k);SH.grp=g;SH.plat.add(g);const L2=Math.max(sz.z,sz.x)*k,H=sz.y*k;
  SH.cam.position.set(L2*.95,H*.9+2.2,L2*.95);SH.cam.lookAt(0,H*.38,0)}
 addEventListener('keydown',e=>{if(!SH.on)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const L=shItens(SH.cat);if(L.length){SH.i=(SH.i+(e.key==='ArrowRight'?1:-1)+L.length)%L.length;shMostrar()}}if(e.key==='Escape')fecharShowroom()});
 function renderBusSel(){const el=$('busSel');if(!el)return;el.innerHTML='';
