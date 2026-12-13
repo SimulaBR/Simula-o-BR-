@@ -417,3 +417,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Empresas: 3 círculos no pátio (mais de um caminhão ao mesmo tempo). Aparecem as cargas que saem dessa empresa. Carreta: aparece carregada no pátio. Caminhão rígido: carrega ali mesmo (empilhadeira / máquina).
 - Empresas com areia e brita (mineradora, pedreira, porto, distrito industrial, siderúrgica...) mostram montes; todas mostram pilhas de paletes. Caçamba só pega carga onde tem monte.
 - Os círculos somem enquanto há um trabalho. A lista de trabalhos saiu do menu; em Opções ficou "Encerrar trabalho" (pergunta se tem certeza).
+
+## Atualização 152 — vidros originais de volta, lixeira na garagem, menu ⋮
+- Vidro do próprio modelo de volta: G8 1200, Invictus 1200, Spectrum Road, G8 1800 DD, Invictus DD. Viaggio 800: só o para-brisa novo. 3 eixos (New Road N10 380 14,5 m): laterais e para-brisa novos, sem a mancha no teto e sem o vidro traseiro novo. As marcações ficam guardadas (VIDROS_USO) para religar quando quiser.
+- Lixeira: veículo na lixeira sai da garagem dos jogadores; quem pagou recebe o valor de volta. Precisa rodar uma vez no Supabase o arquivo banco/atualizacao_9.sql (sem ele, o veículo só some da lista do jogo).
+- Menu ⋮ (ao lado da câmera): ligar/desligar motor, porta, bagageiros, caçamba/baú/guardas dos caminhões e portas da carreta baú. Os botões do meio da tela ficaram só para abastecer, oficina, engatar e outros avisos.
+- Mancha na traseira do G8 1200: vem da textura do próprio modelo (não é do jogo).
+
+## Atualização 152b — traseira do G8 1200 sem manchas
+- A traseira do G8 1200 tinha a lataria em "degraus" (modelo feito por IA): várias faces apontavam para baixo e pegavam a cor do chão (manchas esverdeadas). O jogo agora suaviza o sombreado nos últimos 90 cm do ônibus (NORMAIS_SUAVES). Formato e textura não mudam; os arquivos .glb continuam os originais.
