@@ -457,3 +457,15 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Paradiso G6 (exclusivo): a porta agora leva junto o forro de dentro, e o vão mostra a cabine e os degraus do próprio modelo (antes aparecia uma caixa cinza que parecia a porta fechada).
 - Paradiso G6 1200 Scania K380: 3 bagageiros do lado direito recortados pela marcação; a tampa leva a pintura da skin.
 - Só o `index.html` mudou. Se ainda não subiu os pacotes 155, 155b e 155c, suba eles também.
+
+## Atualização 157 — ajustes dos exclusivos
+- Paradiso G6: faixas da traseira não tremem mais (estavam brigando com a lataria).
+- G7 O500RS/RSD: tampa do motor abre para fora; nomes dos substituídos não voltam mais do catálogo (o nome do código vale para os exclusivos).
+- Luzes dos próprios modelos acendem: farol, lanterna, luz de freio, ré, neblina (farol alto) e setas (G7); farol (K380).
+- Câmera da cabine mais alta e mais para trás no G7 e no K380; os ajustes de cabine guardados dos ônibus antigos não valem para os exclusivos.
+- Suspensão na tela "Pintura e ajustes" dos exclusivos.
+- Menu ⋮ abre em colunas, para os lados. Buzina acima das setas; a buzina do centro do volante saiu.
+- Vem em 4 pacotes (157, 157b, 157c, 157d). Suba **todos**.
+
+## Atualização 158 — luzes do Paradiso G6
+- As lanternas e faróis do G6 (que vinham colados na lataria) foram separados pela cor da textura e agora acendem: farol, lanterna, luz de freio de cima, ré e setas.
