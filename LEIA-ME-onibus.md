@@ -411,3 +411,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Ao trocar de ônibus, o modelo anterior sai da memória logo depois (se ninguém mais usa). Limpeza geral: modelo sem uso há 20 s sai.
 - Vitrine (garagem): ao fechar, a tela 3D dela é desligada e libera a memória de vídeo; abre de novo normalmente.
 - Visual dos veículos não muda (nada passou para versão leve).
+
+## Atualização 151 — trabalhos no próprio lugar (círculo verde)
+- Toda baia de rodoviária tem um círculo verde claro. Parou em cima com ônibus: aparecem as viagens (rodoviário) ou linhas urbanas (urbano) que SAEM DAQUELA rodoviária. Aceitou: embarque ali mesmo, em qualquer baia. Desembarque em qualquer baia da rodoviária de destino, como antes.
+- Empresas: 3 círculos no pátio (mais de um caminhão ao mesmo tempo). Aparecem as cargas que saem dessa empresa. Carreta: aparece carregada no pátio. Caminhão rígido: carrega ali mesmo (empilhadeira / máquina).
+- Empresas com areia e brita (mineradora, pedreira, porto, distrito industrial, siderúrgica...) mostram montes; todas mostram pilhas de paletes. Caçamba só pega carga onde tem monte.
+- Os círculos somem enquanto há um trabalho. A lista de trabalhos saiu do menu; em Opções ficou "Encerrar trabalho" (pergunta se tem certeza).
