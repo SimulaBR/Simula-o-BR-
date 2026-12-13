@@ -484,3 +484,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Chuva no para-brisa na visão da cabine dos exclusivos; o limpador limpa.
 - Para aparecerem na loja online, libere os 5 novos no painel do administrador (Beta/Público).
 - Vem em vários pacotes (160 a 160h). Suba **todos**.
+
+## Atualização 161 — bagageiros do G6, lanternas do K380, trânsito e mapa
+- Paradiso G6: 6 bagageiros (3 de cada lado, pela marcação), vazados — com os dois lados abertos dá para ver de um lado ao outro.
+- K380: lanternas de trás, luz de freio, ré e setas acendem (separadas pela cor da textura).
+- O500RS renomeado para **G7 Paradiso 1050 O500RS**.
+- NPCs pela metade (ônibus, caminhões, urbanos e carros). Perto do jogador (140 m) nenhum NPC atravessa outro veículo: espera; o "atravessar para destravar" só acontece longe da vista.
+- Quebra-molas com tinta que aparece de dia e de noite.
+- Placas de trânsito sempre iluminadas.
+- Guard-rail: a checagem de "tem estrada aqui" agora mede até o trecho da estrada (antes só até os pontos, e em reta comprida o guard-rail fechava entradas); folga maior na boca das entradas.
