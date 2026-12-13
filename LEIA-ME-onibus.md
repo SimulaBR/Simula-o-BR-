@@ -516,3 +516,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
   - Ao sair: levar o seu veículo para o lugar da câmera ou voltar para onde estava.
 - Placas com luz própria que não estoura quando o farol bate.
 - A luz do farol e dos postes no chão não passa mais por cima das rodas.
+
+## Atualização 165 — pisca dos exclusivos
+- As setas dos modelos exclusivos acendem em âmbar forte (antes usavam a textura da peça, que em alguns modelos era a da lanterna apagada e quase não aparecia).
+
+## Atualização 166 — motor funcionando (G7 e Invictus DD) e gotas mais finas
+- G7 1050/1200 e Invictus DD (6): polias e hélice do radiador separadas no modelo; com o motor ligado giram em marcha lenta e aceleram junto com o giro do motor; a textura das correias corre; o bloco do motor treme de leve ligado (mais na lenta). Desligado, tudo para devagar.
+- Chuva no para-brisa: gotas menores, mais claras e transparentes (sem anel escuro), mais numerosas, e trilhas mais finas.
+- Vem em 9 pacotes (166 a 166i). Suba **todos**.
