@@ -452,3 +452,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Paradiso G6 (exclusivo): porta recortada pela marcação.
 - Os modelos exclusivos agora têm versão no endereço do arquivo: o celular baixa o modelo novo em vez de usar o antigo guardado.
 - Vem em 3 pacotes (155, 155b, 155c). Suba **todos**.
+
+## Atualização 156 — porta do G6 mostrando o interior e bagageiros do K380
+- Paradiso G6 (exclusivo): a porta agora leva junto o forro de dentro, e o vão mostra a cabine e os degraus do próprio modelo (antes aparecia uma caixa cinza que parecia a porta fechada).
+- Paradiso G6 1200 Scania K380: 3 bagageiros do lado direito recortados pela marcação; a tampa leva a pintura da skin.
+- Só o `index.html` mudou. Se ainda não subiu os pacotes 155, 155b e 155c, suba eles também.

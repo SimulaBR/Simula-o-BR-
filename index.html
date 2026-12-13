@@ -294,7 +294,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 155 · 13/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 156 · 13/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -304,7 +304,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-13e';
+const VERSAO='2026-12-13f';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -3403,7 +3403,8 @@ function rodasSoltas(M,C){const tira=new Set(C.mats);for(const N of M.nodes)N.pr
    z: metros a partir da frente (negativo para trás) · y: altura · lado -1 = direito (portas), 1 = esquerdo
    tipo: desliza (sai e desliza para a roda dianteira) · sanfona (dobra ao meio, para dentro) · sobe (sai e desliza para cima) · dobradica (abre para fora) */
 const PORTAS_CFG={
- rodoviario_03:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.4,-.55],y:[.31,2.5]}],
+ rodoviario_g6_k380:[{t:'bag',tipo:'sobe',lado:-1,z:[-8.58,-6.85],y:[.59,1.72]},{t:'bag',tipo:'sobe',lado:-1,z:[-6.62,-5.09],y:[.59,1.72]},{t:'bag',tipo:'sobe',lado:-1,z:[-4.87,-3.78],y:[.59,1.72]}],
+ rodoviario_03:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.4,-.55],y:[.31,2.5],interior:1,semVao:1}],
  rodoviario_g8_1200:[{t:'porta',tipo:'desliza',lado:-1,z:[-1.95,-1.2],y:[.44,1.98]},{t:'porta',tipo:'sobe',lado:-1,z:[-5.17,-3.87],y:[.51,2.33],grp:'bag',assento:1},
   {t:'bag',tipo:'sobe',lado:-1,z:[-6.91,-5.43],y:[.37,1.94]},{t:'bag',tipo:'sobe',lado:-1,z:[-8.46,-7.1],y:[.38,1.96]},
   {t:'bag',tipo:'sobe',lado:1,z:[-4.89,-3.7],y:[.41,1.94]},{t:'bag',tipo:'sobe',lado:1,z:[-6.8,-5.08],y:[.44,1.94]},{t:'bag',tipo:'sobe',lado:1,z:[-8.49,-7.01],y:[.44,1.94]}],
@@ -3443,7 +3444,7 @@ const PORTAS_CFG={
   articulado_gran_viale:[PU(-1.65,-.5,.5,2.67),PU(-7.45,-6.16,.42,2.63)],
   rodoviario_09:[PR(-1.57,-.64,.39,2.51),...B2(-11.11,-10.18,.43,1.39),...B2(-12.61,-11.65,.51,1.39)]})}
 /* recorta no modelo (uma vez): triângulos da casca de fora dentro da marcação viram a folha; os que cruzam a borda são cortados na linha certa */
-function portasCortar(M,cfg){const corpo=M.nodes.filter(n=>n.name==='carroceria'||n.name==='carroceria_dentro');if(!corpo.length||!cfg||!cfg.length)return;
+function portasCortar(M,cfg){const tudo=cfg&&cfg.some(c=>c.interior),corpo=M.nodes.filter(n=>n.name==='carroceria'||n.name==='carroceria_dentro'||(tudo&&n.name==='cabine'));if(!corpo.length||!cfg||!cfg.length)return;
  const ntri=n=>n.prims.reduce((a,p)=>a+((p.g.index?p.g.index.count:p.g.attributes.position.count)/3|0),0),base=corpo.reduce((a,n)=>ntri(n)>ntri(a)?n:a),tb=base.t||[0,0,0];
  // a porta antiga do modelo volta a ser lataria (a nova sai da marcação)
  for(const n of [...M.nodes])if(/^porta/.test(n.name)&&!n.vao){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g.clone();g.translate(t[0]-tb[0],t[1]-tb[1],t[2]-tb[2]);base.prims.push({g,mi:p.mi})}M.nodes.splice(M.nodes.indexOf(n),1)}
@@ -3576,6 +3577,7 @@ function portasMontar(v,G2,root){if(!G2.vaos||!G2.vaos.length)return;const e=x=>
    const dob=(zj,zm,a,b)=>{const h1=new THREE.Group();h1.position.set(s*X,0,zj);const s1=new THREE.Group();s1.position.set(-s*X,0,-zj);h1.add(s1);for(const m of a)s1.add(m);
     const h2=new THREE.Group();h2.position.set(s*X,0,zm);const s2=new THREE.Group();s2.position.set(-s*X,0,-zm);h2.add(s2);s1.add(h2);for(const m of b)s2.add(m);sp.add(h1);return[h1,h2]};
    const [r1,r2]=dob(q[0],q[1],folha[0],folha[1]),[f1,f2]=dob(q[4],q[3],folha[3],folha[2]);d.mov2.dob=[[r1,r2,-s*1.38],[f1,f2,s*1.38]];alvo.g=z=>z<q[1]?r1.children[0]:z<q[2]?r2.children[0]:z<q[3]?f2.children[0]:f1.children[0]}
+  if(o.semVao){G2.doors.push(d);continue}// ônibus com interior de verdade: o vão mostra a cabine do próprio modelo
   // o vão: caixa vista por dentro (a face de fora não aparece), com a cabine pintada
   const D=o.t==='bag'?Math.min(1.1,X-.15):(o.assento?1.1:1.05),bx=new THREE.BoxGeometry(D,h-.01,w-.01),porta=o.t!=='bag';
   const fundo=lam(vaoTex(o.assento||o.plataforma?'cadeirante':porta?'parede':'bag')),lado=lam(vaoTex(porta?'parede':'bag'),0xd0d0d0),piso=lam(vaoTex(porta?'piso':'bag'),0xbbbbbb),teto=lam(vaoTex(porta?'teto':'bag'));
