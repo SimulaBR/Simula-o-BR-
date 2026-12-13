@@ -1,0 +1,43 @@
+{
+ "skins": [
+  {
+   "id": "original",
+   "nome": "Original ModShop",
+   "texturas": {
+    "pintura": "original.webp"
+   },
+   "vars": {},
+   "mini": "mini_original.webp"
+  },
+  {
+   "id": "garcia",
+   "nome": "Garcia",
+   "texturas": {
+    "pintura": "garcia.webp"
+   },
+   "vars": {},
+   "mini": "mini_garcia.webp"
+  },
+  {
+   "id": "gontijo",
+   "nome": "Gontijo",
+   "texturas": {
+    "pintura": "gontijo.webp"
+   },
+   "vars": {},
+   "mini": "mini_gontijo.webp"
+  },
+  {
+   "id": "roda_alternativa",
+   "nome": "Roda alternativa (só as rodas)",
+   "texturas": {
+    "rodas": "roda_alternativa.webp"
+   },
+   "vars": {},
+   "mini": "mini_roda_alternativa.webp",
+   "acessorio": true
+  }
+ ],
+ "formato": "slots",
+ "padrao": "original"
+}

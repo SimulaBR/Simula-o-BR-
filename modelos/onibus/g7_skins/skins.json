@@ -1,0 +1,124 @@
+{
+ "skins": [
+  {
+   "id": "original",
+   "nome": "Original",
+   "texturas": {},
+   "vars": {},
+   "mini": "mini_original.webp"
+  },
+  {
+   "id": "passaro_marron",
+   "nome": "Passaro Marron",
+   "texturas": {
+    "farbschema_tex1": "passaro_marron.webp",
+    "farbschema_tex2": "retrovisores_passaro.jpg",
+    "farbschema_tex7": "passaro_marron.webp",
+    "farbschema_tex8": "janela_int_pm.webp",
+    "farbschema_tex9": "parabrisa_ext_pm.webp",
+    "farbschema_tex10": "parabrisa_int_pm.webp",
+    "farbschema_tex12": "poltrona_passaro_marron.jpg"
+   },
+   "vars": {
+    "faixas_mb": 1.0,
+    "rodas_de_aco": 1.0
+   },
+   "mini": "mini_passaro_marron.webp"
+  },
+  {
+   "id": "passaro_marron_exec",
+   "nome": "Passaro Marron Exec",
+   "texturas": {
+    "farbschema_tex1": "passaro_marron_exec.webp",
+    "farbschema_tex2": "retrovisores_passaro.jpg",
+    "farbschema_tex7": "passaro_marron_exec.webp",
+    "farbschema_tex8": "janela_int_pm_exec.webp",
+    "farbschema_tex9": "parabrisa_ext_pm_exec.webp",
+    "farbschema_tex10": "parabrisa_int_pm_exec.webp",
+    "farbschema_tex11": "cortina_cinza.jpg",
+    "farbschema_tex12": "poltrona_preta.jpg",
+    "farbschema_tex13": "porta_emb_cinza.jpg"
+   },
+   "vars": {
+    "faixas_mb": 1.0,
+    "faixas_mb2": 1.0
+   },
+   "mini": "mini_passaro_marron_exec.webp"
+  },
+  {
+   "id": "santa_maria",
+   "nome": "Santa Maria",
+   "texturas": {
+    "farbschema_tex1": "santa_maria.jpg",
+    "farbschema_tex2": "retrovisores_sm.jpg",
+    "farbschema_tex9": "parabrisa_ext_sm.webp",
+    "farbschema_tex10": "parabrisa_int_sm.webp",
+    "farbschema_tex11": "cortina_verde_fraco.jpg",
+    "farbschema_tex12": "poltrona_sm.jpg",
+    "farbschema_tex13": "porta_emb_cinza.jpg",
+    "farbschema_tex14": "cromo_superior_preto.jpg"
+   },
+   "vars": {
+    "faixas_mb": 1.0,
+    "faixas_mb2": 1.0
+   },
+   "mini": "mini_santa_maria.webp"
+  },
+  {
+   "id": "garcia",
+   "nome": "Garcia",
+   "texturas": {
+    "farbschema_tex1": "garcia.webp",
+    "farbschema_tex2": "retrovisores_garcia.jpg",
+    "farbschema_tex7": "garcia.webp",
+    "farbschema_tex8": "janela_int_garcia.webp",
+    "farbschema_tex9": "parabrisa_ext_garcia.webp",
+    "farbschema_tex10": "parabrisa_int_garcia.webp",
+    "farbschema_tex11": "cortina_cinza.jpg",
+    "farbschema_tex12": "poltrona_garcia.jpg",
+    "farbschema_tex13": "porta_embrulho_cinza_claro.jpg"
+   },
+   "vars": {
+    "faixas_mb": 1.0,
+    "faixas_mb2": 1.0
+   },
+   "mini": "mini_garcia.webp"
+  },
+  {
+   "id": "sampaio",
+   "nome": "Sampaio",
+   "texturas": {
+    "farbschema_tex1": "sampaio.jpg",
+    "farbschema_tex2": "retrovisores_sampaio.jpg",
+    "farbschema_tex9": "parabrisa_ext_samp.webp",
+    "farbschema_tex10": "parabrisa_int_samp.webp",
+    "farbschema_tex12": "poltrona_sm.jpg"
+   },
+   "vars": {
+    "faixas_mb": 1.0,
+    "faixas_mb2": 1.0,
+    "rodas_de_aco": 1.0
+   },
+   "mini": "mini_sampaio.webp"
+  },
+  {
+   "id": "litoranea",
+   "nome": "Litoranea",
+   "texturas": {
+    "farbschema_tex1": "litoranea.webp",
+    "farbschema_tex2": "retrovisores_litoranea.jpg",
+    "farbschema_tex7": "litoranea.webp",
+    "farbschema_tex8": "janela_int_litoranea.webp",
+    "farbschema_tex9": "parabrisa_ext_litoranea.webp",
+    "farbschema_tex10": "parabrisa_int_litoranea.webp",
+    "farbschema_tex12": "poltrona_passaro_marron.jpg"
+   },
+   "vars": {
+    "rodas_de_aco": 1.0
+   },
+   "mini": "mini_litoranea.webp"
+  }
+ ],
+ "formato": "slots",
+ "padrao": "original"
+}

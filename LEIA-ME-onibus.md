@@ -443,3 +443,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Rodas do jogo adicionadas (o modelo veio sem rodas), vidros fumê escuros com o interior visível e farol de lente clara.
 - Portas e bagageiros ainda não abrem: falta a marcação no molde.
 - Esta atualização vem em vários pacotes (o jogo + 4 de skins). Suba **todos**.
+
+## Atualização 155 — G7 Paradiso 1200 (O500RS e O500RSD) e G6 1200 Scania K380
+- **G7 Paradiso 1200 O500RS** (2 eixos) entra no lugar do New Road N10 360 (`rodoviario_2e`). **G7 Paradiso 1200 O500RSD** (3 eixos) entra no lugar do New Road N10 380 (`rodoviario_3e`). **Paradiso G6 1200 Scania K380** é novo (`rodoviario_g6_k380`).
+- Os três são exclusivos: só as skins próprias (`modelos/onibus/g7_skins/` e `k380_skins/`), sem pintura/logo dos outros, sem placa do jogo (o modelo já tem).
+- As peças animadas do próprio modelo funcionam no jogo: porta, bagageiros, tampa do motor, porta do banheiro, janela do motorista e limpadores. Botões novos no menu ⋮: tampa do motor, janela do motorista, porta do banheiro, cortinas e limpador.
+- Rodas do próprio modelo (com a roda de aço das skins que usam). No K380, "Roda alternativa" é um botão à parte na galeria.
+- Paradiso G6 (exclusivo): porta recortada pela marcação.
+- Os modelos exclusivos agora têm versão no endereço do arquivo: o celular baixa o modelo novo em vez de usar o antigo guardado.
+- Vem em 3 pacotes (155, 155b, 155c). Suba **todos**.
