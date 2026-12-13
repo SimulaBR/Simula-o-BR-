@@ -426,3 +426,20 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 
 ## Atualização 152b — traseira do G8 1200 sem manchas
 - A traseira do G8 1200 tinha a lataria em "degraus" (modelo feito por IA): várias faces apontavam para baixo e pegavam a cor do chão (manchas esverdeadas). O jogo agora suaviza o sombreado nos últimos 90 cm do ônibus (NORMAIS_SUAVES). Formato e textura não mudam; os arquivos .glb continuam os originais.
+
+## Atualização 153 — comandos e direção
+- Rádio 📻 e voz 🎙 sempre na tela, embaixo entre o volante e os pedais (fora de uma sala online ficam apagados e avisam).
+- Seta desliga sozinha depois de completar a curva. Seta e alerta: um por vez (ligar o alerta apaga a seta e vice-versa).
+- Buzina também acima do volante (📯 BUZINA), além do meio do volante.
+- Freio motor: botão F.MOTOR acima dos pedais (tecla V). Ligado, segura o veículo ao soltar o acelerador (mais forte com giro alto) e toca o som de redução. Aparece "FREIO MOTOR" no painel.
+- Parado sem acelerar o veículo não sai andando (só desce sozinho em ladeira forte).
+- Arrancada e ganho de velocidade mais lentos (veículo pesado).
+- Poeira das estradas de terra sai de baixo dos pneus do último eixo; atrás dos dianteiros fica bem fraca. Spray da pista molhada também sai do último eixo.
+
+## Atualização 154 — Paradiso G6 (exclusivo)
+- O antigo "Rodoviário 03" virou o **Paradiso G6 (exclusivo)**: modelo novo com cabine interior completa.
+- Arquivos: `modelos/onibus/rodoviario_03.glb` (completo) e `rodoviario_03_leve.glb` (só exterior, usado na vitrine e para os ônibus dos outros).
+- Skins próprias em `modelos/onibus/g6_skins/` (224 skins, lista em `skins.json`). O G6 não aceita pinturas nem logos dos outros modelos; na garagem aparece a galeria de skins dele, e a escolha vai para os outros jogadores online.
+- Rodas do jogo adicionadas (o modelo veio sem rodas), vidros fumê escuros com o interior visível e farol de lente clara.
+- Portas e bagageiros ainda não abrem: falta a marcação no molde.
+- Esta atualização vem em vários pacotes (o jogo + 4 de skins). Suba **todos**.
