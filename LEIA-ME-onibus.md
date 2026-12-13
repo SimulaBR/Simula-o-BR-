@@ -506,3 +506,13 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - A pé: o joystick aponta para onde andar em relação à câmera; o boneco vira na hora, anda e corre um pouco mais rápido; a câmera não gira junto e volta para trás dele sozinha.
 - Viagens de ônibus: os passageiros só embarcam/desembarcam com a porta aberta; as malas só com os bagageiros abertos (ônibus com bagageiro que abre). Nos pontos de ônibus urbano, também precisa abrir a porta.
 - Caçamba: bascular a caçamba carregada fora do ponto de entrega derruba a carga no chão (some em 6 s) e a entrega é perdida. (Baú e carga seca já pediam portas/guardas abertas para carregar e descarregar.)
+
+## Atualização 164 — Modo Rua (editor do mapa), placas sem estourar, luz do farol no chão
+- **Modo Rua** (☰ → Administrador → 🛣 Modo Rua): câmera livre sem veículo (arrastar move, pinça dá zoom e gira, "De cima", "Altura do motorista"); teleporte tocando no 🗺 Mapa ou pela lista "Ir para…" (cidades, rodoviárias, postos, empresas e lugares salvos ⭐).
+  - Placas: põe tocando no chão (vira para a câmera); escolher (✋) uma placa existente — inclusive as que o jogo pôs sozinho — e arrastar, mover com setas (5 cm ou 50 cm), girar (5°/15° ou virar para a câmera), subir/descer altura, um ou dois postes, trocar tipo, apagar.
+  - Novas placas: seta de curva (direita/esquerda), rotatória. "Setas de curva": cada toque na beira da curva põe uma seta virada para quem chega.
+  - Pinturas rentes ao asfalto, com luz própria: linha contínua amarela (simples/dupla), tracejada branca/amarela, linha de bordo, linha de parada, faixa de pedestre, área zebrada, setas (em frente, direita, esquerda, em frente+direita/esquerda, retorno).
+  - 💾 Salvar para todos (Supabase: `ajustes` `_placas` e `_rua`); fica guardado também no aparelho para quando estiver sem internet.
+  - Ao sair: levar o seu veículo para o lugar da câmera ou voltar para onde estava.
+- Placas com luz própria que não estoura quando o farol bate.
+- A luz do farol e dos postes no chão não passa mais por cima das rodas.
