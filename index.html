@@ -298,7 +298,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 166 · 13/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 167 · 13/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -308,7 +308,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-13p';
+const VERSAO='2026-12-13q';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -4427,7 +4427,7 @@ function desenharPinturas(){if(RUA.g){scene.remove(RUA.g);RUA.g.traverse(o=>{if(
   if(t==='amarela')linha(B.a,P,.12);else if(t==='amarela2'){linha(B.a,P,.11,-.13);linha(B.a,P,.11,.13)}else if(t==='tracejada')linha(B.b,P,.12,0,3,5);else if(t==='tracejada_am')linha(B.a,P,.12,0,3,5);
   else if(t==='bordo')linha(B.b,P,.15);else if(t==='parada')linha(B.b,P,.4);
   else if(t==='pedestre'){for(let i=0;i+1<P.length;i++){const p=P[i],q=P[i+1],l=Math.hypot(q[0]-p[0],q[1]-p[1]),T=loc(p,q);for(let f=.25;f<l;f+=1.1)seg(B.b,T(f,-1.5),T(f,1.5),.55)}}
-  else if(t==='zebra'){const W=(+it.w||3)/2;linha(B.b,P,.15,-W);linha(B.b,P,.15,W);for(let i=0;i+1<P.length;i++){const p=P[i],q=P[i+1],l=Math.hypot(q[0]-p[0],q[1]-p[1]),T=loc(p,q);for(let f=0;f+1.5<l;f+=2.5)seg(B.b,T(f,-W),T(f+1.5,W),.45)}}
+  else if(t==='zebra'){const W=(+it.w||3)/2;linha(B.b,P,.15,-W);linha(B.b,P,.15,W);for(let i=0;i+1<P.length;i++){const p=P[i],q=P[i+1],l=Math.hypot(q[0]-p[0],q[1]-p[1]),T=loc(p,q);for(let f=0;f+1.5<l;f+=2.5)it.inv?seg(B.b,T(f+1.5,-W),T(f,W),.45):seg(B.b,T(f,-W),T(f+1.5,W),.45)}}
   else if(t.startsWith('seta'))seta(B.b,P,t)}
  const G0=new THREE.Group();G0.name='pinturas';
  for(const [k,cor] of [['b',0xf2f2ee],['a',0xf2c12e]]){if(!B[k].length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B[k],3));
@@ -4446,32 +4446,43 @@ function ruaFechar(levar){const R=G.rua;if(!R)return;const pv=R.prev;G.rua=null;
 /* --- câmera --- */
 function ruaCam(dt){const R=G.rua,ty=ruaY(P.x,P.z),cp=Math.cos(R.pitch);camWant.set(P.x+Math.sin(R.yaw)*cp*R.dist,ty+1.2+Math.sin(R.pitch)*R.dist,P.z+Math.cos(R.yaw)*cp*R.dist);
  camera.position.lerp(camWant,1-Math.exp(-dt*12));camLook.set(P.x,ty+1.2,P.z);camera.lookAt(camLook);if(Math.abs(camera.fov-60)>.01){camera.fov=60;camera.updateProjectionMatrix()}
- if(RUA.anel){const s=RUA.sel;if(s){RUA.anel.visible=true;const p=s.o?s.o:{x:s.p[0][0],z:s.p[0][1]};RUA.anel.position.set(p.x,ruaY(p.x,p.z)+.05,p.z);RUA.anel.scale.setScalar(.6+Math.min(3,R.dist/40))}else RUA.anel.visible=false}}
+ if(RUA.anel){const s=RUA.sel;if(s){RUA.anel.visible=true;const c0=s.o?null:ruaCentro(s.p),p=s.o?s.o:{x:c0[0],z:c0[1]};RUA.anel.position.set(p.x,ruaY(p.x,p.z)+.05,p.z);RUA.anel.scale.setScalar(.6+Math.min(3,R.dist/40))}else RUA.anel.visible=false}}
 function ruaChao(cx,cy){const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector3(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1,.5).unproject(camera).sub(camera.position).normalize(),y=ruaY(P.x,P.z);
  if(Math.abs(v.y)<1e-4)return null;const t=(y-camera.position.y)/v.y;if(t<0)return null;return{x:camera.position.x+v.x*t,z:camera.position.z+v.z*t}}
 /* --- seleção --- */
 function ruaSel(s){RUA.sel=s;if(!RUA.anel){RUA.anel=new THREE.Mesh(new THREE.RingGeometry(.9,1.15,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x2fd2ff,depthTest:false,transparent:true,opacity:.9}));RUA.anel.renderOrder=9;scene.add(RUA.anel)}RUA.anel.visible=!!s;if(G.rua)ruaPainel()}
 function ruaPega(p){const C=G.placasCfg;let best=null,bd=3;for(const s of listaSinais()){const d=Math.hypot(s.x-p.x,s.z-p.z);if(d<bd){bd=d;best=s}}
  if(best){let o=C.add.find(a=>a.x===best.x&&a.z===best.z&&a.tipo===best.tipo);if(!o){/* placa automática: vira editável (some a original, entra uma cópia no mesmo lugar) */C.del.push([+best.x.toFixed(2),+best.z.toFixed(2)]);o={x:+best.x.toFixed(2),z:+best.z.toFixed(2),ry:+(best.ry||0).toFixed(3),tipo:best.tipo,hy:0};if(best.t)o.t=best.t;C.add.push(o);desenharSinais()}return{o}}
- let bp=null,bd2=2.2;for(const it of G.ruaCfg.pin)for(const q of it.p){const d=Math.hypot(q[0]-p.x,q[1]-p.z);if(d<bd2){bd2=d;bp=it}}return bp?{p:bp.p,it:bp}:null}
+ let bp=null,bd2=1.6;for(const it of G.ruaCfg.pin){const d=ruaDistPin(it,p.x,p.z);if(d<bd2){bd2=d;bp=it}}return bp?{p:bp.p,it:bp}:null}
+function ruaRua(x,z){/* rua mais perto: direção (tangente) e largura */let best=null,bd=1e9;const ci=Math.floor(x/24),cj=Math.floor(z/24);try{sobreEstrada(x,z,null,0)}catch(e){}
+ if(SOB_G)for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const L=SOB_G.get((ci+a)+','+(cj+b));if(!L)continue;for(const [q,qi] of L){const P=q.pts,A=P[qi],B=P[Math.min(qi+1,P.length-1)],dx=B[0]-A[0],dz=B[1]-A[1],l2=dx*dx+dz*dz;if(!l2)continue;let t=((x-A[0])*dx+(z-A[1])*dz)/l2;t=t<0?0:t>1?1:t;const d=Math.hypot(A[0]+dx*t-x,A[1]+dz*t-z);if(d<bd){bd=d;const l=Math.sqrt(l2);best={t:[dx/l,dz/l],w:q.w||8,d}}}}
+ if(!best){const f=fwd(G.rua?G.rua.yaw+Math.PI:0);best={t:[f.x,f.z],w:8,d:99}}
+ /* sentido: o que aponta para longe da câmera */const cx=camera.position.x-x,cz=camera.position.z-z;if(best.t[0]*cx+best.t[1]*cz>0)best.t=[-best.t[0],-best.t[1]];return best}
+const ruaCentro=P=>{let x=0,z=0;for(const q of P){x+=q[0];z+=q[1]}return[x/P.length,z/P.length]};
+function ruaDistPin(it,x,z){const P=it.p;if(P.length===1)return Math.hypot(P[0][0]-x,P[0][1]-z);let bd=1e9;for(let i=0;i+1<P.length;i++){const A=P[i],B=P[i+1],dx=B[0]-A[0],dz=B[1]-A[1],l2=dx*dx+dz*dz||1;let t=((x-A[0])*dx+(z-A[1])*dz)/l2;t=t<0?0:t>1?1:t;bd=Math.min(bd,Math.hypot(A[0]+dx*t-x,A[1]+dz*t-z))}return bd-((it.t==='zebra'?(+it.w||3)/2:it.t==='pedestre'?1.5:0))}
 function ruaFaceCam(o){o.ry=+Math.atan2(camera.position.x-o.x,camera.position.z-o.z).toFixed(3)}
 function ruaToque(p){const R=G.rua,C=G.placasCfg;
  if(R.tool==='placa'){const o={x:+p.x.toFixed(2),z:+p.z.toFixed(2),ry:0,tipo:R.tipo,hy:0};ruaFaceCam(o);C.add.push(o);desenharSinais();ruaSel({o});return}
  if(R.tool==='chev'){const o={x:+p.x.toFixed(2),z:+p.z.toFixed(2),ry:0,tipo:R.tipo,hy:-1.4};const ant=R.chevAnt;if(ant){const dx=o.x-ant.x,dz=o.z-ant.z;o.ry=+Math.atan2(-dx,-dz).toFixed(3);if(!ant._ok){ant.ry=o.ry;ant._ok=1}}else ruaFaceCam(o);o._ok=ant?1:0;C.add.push(o);R.chevAnt=o;desenharSinais();ruaSel({o});return}
+ if(R.tool==='pintar'&&(R.pin.startsWith('seta')||R.pin==='zebra'||R.pin==='pedestre'||R.pin==='parada')){const r=ruaRua(p.x,p.z),T=r.t,N=[-T[1],T[0]],x=p.x,z=p.z,f=v=>+v.toFixed(2);let it;
+  if(R.pin.startsWith('seta'))it={t:R.pin,p:[[f(x),f(z)],[f(x+T[0]*4),f(z+T[1]*4)]]};else if(R.pin==='zebra')it={t:'zebra',w:3,p:[[f(x-T[0]*6),f(z-T[1]*6)],[f(x+T[0]*6),f(z+T[1]*6)]]};else{const h=Math.min(12,r.w/2);it={t:R.pin,p:[[f(x-N[0]*h),f(z-N[1]*h)],[f(x+N[0]*h),f(z+N[1]*h)]]}}
+  G.ruaCfg.pin.push(it);desenharPinturas();R.tool='mover';ruaSel({p:it.p,it});return}
  if(R.tool==='pintar'){if(!R.linha){R.linha={t:R.pin,p:[]};G.ruaCfg.pin.push(R.linha)}R.linha.p.push([+p.x.toFixed(2),+p.z.toFixed(2)]);desenharPinturas();ruaPainel();if(R.pin.startsWith('seta')&&R.linha.p.length>=2){R.linha=null;ruaPainel()}return}
  ruaSel(ruaPega(p))}
 /* --- toque na tela --- */
 {const gm=$('game'),pd=()=>{const a=[...RUA.pts.values()];return[Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x)]};
  gm.addEventListener('pointerdown',e=>{if(!G.rua)return;e.stopPropagation();RUA.pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t0:performance.now()});try{gm.setPointerCapture(e.pointerId)}catch(_){}
   if(RUA.pts.size===2){const [d,a]=pd();RUA.p0={d,a,dist:G.rua.dist,yaw:G.rua.yaw}}
-  else{const s=RUA.sel;RUA.arr=null;if(s&&s.o&&G.rua.tool==='mover'){const q=ruaChao(e.clientX,e.clientY);if(q&&Math.hypot(q.x-s.o.x,q.z-s.o.z)<Math.max(1.6,G.rua.dist/25))RUA.arr=s.o}}},true);
+  else{const s=RUA.sel;RUA.arr=null;RUA.arrIt=null;if(s&&s.it&&G.rua.tool==='mover'){const q=ruaChao(e.clientX,e.clientY);if(q&&ruaDistPin(s.it,q.x,q.z)<Math.max(1.4,G.rua.dist/25)){RUA.arrIt=s.it;RUA.arrQ=q}}if(s&&s.o&&G.rua.tool==='mover'){const q=ruaChao(e.clientX,e.clientY);if(q&&Math.hypot(q.x-s.o.x,q.z-s.o.z)<Math.max(1.6,G.rua.dist/25))RUA.arr=s.o}}},true);
  gm.addEventListener('pointermove',e=>{if(!G.rua)return;e.stopPropagation();const p=RUA.pts.get(e.pointerId);if(!p)return;const R=G.rua,dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
   if(RUA.pts.size===2&&RUA.p0){const [d,a]=pd();R.dist=clamp(RUA.p0.dist*RUA.p0.d/Math.max(10,d),2.5,600);R.yaw=RUA.p0.yaw-(a-RUA.p0.a);return}
   if(RUA.arr){const q=ruaChao(e.clientX,e.clientY);if(q){RUA.arr.x=+q.x.toFixed(2);RUA.arr.z=+q.z.toFixed(2);RUA.arrM=1}return}
+  if(RUA.arrIt){const q=ruaChao(e.clientX,e.clientY);if(q){const dx=q.x-RUA.arrQ.x,dz=q.z-RUA.arrQ.z;RUA.arrQ=q;for(const v of RUA.arrIt.p){v[0]=+(v[0]+dx).toFixed(2);v[1]=+(v[1]+dz).toFixed(2)}RUA.arrM=1;if(!RUA._pinT){RUA._pinT=1;requestAnimationFrame(()=>{RUA._pinT=0;desenharPinturas()})}}return}
   if(R.girar){R.yaw-=dx*.008;R.pitch=clamp(R.pitch+dy*.005,.05,1.5);return}
   const k=R.dist/innerHeight*1.6,sn=Math.sin(R.yaw),cs=Math.cos(R.yaw);P.x+=-(dx*cs+dy*sn)*k;P.z+=(dx*sn-dy*cs)*k},true);
  const up=e=>{if(!G.rua)return;e.stopPropagation();const p=RUA.pts.get(e.pointerId);RUA.pts.delete(e.pointerId);if(RUA.pts.size<2)RUA.p0=null;
   if(RUA.arr){RUA.arr=null;if(RUA.arrM){RUA.arrM=0;desenharSinais();ruaPainel()}return}
+  if(RUA.arrIt){RUA.arrIt=null;if(RUA.arrM){RUA.arrM=0;desenharPinturas()}return}
   if(p&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<9&&performance.now()-p.t0<450){const q=ruaChao(e.clientX,e.clientY);if(q)ruaToque(q)}};
  gm.addEventListener('pointerup',up,true);gm.addEventListener('pointercancel',up,true);
  gm.addEventListener('wheel',e=>{if(!G.rua)return;e.stopPropagation();e.preventDefault();G.rua.dist=clamp(G.rua.dist*(e.deltaY>0?1.12:.89),2.5,600)},{capture:true,passive:false})}
@@ -4491,7 +4502,12 @@ function ruaPainel(){const R=G.rua;if(!R)return;let el=$('ruaP');if(!el){el=docu
   <div class="rG">${bt('gE','⟲ 5°')}${bt('gD','⟳ 5°')}${bt('gE15','⟲ 15°')}${bt('gD15','⟳ 15°')}${bt('vira','↔ Virar p/ câmera')}</div>
   <div class="rG">${bt('hU','⬆ Subir 10 cm')}${bt('hD','⬇ Descer 10 cm')}${bt('dup',o.dup?'Dois postes':'Um poste')}${bt('apagar','🗑 Apagar','')}${bt('solta','Pronto')}</div>
   <select id="ruaTs" style="width:100%">${TIPOS_PLACA.filter(t=>t[0]!=='limite').map(([k,n])=>`<option value="${k}"${k===o.tipo?' selected':''}>${n}</option>`).join('')}</select><p class="note">Arraste a placa com o dedo (ferramenta ✋) ou use as setas.</p></div>`}
- else if(s&&s.it)h+=`<div class="rS"><b>Pintura: ${esc((RUA_PIN.find(t=>t[0]===s.it.t)||[0,s.it.t])[1])}</b><div class="rG">${bt('papagar','🗑 Apagar pintura')}${bt('solta','Pronto')}</div></div>`;
+ else if(s&&s.it){const it=s.it,lg=it.t==='zebra'||it.t==='pedestre';h+=`<div class="rS"><b>Pintura: ${esc((RUA_PIN.find(t=>t[0]===it.t)||[0,it.t])[1])}</b>
+  <div class="rA"><span></span>${bt('mf','▲')}<span></span>${bt('me','◀')}${bt('passo',R.passo>.1?'50 cm':'5 cm')}${bt('md','▶')}<span></span>${bt('mt','▼')}<span></span></div>
+  <div class="rG">${bt('gE','⟲ 5°')}${bt('gD','⟳ 5°')}${bt('gE15','⟲ 15°')}${bt('gD15','⟳ 15°')}${bt('g90','⟳ 90°')}</div>
+  <div class="rG">${bt('palinha','📐 Alinhar à rua')}${bt('pinv','↔ Inverter sentido')}${it.p.length===2?bt('pcomp','⟷ Mais comprida')+bt('pcurta','⟵ Mais curta'):''}</div>
+  ${lg?`<div class="rG">${it.t==='zebra'?bt('plarg','⬌ Mais larga')+bt('pestr','⬍ Mais estreita')+bt('pdiag','⤡ Virar listras'):''}</div>`:''}
+  <div class="rG">${bt('papagar','🗑 Apagar pintura')}${bt('solta','Pronto')}</div><p class="note">Arraste a pintura com o dedo (✋) ou use as setas.</p></div>`}
  h+=`<div class="rG">${bt('desf','↶ Desfazer último')}${bt('salvar','💾 Salvar para todos',' pri')}</div><p class="note">Placas adicionadas/movidas: ${C.add.length} · tiradas: ${C.del.length} · pinturas: ${G.ruaCfg.pin.length}</p>`;
  el.innerHTML=h;
  const ir=$('ruaIr');if(ir)ir.onchange=()=>{const l=ruaLugares()[+ir.value];if(l){P.x=l[1];P.z=l[2];R.dist=Math.max(R.dist,80);toast('Indo para '+l[0],1500)}ir.value=''};
@@ -4509,6 +4525,13 @@ function ruaPainel(){const R=G.rua;if(!R)return;let el=$('ruaP');if(!el){el=docu
    if(a==='hU')o.hy=+((+o.hy||0)+.1).toFixed(2);if(a==='hD')o.hy=+Math.max(-2.2,(+o.hy||0)-.1).toFixed(2);if(a==='dup')o.dup=o.dup?0:1;
    if(a==='apagar'){const k=C.add.indexOf(o);if(k>=0)C.add.splice(k,1);ruaSel(null)}
    if(['mf','mt','me','md','gE','gD','gE15','gD15','vira','hU','hD','dup','apagar'].includes(a))desenharSinais()}
+  if(s&&s.it&&a!=='papagar'){const it=s.it,P=it.p,fx=Math.sin(R.yaw+Math.PI),fz=Math.cos(R.yaw+Math.PI),st=R.passo,c=ruaCentro(P),rot=g=>{const k=g*Math.PI/180,cs=Math.cos(k),sn=Math.sin(k);for(const v of P){const x=v[0]-c[0],z=v[1]-c[1];v[0]=+(c[0]+x*cs+z*sn).toFixed(2);v[1]=+(c[1]-x*sn+z*cs).toFixed(2)}},tr=(dx,dz)=>{for(const v of P){v[0]=+(v[0]+dx).toFixed(2);v[1]=+(v[1]+dz).toFixed(2)}};
+   if(a==='passo')R.passo=R.passo>.1?.05:.5;if(a==='mf')tr(fx*st,fz*st);if(a==='mt')tr(-fx*st,-fz*st);if(a==='me')tr(fz*st,-fx*st);if(a==='md')tr(-fz*st,fx*st);
+   if(a==='gE')rot(5);if(a==='gD')rot(-5);if(a==='gE15')rot(15);if(a==='gD15')rot(-15);if(a==='g90')rot(-90);if(a==='pinv')P.reverse();if(a==='pdiag')it.inv=it.inv?0:1;
+   if(a==='plarg')it.w=+Math.min(12,(+it.w||3)+.5).toFixed(2);if(a==='pestr')it.w=+Math.max(1,(+it.w||3)-.5).toFixed(2);
+   if((a==='pcomp'||a==='pcurta')&&P.length===2){const dx=P[1][0]-P[0][0],dz=P[1][1]-P[0][1],l=Math.hypot(dx,dz)||1,d=(a==='pcomp'?.5:-.5)*(st>.1?2:1);if(l+2*d>.5){P[0][0]=+(P[0][0]-dx/l*d).toFixed(2);P[0][1]=+(P[0][1]-dz/l*d).toFixed(2);P[1][0]=+(P[1][0]+dx/l*d).toFixed(2);P[1][1]=+(P[1][1]+dz/l*d).toFixed(2)}}
+   if(a==='palinha'&&P.length>=2){const r=ruaRua(c[0],c[1]),dx=P[P.length-1][0]-P[0][0],dz=P[P.length-1][1]-P[0][1],l=Math.hypot(dx,dz)||1;let T=r.t;const perp=it.t==='pedestre'||it.t==='parada';if(perp)T=[-T[1],T[0]];if(dx*T[0]+dz*T[1]<0)T=[-T[0],-T[1]];const ang=Math.atan2(T[0],T[1])-Math.atan2(dx,dz);rot(ang*180/Math.PI)}
+   desenharPinturas()}
   if(a==='papagar'&&s&&s.it){const k=G.ruaCfg.pin.indexOf(s.it);if(k>=0)G.ruaCfg.pin.splice(k,1);desenharPinturas();ruaSel(null)}
   if(a==='solta')ruaSel(null);
   if(a==='pfim'){R.linha=null;if(G.ruaCfg.pin.length&&G.ruaCfg.pin[G.ruaCfg.pin.length-1].p.length<2&&!G.ruaCfg.pin[G.ruaCfg.pin.length-1].t.startsWith('seta'))G.ruaCfg.pin.pop();desenharPinturas()}

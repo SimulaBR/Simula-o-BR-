@@ -524,3 +524,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - G7 1050/1200 e Invictus DD (6): polias e hélice do radiador separadas no modelo; com o motor ligado giram em marcha lenta e aceleram junto com o giro do motor; a textura das correias corre; o bloco do motor treme de leve ligado (mais na lenta). Desligado, tudo para devagar.
 - Chuva no para-brisa: gotas menores, mais claras e transparentes (sem anel escuro), mais numerosas, e trilhas mais finas.
 - Vem em 9 pacotes (166 a 166i). Suba **todos**.
+
+## Atualização 167 — Modo Rua: pintura mais fácil
+- Seta, faixa zebrada, faixa de pedestre e linha de parada: **um toque** cria já alinhado à rua (seta no sentido para longe da câmera; pedestre/parada atravessando a pista).
+- Toque numa pintura (ferramenta Mover) para selecionar: arrastar com o dedo, setas 5 cm/50 cm, girar 5°/15°/90°, 📐 Alinhar à rua, ↔ Inverter sentido, mais comprida/curta.
+- Zebrada: mais larga/estreita e ⤡ Virar listras.
