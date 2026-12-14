@@ -299,7 +299,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 169 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 170 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -309,7 +309,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14b';
+const VERSAO='2026-12-14d';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -505,7 +505,7 @@ const UB=new THREE.BoxGeometry(1,1,1).toNonIndexed(),UPL=new THREE.PlaneGeometry
 const PRISMA=(()=>{const p=[-.5,0,.5, .5,0,.5, .5,1,0, -.5,0,.5, .5,1,0, -.5,1,0,  .5,0,-.5, -.5,0,-.5, -.5,1,0, .5,0,-.5, -.5,1,0, .5,1,0,  -.5,0,-.5, -.5,0,.5, -.5,1,0,  .5,0,.5, .5,0,-.5, .5,1,0];
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();return g})();
 const PIRAM=new THREE.ConeGeometry(.71,1,4,1).rotateY(Math.PI/4).translate(0,.5,0).toNonIndexed();
-const CILG=new THREE.CylinderGeometry(.5,.5,1,12).toNonIndexed(),CONEG=new THREE.ConeGeometry(.5,1,12).translate(0,.5,0).toNonIndexed(),OCTG=new THREE.CylinderGeometry(.5,.5,1,8).toNonIndexed();
+const LENSG=new THREE.CylinderGeometry(.5,.5,1,16).rotateX(Math.PI/2).toNonIndexed(),CILG=new THREE.CylinderGeometry(.5,.5,1,12).toNonIndexed(),CONEG=new THREE.ConeGeometry(.5,1,12).translate(0,.5,0).toNonIndexed(),OCTG=new THREE.CylinderGeometry(.5,.5,1,8).toNonIndexed();
 const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_eu=new THREE.Euler(),_v3=new THREE.Vector3(),_s3=new THREE.Vector3(),_cl=new THREE.Color();
 const MBk=()=>({p:[],n:[],c:[],u:[]});
 /* lugar de carro estacionado: modelo, cor e lado saem do mesmo sorteio que o mapa já fazia (o resto do mapa não muda) */
@@ -835,7 +835,54 @@ function ruaEditavel(r){if(!r)return'nada';if(r.n==='Rotatória')return'rotatór
 function ruaModOk(r,md){return !!(md&&md.n===r.n&&md.o0&&r._P0&&Math.hypot(md.o0[0]-r._P0[0],md.o0[1]-r._P0[1])<1&&Array.isArray(md.P)&&md.P.length>=2&&ruaEditavel(r)===true)}
 function ruaLimpa(P){const o=[];for(const q of P){const x=+q[0],z=+q[1];if(!isFinite(x)||!isFinite(z))continue;const l=o[o.length-1];if(l&&Math.hypot(l[0]-x,l[1]-z)<.3)continue;o.push([x,z])}return o}
 function rmatN(w){return RMATN[w>16?1:0]}
-function estradaMat(r){return r.alca?rampaMat():r.nova?rmatN(r.w):r.w>16?RMAT4:RMAT2}
+function estradaMat(r){return r.nova?rampaMatN():rampaMat()}
+let RAMPMN=null;function rampaMatN(){if(RAMPMN)return RAMPMN;const m=offM(PH({color:0xd0d0d0}),-2);uvMundo(m,1/9);texRua('asfalto_liso',t=>{m.map=t;m.needsUpdate=true});ROADMS.push(m);return RAMPMN=m}
+/* ===== sinalização horizontal das rodovias (padrão CONTRAN) =====
+   bordo branco contínuo; eixo amarelo: tracejado onde pode ultrapassar, duplo contínuo nas curvas, perto de entroncamento e em ponte/serra;
+   pista larga (4 faixas): eixo duplo contínuo e divisão de faixas branca tracejada; alça e rotatória (mão única): só os bordos.
+   Onde a pista passa por cima/encosta em outra pista (cruzamento, entrada de alça), a pintura não é desenhada: o asfalto vira um só. */
+const SIN={ms:[],ok:false};
+const SINM=offM(new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x303030}),-7);
+function sinalNaCidade(x,z){if(Math.abs(x)<240&&Math.abs(z)<240)return true;for(const c of CIT)if(Math.abs(x-c.x)<c.H+2&&Math.abs(z-c.z)<c.H+2)return true;return false}
+function sinalRoad(r){if(!r.pts||!(r.L>8))return null;const unica=!!(r.alca||r.n==='Rotatória'),hw=r.w/2,larga=r.w>=16,P=r.pts,A=r.altA,n=P.length,ST=1;
+ // amostras a cada 1 m: posição, tangente, altura
+ const S=[];for(let sv=0,i=0;sv<=r.L;sv+=ST){while(i<n-2&&r.s[i+1]<sv)i++;const u=clamp((sv-r.s[i])/((r.s[i+1]-r.s[i])||1),0,1),a=P[i],b=P[i+1],t=r.tg[i],t2=r.tg[i+1];let tx=t[0]+(t2[0]-t[0])*u,tz=t[1]+(t2[1]-t[1])*u;const l=Math.hypot(tx,tz)||1;
+  S.push({x:a[0]+(b[0]-a[0])*u,z:a[1]+(b[1]-a[1])*u,y:r.y+(A?A[i]+(A[i+1]-A[i])*u:0)+.014,tx:tx/l,tz:tz/l,sv,ya:A?A[i]+(A[i+1]-A[i])*u:0})}
+ const m=S.length;if(m<3)return null;
+ // onde a pista está "dentro" de outra (cruzamento/entrada): sem pintura no eixo; perto disso (60 m) e em curva: proibido ultrapassar
+ const dentro=S.map(q=>sobreEstrada(q.x,q.z,r,-1.2,q.ya)||sinalNaCidade(q.x,q.z));
+ const perto=new Array(m).fill(false);for(let i=0;i<m;i++)if(dentro[i])for(let k=Math.max(0,i-70);k<Math.min(m,i+70);k++)perto[k]=true;
+ const ang=S.map(q=>Math.atan2(q.tx,q.tz)),dAng=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return Math.abs(d)};
+ const proib=S.map((q,i)=>{if(perto[i]||r.ponte||r.serra||r.elevF||(A&&Math.abs(q.ya)>.4))return true;const a=Math.max(0,i-80),b=Math.min(m-1,i+80);return dAng(ang[a],ang[b])>.2});
+ const pos=[],col=[],idx=[],W=[.95,.95,.92],Y=[.98,.74,.12];
+ const linha=(off,lw,cor,ativo,dash)=>{for(let i=0;i<m-1;i++){if(!ativo(i)||!ativo(i+1))continue;if(dash){const ph=S[i].sv%(dash[0]+dash[1]);if(ph>=dash[0])continue}
+   const a=S[i],b=S[i+1],pa=[a.x-a.tz*off,a.z+a.tx*off],pb=[b.x-b.tz*off,b.z+b.tx*off];
+   // a própria faixa não pinta por cima de outra pista
+   if(sobreEstrada(pa[0],pa[1],r,-.6,a.ya)||sobreEstrada(pb[0],pb[1],r,-.6,b.ya)||sinalNaCidade(pa[0],pa[1]))continue;
+   const o=pos.length/3,h=lw/2;pos.push(pa[0]-a.tz*h,a.y,pa[1]+a.tx*h, pa[0]+a.tz*h,a.y,pa[1]-a.tx*h, pb[0]+b.tz*h,b.y,pb[1]-b.tx*h, pb[0]-b.tz*h,b.y,pb[1]+b.tx*h);
+   for(let k=0;k<4;k++)col.push(...cor);idx.push(o,o+2,o+1,o,o+3,o+2)}};
+ const sempre=i=>true,livre=i=>!dentro[i];
+ const bordo=unica?hw-.45:hw-.35;linha(bordo,.15,W,sempre,null);linha(-bordo,.15,W,sempre,null);
+ if(!unica){if(larga){linha(.11,.1,Y,livre,null);linha(-.11,.1,Y,livre,null);linha(hw/2,.13,W,livre,[4,8]);linha(-hw/2,.13,W,livre,[4,8])}
+  else{linha(0,.12,Y,i=>livre(i)&&!proib[i],[4,8]);linha(.11,.1,Y,i=>livre(i)&&proib[i],null);linha(-.11,.1,Y,i=>livre(i)&&proib[i],null)}}
+ // zebrado (área de canalização) onde a alça se separa da pista principal: contorno branco contínuo + listras diagonais
+ if(r.alca&&window.ZEBRA_GORE){const seg=(a,b,lw,y)=>{const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.05)return;const nx=-dz/l*lw/2,nz=dx/l*lw/2,o=pos.length/3;pos.push(a[0]+nx,y,a[1]+nz,a[0]-nx,y,a[1]-nz,b[0]-nx,y,b[1]-nz,b[0]+nx,y,b[1]+nz);for(let k=0;k<4;k++)col.push(...W);idx.push(o,o+2,o+1,o,o+3,o+2)};
+  for(const ini of [true,false]){const e=ini?S[0]:S[m-1];let B=null,bd=1e9;for(const q of ROADS){if(q===r||!q.pts||q.alca&&q.w<=r.w)continue;const pj=sinalProj(q,e.x,e.z);if(pj&&Math.abs(pj.d)<q.w/2+2&&Math.abs(pj.d)<bd&&Math.abs(pj.ya-e.ya)<1.5){bd=Math.abs(pj.d);B=q}}
+   if(!B)continue;const hB=B.w/2,eB=hB-.35,hR=hw-.45,PB=[],PR=[];let nar=false;
+   for(let st=0;st<Math.min(m,140);st++){const q=S[ini?st:m-1-st],pj=sinalProj(B,q.x,q.z);if(!pj)break;const ad=Math.abs(pj.d),oi=ad-hR,sd=Math.sign(pj.d)||1;
+    if(nar&&sd!==nar)break;if(oi>eB+.15&&ad-hw<hB-.1&&oi-eB<9&&Math.abs((pj.ya||0)-q.ya)<.3){nar=sd;PB.push([pj.x+pj.nx*sd*eB,pj.z+pj.nz*sd*eB,B.y+(pj.ya||0)+.016]);const k=hR/(ad||1);PR.push([q.x+(pj.x-q.x)*k,q.z+(pj.z-q.z)*k,q.y+.002])}else if(nar)break}
+   if(PB.length<6||PB.length>110)continue;for(let i=0;i<PB.length-1;i++){seg(PB[i],PB[i+1],.15,PB[i][2]);seg(PR[i],PR[i+1],.15,PR[i][2])}
+   for(let i=2;i<PB.length-3;i+=3){const j=Math.min(PR.length-1,i+2);seg(PB[i],PR[j],.3,PB[i][2])}}}
+ if(!pos.length)return null;
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ const nor=new Float32Array(pos.length);for(let i=1;i<nor.length;i+=3)nor[i]=1;g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setIndex(idx);g.computeBoundingSphere();
+ const ms=new THREE.Mesh(g,SINM);ms.receiveShadow=true;return ms}
+/* projeção de um ponto no eixo da estrada q: posição, normal (esquerda), deslocamento lateral com sinal e altura */
+function sinalProj(q,x,z){const P=q.pts;let bd=1e18,bi=-1,bu=0;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1;let u=((x-a[0])*dx+(z-a[1])*dz)/l2;u=u<0?0:u>1?1:u;const px=a[0]+dx*u,pz=a[1]+dz*u,d=(px-x)**2+(pz-z)**2;if(d<bd){bd=d;bi=i;bu=u}}
+ if(bi<0)return null;const a=P[bi],b=P[bi+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,px=a[0]+dx*bu,pz=a[1]+dz*bu,nx=-dz/l,nz=dx/l;
+ return{x:px,z:pz,nx,nz,d:(x-px)*nx+(z-pz)*nz,ya:q.altA?q.altA[bi]+(q.altA[bi+1]-q.altA[bi])*bu:0}}
+function sinalTodas(){for(const ms of SIN.ms){scene.remove(ms);ms.geometry.dispose()}SIN.ms=[];SOB_G=null;
+ for(const r of ROADS){try{const ms=sinalRoad(r);if(ms){scene.add(ms);SIN.ms.push(ms)}}catch(e){console.warn('sinal',r.n,e)}}SIN.ok=true}
 function estradaST(pts){const n=pts.length,s=[0],tg=[];for(let i=1;i<n;i++)s.push(s[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
  for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;tg.push([(b[0]-a[0])/l,(b[1]-a[1])/l])}return{s,tg}}
 function estradaGeo(r,pts,s,tg){const n=pts.length,hw=r.w/2,pos=new Float32Array(n*6),nor=new Float32Array(n*6),uv=new Float32Array(n*4),idx=[];
@@ -855,11 +902,11 @@ function estrada(r){if(r._k==null){r._k=ROADS.length;r._P0=[+(+r.P[0][0]).toFixe
   if(!r.nova){const md=RUA_INI&&RUA_INI.mod&&RUA_INI.mod[r._k];if(md&&ruaModOk(r,md)){r.P=md.P.map(q=>[+q[0],+q[1]]);r.w=+md.w||r.w;r.rad=md.rad;r._mod=1}}}
  const pts=arredonda((r.nova||r._mod)?ruaLimpa(r.P):r.P,r.rad||320),n=pts.length,{s,tg}=estradaST(pts);
  if(r.ponte||r.serra||r.estai!=null||r.elevF){r.pts=pts;r.tg=tg;elevAlt(r,pts,s)}
- const g=estradaGeo(r,pts,s,tg),m=new THREE.Mesh(g,estradaMat(r));if(r.alca)rampaBordas(r,pts,tg);m.receiveShadow=true;scene.add(m);r.mesh=m;Object.assign(r,{pts,s,tg,L:s[n-1]});ROADS.push(r);return r}
+ const g=estradaGeo(r,pts,s,tg),m=new THREE.Mesh(g,estradaMat(r));m.receiveShadow=true;scene.add(m);r.mesh=m;Object.assign(r,{pts,s,tg,L:s[n-1]});ROADS.push(r);return r}
 /* refaz o asfalto de uma rua depois de puxada no Modo Rua */
 function ruaRefaz(r,rapido){const P=ruaLimpa(r.P);if(P.length<2)return;const pts=arredonda(P,r.rad||320),{s,tg}=estradaST(pts),g=estradaGeo(r,pts,s,tg);
  if(r.mesh){r.mesh.geometry.dispose();r.mesh.geometry=g;r.mesh.material=estradaMat(r)}Object.assign(r,{pts,s,tg,L:s[s.length-1]});if(!rapido)ruaPosRefaz()}
-function ruaPosRefaz(){SOB_G=null;try{TERRA_G=null}catch(e){}try{if(VG_GRID)vgGrade()}catch(e){}}
+function ruaPosRefaz(){SOB_G=null;SIN.ok=false;try{TERRA_G=null}catch(e){}try{if(VG_GRID)vgGrade()}catch(e){}}
 function noPonto(r,sv){sv=clamp(sv,0,r.L);let lo=0,hi=r.s.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(r.s[m]<sv)lo=m;else hi=m}
  const u=(sv-r.s[lo])/((r.s[hi]-r.s[lo])||1),a=r.pts[lo],b=r.pts[hi];return{x:a[0]+(b[0]-a[0])*u,z:a[1]+(b[1]-a[1])*u,t:{x:r.tg[lo][0],z:r.tg[lo][1]}}}
 /* quadro do lote ao lado da estrada: +z local aponta para a estrada; lado 1 = direita de quem chega */
@@ -1753,11 +1800,21 @@ function cidadeRua(c,B){const N=c.N,P=CIDP,e=CIDB/2,T=c.tema,res=c._res,posts=LU
  const tipo=T==='litoral'?'pal':T==='serra'?'pin':'arv',SG=[MBk(),MBk(),MBk(),MBk()];
  // semáforos nos cruzamentos de dentro (perto do centro)
  if(N>=4)for(let i=1;i<N;i++)for(let k=1;k<N;k++){if(N>4&&(i<2||i>N-2||k<2||k>N-2))continue;const X=c.x+(i-N/2)*P,Z=c.z+(k-N/2)*P;if(naRodR(X,Z,16))continue;SEMPOS.add(Math.round(X)+','+Math.round(Z));SEMC.push({x:X,z:Z,c});
-  for(const sx of [-1,1])for(const sz of [-1,1]){const px=X+sx*(CIDS/2+1.25),pz=Z+sz*(CIDS/2+1.25);res.push([px,pz,1.2]);mbAdd(B,CILG,px,2.5+CALC,pz,0,0x3b3f44,.16,5,.16);solidR(px,pz,.2,.2,0,true);
-   for(const [fx,fz,ax] of [[sx,0,0],[0,sz,1]]){const hx=px+fx*.25,hz=pz+fz*.25,ry=Math.atan2(fx,fz);mbAdd(B,UB,hx,4.1+CALC,hz,ry,0x1d1f22,.42,1.25,.3);
-    // lentes (vermelho em cima, amarelo, verde): cada fase acende uma
-    for(let ph=0;ph<4;ph++){const verdeX=ph===0,amarX=ph===1,verdeZ=ph===2,amarZ=ph===3,cor=ax===0?(verdeX?'g':amarX?'y':'r'):(verdeZ?'g':amarZ?'y':'r'),y={r:4.5,y:4.1,g:3.7}[cor]+CALC;
-     mbAdd(SG[ph],UB,hx+fx*.17,y,hz+fz*.17,ry,{r:0xff2a1a,y:0xffb020,g:0x2bff6a}[cor],.24,.24,.05)}}}}
+  for(const sx of [-1,1])for(const sz of [-1,1]){const px=X+sx*(CIDS/2+1.25),pz=Z+sz*(CIDS/2+1.25);res.push([px,pz,1.2]);mbAdd(B,CILG,px,3.1+CALC,pz,0,0x5a5f66,.17,6.2,.17);solidR(px,pz,.2,.2,0,true);
+   /* semáforo brasileiro: coluna com braço projetado sobre a faixa da direita + repetidor na coluna; grupo focal preto, anteparo com borda amarela,
+      focos redondos grandes com pala (vermelho em cima, amarelo, verde); cada fase acende uma cor */
+   for(const [fx,fz,ax] of [[sx,0,0],[0,sz,1]]){const ry=Math.atan2(fx,fz),dir=ax===0?sz===-sx:sx===sz,La=CIDS/4+1.25;
+    const cab=(hx,hy,hz,k)=>{const F=(d)=>[hx+fx*d,hz+fz*d];let q=F(-.15);mbAdd(B,UB,q[0],hy,q[1],ry,0xf2c12e,.78*k,1.42*k,.02);q=F(-.13);mbAdd(B,UB,q[0],hy,q[1],ry,0x101113,.7*k,1.34*k,.02);
+     mbAdd(B,UB,hx,hy,hz,ry,0x1b1d20,.38*k,1.06*k,.24*k);
+     for(const [cor,dy] of [['r',.33],['y',0],['g',-.33]]){const y=hy+dy*k;q=F(.125*k);mbAdd(B,LENSG,q[0],y,q[1],ry,0x26282b,.27*k,.27*k,.02);q=F(.2*k);mbAdd(B,UB,q[0],y+.15*k,q[1],ry,0x0e0f10,.32*k,.03,.17*k);
+      for(let ph=0;ph<4;ph++){const verdeX=ph===0,amarX=ph===1,verdeZ=ph===2,amarZ=ph===3,ac=ax===0?(verdeX?'g':amarX?'y':'r'):(verdeZ?'g':amarZ?'y':'r');if(ac!==cor)continue;q=F(.138*k);
+       mbAdd(SG[ph],LENSG,q[0],y,q[1],ry,{r:0xff2414,y:0xffb21a,g:0x22ff74}[cor],.28*k,.28*k,.02)}}};
+    // repetidor na coluna (altura dos olhos de quem está parado)
+    cab(px+fx*.3,3.0+CALC,pz+fz*.3,.85);
+    // braço projetado por cima da faixa de quem chega por este lado
+    if(dir){const ex=ax===1?-sx:0,ez=ax===0?-sz:0,AY=6.0+CALC;mbAdd(B,UB,px+ex*La/2,AY,pz+ez*La/2,0,0x5a5f66,ax===1?La:.12,.12,ax===0?La:.12);
+     mbAdd(B,UB,px+ex*La*.25,AY-.45,pz+ez*La*.25,0,0x5a5f66,ax===1?La*.5:.06,.06,ax===0?La*.5:.06);
+     const hx=px+ex*La,hz=pz+ez*La;mbAdd(B,UB,hx,AY-.3,hz,0,0x5a5f66,.06,.6,.06);cab(hx+fx*.02,AY-1.05,hz+fz*.02,1.1)}}}}
  // calçada cinza na beira de cada quarteirão + árvores
  for(const b of c.blocks){if(b.uso==='rodov')continue;
   for(const [nx,nz] of [[0,1],[0,-1],[1,0],[-1,0]]){mbAdd(B,UPL,b.bx+nx*(e-1.5),CALC+.003,b.bz+nz*(e-1.5),0,0xbab6ad,nx?3:CIDB,1,nx?CIDB:3);
@@ -7876,7 +7933,7 @@ function perfDesenha(forca){if(!PERF.el){PERF.el=document.createElement('div');P
  const n=performance.now();if(!forca&&n-PERF.t<500)return;PERF.t=n;const F=PERF.fr,m=F.reduce((a,b)=>a+b,0)/Math.max(1,F.length),pior=Math.max(0,...F);
  PERF.el.innerHTML=`<b>${Math.round(1000/m)} FPS</b> · pior quadro ${Math.round(pior)} ms · ${renderer.info.render.calls} desenhos · ${Math.round(renderer.info.render.triangles/1000)} mil triângulos<br>`+(PERF.log.length?PERF.log.map(q=>`⚠ ${q.h} travou ${q.ms} ms — ${esc(q.c)}`).join('<br>'):'nenhuma travada desde que começou')}
 let last=performance.now(),last0=last;const wrim=$('wrim');
-function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/1000);last=now;if(G.menu||!G.started)dt=0;
+function frame(now){requestAnimationFrame(frame);if(!SIN.ok&&ROADS.length&&(G.started||CARG.ok))try{sinalTodas()}catch(e){SIN.ok=true;console.warn('sinalização',e)}let dt=Math.min(.05,(now-last)/1000);last=now;if(G.menu||!G.started)dt=0;
  G.blink=(now%800)<400;G.warnT-=dt;
  if(W.id===null&&W.rot)W.rot=Math.abs(W.rot)<1?0:W.rot*Math.exp(-Math.min(.05,(now-last0)/1000)*9);last0=now;wrim.style.transform=`rotate(${W.rot}deg)`;
  const I=input();
