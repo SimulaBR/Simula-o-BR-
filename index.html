@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 177 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 178 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14k';
+const VERSAO='2026-12-14l';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -6061,8 +6061,8 @@ function onlEstado(){const v=G.mode==='drive'?G.active:null,o=v||P,t=v&&v.traile
 function onlInfo(){const v=G.mode==='drive'?G.active:null,id=v&&v.busId;return{nome:(NET.perfil&&NET.perfil.usuario)||'Jogador',busId:id||null,pint:id?(G.pintura2[id]||{}):{},radio:VOZ.canal||'',pt:v&&v.doors&&v.doors.some(d=>d.mov2)?[v.doors.some(d=>d.grp==='main'&&d.tgt>0)?1:0,v.doors.some(d=>d.grp==='bag'&&d.tgt>0)?1:0]:null,mov:(()=>{try{return movEstado(v)}catch(e){return null}})(),reb:(()=>{try{return PUX.meus.length?PUX.meus.map(l=>[l.p.uid,l.pB,l.pA,l.L]):null}catch(e){return null}})()}}
 /* ---- lista, criar, entrar e sair ---- */
 async function onlListar(){if(!NET.user)return;try{const {data,error}=await NET.sb.from('salas_lista').select('*').order('jogadores',{ascending:false}).limit(40);if(error)throw error;ONL.lista=(data||[]).filter(r=>r.jogadores>0)}catch(e){ONL.erro=netErro(e)}onlRender()}
-async function onlCriar(nome,senha,lim){try{const {data,error}=await NET.sb.rpc('criar_sala',{p_nome:nome,p_senha:senha||null,p_limite:lim});if(error)throw error;await onlConectar({id:data,nome,limite:lim,dono:meuId()});toast('Sala criada: '+nome,2200)}catch(e){toast('Não criei a sala: '+netErro(e),3500)}}
-async function onlEntrar(r){let senha=null;if(r.privada){senha=prompt('Senha da sala "'+r.nome+'":');if(senha===null)return}
+async function onlCriar(nome,senha,lim){if(!(await onlLivre()))return;try{const {data,error}=await NET.sb.rpc('criar_sala',{p_nome:nome,p_senha:senha||null,p_limite:lim});if(error)throw error;await onlConectar({id:data,nome,limite:lim,dono:meuId()});toast('Sala criada: '+nome,2200)}catch(e){toast('Não criei a sala: '+netErro(e),3500)}}
+async function onlEntrar(r){if(!(await onlLivre()))return;let senha=null;if(r.privada){senha=prompt('Senha da sala "'+r.nome+'":');if(senha===null)return}
  try{const {data,error}=await NET.sb.rpc('entrar_sala',{p_sala:r.id,p_senha:senha});if(error)throw error;await onlConectar(data);toast('Você entrou na sala '+data.nome,2200)}catch(e){toast(netErro(e),3500)}}
 async function onlSair(){const s=ONL.sala;if(!s)return;ONL.sala=null;for(const p of [...ONL.peers.values()])onlTirar(p);
  if(ONL.ch){try{await ONL.ch.untrack()}catch(e){}NET.sb.removeChannel(ONL.ch);ONL.ch=null}try{await NET.sb.rpc('sair_sala',{p_sala:s.id})}catch(e){}onlListar();onlHud()}
@@ -6443,11 +6443,14 @@ function onlTick(dt){try{vozUpd(dt)}catch(e){}if(!ONL.sala){if(VOZ.modo){VOZ.mod
 /* ---- telas ---- */
 function onlHud(){const el=$('onlHud');if(!el)return;if(!ONL.sala){el.style.display='none';return}const ps=[...ONL.peers.values()],dir=ps.filter(p=>p.dc&&p.dc.readyState==='open').length;
  el.style.display='';el.textContent=`🌐 ${ONL.sala.nome} · ${ps.length+1} jogador${ps.length?'es':''}${ps.length&&dir<ps.length?' · '+(ps.length-dir)+' em modo lento':''}`}
+const SRV_LIM=200,SRV_AVISO=170,SRV_CHEIO=190;const onlTotal=()=>(ONL.lista||[]).reduce((a,r)=>a+(+r.jogadores||0),0);
+function onlAvisoSrv(){const n=onlTotal();if(n>=SRV_CHEIO)return`<div class="note" style="background:#5a1414;border:1px solid #c0392b;color:#fff;padding:10px;border-radius:10px;margin-bottom:8px">⛔ <b>Servidor cheio</b> (${n} de ${SRV_LIM} jogadores online). Tente de novo em alguns minutos. Enquanto isso, dá para continuar jogando sozinho normalmente.</div>`;if(n>=SRV_AVISO)return`<div class="note" style="background:#4a3a0a;border:1px solid #d4a017;color:#fff;padding:10px;border-radius:10px;margin-bottom:8px">⚠️ <b>Servidor quase cheio</b> (${n} de ${SRV_LIM} jogadores online).</div>`;return''}
+async function onlLivre(){try{await onlListar()}catch(e){}if(onlTotal()>=SRV_CHEIO){toast('⛔ Servidor cheio ('+onlTotal()+' de '+SRV_LIM+'). Tente em alguns minutos — dá para jogar sozinho enquanto isso.',4500);return false}return true}
 function onlRender(){const el=$('onl');if(!el)return;
  if(!NET.user){el.innerHTML='<p class="note">Entre na sua conta para jogar online.</p>';return}
  if(ONL.sala){const ps=[...ONL.peers.values()];el.innerHTML=`<div class="job" style="cursor:default"><span>🌐 <b>${esc(ONL.sala.nome)}</b><small>${ps.length+1} de ${ONL.sala.limite} jogadores · você${ps.map(p=>', '+esc(p.info.nome||'…')+(p.dc&&p.dc.readyState==='open'?'':' (lento)')).join('')}</small></span></div><div class="opts"><button class="btn" id="onSair">Sair da sala</button></div>`;
   $('onSair').onclick=()=>onlSair();return}
- const L=ONL.lista;el.innerHTML=`${L.length?L.map((r,i)=>`<button class="job" data-sala="${i}"><span>${r.privada?'🔒 ':''}${esc(r.nome)}<small>anfitrião: ${esc(r.anfitriao||'—')}</small></span><b>${r.jogadores}/${r.limite}</b></button>`).join(''):'<p class="note">Nenhuma sala aberta agora. Crie a sua!</p>'}
+ const L=ONL.lista;el.innerHTML=`${onlAvisoSrv()}${L.length?L.map((r,i)=>`<button class="job" data-sala="${i}"><span>${r.privada?'🔒 ':''}${esc(r.nome)}<small>anfitrião: ${esc(r.anfitriao||'—')}</small></span><b>${r.jogadores}/${r.limite}</b></button>`).join(''):'<p class="note">Nenhuma sala aberta agora. Crie a sua!</p>'}
  <div class="opts"><button class="btn" id="onAtu">🔄 Atualizar</button><button class="btn pri" id="onNova">＋ Criar sala</button></div>
  <div id="onForm" style="display:${ONL.criando?'':'none'}"><label class="pcL">Nome da sala<input id="onNome" maxlength="40" placeholder="Ex.: Viagem SP–Rio"></label><label class="pcL">Senha (deixe vazio para sala aberta)<input id="onSenha" maxlength="30" placeholder="sem senha"></label>
   <label class="pcL">Máximo de jogadores<select id="onLim">${[2,3,4,5,6,8,10,12,15].map(n=>`<option${n===15?' selected':''}>${n}</option>`).join('')}</select></label><div class="opts"><button class="btn pri" id="onOk">Criar e entrar</button></div></div>`;
@@ -7556,7 +7559,38 @@ function cancelJob(){const j=G.job;if(!j){toast('Nenhum trabalho ativo');return}
  G.job=null;toast('Trabalho cancelado');if(G.jobs.length<4)genJobs()}
 function inBay(v,b){return inPose(v,bayPose(b))}
 let JUI={t:'',p:'',g:-1};const ui=(t,p,g=-1)=>{JUI={t,p,g}};
-function payOut(j,base,extra){try{const vv=(j.kind==='bus'&&j.bus)||G.active;if(vv&&PV.includes(vv))pnViagem(vv)}catch(e){}const pay=Math.max(base*.3,Math.round(base-j.hits*30-(j.multa||0)));G.money+=pay;netGanho(j,pay);G.job=null;save();toast(`${extra} +${brl(pay)}`,3500);blip(880,.1,.08);setTimeout(()=>blip(1320,.12,.08),120);if(G.jobs.length<4)genJobs()}
+
+/* ---------- recompensa em dobro: ao terminar a viagem, o jogador pode assistir a uma propaganda até o fim e ganhar o mesmo valor de novo.
+   Usa o AdSense H5 Games Ads (Ad Placement API). Enquanto ADS_CLIENT estiver vazio, só o administrador vê a oferta, com uma propaganda de teste simulada. ---------- */
+const ADS_CLIENT='';// coloque aqui o código de editor do AdSense, ex.: 'ca-pub-1234567890123456'
+const ADS_TESTE=true;// true = propagandas de teste do Google (sem pagamento); false quando o AdSense aprovar
+const ADS={ok:false,ocupado:false};
+(function(){if(!ADS_CLIENT)return;try{window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){adsbygoogle.push(o)};
+ const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS_CLIENT;if(ADS_TESTE)sc.setAttribute('data-adbreak-test','on');
+ sc.onload=()=>{ADS.ok=true;try{adConfig({preloadAdBreaks:'on',sound:'on'})}catch(e){}};document.head.appendChild(sc)}catch(e){console.warn('ads',e)}})();
+function dobroSom(on){try{master.gain.value=on&&G.sound?.7:0}catch(e){}}
+function dobroJanela(pay,assistir,pular){let d=$('dobro');if(!d){d=document.createElement('div');d.id='dobro';document.body.appendChild(d)}
+ d.style.cssText='position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,7,10,.72);padding:12px';
+ d.innerHTML=`<div class="card" style="max-width:420px;text-align:center"><h3 style="margin:4px 0 10px">🎁 Recompensa em dobro?</h3>
+  <p class="note" style="margin:0 0 12px">Assista a uma propaganda até o fim e receba o valor da viagem de novo.</p>
+  <div style="display:flex;gap:10px;justify-content:center;margin-bottom:14px"><div style="flex:1;background:#1b2028;border-radius:10px;padding:10px"><small>Se pular</small><br><b style="font-size:20px">${brl(pay)}</b></div>
+  <div style="flex:1;background:#173a22;border:1px solid #2ecc71;border-radius:10px;padding:10px"><small>Se assistir</small><br><b style="font-size:20px;color:#7dffa8">${brl(pay*2)}</b></div></div>
+  <div class="opts" style="justify-content:center"><button class="btn" id="dbPular">Pular</button><button class="btn pri" id="dbVer">▶ Assistir propaganda</button></div></div>`;
+ $('dbPular').onclick=()=>{d.remove();pular&&pular()};$('dbVer').onclick=()=>{d.remove();assistir()}}
+async function dobroCredita(j,pay){G.money+=pay;toast('🎁 Recompensa em dobro: +'+brl(pay),3500);blip(1320,.12,.08);
+ try{if(NET.user){const fr=j.kind==='truck'||j.kind==='entrega',{data,error}=await NET.sb.rpc('receber',{p_tipo:fr?'frete':'linha',p_valor:Math.round(pay),p_desc:'Bônus propaganda'});if(error){toast('Bônus não registrado: '+netErro(error),3500);netDinheiro()}else G.money=+data}}catch(e){}try{save()}catch(e){}}
+/* propaganda de teste (só administrador, enquanto não há AdSense): 6 s com contagem, dá para fechar antes (aí não ganha) */
+function dobroTeste(fim){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:61;background:#000;color:#fff;display:grid;place-items:center;font:600 18px Arial;text-align:center';let t=6;
+ d.innerHTML='<div>📺 Propaganda de teste<br><small id="dbT">6</small><br><button class="btn" id="dbX" style="margin-top:16px">Fechar</button></div>';document.body.appendChild(d);dobroSom(false);
+ const iv=setInterval(()=>{t--;const e=document.getElementById('dbT');if(e)e.textContent=t;if(t<=0){clearInterval(iv);d.remove();dobroSom(true);fim(true)}},1000);
+ document.getElementById('dbX').onclick=()=>{clearInterval(iv);d.remove();dobroSom(true);fim(false)}}
+function ofertaDobro(j,pay){if(ADS.ocupado||!(pay>0))return;
+ if(ADS.ok&&typeof adBreak==='function'){ADS.ocupado=true;let dado=false;
+  try{adBreak({type:'reward',name:'viagem_dobro',beforeAd:()=>dobroSom(false),afterAd:()=>dobroSom(true),
+   beforeReward:show=>dobroJanela(pay,()=>show(),()=>{}),adViewed:()=>{if(!dado){dado=true;dobroCredita(j,pay)}},adDismissed:()=>toast('Propaganda fechada antes do fim: sem bônus',2500),
+   adBreakDone:()=>{ADS.ocupado=false;dobroSom(true)}})}catch(e){ADS.ocupado=false}return}
+ if(!ADS_CLIENT&&typeof ehAdm==='function'&&ehAdm())dobroJanela(pay,()=>dobroTeste(ok=>{if(ok)dobroCredita(j,pay);else toast('Propaganda fechada antes do fim: sem bônus',2500)}),()=>{})}
+function payOut(j,base,extra){try{const vv=(j.kind==='bus'&&j.bus)||G.active;if(vv&&PV.includes(vv))pnViagem(vv)}catch(e){}const pay=Math.max(base*.3,Math.round(base-j.hits*30-(j.multa||0)));G.money+=pay;netGanho(j,pay);G.job=null;save();toast(`${extra} +${brl(pay)}`,3500);setTimeout(()=>{try{ofertaDobro(j,pay)}catch(e){}},1600);blip(880,.1,.08);setTimeout(()=>blip(1320,.12,.08),120);if(G.jobs.length<4)genJobs()}
 const baiaOnde=(st,b,modo)=>st.bays.findIndex((p,i)=>inPose(b,p)&&baiaTipo(st,i,modo));
 /* ---------- trabalhos no próprio lugar: círculo verde claro em toda baia de rodoviária e no pátio das empresas ----------
    parou em cima → aparecem as viagens/cargas que SAEM DALI; ao aceitar, os círculos somem até o trabalho acabar */
