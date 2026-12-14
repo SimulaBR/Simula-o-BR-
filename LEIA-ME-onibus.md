@@ -529,3 +529,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Seta, faixa zebrada, faixa de pedestre e linha de parada: **um toque** cria já alinhado à rua (seta no sentido para longe da câmera; pedestre/parada atravessando a pista).
 - Toque numa pintura (ferramenta Mover) para selecionar: arrastar com o dedo, setas 5 cm/50 cm, girar 5°/15°/90°, 📐 Alinhar à rua, ↔ Inverter sentido, mais comprida/curta.
 - Zebrada: mais larga/estreita e ⤡ Virar listras.
+
+## Atualização 168 — Modo Rua: zebrado de canalização e asfalto
+- Pintura nova "Zebrado de canalização (bifurcação)": toque nos cantos (3 ou mais) e ✔ Concluir. Cantos arrastáveis, listras giram (±15°), mais juntas/afastadas, virar listras.
+- Ferramenta 🛣 Asfalto:
+  - ✋ Puxar/remodelar: toque numa rua; bolinhas azuis arrastam, amarelas criam ponto; largura, curva mais aberta/fechada, voltar ao original.
+  - 🩹 Remendo: área de asfalto por baixo das ruas para tapar falhas.
+  - ➕ Rua nova: 8, 14 ou 20 m, com faixas.
+- Salva junto com placas/pinturas (para todos). Guard-rail, postes e árvores em volta, GPS e trânsito NPC seguem o asfalto novo quando o jogo é reaberto (ruas novas ficam fora do GPS/NPC).
+- Não editáveis: rotatórias, alças, pontes, serras e pistas elevadas.
