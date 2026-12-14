@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 172 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 173 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14f';
+const VERSAO='2026-12-14g';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -366,7 +366,7 @@ function solid(x,z,hw,hl,small){SOL.push({x,z,h:0,hw,hl,cz:0,r:Math.hypot(hw,hl)
 /* chão e ruas com luz calculada por pixel: assim o facho dos faróis aparece no asfalto */
 const PH=o=>new THREE.MeshPhongMaterial(Object.assign({shininess:0,specular:0x000000},o));
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),PH({color:0x5d7a3e}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const ROADM=PH({color:0x3a3d42}),LOTM=PH({color:0x4a4d52}),WALKM=mat(0x9c9a93);
+const ROADM=PH({color:0xd0d0d0}),LOTM=PH({color:0x4a4d52}),WALKM=mat(0x9c9a93);
 for(const m of [ROADM,LOTM])uvMundo(m,1/9);
 const RD=[-240,-120,0,120,240],RW=14,RL=494;
 for(const r of RD){flat(RL,RW,ROADM,0,.02,r);flat(RL,RW,ROADM,r,.022,0,Math.PI/2)}
@@ -1118,7 +1118,8 @@ const RT=[
  {n:'Ponte Rio-Niterói',w:14,y:.029,P:[[2174,-70],[2470,-70],[2640,200],'nt'],rad:120,ponte:true},
  {n:'BR-101',via:'Rio–Santos',w:14,y:.029,P:[[731,550],[1000,430],[1300,180],[1480,-50],[1620,-70]],rad:140,dest:['Rio de Janeiro']},
  {n:'BR-101',via:'Niterói–Macaé',w:14,y:.029,P:[[2860,360],[2935,330],[2945,0],[2955,-380],[2990,-640]],rad:80,dest:['Macaé']}];
-for(const r of RT){const last=r.P[r.P.length-1];if(typeof last==='string'){r.cid=cid(last);r.P[r.P.length-1]=CIT[r.cid].entrada;CIT[r.cid].rota=r}}
+for(const r of RT){const last=r.P[r.P.length-1];if(typeof last==='string'){r.cid=cid(last);const c=CIT[r.cid],E=c.entrada,d=c.dir;r.P[r.P.length-1]=E;c.rota=r;
+ const pr=r.P[r.P.length-2],A1=[E[0]+d[0]*45,E[1]+d[1]*45],A2=[E[0]+d[0]*14,E[1]+d[1]*14];if(Math.hypot(pr[0]-E[0],pr[1]-E[1])>110&&((pr[0]-A1[0])*d[0]+(pr[1]-A1[1])*d[1])>20)r.P.splice(r.P.length-1,0,A1,A2)}}
 /* rotatórias de rodovia (entroncamentos): anel oval grande com ilha de grama, como os retornos das BRs.
    As estradas param na borda do anel e entram por um alargamento de asfalto. */
 /* tipo de cada entroncamento: rotatória, trevo em Y ou em T */
@@ -1856,6 +1857,54 @@ Object.assign(ESPECIAL,{
   for(let k=0;k<7;k++)mbAdd(B,UB,x-6+k*2,4,z+6.05,0,0xffffff,.12,8,.12);solidR(x,z,16,6.5,0);for(let k=0;k<8;k++)arvore(x+(WR()<.5?-1:1)*(19+WR()*5),b.bz+(WR()-.5)*40,'pin',1)}});
 /* ---------- calçada, árvores na calçada, semáforos e bancas ---------- */
 const SEMS=[],SEMPOS=new Set(),SEMC=[];
+
+/* ---------- Atualização 173: avenida principal, boca de entrada e sinalização de PARE nas cidades ---------- */
+function avNaRua(c,x,z){const d=c.dir;if(!d)return false;return d[0]?Math.abs(z-c.z)<1&&(x-c.x)*d[0]>-1:Math.abs(x-c.x)<1&&(z-c.z)*d[1]>-1}
+let PARETX=null;function pareMat(){if(PARETX)return PARETX;const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
+ const oct=(cx,r,f)=>{x.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;x.lineTo(cx+r*Math.cos(a),64+r*Math.sin(a))}x.closePath();x.fillStyle=f;x.fill()};
+ oct(64,62,'#fff');oct(64,55,'#c8102e');x.fillStyle='#fff';x.font='700 34px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('PARE',64,66);
+ oct(192,62,'#8f969c');
+ x.fillStyle='#f1efe6';x.font='700 84px Arial';x.save();x.translate(384,64);x.scale(.92,1.35);x.fillText('PARE',0,4);x.restore();
+ const t=new THREE.CanvasTexture(c);t.anisotropy=4;PARETX=offM(new THREE.MeshLambertMaterial({map:t,alphaTest:.5,side:THREE.DoubleSide}),-5);return PARETX}
+const PARE_UV=k=>k===2?[.5+.002,.02,1-.002,.98]:[k*.25+.002,.01,(k+1)*.25-.002,.99];
+function cidade173(c,B){const N=c.N,P=CIDP,hw=CIDS/2,d=c.dir,T=c.tema,res=c._res,o={pos:[],uv:[],idx:[],nor:[]};
+ const quad=(pts,uv)=>{const b=o.pos.length/3;for(const q of pts)o.pos.push(q[0],q[1],q[2]);o.uv.push(uv[0],uv[1],uv[2],uv[1],uv[2],uv[3],uv[0],uv[3]);
+  const ax=pts[1][0]-pts[0][0],ay=pts[1][1]-pts[0][1],az=pts[1][2]-pts[0][2],bx=pts[2][0]-pts[0][0],by=pts[2][1]-pts[0][1],bz=pts[2][2]-pts[0][2];let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const l=Math.hypot(nx,ny,nz)||1;for(let k=0;k<4;k++)o.nor.push(nx/l,ny/l,nz/l);o.idx.push(b,b+1,b+2,b,b+2,b+3)};
+ /* placa vertical: rv = direita de quem olha a placa */
+ const placaV=(x,y,z,rv,dv,k,w)=>{const h=w/2,F=[x-dv[0]*.03,z-dv[1]*.03],K=[x+dv[0]*.03,z+dv[1]*.03];
+  quad([[F[0]-rv[0]*h,y-h,F[1]-rv[1]*h],[F[0]+rv[0]*h,y-h,F[1]+rv[1]*h],[F[0]+rv[0]*h,y+h,F[1]+rv[1]*h],[F[0]-rv[0]*h,y+h,F[1]-rv[1]*h]],PARE_UV(k));
+  quad([[K[0]+rv[0]*h,y-h,K[1]+rv[1]*h],[K[0]-rv[0]*h,y-h,K[1]-rv[1]*h],[K[0]-rv[0]*h,y+h,K[1]-rv[1]*h],[K[0]+rv[0]*h,y+h,K[1]+rv[1]*h]],PARE_UV(1))};
+ /* avenida: canteiro central com meio-fio e árvores, da entrada até o centro */
+ if(d){for(let k=0;k<N/2;k++){const u0=k*P+hw+7,u1=(k+1)*P-hw-7;if(u1-u0<8)continue;const L=u1-u0,um=(u0+u1)/2,mx=c.x+d[0]*um,mz=c.z+d[1]*um;
+   let bloq=false;for(let u=u0;u<=u1;u+=4)if(naRodR(c.x+d[0]*u,c.z+d[1]*u,3))bloq=true;if(bloq)continue;
+   const sx=d[0]?L:1.7,sz=d[0]?1.7:L;mbAdd(B,UB,mx,.11,mz,0,0xcfcac0,sx,.22,sz);mbAdd(B,UPL,mx,.225,mz,0,0x5e8f3e,d[0]?L-.3:1.3,1,d[0]?1.3:L-.3);
+   mbAdd(B,UB,c.x+d[0]*u0,.11,c.z+d[1]*u0,0,0xf2c12e,d[0]?.5:1.72,.23,d[0]?1.72:.5);mbAdd(B,UB,c.x+d[0]*u1,.11,c.z+d[1]*u1,0,0xf2c12e,d[0]?.5:1.72,.23,d[0]?1.72:.5);
+   solidR(mx,mz,.85,L/2,d[0]?Math.PI/2:0);
+   for(let u=u0+6;u<=u1-6;u+=14){const x=c.x+d[0]*u,z=c.z+d[1]*u;arvore(x,z,T==='litoral'?'pal':'arv',.75);res.push([x,z,1.5])}}}
+ /* boca de entrada: cantos arredondados de asfalto entre a rodovia e a rua da borda */
+ if(d&&c.rota){const lat=[-d[1],d[0]],R=9,hr=c.rota.w/2,H=c.H,bp=[],bi=[];
+  for(const sg of [-1,1]){const K=[c.x+d[0]*H+lat[0]*sg*hr,c.z+d[1]*H+lat[1]*sg*hr],u=d,v=[lat[0]*sg,lat[1]*sg],C=[K[0]+u[0]*R+v[0]*R,K[1]+u[1]*R+v[1]*R],b0=bp.length/3;
+   bp.push(K[0],.025,K[1]);for(let t=0;t<=8;t++){const a=t/8*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a);bp.push(C[0]+(-v[0]*ca-u[0]*sa)*R,.025,C[1]+(-v[1]*ca-u[1]*sa)*R);if(t)bi.push(b0,b0+t,b0+t+1)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(bp,3));g.setIndex(bi);const nr=new Float32Array(bp.length);for(let i=1;i<nr.length;i+=3)nr[i]=1;g.setAttribute('normal',new THREE.BufferAttribute(nr,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(bp.length/3*2),2));const ms=new THREE.Mesh(g,ROADM.clone());ms.material.side=THREE.DoubleSide;uvMundo(ms.material,1/9);if(ROADM.map)ms.material.map=ROADM.map;else texRua('asfalto_liso',t=>{ms.material.map=t;ms.material.needsUpdate=true});ms.receiveShadow=true;c.g.add(ms)}
+ /* PARE: placa octogonal na esquina + "PARE" pintado no chão, na rua que não tem a preferência (sem semáforo) */
+ const perto=(x,z)=>res.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]+1);
+ for(let i=0;i<=N;i++)for(let k=0;k<=N;k++){const borI=i===0||i===N,borK=k===0||k===N;if(borI&&borK)continue;const X=c.x+(i-N/2)*P,Z=c.z+(k-N/2)*P;
+  if(SEMPOS.has(Math.round(X)+','+Math.round(Z))||naRodR(X,Z,10))continue;
+  // eixo que para: na borda, a rua que chega de dentro; na avenida, a transversal; no resto, alterna
+  let para;const avX=d&&d[0]&&avNaRua(c,X+d[0]*.5,Z),avZ=d&&d[1]&&avNaRua(c,X,Z+d[1]*.5);
+  if(borI)para='x';else if(borK)para='z';else if(avX)para='z';else if(avZ)para='x';else para=(i+k)%2?'z':'x';
+  if((borI&&para==='x'&&avNaRua(c,X-(i===0?-1:1),Z))||(borK&&para==='z'&&avNaRua(c,X,Z-(k===0?-1:1))))continue;// boca da avenida na borda: a rodovia chega com preferência pela avenida
+  for(const sgn of [-1,1]){const dv=para==='x'?[sgn,0]:[0,sgn];// sentido de quem chega
+   const ox=X-dv[0]*(hw+12),oz=Z-dv[1]*(hw+12);if(Math.abs(ox-c.x)>c.H-hw||Math.abs(oz-c.z)>c.H-hw)continue;
+   const rv=[-dv[1],dv[0]];
+   // pintura no chão, na faixa da direita
+   const cu=hw+1.2+4.3+4.2,px=X-dv[0]*cu+rv[0]*hw/2,pz=Z-dv[1]*cu+rv[1]*hw/2,Lw=2.7,Ll=4.6,y=.037;
+   quad([[px-dv[0]*Ll/2-rv[0]*Lw/2,y,pz-dv[1]*Ll/2-rv[1]*Lw/2],[px-dv[0]*Ll/2+rv[0]*Lw/2,y,pz-dv[1]*Ll/2+rv[1]*Lw/2],[px+dv[0]*Ll/2+rv[0]*Lw/2,y,pz+dv[1]*Ll/2+rv[1]*Lw/2],[px+dv[0]*Ll/2-rv[0]*Lw/2,y,pz+dv[1]*Ll/2-rv[1]*Lw/2]],PARE_UV(2));
+   // placa na calçada da direita, antes da faixa de pedestre
+   const sx=X-dv[0]*(hw+5.6)+rv[0]*(hw+1.3),sz=Z-dv[1]*(hw+5.6)+rv[1]*(hw+1.3);if(perto(sx,sz))continue;res.push([sx,sz,1]);
+   mbAdd(B,CILG,sx,1.2+CALC,sz,0,0x8f969c,.07,2.4,.07);placaV(sx,2.2+CALC,sz,rv,dv,0,.75);solidR(sx,sz,.1,.1,0,true)}}
+ if(o.pos.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o.pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(o.uv,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(o.nor,3));g.setIndex(o.idx);g.computeBoundingSphere();c.g.add(new THREE.Mesh(g,pareMat()))}}
 function cidadeRua(c,B){const N=c.N,P=CIDP,e=CIDB/2,T=c.tema,res=c._res,posts=LUZPOS.filter(p=>Math.abs(p[0]-c.x)<c.H+8&&Math.abs(p[1]-c.z)<c.H+8);
  const perto=(x,z)=>res.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]+1.5)||posts.some(p=>Math.hypot(p[0]-x,p[1]-z)<5.5);
  const tipo=T==='litoral'?'pal':T==='serra'?'pin':'arv',SG=[MBk(),MBk(),MBk(),MBk()];
@@ -2376,14 +2425,14 @@ const ARV={litoral:'pal',agro:'arv',serra:'pin',interior:'arv',sertao:'cac',ribe
 function cidade(c){const g=new THREE.Group();scene.add(g);c.g=g;const B=MBk(),BW=MBk(),RB=MBk(),LB=MBk(),N=c.N,H=c.H,P=CIDP,res=[];cidadePrep(c);c._BS=MBk();c._res=res;
  for(let i=0;i<=N;i++){const o=(i-N/2)*P;mbAdd(RB,UPL,c.x,0,c.z+o,0,0xffffff,2*H,1,CIDS);mbAdd(RB,UPL,c.x+o,0,c.z,0,0xffffff,CIDS,1,2*H)}
  for(let i=0;i<=N;i++)for(let p=-H+12;p<=H-12;p+=36){const o=(i-N/2)*P,mm=((p+N/2*P)%P+P)%P;if(mm<11||mm>P-11)continue;
-  for(const [x,z,lx,lz] of [[c.x+p,c.z+o+CIDS/2+.8,0,-3.5],[c.x+o+CIDS/2+.8,c.z+p,-3.5,0]]){if(naRodR(x,z,2))continue;LUZPOS.push([x+lx,z+lz]);mbAdd(B,CILG,x,3.5+CALC,z,0,0x50555b,.22,7,.22);mbAdd(LB,UB,x,7+CALC,z,0,0xffffff,.9,.22,.5)}}
+  for(const [x,z,lx,lz] of [[c.x+p,c.z+o+CIDS/2+.8,0,-3.5],[c.x+o+CIDS/2+.8,c.z+p,-3.5,0]]){if(naRodR(x,z,2)||Math.hypot(x-c.entrada[0],z-c.entrada[1])<24)continue;LUZPOS.push([x+lx,z+lz]);mbAdd(B,CILG,x,3.5+CALC,z,0,0x50555b,.22,7,.22);mbAdd(LB,UB,x,7+CALC,z,0,0xffffff,.9,.22,.5)}}
  const ponto=(k,ax,R,Pp,s)=>{busStop(c.pontos[k],ax,R,Pp,s);STOPS[STOPS.length-1].cid=CIT.indexOf(c);const st=STOPS[STOPS.length-1];res.push([st.shx,st.shz,9])};
  ponto(0,'h',c.z-P,c.x+P*.5,1);ponto(1,'v',c.x+P,c.z+P*.5,-1);
  const T=c.tema,pal=PAL[T],cen=[];
  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const bx=c.x+(i-N/2+.5)*P,bz=c.z+(j-N/2+.5)*P,ring=Math.max(Math.abs(i-(N-1)/2),Math.abs(j-(N-1)/2))/((N-1)/2);
   const rd=ehRod(c,i,j),us=rd?'rodov':(CITYCFG[c.id]&&CITYCFG[c.id].uso?CITYCFG[c.id].uso(i,j,N):null);const b={bx,bz,ring,i,j};if(ring<.5&&!us)cen.push(b);if(!rd){mbAdd(B,UB,bx,CALC/2,bz,0,CHAO[T],CIDB,CALC,CIDB);mbAdd(B,UB,bx,CALC/2,bz,0,0xb9b6ad,CIDB+.04,CALC-.01,CIDB+.04)}b.uso=us;c.blocks=c.blocks||[];c.blocks.push(b)}
  for(let i=0;i<=N;i++)for(let k=0;k<N;k++){if((i+k)%2)continue;const o=(i-N/2)*P,m=(k-N/2+.5)*P;
-  for(const ax of ['x','z']){const x=ax==='x'?c.x+m:c.x+o,z=ax==='x'?c.z+o:c.z+m;if(naRodR(x,z,4))continue;const bq={x,z,ax,half:.9,w:CIDS/2,h:.12};BUMPS.push(bq);lombAdd(LOMB,bq)}}
+  for(const ax of ['x','z']){const x=ax==='x'?c.x+m:c.x+o,z=ax==='x'?c.z+o:c.z+m;if(naRodR(x,z,4)||avNaRua(c,x,z))continue;const bq={x,z,ax,half:.9,w:CIDS/2,h:.12};BUMPS.push(bq);lombAdd(LOMB,bq)}}
  lombMesh(LOMB);
  const praca=cen.length?cen[(WR()*cen.length)|0]:null;if(praca)praca.uso='praca';
  if(T==='litoral'&&c.id==='rj'){const fv=c.blocks.filter(b=>b.ring>.9&&!b.uso&&b.j<2&&b.i>0);fv.slice(0,2).forEach(b=>b.uso='favela')}
@@ -2414,6 +2463,7 @@ function cidade(c){const g=new THREE.Group();scene.add(g);c.g=g;const B=MBk(),BW
     if(T!=='sertao'&&WR()<.55){const ex=a===0?-1:a===k-1?1:0,ez=e===0?-1:e===k-1?1:0;for(const [sx,sz] of [[ex,0],[0,ez]]){if(!sx&&!sz)continue;const Lh=cs-2.6;for(let t=-Lh/2;t<=Lh/2;t+=1.05)CERCAS_CID.push([c,sx?bx+sx*(CIDB/2-1.5):x+t,sz?bz+sz*(CIDB/2-1.5):z+t])}}
     if(WR()<.45){const tx=x+(WR()<.5?-1:1)*cs*.38,tz=z+(WR()<.5?-1:1)*cs*.38;if(Math.abs(tx-bx)<CIDB/2-1&&Math.abs(tz-bz)<CIDB/2-1)arvore(tx,tz,ARV[T])}}}}
  try{cidadeRua(c,B)}catch(e){console.warn('rua',e)}
+  try{cidade173(c,B)}catch(e){console.warn('cidade173',e)}
  mbMesh(RB,ROADM,g,false).position.y=.021;mbMesh(B,CMAT,g);mbMesh(c._BS,LOJAM,g,false);mbMesh(BW,BWIN,g);mbMesh(LB,LAMPM,g,false);
  /* placa de boas-vindas */
  {const r=c.rota;placa(r,r.L-60,`BEM-VINDO A ${c.n.toUpperCase()}`,1,'#7a2e1a')}
