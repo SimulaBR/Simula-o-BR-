@@ -54,6 +54,7 @@ body.rua #drv,body.rua #spdp,body.rua #job,body.rua #top,body.rua #ctx,body.rua 
 #spdp{bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:3px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;white-space:nowrap}
 #spd{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 #spdp small{color:#aab2bb;font-weight:600}
+#velLim{display:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #d0101e;color:#111;font:800 12px Arial;align-items:center;justify-content:center;box-sizing:border-box;margin-right:4px}#velLim.on{display:flex}#spdp.exc #spd{color:#ff4d4d}
 #gearS{font-size:20px;font-weight:700;color:var(--acc);margin-left:2px}
 #warns{display:flex;gap:4px;align-items:center}
 .wb{font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--bad);color:#fff}
@@ -227,7 +228,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 </div>
 <div id="ctx"></div>
 <div id="maisPop" style="display:none"></div>
-<div id="spdp" class="hud"><span id="spd">0</span><small>km/h</small><span id="gearS">D</span><span id="warns"></span></div>
+<div id="spdp" class="hud"><span id="velLim"></span><span id="spd">0</span><small>km/h</small><span id="gearS">D</span><span id="warns"></span></div>
 
 <div id="drv">
   <div id="vozB" style="position:fixed;left:164px;bottom:14px;display:flex;gap:6px;z-index:3"><button class="sb" id="tVP" style="width:54px;height:44px;font-size:20px" aria-label="Falar perto">🎙</button><button class="sb" id="tVR" style="width:54px;height:44px;font-size:20px" aria-label="Rádio">📻</button></div>
@@ -299,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 170 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 171 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -309,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14d';
+const VERSAO='2026-12-14e';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -841,7 +842,7 @@ let RAMPMN=null;function rampaMatN(){if(RAMPMN)return RAMPMN;const m=offM(PH({co
    bordo branco contínuo; eixo amarelo: tracejado onde pode ultrapassar, duplo contínuo nas curvas, perto de entroncamento e em ponte/serra;
    pista larga (4 faixas): eixo duplo contínuo e divisão de faixas branca tracejada; alça e rotatória (mão única): só os bordos.
    Onde a pista passa por cima/encosta em outra pista (cruzamento, entrada de alça), a pintura não é desenhada: o asfalto vira um só. */
-const SIN={ms:[],ok:false};
+const SIN={ms:[],ok:false,sol:[]};
 const SINM=offM(new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x303030}),-7);
 function sinalNaCidade(x,z){if(Math.abs(x)<240&&Math.abs(z)<240)return true;for(const c of CIT)if(Math.abs(x-c.x)<c.H+2&&Math.abs(z-c.z)<c.H+2)return true;return false}
 function sinalRoad(r){if(!r.pts||!(r.L>8))return null;const unica=!!(r.alca||r.n==='Rotatória'),hw=r.w/2,larga=r.w>=16,P=r.pts,A=r.altA,n=P.length,ST=1;
@@ -863,8 +864,9 @@ function sinalRoad(r){if(!r.pts||!(r.L>8))return null;const unica=!!(r.alca||r.n
    for(let k=0;k<4;k++)col.push(...cor);idx.push(o,o+2,o+1,o,o+3,o+2)}};
  const sempre=i=>true,livre=i=>!dentro[i];
  const bordo=unica?hw-.45:hw-.35;linha(bordo,.15,W,sempre,null);linha(-bordo,.15,W,sempre,null);
- if(!unica){if(larga){linha(.11,.1,Y,livre,null);linha(-.11,.1,Y,livre,null);linha(hw/2,.13,W,livre,[4,8]);linha(-hw/2,.13,W,livre,[4,8])}
+ if(!unica){if(larga){linha(1.0,.12,Y,livre,null);linha(-1.0,.12,Y,livre,null);linha(hw/2,.13,W,livre,[4,8]);linha(-hw/2,.13,W,livre,[4,8])}
   else{linha(0,.12,Y,i=>livre(i)&&!proib[i],[4,8]);linha(.11,.1,Y,i=>livre(i)&&proib[i],null);linha(-.11,.1,Y,i=>livre(i)&&proib[i],null)}}
+ if(larga&&!unica&&!r.nova){try{murRoad(r,S,dentro)}catch(e){console.warn('mureta',r.n,e)}}
  // zebrado (área de canalização) onde a alça se separa da pista principal: contorno branco contínuo + listras diagonais
  if(r.alca&&window.ZEBRA_GORE){const seg=(a,b,lw,y)=>{const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.05)return;const nx=-dz/l*lw/2,nz=dx/l*lw/2,o=pos.length/3;pos.push(a[0]+nx,y,a[1]+nz,a[0]-nx,y,a[1]-nz,b[0]-nx,y,b[1]-nz,b[0]+nx,y,b[1]+nz);for(let k=0;k<4;k++)col.push(...W);idx.push(o,o+2,o+1,o,o+3,o+2)};
   for(const ini of [true,false]){const e=ini?S[0]:S[m-1];let B=null,bd=1e9;for(const q of ROADS){if(q===r||!q.pts||q.alca&&q.w<=r.w)continue;const pj=sinalProj(q,e.x,e.z);if(pj&&Math.abs(pj.d)<q.w/2+2&&Math.abs(pj.d)<bd&&Math.abs(pj.ya-e.ya)<1.5){bd=Math.abs(pj.d);B=q}}
@@ -881,8 +883,28 @@ function sinalRoad(r){if(!r.pts||!(r.L>8))return null;const unica=!!(r.alca||r.n
 function sinalProj(q,x,z){const P=q.pts;let bd=1e18,bi=-1,bu=0;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1;let u=((x-a[0])*dx+(z-a[1])*dz)/l2;u=u<0?0:u>1?1:u;const px=a[0]+dx*u,pz=a[1]+dz*u,d=(px-x)**2+(pz-z)**2;if(d<bd){bd=d;bi=i;bu=u}}
  if(bi<0)return null;const a=P[bi],b=P[bi+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,px=a[0]+dx*bu,pz=a[1]+dz*bu,nx=-dz/l,nz=dx/l;
  return{x:px,z:pz,nx,nz,d:(x-px)*nx+(z-pz)*nz,ya:q.altA?q.altA[bi]+(q.altA[bi+1]-q.altA[bi])*bu:0}}
+
+/* mureta de concreto (New Jersey) no meio das pistas duplas: abre nos cruzamentos, alças, pedágios e na frente de postos/paradas */
+const MURM=new THREE.MeshLambertMaterial({color:0xc4c0b6,side:THREE.DoubleSide});
+const MURPR=[[-.3,0],[-.28,.075],[-.19,.33],[-.075,.81],[.075,.81],[.19,.33],[.28,.075],[.3,0]];
+function murRoad(r,S,dentro){const m=S.length,ok=new Array(m).fill(true);
+ for(let i=0;i<m;i++){const q=S[i];if(dentro[i]){for(let k=Math.max(0,i-14);k<Math.min(m,i+15);k++)ok[k]=false;continue}
+  if(q.sv<35||q.sv>r.L-35){ok[i]=false;continue}let z=false;try{z=pertoAcesso(q.x,q.z)}catch(e){}if(!z)try{for(const P of PED2)if(P.r===r&&Math.abs(q.sv-P.sv)<150)z=true}catch(e){}if(z)ok[i]=false}
+ const pos=[],P=(q,o,y)=>[q.x-q.tz*o,q.y-.014+y,q.z+q.tx*o],ST=3;let run=false,prev=null;
+ const tri=(a,b,c)=>pos.push(...a,...b,...c);
+ const tampa=q=>{const v=MURPR.map(([o,y])=>P(q,o,y));for(let k=1;k<v.length-1;k++)tri(v[0],v[k],v[k+1])};
+ for(let i=0;i+ST<m;i+=ST){let bom=true;for(let k=i;k<=i+ST;k++)if(!ok[k]){bom=false;break}
+  const a=S[i],b=S[i+ST];
+  if(!bom){if(run)tampa(a);run=false;continue}
+  if(!run)tampa(a);run=true;
+  for(let k=0;k<MURPR.length-1;k++){const A0=P(a,MURPR[k][0],MURPR[k][1]),A1=P(a,MURPR[k+1][0],MURPR[k+1][1]),B0=P(b,MURPR[k][0],MURPR[k][1]),B1=P(b,MURPR[k+1][0],MURPR[k+1][1]);tri(A0,A1,B1);tri(A0,B1,B0)}
+  const mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;{const sb=solidR(mx,mz,.3,ST/2+.05,Math.atan2(b.x-a.x,b.z-a.z));if(Math.abs(a.ya)>.5)sb.ya=(a.ya+b.ya)/2;SIN.sol.push(sb)}}
+ if(run)tampa(S[Math.min(m-1,Math.floor((m-1)/ST)*ST)]);
+ if(!pos.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();g.computeBoundingSphere();
+ const ms=new THREE.Mesh(g,MURM);ms.receiveShadow=true;r._mur=ms}
 function sinalTodas(){for(const ms of SIN.ms){scene.remove(ms);ms.geometry.dispose()}SIN.ms=[];SOB_G=null;
- for(const r of ROADS){try{const ms=sinalRoad(r);if(ms){scene.add(ms);SIN.ms.push(ms)}}catch(e){console.warn('sinal',r.n,e)}}SIN.ok=true}
+ for(const b of SIN.sol){b.x=b.z=1e7;b.hw=b.hl=b.r=0}SIN.sol=[];
+ for(const r of ROADS){try{r._mur=null;const ms=sinalRoad(r);if(ms){scene.add(ms);SIN.ms.push(ms)}if(r._mur){scene.add(r._mur);SIN.ms.push(r._mur);r._mur=null}}catch(e){console.warn('sinal',r.n,e)}}SIN.ok=true}
 function estradaST(pts){const n=pts.length,s=[0],tg=[];for(let i=1;i<n;i++)s.push(s[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
  for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;tg.push([(b[0]-a[0])/l,(b[1]-a[1])/l])}return{s,tg}}
 function estradaGeo(r,pts,s,tg){const n=pts.length,hw=r.w/2,pos=new Float32Array(n*6),nor=new Float32Array(n*6),uv=new Float32Array(n*4),idx=[];
@@ -2003,6 +2025,72 @@ function rioEstaiada(){const r=ROADS.find(q=>q.estaiI!=null);if(!r)return;
  box(3,8,3.2,M,0,Hm+2,0,q);const cv=[];for(const dir of [-1,1])for(let k=1;k<=9;k++){const z=dir*k*13,ya=r.y+altS(r,r.estaiI+z)+.9;for(const s of [-1,1])cv.push(0,Hm-2-k*2.6,0,s*(hw+.4),ya,z)}
  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(cv,3));q.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xf2f2e4})));
  placa(r,Math.max(20,r.estaiI-170),'PONTE ESTAIADA · RIO TIETÊ',1,'#1b6e3a')}
+
+/* ---------- limites de velocidade (CTB art. 61): pista dupla 110 leves / 90 ônibus e caminhões; pista simples 100 / 90.
+   Serra 80/60, ponte 80, chegada nas cidades e saída de São Paulo 60–80, pedágio 60 e 40, alças 60, retornos e rotatórias 40. */
+function velDe(r,sv){if(r.nova)return[60,60];if(r.retorno||r.n==='Rotatória')return[40,40];if(r.alca)return[60,60];
+ let lv=r.w>=16?110:100,pe=90;const mn=(a,b)=>{lv=Math.min(lv,a);pe=Math.min(pe,b)};
+ if(r.ponte)mn(80,80);
+ const I=r.serraI;if(r.serra&&I&&sv>I.s0-120&&sv<I.s1+80)mn(80,60);
+ try{for(const P of PED2)if(P.r===r){const d=Math.abs(sv-P.sv);if(d<260)mn(40,40);else if(d<760)mn(60,60)}}catch(e){}
+ if(r.cid!=null&&sv>r.L-450)mn(60,60);
+ const p0=r.pts[0],p1=r.pts[r.pts.length-1],sp=q=>Math.abs(q[0])<300&&Math.abs(q[1])<300;
+ if(sv<500&&sp(p0))mn(80,80);if(sv>r.L-500&&sp(p1))mn(80,80);
+ return[lv,pe]}
+function velProj(r,x,z){const P=r.pts;let bd=1e18,bi=-1,bu=0;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1;let u=((x-a[0])*dx+(z-a[1])*dz)/l2;u=u<0?0:u>1?1:u;const d=(a[0]+dx*u-x)**2+(a[1]+dz*u-z)**2;if(d<bd){bd=d;bi=i;bu=u}}
+ if(bi<0)return null;return{d:Math.sqrt(bd),sv:r.s[bi]+(r.s[bi+1]-r.s[bi])*bu}}
+const VELH={t:0};
+function velHud(v){const now=performance.now();if(now-VELH.t<400)return;VELH.t=now;const el=$('velLim'),sp=$('spdp');if(!el)return;let lim=0;
+ try{if(!sinalNaCidade(v.x,v.z)){let best=null,bd=1e9;for(const r of ROADS){if(!r.pts||!(r.L>20))continue;if(r._bbP!==r.pts){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of r.pts){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}r._bb=[a,b,c,d];r._bbP=r.pts}
+   const bb=r._bb;if(v.x<bb[0]-15||v.x>bb[2]+15||v.z<bb[1]-15||v.z>bb[3]+15)continue;const pj=velProj(r,v.x,v.z);if(pj&&pj.d<r.w/2+2.5&&pj.d<bd){bd=pj.d;best=[r,pj.sv]}}
+  if(best)lim=velDe(best[0],best[1])[1]}}catch(e){lim=0}
+ if(lim){el.textContent=lim;el.classList.add('on');sp.classList.toggle('exc',Math.abs(v.speed)*3.6>lim+5)}else{el.classList.remove('on');sp.classList.remove('exc')}}
+/* atlas das placas: números do R-19, verso cinza, chevrons e a placa "ônibus e caminhões" */
+let VELTX=null;function velTex(){if(VELTX)return VELTX;const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d');
+ [40,60,80,90,100,110].forEach((n,i)=>{const cx=i*128+64,cy=64;x.fillStyle='#d0101e';x.beginPath();x.arc(cx,cy,62,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,47,0,7);x.fill();
+  x.fillStyle='#111';x.font=(n>=100?'700 40px':'700 50px')+' Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),cx,cy+3)});
+ x.fillStyle='#8f969c';x.beginPath();x.arc(6*128+64,64,62,0,7);x.fill();x.fillRect(7*128,0,128,128);
+ for(const [k,dir] of [[0,1],[1,-1]]){const ox=k*128;x.fillStyle='#f2c12e';x.fillRect(ox,128,128,128);x.strokeStyle='#111';x.lineWidth=6;x.strokeRect(ox+3,131,122,122);
+  x.fillStyle='#111';x.beginPath();const cx=ox+64,cy=192,P=[[-26,-44],[-4,-44],[26,0],[-4,44],[-26,44],[4,0]];P.forEach(([a,b],j)=>{const px=cx+a*dir,py=cy+b;j?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.fill()}
+ x.fillStyle='#fff';x.fillRect(256,128,256,128);x.strokeStyle='#111';x.lineWidth=6;x.strokeRect(259,131,250,122);x.fillStyle='#111';x.font='700 36px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('ÔNIBUS E',384,170);x.fillText('CAMINHÕES',384,216);
+ const t=new THREE.CanvasTexture(c);t.anisotropy=4;return VELTX=new THREE.MeshBasicMaterial({map:t,alphaTest:.5})}
+const VEL_UV=(cx,cy,w=1)=>[cx*128/1024+.001,1-(cy+1)*128/256+.002,(cx+w)*128/1024-.001,1-cy*128/256-.002];
+const VEL_N={40:0,60:1,80:2,90:3,100:4,110:5};
+function velQuad(o,c,rv,w,h,uv){const hw=w/2,hh=h/2,b=o.pos.length/3;
+ o.pos.push(c.x-rv.x*hw,c.y-hh,c.z-rv.z*hw, c.x+rv.x*hw,c.y-hh,c.z+rv.z*hw, c.x+rv.x*hw,c.y+hh,c.z+rv.z*hw, c.x-rv.x*hw,c.y+hh,c.z-rv.z*hw);
+ o.uv.push(uv[0],uv[1],uv[2],uv[1],uv[2],uv[3],uv[0],uv[3]);o.idx.push(b,b+1,b+2,b,b+2,b+3)}
+function velLivre(r,x,z){try{if(naEntrada(x,z)||pertoAcesso(x,z)||pertoLote(x,z))return false}catch(e){}return !sobreEstrada(x,z,r,1.2)&&!sinalNaCidade(x,z)&&!naZonaRD(x,z,2)}
+const VELPOS=[],VELCH=[];function velPlacas(){const M=velTex(),PL=new Map(),MB=new Map();let nP=0,nC=0;
+ const grp=(x,z)=>{const c=chunk(x,z);let o=PL.get(c);if(!o){o={pos:[],uv:[],idx:[]};PL.set(c,o)}let B=MB.get(c);if(!B){B=MBk();MB.set(c,B)}return[o,B]};
+ const poste=(B,x,y,z,top)=>mbAdd(B,CILG,x,y+(top-3)/2,z,0,0x8f969c,.08,top+3,.08);
+ const poe=(r,sv,dir,v)=>{const ya=altS(r,sv);if(ya>3&&!r.serra)return false;const p=noPonto(r,sv),d={x:p.t.x*dir,z:p.t.z*dir},rv={x:-d.z,z:d.x},off=r.w/2+2.0,x=p.x+rv.x*off,z=p.z+rv.z*off;
+  if(!velLivre(r,x,z))return false;const y=r.y+ya,[o,B]=grp(x,z),f={x:x-d.x*.03,z:z-d.z*.03},k={x:x+d.x*.03,z:z+d.z*.03},bk={x:-rv.x,z:-rv.z};
+  const disco=(n,hy,D)=>{velQuad(o,{x:f.x,y:y+hy,z:f.z},rv,D,D,VEL_UV(VEL_N[n],0));velQuad(o,{x:k.x,y:y+hy,z:k.z},bk,D,D,VEL_UV(6,0))};
+  if(v[0]!==v[1]){disco(v[0],2.75,.78);disco(v[1],1.9,.78);velQuad(o,{x:f.x,y:y+1.27,z:f.z},rv,.84,.42,VEL_UV(2,1,2));velQuad(o,{x:k.x,y:y+1.27,z:k.z},bk,.84,.42,VEL_UV(7,0));poste(B,x,y,z,3.05)}
+  else{disco(v[0],2.3,.84);poste(B,x,y,z,2.6)}
+  solidR(x,z,.1,.1,0,true);nP++;VELPOS.push([x,z,d.x,d.z,v[0],v[1]]);return true};
+ for(const r of ROADS){if(!r.pts||r.alca||r.n==='Rotatória'||r.nova||!(r.L>300))continue;
+  const N=Math.floor(r.L/10),V=[];for(let k=0;k<=N;k++)V.push(velDe(r,k*10));
+  for(const dir of [1,-1]){let last=-1e9,prev=null;
+   for(let j=0;j<=N;j++){const k=dir>0?j:N-j,sv=k*10,dist=j*10;if(dist<70||dist>r.L-40)continue;const v=V[k],key=v[0]+'/'+v[1];
+    if((key!==prev||dist-last>3000)&&poe(r,sv,dir,v)){prev=key;last=dist}}}}
+ /* chevrons (marcadores de alinhamento) no lado de fora das curvas fechadas, visíveis nos dois sentidos */
+ const wrap=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+ for(const r of ROADS){if(!r.pts||r.alca||r.n==='Rotatória'||r.nova||r.ponte||!(r.L>200))continue;
+  const ST=4,N=Math.floor(r.L/ST),H=[];for(let k=0;k<=N;k++){const t=noPonto(r,k*ST).t;H.push(Math.atan2(t.x,t.z))}
+  let acc=1e9;
+  for(let k=0;k<=N;k++){const a=Math.max(0,k-6),b=Math.min(N,k+6),c=wrap(H[b]-H[a])/(((b-a)*ST)||1),R=1/Math.max(1e-6,Math.abs(c)),sv=k*ST;
+   if(R>260||sv<30||sv>r.L-30){acc=1e9;continue}
+   acc+=ST;const esp=R<120?14:20;if(acc<esp)continue;
+   const ya=altS(r,sv);if(ya>3&&!r.serra)continue;
+   const p=noPonto(r,sv),t=p.t,R0={x:-t.z,z:t.x},so=c>0?1:-1,off=r.w/2+2.4,x=p.x+R0.x*so*off,z=p.z+R0.z*so*off;
+   if(!velLivre(r,x,z))continue;const y=r.y+ya,[o,B]=grp(x,z);
+   velQuad(o,{x:x-t.x*.03,y:y+1.55,z:z-t.z*.03},R0,.7,.86,VEL_UV(so<0?0:1,1));
+   velQuad(o,{x:x+t.x*.03,y:y+1.55,z:z+t.z*.03},{x:-R0.x,z:-R0.z},.7,.86,VEL_UV(so>0?0:1,1));
+   poste(B,x,y,z,1.95);acc=0;nC++;VELCH.push([x,z,t.x,t.z,so,p.x,p.z,r.n,y])}}
+ for(const [c,o] of PL){if(!o.pos.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o.pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(o.uv,2));g.setIndex(o.idx);g.computeBoundingSphere();c.g.add(new THREE.Mesh(g,M))}
+ for(const [c,B] of MB)mbMesh(B,CMAT,c.g);
+ window.__velN=[nP,nC]}
 function obrasB(){for(const r of ROADS)if(r.alca||r.meio)for(let i=0;i<r.pts.length;i+=3)ZONAS_RD.push([r.pts[i][0],r.pts[i][1],r.w/2+14]);
  for(const r of ELEV)if(r.serra)try{serraTerreno(r)}catch(e){console.warn('serra',e)}
  for(const r of ELEV)try{deckObra(r)}catch(e){console.warn('viaduto',e)}
@@ -2010,7 +2098,8 @@ function obrasB(){for(const r of ROADS)if(r.alca||r.meio)for(let i=0;i<r.pts.len
  const r=PONTE_R;if(r){placa(r,22,'PONTE RIO-NITERÓI',1,'#1b6e3a');placa(r,r.L-180,'PONTE RIO-NITERÓI · RIO DE JANEIRO',-1,'#1b6e3a')}
  for(const q of ROADS)if(q.retorno)placa(q,6,'RETORNO',1,'#0f4c81');
  for(const q of ROADS)if(q.saida)placa(q,14,'SAÍDA · '+q.saida.toUpperCase(),1,'#1b6e3a');
- for(const q of ELEV)if(q.serra){const I=q.serraI;placa(q,Math.max(15,I.s0-25),'SERRA · CURVAS PERIGOSAS · USE O FREIO MOTOR',1,'#b5892a');placa(q,Math.min(q.L-15,I.s1+25),'SERRA · CURVAS PERIGOSAS',-1,'#b5892a')}}
+ for(const q of ELEV)if(q.serra){const I=q.serraI;placa(q,Math.max(15,I.s0-25),'SERRA · CURVAS PERIGOSAS · USE O FREIO MOTOR',1,'#b5892a');placa(q,Math.min(q.L-15,I.s1+25),'SERRA · CURVAS PERIGOSAS',-1,'#b5892a')}
+ try{velPlacas()}catch(e){console.warn('limites',e)}}
 
 /* ======================================================================================================
    VIAGENS DOS NPCs: ônibus saem da rodoviária, rodam pela estrada até outra cidade, entram pela cancela,
@@ -7679,7 +7768,7 @@ function hud(F,tgt){const now=performance.now();if(now-miniT>90){miniT=now;drawM
  const dr=G.mode==='drive',v=dr?G.active:(nearVeh(8)||G.active);
  $('money').textContent=brl(G.money);$('clock').textContent=clock()+' · '+(G.rain>.3?'Chuva':G.day<.3?'Noite':'Sol');
  setBar('bF',v.fuel);setBar('bE',v.eng);setBar('bT',v.tires);setBar('bB',v.brakes);setBar('bL',v.body);
- $('spdp').style.display=dr?'flex':'none';$('spd').textContent=Math.round(Math.abs(v.speed)*3.6);
+ $('spdp').style.display=dr?'flex':'none';$('spd').textContent=Math.round(Math.abs(v.speed)*3.6);if(dr)try{velHud(v)}catch(e){}
  const gs=gearTxt(v);$('gearS').textContent=gs;$('gearL').textContent=G.auto?v.sel:gs;
  let w='';if(v.haz)w+=`<span class="ia${G.blink?' on':''}">⚠</span>`;if(v.indL||v.haz)w+=`<span class="ia${G.blink?' on':''}">◀</span>`;if(v.indR||v.haz)w+=`<span class="ia${G.blink?' on':''}">▶</span>`;
  if(!v.on)w+='<span class="wb y">MOTOR OFF</span>';if(v.fmot)w+='<span class="wb g">FREIO MOTOR</span>';if(v.hb)w+='<span class="wb">P</span>';if(v.lights)w+=v.lights===2?'<span class="wb b">ALTO</span>':'<span class="wb g">FAROL</span>';
