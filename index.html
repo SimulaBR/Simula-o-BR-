@@ -278,6 +278,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
     <button class="btn" id="oTime">Avançar 3 horas</button>
     <button class="btn" id="oSound">Som: ligado</button>
     <button class="btn" id="oInstall" style="display:none">📲 Instalar no celular</button>
+    <a class="btn" id="oApk" href="app/SimulaBr.apk" download="SimulaBr.apk" style="display:none;text-decoration:none;text-align:center">📥 Baixar APK (Android)</a>
     <button class="btn" id="oVoz">📻 Rádio e voz</button><button class="btn" id="oMapa">🗺️ Mapa do mundo</button>
     <button class="btn" id="oAdm" style="display:none;background:#5a3f7d">🛠 Administrador</button>
     <button class="btn" id="oTow">Chamar guincho (R$ 300)</button>
@@ -298,7 +299,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 168 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 169 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -308,7 +309,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14a';
+const VERSAO='2026-12-14b';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -7758,7 +7759,10 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWo
  if(!app){if(ios)bi.style.display='';addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;bi.style.display=''});
   bi.onclick=()=>{if(pedido){pedido.prompt();pedido.userChoice.then(r=>{if(r.outcome==='accepted'){bi.style.display='none';toast('Instalando o SimulaBr…',2500)}pedido=null})}
    else toast(ios?'No Safari: toque em Compartilhar e depois em "Adicionar à Tela de Início"':'No Chrome: menu ⋮ → "Instalar app" ou "Adicionar à tela inicial"',6000)};
-  addEventListener('appinstalled',()=>{bi.style.display='none';toast('SimulaBr instalado! Abra pelo ícone na tela inicial.',4000)})}}
+  addEventListener('appinstalled',()=>{bi.style.display='none';toast('SimulaBr instalado! Abra pelo ícone na tela inicial.',4000)})}
+ /* APK para Android: o botão só aparece no Android, fora do app, e se o arquivo app/SimulaBr.apk existir no site */
+ const ba=$('oApk');if(ba&&!app&&/android/i.test(navigator.userAgent)&&location.protocol!=='file:')fetch('app/SimulaBr.apk',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)ba.style.display=''}).catch(()=>{});
+ if(ba)ba.addEventListener('click',()=>toast('Baixando… Depois abra o arquivo e permita instalar. Se aparecer aviso do Play Protect, toque em "Instalar mesmo assim".',7000))}
 spawnAI(0,true);spawnAI(2,true);genJobs();carregarCarretas().catch(e=>console.warn('carretas',e));syncModelBtn();renderBusSel();if(G.model==='glb')loadBusModel();
 
 /* ---------- carregamento: o que o jogo precisa fica pronto ANTES de jogar (evita congelar no meio do jogo) ---------- */

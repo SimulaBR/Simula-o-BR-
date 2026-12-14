@@ -11,6 +11,7 @@ const ehPesado = (url, cdn) => /\.(glb|webp|png|jpe?g|mp3|mp4|woff2?)$/i.test(ur
 self.addEventListener('fetch', (e) => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || req.headers.has('range')) return;
+  if (/\.apk$/i.test(url.pathname)) return; // o APK baixa direto, sem guardar cópia no aparelho
   const mesmoSite = url.origin === self.location.origin, cdn = url.hostname === 'cdnjs.cloudflare.com';
   if (!mesmoSite && !cdn) return;
   if (ehPesado(url, cdn)) {

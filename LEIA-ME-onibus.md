@@ -538,3 +538,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
   - ➕ Rua nova: 8, 14 ou 20 m, com faixas.
 - Salva junto com placas/pinturas (para todos). Guard-rail, postes e árvores em volta, GPS e trânsito NPC seguem o asfalto novo quando o jogo é reaberto (ruas novas ficam fora do GPS/NPC).
 - Não editáveis: rotatórias, alças, pontes, serras e pistas elevadas.
+
+## Atualização 169 — Baixar APK
+- Botão "📥 Baixar APK (Android)" ao lado de "Instalar no celular": aparece só no Android, fora do app, e só se existir `app/SimulaBr.apk` no site.
+- O service worker não guarda cópia do APK (baixa direto).
+- Para publicar o APK: gere no PWABuilder, renomeie para `SimulaBr.apk` e ponha na pasta `app/`.
