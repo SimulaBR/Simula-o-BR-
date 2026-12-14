@@ -54,7 +54,7 @@ body.rua #drv,body.rua #spdp,body.rua #job,body.rua #top,body.rua #ctx,body.rua 
 #spdp{bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:3px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;white-space:nowrap}
 #spd{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 #spdp small{color:#aab2bb;font-weight:600}
-#velLim{display:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #d0101e;color:#111;font:800 12px Arial;align-items:center;justify-content:center;box-sizing:border-box;margin-right:4px}#velLim.on{display:flex}#spdp.exc #spd{color:#ff4d4d}
+#velLim{display:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #d0101e;color:#111;font:800 12px Arial;align-items:center;justify-content:center;box-sizing:border-box;margin-right:4px}#velLim.on{display:flex}#flashR{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}#flashR.on{animation:flashR .45s ease-out}@keyframes flashR{0%{opacity:.85}100%{opacity:0}}#spdp.exc #spd{color:#ff4d4d}
 #gearS{font-size:20px;font-weight:700;color:var(--acc);margin-left:2px}
 #warns{display:flex;gap:4px;align-items:center}
 .wb{font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--bad);color:#fff}
@@ -228,7 +228,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 </div>
 <div id="ctx"></div>
 <div id="maisPop" style="display:none"></div>
-<div id="spdp" class="hud"><span id="velLim"></span><span id="spd">0</span><small>km/h</small><span id="gearS">D</span><span id="warns"></span></div>
+<div id="flashR"></div><div id="spdp" class="hud"><span id="velLim"></span><span id="spd">0</span><small>km/h</small><span id="gearS">D</span><span id="warns"></span></div>
 
 <div id="drv">
   <div id="vozB" style="position:fixed;left:164px;bottom:14px;display:flex;gap:6px;z-index:3"><button class="sb" id="tVP" style="width:54px;height:44px;font-size:20px" aria-label="Falar perto">🎙</button><button class="sb" id="tVR" style="width:54px;height:44px;font-size:20px" aria-label="Rádio">📻</button></div>
@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 176 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 177 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14j';
+const VERSAO='2026-12-14k';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2217,6 +2217,40 @@ function juntaUpd(v){if(!JUNTAS.length||!v)return;const av=Math.abs(v.speed||0);
   if(ant===undefined||Math.sign(ant)===Math.sign(sd)||lat>J.hw+1||Math.abs((v._py||0)-J.ya)>2.5)continue;
   G.shake=Math.max(G.shake||0,Math.min(.22,.05+av*.006));try{thud(Math.min(5,1.5+av*.12))}catch(e){}
   const wb=v.wb||5;setTimeout(()=>{try{thud(Math.min(4,1.2+av*.1));G.shake=Math.max(G.shake||0,.08)}catch(e){}},Math.min(900,wb/av*1000))}}
+
+/* ---------- radares fixos: só 3 no mapa, nos dois sentidos, com aviso a 300 m e a 100 m. Multa pelo CTB (art. 218):
+   até 20% acima = média R$ 130,16; de 20% a 50% = grave R$ 195,23; mais de 50% = gravíssima ×3 R$ 880,41. Tolerância de 7 km/h (7% acima de 100). ---------- */
+const RADARES=[];
+function radaresCalc(){const pref=[q=>q.n==='SP-330'&&q.de==='J1',q=>q.n==='BR-381',q=>q.via==='Régis Bittencourt',q=>q.n==='BR-101'&&q.de==='J5',q=>q.via==='Rio–Santos',q=>q.n==='BR-116'&&q.de==='J4'];let feitos=0;
+ for(const f of pref){if(feitos>=3)break;const r=ROADS.find(q=>f(q)&&q.pts&&!q.alca);if(!r)continue;
+  const ocup=[...POSTOS_R.filter(p=>RT[p[0]]===r).map(p=>p[1]),...PARADAS_R.filter(p=>RT[p[0]]===r).map(p=>p[1]),...PED2.filter(p=>p.r===r).map(p=>p.sv),...BAL.filter(b=>b.r===r).map(b=>b.sv),...(r._ret||[])];
+  try{for(const D of TERRA_DEF){const B=D.base();if(B===r)ocup.push(B.L*D.f)}}catch(e){}
+  const alcas=ROADS.filter(q=>q.alca&&q.pts);let best=null;
+  for(let sv=260;sv<r.L-470;sv+=10){if(ocup.some(o=>Math.abs(o-sv)<220))continue;let ok=true;
+   for(let k=-240;k<=240&&ok;k+=40){const q=noPonto(r,sv+k);if(Math.abs(altS(r,sv+k))>.2||sinalNaCidade(q.x,q.z))ok=false}
+   if(!ok)continue;const a=noPonto(r,sv-60).t,b=noPonto(r,sv+60).t;if(Math.abs(a.x*b.z-a.z*b.x)>.04)continue;
+   const v0=velDe(r,sv);if([-200,-100,100,200].some(k=>velDe(r,sv+k)[1]!==v0[1]))continue;
+   const q=noPonto(r,sv);if(alcas.some(A=>A.pts.some((p,i)=>i%3===0&&Math.hypot(p[0]-q.x,p[1]-q.z)<150)))continue;
+   if(r.rioX&&Math.abs(sv-r.rioX.sv)<r.rioX.W/2+r.rioX.ramp+140)continue;
+   if(!best||Math.abs(sv-r.L*.45)<Math.abs(best-r.L*.45))best=sv}
+  if(best==null)continue;feitos++;
+  for(const d of [1,-1]){const p=noPonto(r,best),t={x:p.t.x*d,z:p.t.z*d},rv={x:-t.z,z:t.x},hw=r.w/2,x=p.x+rv.x*(hw+1.6),z=p.z+rv.z*(hw+1.6),g=chunk(x,z).g,h=Math.atan2(t.x,t.z);
+   const cz=mat(0x8f969c),cx=mat(0x2b2f33);box(.22,6.2,.22,cz,x,3.1,z,g);const k=new THREE.Group();k.position.set(x-rv.x*1.2,5.9,z-rv.z*1.2);k.rotation.y=h;g.add(k);
+   box(2.6,.14,.14,cz,-.6,.25,0,k);box(.7,.55,.9,mat(0xe9e6df),0,0,0,k);box(.32,.3,.12,cx,0,-.02,-.5,k);box(.18,.18,.06,mat(0xffffff),0,.12,-.57,k);
+   box(1.6,1,.08,mat(0x1c3f94),0,-1.1,0,k);solidR(x,z,.2,.2,0,true);
+   // laços no asfalto (as faixas do sensor) nas faixas desse sentido
+   for(const u of [-2.2,2.2]){const c=noPonto(r,best-u*d);for(const lat of r.w>=16?[2.6,6.6]:[hw/2]){const lx=c.x+rv.x*lat,lz=c.z+rv.z*lat;const sg=new THREE.Group();sg.position.set(lx,r.y+.04,lz);sg.rotation.y=h;g.add(sg);box(3,.02,.2,mat(0x2a2a2a),0,0,0,sg,false)}}
+   RADARES.push({r,sv:best,d,x:p.x,z:p.z,tx:t.x,tz:t.z,hw,ya:0,t0:0});
+   const a3=best-d*300,a1=best-d*100;if(a3>40&&a3<r.L-40)placa(r,a3,'FISCALIZAÇÃO ELETRÔNICA',d,'#8a5a00');if(a1>40&&a1<r.L-40)placa(r,a1,'RADAR 100 m',d,'#8a5a00')}}}
+function radarUpd(v){if(!RADARES.length||!v||G.mode!=='drive')return;const av=Math.abs(v.speed||0);if(av<2)return;v._rd=v._rd||{};const f=fwd(v.h);
+ for(let i=0;i<RADARES.length;i++){const R=RADARES[i],dx=v.x-R.x,dz=v.z-R.z;if(Math.abs(dx)>60||Math.abs(dz)>60){v._rd[i]=undefined;continue}
+  const sd=dx*R.tx+dz*R.tz,lat=-dx*R.tz+dz*R.tx,ant=v._rd[i];v._rd[i]=sd;
+  if(ant===undefined||!(ant<0&&sd>=0)||lat<-1||lat>R.hw+1||(f.x*R.tx+f.z*R.tz)<.6||Math.abs((v._py||0)-R.ya)>2.5)continue;
+  const kmh=av*3.6,lim=velDe(R.r,R.sv)[1],tol=lim<=100?7:lim*.07,med=kmh-tol;if(med<=lim)continue;if(performance.now()-R.t0<8000)continue;R.t0=performance.now();
+  const ex=(med-lim)/lim,val=ex<=.2?130.16:ex<=.5?195.23:880.41,tipo=ex<=.2?'média':ex<=.5?'grave':'gravíssima';
+  G.money-=val;try{netGasto(val,'Multa: radar '+Math.round(kmh)+' km/h em via de '+lim)}catch(e){}
+  try{const fl=$('flashR');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}catch(e){}
+  toast('📸 Radar: '+Math.round(kmh)+' km/h numa via de '+lim+' km/h · multa '+tipo+' −R$ '+val.toFixed(2).replace('.',','),4000);try{save()}catch(e){}}}
 /* rio com duas represas e a ponte estaiada (mastro em "A" e cabos em leque) */
 function rioEstaiada(){const r=ROADS.find(q=>q.estaiI!=null);if(!r)return;
  const RP=[[-430,-470],[-300,-425],[-130,-432],[0,-420],[160,-405],[450,-440],[790,-480]],W=34,pos=[],idx=[],pos2=[],idx2=[];
@@ -2310,7 +2344,8 @@ function obrasB(){for(const r of ROADS)if(r.alca||r.meio)for(let i=0;i<r.pts.len
  for(const q of ELEV)if(q.serra){const I=q.serraI;placa(q,Math.max(15,I.s0-25),'SERRA · CURVAS PERIGOSAS · USE O FREIO MOTOR',1,'#b5892a');placa(q,Math.min(q.L-15,I.s1+25),'SERRA · CURVAS PERIGOSAS',-1,'#b5892a')}
  try{for(const q of ROADS)if(q.vrS){const a=q.vrS[0]+30;if(a-140>40)placa(q,a-140,'RETORNO ►',1,'#0f4c81');if(a-420>40)placa(q,a-420,'RETORNO 300 m',1,'#0f4c81')}}catch(e){}
  try{retornosCalc()}catch(e){console.warn('retornos',e)}
- try{velPlacas()}catch(e){console.warn('limites',e)}}
+ try{velPlacas()}catch(e){console.warn('limites',e)}
+ try{radaresCalc()}catch(e){console.warn('radares',e)}}
 
 /* ======================================================================================================
    VIAGENS DOS NPCs: ônibus saem da rodoviária, rodam pela estrada até outra cidade, entram pela cancela,
@@ -7981,7 +8016,7 @@ function hud(F,tgt){const now=performance.now();if(now-miniT>90){miniT=now;drawM
  const dr=G.mode==='drive',v=dr?G.active:(nearVeh(8)||G.active);
  $('money').textContent=brl(G.money);$('clock').textContent=clock()+' · '+(G.rain>.3?'Chuva':G.day<.3?'Noite':'Sol');
  setBar('bF',v.fuel);setBar('bE',v.eng);setBar('bT',v.tires);setBar('bB',v.brakes);setBar('bL',v.body);
- $('spdp').style.display=dr?'flex':'none';$('spd').textContent=Math.round(Math.abs(v.speed)*3.6);if(dr)try{velHud(v)}catch(e){}if(dr)try{juntaUpd(v)}catch(e){}
+ $('spdp').style.display=dr?'flex':'none';$('spd').textContent=Math.round(Math.abs(v.speed)*3.6);if(dr)try{velHud(v)}catch(e){}if(dr)try{juntaUpd(v)}catch(e){}if(dr)try{radarUpd(v)}catch(e){}
  const gs=gearTxt(v);$('gearS').textContent=gs;$('gearL').textContent=G.auto?v.sel:gs;
  let w='';if(v.haz)w+=`<span class="ia${G.blink?' on':''}">⚠</span>`;if(v.indL||v.haz)w+=`<span class="ia${G.blink?' on':''}">◀</span>`;if(v.indR||v.haz)w+=`<span class="ia${G.blink?' on':''}">▶</span>`;
  if(!v.on)w+='<span class="wb y">MOTOR OFF</span>';if(v.fmot)w+='<span class="wb g">FREIO MOTOR</span>';if(v.hb)w+='<span class="wb">P</span>';if(v.lights)w+=v.lights===2?'<span class="wb b">ALTO</span>':'<span class="wb g">FAROL</span>';
