@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 182 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 183 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14p';
+const VERSAO='2026-12-14q';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2397,7 +2397,7 @@ function npcEscolhe(L){L=L.filter(b=>!naLixeira(b.id)&&!REMOV.has(b.id));if(!L.l
 function vgCarreta(a){const v=a.v,def=busDef(a.mid)||{prof:{}};if(a.t!=='truck'||a.car||!VIAG.includes(a)||(G.model==='glb'&&!a.pronto))return;
  const rig=def.prof&&def.prof.rigido||/^cam_/.test(a.mid||'');if(rig)return;a.car=1;
  const tipos=['grade3','grade5','bitrem','bau_branco','bau_cinza','bau_cinza3','bau_cinza4','aberta2','aberta3','aberta4','cimento'],k=tipos[(Math.random()*tipos.length)|0];
- const monta=()=>{if(!VIAG.includes(a))return;const t=novaCarreta(CARR_OK?k:'bau',[0xe9e4da,0xd9dcdf,0x1f6fb2,0xc7372f][(Math.random()*4)|0]);t.semPorta=true;t.npc=true;
+ const monta=()=>{if(!VIAG.includes(a))return;let kk=k;{const T=CARR_TIPOS[k];if(!CARR_OK||(T&&T.arq&&!T.arq.every(q=>MODELS[q])))kk=RODA2?['aberta2','aberta3','aberta4'][(Math.random()*3)|0]:'bau'}const t=novaCarreta(kk,[0xe9e4da,0xd9dcdf,0x1f6fb2,0xc7372f][(Math.random()*4)|0]);t.semPorta=true;t.npc=true;
   const f=fwd(v.h),e=v.eng5!==undefined?v.eng5:-1.6;colocarCarreta(t,v.x+f.x*e,v.z+f.z*e,v.h);t.attached=v;v.trailer=t;if(t.legs)t.legs.forEach(l=>l.visible=false);if(t.reboque)t.reboque.npc=true;a.tr=t};
  if(CARR_OK)monta();else carregarCarretas().then(monta).catch(monta)}
 function vgTiraCarreta(a){const t=a.tr;if(!t)return;a.tr=null;if(a.v)a.v.trailer=null;t.attached=null;removeTrailer(t)}
@@ -3238,6 +3238,14 @@ function cercaRodoviaria(){const B=MBk(),c=document.createElement('canvas');c.wi
   seg(10.6,-12.6,26,-12.6);seg(94,-12.6,109.4,-12.6);seg(10.6,-109.4,10.6,-72);seg(10.6,-48,10.6,-12.6);seg(109.4,-109.4,109.4,-72);seg(109.4,-48,109.4,-12.6);mbMesh(B,CMAT,scene)}
 cercaRodoviaria();luzPostes();
 function haloMats(){const m=c=>new THREE.SpriteMaterial({map:GLOWT,color:c,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});return{head:m(0xfff0c8),alto:m(0xeef2ff),tail:m(0xff2414),re:m(0xffffff),il:m(0xffa200),ir:m(0xffa200)}}
+function luzAuto(root,G2){root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),M=new THREE.Matrix4(),B=new THREE.Box3(),tot=new THREE.Box3(),L=[];
+ root.traverse(m=>{if(!m.isMesh||!m.geometry||m.userData.costas)return;let p=m;while(p&&p!==root){if(/^roda|^luz~/.test(p.name||''))return;p=p.parent}if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();M.multiplyMatrices(inv,m.matrixWorld);B.copy(m.geometry.boundingBox).applyMatrix4(M);tot.union(B);L.push([m,B.clone()])});
+ const zr=tot.min.z,hy=tot.min.y;let n=0;const C=new THREE.Vector3(),S=new THREE.Vector3();
+ for(const [m,b] of L){b.getCenter(C);b.getSize(S);if(C.z>zr+.6||C.y-hy>2.2||S.z>.9||S.y>1.3)continue;const mats=Array.isArray(m.material)?m.material:[m.material],mt0=mats[0];if(!mt0||!mt0.color)continue;
+  const c=mt0.color,nm=(mt0.name||'')+' '+(m.name||'');let r=null;
+  if(c.r>.4&&c.r>c.g*1.8&&c.r>c.b*1.8||/lant|tail|stop|freio|brake/i.test(nm))r='tail';else if(c.r>.5&&c.g>c.r*.28&&c.g<c.r*.78&&c.b<c.r*.35||/seta|pisca|indic|blink/i.test(nm))r=C.x>0?'setaE':'setaD';else continue;
+  const mt=mt0.clone();mt.emissive=r==='tail'?new THREE.Color(1,.08,.04):new THREE.Color(1,.5,.02);mt.emissiveMap=null;mt.emissiveIntensity=0;m.material=mt;G2.luzes.push({r,m:mt});n++}
+ return n}
 function halo(arr,p,mat,x,y,z,s){const sp=new THREE.Sprite(mat);sp.position.set(x,y,z);sp.scale.set(s,s,s);sp.visible=false;p.add(sp);arr.push(sp);return sp}
 function lampHalos(arr,p,hm,L){for(const [k,x,y,z,s] of L)halo(arr,p,hm[k],x,y,z,s)}
 const IN_BACK=new THREE.MeshLambertMaterial({color:0x3a3f47,side:THREE.BackSide});
@@ -3327,7 +3335,7 @@ function placeTrailer(t,kx,kz,h){t.x=kx;t.z=kz;t.h=h;const f=fwd(h);t.ax=kx-f.x*
 function removeTrailer(t){scene.remove(t.g);const i=TR.indexOf(t);if(i>=0)TR.splice(i,1);if(t.reboque&&t.reboque!==t)removeTrailer(t.reboque)}
 /* carretas 3D (modelos/caminhoes): grade 3 eixos, grade alta 5 eixos, bitrem lonado (2 carretas que dobram) */
 const CARR_TIPOS={bau:{n:'baú'},grade3:{n:'grade 3 eixos',arq:['car_grade3']},grade5:{n:'grade alta 5 eixos',arq:['car_grade5']},bitrem:{n:'bitrem lonado',arq:['bitrem_1','bitrem_2']},bau_branco:{n:'baú branco',arq:['car_bau_branco']},bau_cinza:{n:'baú cinza 53 pés',arq:['car_bau_cinza']},aberta2:{n:'carga seca 2 eixos',aberta:2},aberta3:{n:'carga seca 3 eixos',aberta:3},aberta4:{n:'carga seca 4 eixos',aberta:4},bau_cinza3:{n:'baú cinza 3 eixos',arq:['car_bau_cinza'],v:{k:1.07,e:3}},bau_cinza4:{n:'baú cinza 4 eixos',arq:['car_bau_cinza'],v:{k:1.15,e:4}},cimento:{n:'graneleira de cimento',arq:['car_cimento']}};
-let CARR_OK=false;function carregarCarretas(){if(CARR_OK)return Promise.resolve();return getRoda().then(()=>getRoda2().catch(()=>{})).then(()=>Promise.all([...new Set(Object.values(CARR_TIPOS).flatMap(T=>T.arq||[]))].map(a=>{if(MODELS[a])return;return fetch('modelos/caminhoes/'+a+'.glb').then(r=>{if(!r.ok)throw new Error(a);return r.arrayBuffer()}).then(b=>parseGLB(b)).then(M=>{MODELS[a]=M})}))).then(()=>{CARR_OK=true})}
+let CARR_OK=false;function carregarCarretas(){if(CARR_OK)return Promise.resolve();return getRoda().then(()=>getRoda2().catch(()=>{})).then(()=>Promise.all([...new Set(Object.values(CARR_TIPOS).flatMap(T=>T.arq||[]))].map(a=>{if(MODELS[a])return;return fetch('modelos/caminhoes/'+a+'.glb').then(r=>{if(!r.ok)throw new Error(a);return r.arrayBuffer()}).then(b=>parseGLB(b)).then(M=>{MODELS[a]=M}).catch(e=>console.warn('carreta não carregou',a,e))}))).then(()=>{CARR_OK=true},()=>{CARR_OK=true})}
 /* carreta aberta de carga seca (grade baixa), feita no jogo: assoalho, guardas laterais de alumínio com colunas, cabeceira,
    para-choque com faixa refletiva, para-lamas, pés de apoio e as rodas novas. Mesmo acabamento metálico da baú cinza. */
 const ABERTA_C={};function abertaTex(){if(ABERTA_C.fx)return ABERTA_C;const c=document.createElement('canvas');c.width=256;c.height=32;const g=c.getContext('2d');for(let i=0;i<16;i++){g.fillStyle=i%2?'#d41d1d':'#f4f4f4';g.beginPath();g.moveTo(i*16,0);g.lineTo(i*16+16,0);g.lineTo(i*16,32);g.lineTo(i*16-16,32);g.fill()}
@@ -3802,6 +3810,8 @@ function applyGLB(v,M,def){const PR={...def.prof};{const F=PR.exclusivo?null:far
  if(PR.rodasProprias){const zs=[...new Set(G2.front.map(f=>+f.position.z.toFixed(1)))].sort((a,b)=>b-a);if(zs.length>1)for(const f of G2.front)if(+f.position.z.toFixed(1)!==zs[0])f.userData.k=.72}
  if(G2.correiaN){const ms=[];G2.correiaN.traverse(m=>{if(m.isMesh&&m.material&&m.material.map){m.material=m.material.clone();m.material.map=m.material.map.clone();m.material.map.needsUpdate=true;m.material.map.wrapS=m.material.map.wrapT=THREE.RepeatWrapping;ms.push(m.material.map)}});G2.correia=ms;delete G2.correiaN}
  G2.luzes=[];for(const pv of root.children)if(/^luz~/.test(pv.name)){const r=pv.name.split('~')[1];pv.traverse(m=>{if(!m.isMesh||m.userData.costas)return;const mt=m.material.clone();const sta=r==='setaE'||r==='setaD';mt.emissive=r==='head'?new THREE.Color(1,.97,.88):sta?new THREE.Color(1,.5,.02):new THREE.Color(1,1,1);mt.emissiveMap=r==='head'||sta||r.includes('+')?null:(mt.map||null);/* pisca: âmbar forte, não depende da textura (que pode ser a de lanterna apagada) */mt.emissiveIntensity=0;m.material=mt;G2.luzes.push({r,m:mt})})}
+ /* caminhões sem as lanternas marcadas no arquivo: acha as peças vermelhas/âmbar pequenas na traseira e faz elas acenderem (lanterna, freio e seta) */
+ if(def.tipo==='truck'&&!G2.luzes.some(L=>L.r==='tail'||L.r==='brake'))try{luzAuto(root,G2)}catch(e){console.warn('lanterna auto',e)}
  montarLuzes(root,G2,v.hm,def);
  v.placaMs=null;if(!PR.exclusivo)try{const P=placaCfg(def);v.placaMs=[];for(const k of ['t','f']){const q=P[k];if(!q||!q.on)continue;if(!G.placaArq[def.id]&&!(G.placaPrev&&G.placaPrev.id===def.id)){const z=placaZ(def.id,k,root,q);if(z!=null)q.z=z}const m=placaPor(root,v,q.x||0,q.y,q.z,k==='f');m.rotation.x=(q.rx||0)*Math.PI/180;m.userData.lado=k;v.placaMs.push(m)}}catch(e){}
  {const lc=PR.exclusivo?null:lantCfgV(v,def);if(lc){try{G2.lant=montarLant(root,lc,def.id)}catch(e){console.warn('lanterna',e)}}}
@@ -5205,7 +5215,8 @@ function luzesPadrao(def){const P=def.prof,L=P.lamps||{},o=[],r=v=>Math.round(v*
  for(const p of il)o.push({t:'seta',x:p[0],y:p[1],z:p[2],w:.42,h:.42});
  return {v:2,pontos:o}}
 const luzesCfg=id=>(G.luzPrev&&G.luzPrev.id===id?G.luzPrev.cfg:null)||G.luzLocal[id]||G.luzArq[id]||luzesPadrao(busDef(id));
-function montarLuzes(root,G2,hm,def){for(const p of luzesCfg(def.id).pontos){for(const sg of (p.esp===false?[1]:[1,-1])){const x=p.x*sg;
+function montarLuzes(root,G2,hm,def){let zt=null;if(def.tipo==='truck')try{root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),M=new THREE.Matrix4(),B=new THREE.Box3();let mn=1e9;root.traverse(m=>{if(!m.isMesh||!m.geometry)return;if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();M.multiplyMatrices(inv,m.matrixWorld);B.copy(m.geometry.boundingBox).applyMatrix4(M);if(B.min.z<mn)mn=B.min.z});if(mn<1e8)zt=mn-.04}catch(e){}
+ for(const p0 of luzesCfg(def.id).pontos){const p=zt!=null&&p0.z<0&&!G.luzLocal[def.id]&&!G.luzArq[def.id]?Object.assign({},p0,{z:Math.min(p0.z,zt)}):p0;for(const sg of (p.esp===false?[1]:[1,-1])){const x=p.x*sg;
  const k=p.t==='farol'?'head':p.t==='alto'?'alto':p.t==='lanterna'?'tail':p.t==='re'?'re':(x>0?'il':'ir');if(!hm[k])continue;
  const sp=halo(G2.halos,root,hm[k],x,p.y,p.z+(p.z>0?.05:-.05),1);sp.scale.set(p.w,p.h,1);sp.userData.b=[p.w,p.h]}}}
 /* painel de luzes (administrador, ou ?ajuste no modo local) */
