@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 181 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 182 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14o';
+const VERSAO='2026-12-14p';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2470,6 +2470,17 @@ function vgPos(a,dt){const q=a.pernas[a.k];if(!q||!q.P)return;const v=a.v,[x0,z0
  // volante: ângulo entre a pista no eixo dianteiro e a direção do veículo
  v.steer=(v.steer||0)+(clamp(angN(hp-h)*1.6,-.6,.6)-(v.steer||0))*Math.min(1,dt*8);v.speed=a.spd}
 
+
+/* reação à buzina do jogador: 1 toque = o NPC da frente buzina de volta; 2 toques com ele parado no sinal fechado = entende como emergência e avança;
+   3 toques ou mais = ele liga o pisca-alerta */
+const BZQ={n:0,t:0};
+function bzAlvo(){const F=G.active;if(!F)return null;const f=fwd(F.h);let best=null,bd=1e9;
+ for(const a of VIAG){const v=a.v;if(!v.g||!v.g.visible)continue;const dx=v.x-F.x,dz=v.z-F.z,d=Math.hypot(dx,dz);if(d>45||Math.abs((v._py||0)-(F._py||0))>2.6)continue;const fr=(dx*f.x+dz*f.z)/(d||1);const sc=fr>.5?d:d<22?d+30:1e9;if(sc<bd){bd=sc;best=a}}return best}
+function bzUpd(dt){for(const a of VIAG)if(a.emerg>0)a.emerg-=dt;
+ if(!BZQ.n||G.horn||performance.now()-BZQ.t<900)return;const n=BZQ.n;BZQ.n=0;if(G.mode!=='drive')return;const a=bzAlvo();if(!a)return;
+ if(n===1)setTimeout(()=>vgBuzina(a.v,1),650);
+ else if(n===2){if(a.spd<1.2&&a.semVerm){a.emerg=14;a.parado=0;setTimeout(()=>vgBuzina(a.v,1),500);a.hazT=Math.max(a.hazT||0,4)}else setTimeout(()=>vgBuzina(a.v,1),650)}
+ else{a.hazT=Math.max(a.hazT||0,10);a.v.haz=true}}
 /* NPC buzina (som de buzina gravado, curto, mais baixo quanto mais longe) */
 function vgBuzina(v,n){try{if(!AC||!v)return;const F=G.mode==='drive'?G.active:P,d=Math.hypot(v.x-F.x,v.z-F.z);if(d>110)return;const vol=.55*Math.max(.15,1-d/110);
  for(let k=0;k<n;k++)setTimeout(()=>{try{const t=tocar('buzina_forte.wav',vol,1.04);if(t){t.g.gain.setTargetAtTime(0,AC.currentTime+.3,.04);t.s.stop(AC.currentTime+.6)}}catch(e){}},k*480)}catch(e){}}
@@ -2497,8 +2508,8 @@ function vgFrente(a){const v=a.v;let gap=99;const Fj=G.mode==='drive'&&G.active?
    let pg=99,pb=null;for(let d=hl+1;d<=lim&&pg===99;d+=2.5){const [px,pz]=vgEm(q,a.s+d);for(const [o,b] of cand){if(Math.abs((o._py||0)-(v._py||0))>2.6)continue;const L=toL(o,px,pz),ohl=o.hl||(o.wb?o.wb*.9:6);if(Math.abs(L.x)<1.25+1.1&&Math.abs(L.z)<ohl+.6){pg=d-hl-.5;pb=[o,b];break}}}
    if(pb){a.blk=pb[0];const b=pb[1];if(b&&b.blk===v){const meu=toL(v,pb[0].x,pb[0].z).x>0;if(meu||(a.parado>6&&(b.parado||0)>6&&VIAG.indexOf(a)<VIAG.indexOf(b)))pg=99}if(b&&b.acid>0&&Math.abs(b.acO||0)>1)pg=99}
    gap=Math.min(gap,pg)}}
- if(typeof SEMC!=='undefined'){const f=fwd(v.h);for(const s of SEMC){const dx=s.x-v.x,dz=s.z-v.z,ah=dx*f.x+dz*f.z;if(ah<9||ah>34)continue;const lat=-dx*f.z+dz*f.x;if(Math.abs(lat)>9)continue;
-  const eixoX=Math.abs(f.x)>Math.abs(f.z),ph=s.e.ph,verde=eixoX?ph===0:ph===2,amar=eixoX?ph===1:ph===3;if(!verde&&!(amar&&ah<16))gap=Math.min(gap,ah-11)}}
+ a.semVerm=false;if(typeof SEMC!=='undefined'&&!(a.emerg>0)){const f=fwd(v.h);for(const s of SEMC){const dx=s.x-v.x,dz=s.z-v.z,ah=dx*f.x+dz*f.z;if(ah<9||ah>34)continue;const lat=-dx*f.z+dz*f.x;if(Math.abs(lat)>9)continue;
+  const eixoX=Math.abs(f.x)>Math.abs(f.z),ph=s.e.ph,verde=eixoX?ph===0:ph===2,amar=eixoX?ph===1:ph===3;if(!verde&&!(amar&&ah<16)){gap=Math.min(gap,ah-11);a.semVerm=true}}}
  return gap}
 function vgPartida(n){const i=CNPC.indexOf(n);if(i<0)return;CNPC.splice(i,1);const st=n.st,bi=n.i,v=n.v;st.occ[bi]='viag';
  const a={t:'bus',v,pernas:[],k:0,s:0,spd:0,para:0,mid:v.aiId,st,dst:st};a.pernas=[...vgSaidaRod(st,bi).map((q,k)=>k?Object.assign(q,{solta:[st,bi]}):q),{tipo:'nova'}];VIAG.push(a);vgPos(a,0)}
@@ -2565,7 +2576,7 @@ function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
  VG_T-=dt;if(VG_T<=0){VG_T=2.5;const nb=VIAG.filter(a=>a.t==='bus').length,nt=VIAG.filter(a=>a.t==='truck').length,ini=!VIAG.length;try{vgUrbSpawn()}catch(e){console.warn('urbanos',e)}
   try{const fb=VG_N.bus-nb,ft=VG_N.truck-nt;// no começo enche rápido (já em viagem); depois vai saindo das rodoviárias/pátios
    for(let k=0;k<Math.min(fb,fb>8?4:1);k++)vgNovo('bus',ini||fb>8||Math.random()<.5);for(let k=0;k<Math.min(ft,ft>8?4:1);k++)vgNovo('truck',ini||ft>8||Math.random()<.5)}catch(e){console.warn('viagem',e)}}
- const F=G.mode==='drive'?G.active:P;G.vgOrf=(G.vgOrf||0)+dt;if(G.vgOrf>3){G.vgOrf=0;try{vgOrfas()}catch(e){}}
+ try{bzUpd(dt)}catch(e){}const F=G.mode==='drive'?G.active:P;G.vgOrf=(G.vgOrf||0)+dt;if(G.vgOrf>3){G.vgOrf=0;try{vgOrfas()}catch(e){}}
  for(const a of VIAG.slice()){const v=a.v,q=a.pernas[a.k];
   if(!q){vgTira(a);vgTiraCarreta(a);continue}
   if(a.t==='urb'&&(!URBZ||URBZ.id!==a.zona)&&Math.hypot(v.x-F.x,v.z-F.z)>350){vgTira(a);continue}
@@ -2582,7 +2593,7 @@ function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
   const rest=q.L-a.s;if(q.para||q.fim||q.baia)vm=Math.min(vm,Math.max(1.2,rest*.5));
   if(a.pers==null){a.pers=.86+Math.random()*.22;a.ph=Math.random()*20;a.wa=.1+Math.random()*.16}if(vm>8)vm*=a.pers;
   const gap=q.re?99:vgFrente(a);if(gap<3.5)vm=0;else vm=Math.min(vm,(gap-3.5)*.62);
-  if(a.hazT>0||a.acid>0||a.acO)vgAcidUpd(a,dt);if(a.acid>0)vm=Math.abs((a.acO||0)-a.acOffT)>.35?Math.min(vm,2.2):0;
+  if(a.hazT>0||a.acid>0||a.acO)vgAcidUpd(a,dt);if(a.emerg>0)vm=Math.min(vm,5);if(a.acid>0)vm=Math.abs((a.acO||0)-a.acOffT)>.35?Math.min(vm,2.2):0;
   {const cam=a.t==='truck',am=(cam?.75:1.05)*(a.pers>1?1.1:1),bm=gap<8?6.5:3.8,des=clamp((vm-a.spd)*.9,-bm,am);a.ac=(a.ac||0)+clamp(des-(a.ac||0),-5*dt,2.2*dt);
    if(vm===0&&a.spd<.4){a.ac=Math.min(a.ac,0);a.spd=Math.max(0,a.spd-2*dt)}else a.spd+=a.ac*dt;if(a.spd<0){a.spd=0;a.ac=0}v.brk=a.ac<-.5||(a.spd<.2&&vm===0)}
   // setas: conversão à frente, encostar na parada e sair dela
@@ -7422,7 +7433,7 @@ function doAction(){if(G.mode!=='drive'){toast('Entre em um veículo');return}co
  if(pertoDe(v,SHOP)){if(c.fix<5){toast('Veículo em perfeito estado');return}if(G.money<c.fix){toast('Dinheiro insuficiente ('+brl(c.fix)+')');return}G.money-=c.fix;netGasto(c.fix,'Oficina');desamassar(v);Object.assign(v,{eng:100,tires:100,brakes:100,body:100});pnNovos(v);toast('Veículo revisado! −'+brl(c.fix));save();return}
  toast('Vá até um posto (P) ou oficina (O) — veja no mapa')}
 function act(a,down){
- if(a==='horn'){G.horn=down&&G.mode==='drive';return}
+ if(a==='horn'){const era=G.horn;G.horn=down&&G.mode==='drive';if(!era&&G.horn){BZQ.n++;BZQ.t=performance.now()}return}
  if(!down||!G.started)return;
  const v=G.mode==='drive'?G.active:null;
  if(a.startsWith('gGrp:')){if(v){const g=a.slice(5),ds=v.doors.filter(d=>d.grp===g),op=!ds.some(d=>d.tgt);ds.forEach(d=>d.tgt=op?1:0);blip(op?520:380,.05)}return}
