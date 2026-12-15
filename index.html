@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 180 · 14/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 181 · 14/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-14n';
+const VERSAO='2026-12-14o';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -2456,21 +2456,33 @@ const vgEm=(q,s)=>{const S=q.S,P=q.P;s=clamp(s,0,S[S.length-1]);let lo=0,hi=S.le
 function vgPos(a,dt){const q=a.pernas[a.k];if(!q||!q.P)return;const v=a.v,[x0,z0]=vgEm(q,a.s);
  // pequena variação dentro da faixa (ninguém anda exatamente no meio)
  const t=performance.now()/1000,man=q.baia||q.para||q.re||q.fim||a.spd<3||(v._py||0)>.3||Math.abs(v._pa||0)>.01?0:clamp((a.spd-3)/6,0,1)*.6,w=man*((a.wa||.18)*Math.sin(t*.11+(a.ph||0))+.07*Math.sin(t*.37+(a.ph||0)*2));
- a.wo=(a.wo||0)+(w-(a.wo||0))*Math.min(1,dt*1.5);
+ a.wo=(a.wo||0)+(w-(a.wo||0))*Math.min(1,dt*1.5);const wo=a.wo+(a.acO||0);
  const wb=Math.max(3,v.wb||(v.hl?v.hl*1.05:6)),hw=wb/2;
  if(q.re||dt<=0){// de ré ou parado: como antes (centro na linha)
   const la=Math.max(2.2,Math.min(14,2+a.spd*.55)),[xa,za]=vgEm(q,a.s+la),[xb,zb]=vgEm(q,a.s-1.2);let h=Math.atan2(xa-xb,za-zb);if(q.re)h+=Math.PI;
   const dh=angN(h-v.h);if(dt>0){v.h+=dh*Math.min(1,dt*(a.spd<2?5:3.2))}else v.h=h;const nx=Math.cos(h),nz=-Math.sin(h);
-  v.x=x0+nx*a.wo;v.z=z0+nz*a.wo;a.rx=null;v.steer+=(0-(v.steer||0))*Math.min(1,(dt||0)*4);v.speed=q.re?-a.spd:a.spd;return}
+  v.x=x0+nx*wo;v.z=z0+nz*wo;a.rx=null;v.steer+=(0-(v.steer||0))*Math.min(1,(dt||0)*4);v.speed=q.re?-a.spd:a.spd;return}
  // dois eixos de verdade: o eixo dianteiro segue a pista e o traseiro vem arrastado atrás (corta a curva por dentro, como o do jogador)
- const [fx0,fz0]=vgEm(q,a.s+hw),[fx1,fz1]=vgEm(q,a.s+hw+1.5),hp=Math.atan2(fx1-fx0,fz1-fz0),nx=Math.cos(hp),nz=-Math.sin(hp),fx=fx0+nx*a.wo,fz=fz0+nz*a.wo;
- if(a.rx==null||Math.hypot(fx-a.rx,fz-a.rz)>wb*1.6||Math.hypot(fx-a.rx,fz-a.rz)<wb*.4){const [rx,rz]=vgEm(q,a.s-hw);a.rx=rx+nx*a.wo;a.rz=rz+nz*a.wo}
+ const [fx0,fz0]=vgEm(q,a.s+hw),[fx1,fz1]=vgEm(q,a.s+hw+1.5),hp=Math.atan2(fx1-fx0,fz1-fz0),nx=Math.cos(hp),nz=-Math.sin(hp),fx=fx0+nx*wo,fz=fz0+nz*wo;
+ if(a.rx==null||Math.hypot(fx-a.rx,fz-a.rz)>wb*1.6||Math.hypot(fx-a.rx,fz-a.rz)<wb*.4){const [rx,rz]=vgEm(q,a.s-hw);a.rx=rx+nx*wo;a.rz=rz+nz*wo}
  let dx=fx-a.rx,dz=fz-a.rz;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;a.rx=fx-dx*wb;a.rz=fz-dz*wb;
  const h=Math.atan2(dx,dz);v.h=h;v.x=(fx+a.rx)/2;v.z=(fz+a.rz)/2;
  // volante: ângulo entre a pista no eixo dianteiro e a direção do veículo
  v.steer=(v.steer||0)+(clamp(angN(hp-h)*1.6,-.6,.6)-(v.steer||0))*Math.min(1,dt*8);v.speed=a.spd}
+
+/* NPC buzina (som de buzina gravado, curto, mais baixo quanto mais longe) */
+function vgBuzina(v,n){try{if(!AC||!v)return;const F=G.mode==='drive'?G.active:P,d=Math.hypot(v.x-F.x,v.z-F.z);if(d>110)return;const vol=.55*Math.max(.15,1-d/110);
+ for(let k=0;k<n;k++)setTimeout(()=>{try{const t=tocar('buzina_forte.wav',vol,1.04);if(t){t.g.gain.setTargetAtTime(0,AC.currentTime+.3,.04);t.s.stop(AC.currentTime+.6)}}catch(e){}},k*480)}catch(e){}}
+/* acidente médio/forte: pisca-alerta, reduz e encosta no acostamento (ou o mais à direita possível), 3 minutos parado, depois segue */
+function vgAcidente(a){a.acid=180;a.acOffT=null;a.hazT=0;a.v.haz=true;a.v._acid=true;vgBuzina(a.v,1)}
+function vgAcidUpd(a,dt){const v=a.v;
+ if(a.hazT>0){a.hazT-=dt;v.haz=true;if(a.hazT<=0&&!(a.acid>0))v.haz=false}
+ if(a.acid>0){a.acid-=dt;v.haz=true;if(a.acOffT==null){const naCid=CIT.some(c=>Math.abs(v.x-c.x)<c.H+5&&Math.abs(v.z-c.z)<c.H+5)||(Math.abs(v.x)<250&&Math.abs(v.z)<250);let w=14;try{w=vgLarg(v.x,v.z)}catch(e){}a.acOffT=naCid?-1.4:-(w>16?2.6:3.0)}
+  a.acO=(a.acO||0)+(a.acOffT-(a.acO||0))*Math.min(1,dt*.55);
+  if(a.acid<=0){a.acid=0;a.acOffT=0;v.haz=false;v._acid=false}}
+ else if(a.acO){a.acO+=(0-a.acO)*Math.min(1,dt*.4);if(Math.abs(a.acO)<.05)a.acO=0}}
 /* olha para frente: veículos, jogador e semáforo */
-function vgFrente(a){const v=a.v;let gap=99;const Fj=G.mode==='drive'&&G.active?G.active:P,lj=Fj?Math.hypot(Fj.x-v.x,Fj.z-v.z):999,vis=lj<140;/* perto do jogador ninguém atravessa ninguém: espera */if((a.parado||0)>40&&!vis){a.fura=6;a.parado=0}if(a.fura>0){a.fura-=.1;return 99}const ver=(o)=>{if(!o||o===v)return;const q=toL(v,o.x,o.z);if(q.z>0&&q.z<40&&Math.abs(q.x)<2.6+Math.min(2,q.z*.05)&&Math.abs((o._py||0)-(v._py||0))<2.6)gap=Math.min(gap,q.z-(o.hl||5)-(v.hl||6))};
+function vgFrente(a){const v=a.v;let gap=99;const Fj=G.mode==='drive'&&G.active?G.active:P,lj=Fj?Math.hypot(Fj.x-v.x,Fj.z-v.z):999,vis=lj<140;/* perto do jogador ninguém atravessa ninguém: espera */if((a.parado||0)>40&&!vis){a.fura=6;a.parado=0}if(a.fura>0){a.fura-=.1;return 99}const ver=(o)=>{if(!o||o===v)return;if(o._acid)return;const q=toL(v,o.x,o.z);if(q.z>0&&q.z<40&&Math.abs(q.x)<2.6+Math.min(2,q.z*.05)&&Math.abs((o._py||0)-(v._py||0))<2.6)gap=Math.min(gap,q.z-(o.hl||5)-(v.hl||6))};
  for(const b of VIAG){if(!vis&&(a.parado||0)>15&&(b.parado||0)>15&&VIAG.indexOf(a)<VIAG.indexOf(b))continue;ver(b.v)}if(G.mode==='drive')ver(G.active);else ver(P);for(const t of TR)if(!a.tr||(t!==a.tr&&t!==a.tr.reboque))ver(t);for(const x of AI)ver(x.v);for(const c of CARROS_TR)if(c!==a&&!(!vis&&(a.parado||0)>15&&(c.parado||0)>15&&a.t==='car'&&CARROS_TR.indexOf(a)<CARROS_TR.indexOf(c)))ver(c.v);if(a.t==='car')for(const p of ONL.peers.values())if(p.v)ver(p.v);
  a.cede=0;{const naRot=(x,z)=>ROTAS.some(R=>Math.hypot(x-R.x,z-R.z)<Math.max(R.A,R.B)+R.w*.6),euRot=naRot(v.x,v.z),me=Math.max(a.spd,1.5);
   const cruza=(o,jog)=>{if(!o||o===v||!o.g||!o.g.visible)return;const sp=Math.abs(o.speed||0);if(sp<1)return;const q=toL(v,o.x,o.z);if(q.z<3||q.z>34||Math.abs(q.x)<3.2||Math.abs(q.x)>34)return;
@@ -2480,6 +2492,11 @@ function vgFrente(a){const v=a.v;let gap=99;const Fj=G.mode==='drive'&&G.active?
    if(jog&&tEle<1.8)cedo=true;// jogador não segue regra: evita a batida
    if(cedo){gap=Math.min(gap,q.z-7);a.cede=1}};
   for(const b of VIAG)if(b!==a)cruza(b.v,false);for(const c of CARROS_TR)if(c!==a)cruza(c.v,false);if(G.mode==='drive')cruza(G.active,true);for(const p of ONL.peers.values())if(p.v)cruza(p.v,true)}
+ if(vis){const q=a.pernas[a.k];a.blk=null;if(q&&q.P&&!q.re){const hl=v.hl||6,lim=Math.min(36,q.L-a.s+8),cand=[];
+   for(const b of VIAG)if(b!==a&&b.v.g&&b.v.g.visible&&Math.abs(b.v.x-v.x)<50&&Math.abs(b.v.z-v.z)<50)cand.push([b.v,b]);if(G.mode==='drive'&&G.active)cand.push([G.active,null]);for(const pr of ONL.peers.values())if(pr.v)cand.push([pr.v,null]);
+   let pg=99,pb=null;for(let d=hl+1;d<=lim&&pg===99;d+=2.5){const [px,pz]=vgEm(q,a.s+d);for(const [o,b] of cand){if(Math.abs((o._py||0)-(v._py||0))>2.6)continue;const L=toL(o,px,pz),ohl=o.hl||(o.wb?o.wb*.9:6);if(Math.abs(L.x)<1.25+1.1&&Math.abs(L.z)<ohl+.6){pg=d-hl-.5;pb=[o,b];break}}}
+   if(pb){a.blk=pb[0];const b=pb[1];if(b&&b.blk===v){const meu=toL(v,pb[0].x,pb[0].z).x>0;if(meu||(a.parado>6&&(b.parado||0)>6&&VIAG.indexOf(a)<VIAG.indexOf(b)))pg=99}if(b&&b.acid>0&&Math.abs(b.acO||0)>1)pg=99}
+   gap=Math.min(gap,pg)}}
  if(typeof SEMC!=='undefined'){const f=fwd(v.h);for(const s of SEMC){const dx=s.x-v.x,dz=s.z-v.z,ah=dx*f.x+dz*f.z;if(ah<9||ah>34)continue;const lat=-dx*f.z+dz*f.x;if(Math.abs(lat)>9)continue;
   const eixoX=Math.abs(f.x)>Math.abs(f.z),ph=s.e.ph,verde=eixoX?ph===0:ph===2,amar=eixoX?ph===1:ph===3;if(!verde&&!(amar&&ah<16))gap=Math.min(gap,ah-11)}}
  return gap}
@@ -2554,7 +2571,7 @@ function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
   if(a.t==='urb'&&(!URBZ||URBZ.id!==a.zona)&&Math.hypot(v.x-F.x,v.z-F.z)>350){vgTira(a);continue}
   if(q.tipo==='embarque'){a.pernas.splice(a.k,1,...vgEmbarque(q.st,q.dz));continue}
   if(q.tipo==='nova'){const st=a.dst;a.st=st;a.pernas=vgViagemBus(a);a.k=0;a.s=0;continue}
-  if(q.tipo==='urbnova'){const z=URBZ;if(!z||z.id!==a.zona||Math.hypot(v.x-z.x,v.z-z.z)>z.R+250){vgTira(a);continue}a.pernas=vgUrbRota(z,[v.x,v.z]);a.k=0;a.s=0;if(!a.pernas.length){vgTira(a)}continue}
+  if(q.tipo==='urbnova'){const z=URBZ;if(!z||z.id!==a.zona||Math.hypot(v.x-z.x,v.z-z.z)>z.R+250){vgTira(a);continue}VG_HD={x:Math.sin(v.h),z:Math.cos(v.h)};try{a.pernas=vgUrbRota(z,[v.x,v.z])}finally{VG_HD=null}a.k=0;a.s=0;if(!a.pernas.length){vgTira(a)}continue}
   const longe=Math.hypot(v.x-F.x,v.z-F.z)>900||(G.model==='glb'&&!a.pronto);v.g.visible=!longe;v.lights=G.day<.4;
   if(a.para>0){a.para-=dt;a.spd=0;a.ac=0;v.brk=true;v.indR=false;if(a.para<=0){a.saindo=3.5;if(q.baia&&q.acao==='desemb')q.baia[0].occ[q.baia[1]]=null;a.reservou=0;if(q.fim){a.lote=q.fim[0];a.slot=q.fim[1];a.pernas=vgViagemCam(a);a.k=0;a.s=0}else{a.k++;a.s=0}}vgPos(a,dt);if(!longe)try{sync(v,dt)}catch(e){};vgPuxa(a,longe);continue}
   if(q.baia&&!a.reservou){if(q.acao==='embarq'&&q.dz!=null&&a.s<2&&(q.baia[0].occ[q.baia[1]]||!bayFree(q.baia[0],q.baia[1],v))){try{const nv=vgEmbarque(q.baia[0],q.dz);a.pernas.splice(a.k,a.pernas.length-a.k,...nv);a.s=0;continue}catch(e){}}a.reservou=1;q.baia[0].occ[q.baia[1]]='viag'}if(q.solta&&!a.soltou){a.soltou=1;q.solta[0].occ[q.solta[1]]=null}
@@ -2565,6 +2582,7 @@ function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
   const rest=q.L-a.s;if(q.para||q.fim||q.baia)vm=Math.min(vm,Math.max(1.2,rest*.5));
   if(a.pers==null){a.pers=.86+Math.random()*.22;a.ph=Math.random()*20;a.wa=.1+Math.random()*.16}if(vm>8)vm*=a.pers;
   const gap=q.re?99:vgFrente(a);if(gap<3.5)vm=0;else vm=Math.min(vm,(gap-3.5)*.62);
+  if(a.hazT>0||a.acid>0||a.acO)vgAcidUpd(a,dt);if(a.acid>0)vm=Math.abs((a.acO||0)-a.acOffT)>.35?Math.min(vm,2.2):0;
   {const cam=a.t==='truck',am=(cam?.75:1.05)*(a.pers>1?1.1:1),bm=gap<8?6.5:3.8,des=clamp((vm-a.spd)*.9,-bm,am);a.ac=(a.ac||0)+clamp(des-(a.ac||0),-5*dt,2.2*dt);
    if(vm===0&&a.spd<.4){a.ac=Math.min(a.ac,0);a.spd=Math.max(0,a.spd-2*dt)}else a.spd+=a.ac*dt;if(a.spd<0){a.spd=0;a.ac=0}v.brk=a.ac<-.5||(a.spd<.2&&vm===0)}
   // setas: conversão à frente, encostar na parada e sair dela
@@ -2572,7 +2590,7 @@ function vgUpd(dt){if(!ROADS.length||!STATIONS.length)return;dt=Math.min(dt,.1);
     if(Math.abs(d)>.55&&a.spd<16){const lt=toL(v,x3,z3);if(lt.x<0)R=1;else L=1}}
    if((q.para||q.baia||q.fim)&&rest2<45&&!q.re)R=1;if(a.saindo>0){a.saindo-=dt;L=1;R=0}
    v.indL=!!L;v.indR=!!R}
-  if(vm===0&&a.spd<.1){a.parado=(a.parado||0)+dt;if(a.parado>90&&longe){vgTira(a);vgTiraCarreta(a);if(a.reservou&&q.baia)q.baia[0].occ[q.baia[1]]=null;continue}}else a.parado=0;
+  if(vm===0&&a.spd<.1&&!(a.acid>0)){a.parado=(a.parado||0)+dt;if(a.parado>90&&longe){vgTira(a);vgTiraCarreta(a);if(a.reservou&&q.baia)q.baia[0].occ[q.baia[1]]=null;continue}}else a.parado=0;
   a.s+=a.spd*dt;if(a.s>=q.L){a.s=q.L;if(q.para){a.para=q.para;q.para=0}else{a.k++;a.s=0;a.reservou=0;a.soltou=0}}
   vgPos(a,dt);if(!longe)try{sync(v,dt)}catch(e){}else v._py=elevY(v.x,v.z,v._py||0);vgPuxa(a,longe)}}
 
@@ -7339,7 +7357,8 @@ function drive(v,dt,I){
   // o mais leve leva o tranco: bate num caminhão carregado e volta mais e amassa mais; bate num ônibus menor e quase não volta
   let vr=0;if(ob&&ob.speed!==undefined){const fo=fwd(ob.h||0);vr=(ob.vx!==undefined&&ob.vx!==0?Math.hypot(ob.vx,ob.vz):Math.abs(ob.speed||0))*Math.sign((ob.speed||0))*((pvx*fo.x+pvz*fo.z)/(Math.hypot(pvx,pvz)||1))}
   v.x=px;v.z=pz;v.h=ph;const imp=Math.max(0,Math.hypot(pvx,pvz)-Math.max(0,vr)*.8),rb=.25*Math.min(1.4,fm);v.speed*=-rb;v.vx=-pvx*rb;v.vz=-pvz*rb;if(t)Object.assign(t,tp);if(t2)Object.assign(t2,tp2);
-  if(ob&&ob.speed!==undefined&&m1>m2*1.5&&imp>2){try{for(const L of [VIAG,AI,CNPC]){const a=L.find(q=>q.v===ob);if(a){a.spd=0;if(a.para!==undefined)a.para=Math.max(a.para||0,2.5)}}}catch(e){}}
+  {const av=ob&&VIAG.find(q=>q.v===ob);if(av&&imp>.6){if(imp*clamp(2*m1/(m1+m2),.3,1.5)<3.2){if(!(av.acid>0)){av.hazT=7;vgBuzina(av.v,2)}}else if(!(av.acid>0))vgAcidente(av)}
+  else if(ob&&ob.speed!==undefined&&m1>m2*1.5&&imp>2){try{for(const L of [AI,CNPC]){const a=L.find(q=>q.v===ob);if(a){a.spd=0;if(a.para!==undefined)a.para=Math.max(a.para||0,2.5)}}}catch(e){}}}
   const impD=imp*fm;if(impD>1.8){damage(v,impD);if(impD>3){const P3=v.busId?busDef(v.busId).prof:{},fr=(pvx*Math.sin(v.h)+pvz*Math.cos(v.h))>=0,lz=(P3.cz||0)+(fr?1:-1)*((P3.hl||6)-.2),lx=(v.steer||0)*(P3.hw||1.2)*1.5;try{amassar(v,lx,lz,impD)}catch(e){}}}}
  const dd=Math.abs(v.speed)*dt;try{pnAnda(v,dd)}catch(e){}
  if(v.on){const kmF=dd*.0016*(v.type==='truck'?1.15:1)*loaded*(1+Math.pow(Math.abs(v.speed)/30,2)*.35)*(.45+.55*thr);v.fuel=Math.max(0,v.fuel-dt*.0015-kmF-thr*dt*.004*(v.rpm/v.redline));if(v.fuel<=0){v.on=false;toast('O motor apagou: sem combustível')}}
@@ -7731,12 +7750,15 @@ function gpsMontar(){const key=new Map(),N=[],A=[],dono=[];
  const pen=new Float32Array(N.length).fill(1);for(let i=0;i<N.length;i++){const d=dono[i];if(d&&d[0]==='r'){const r=ROADS[+d.slice(1)];if(r&&r.alca&&r.altA&&Math.max(...r.altA)>1.5)pen[i]=40}else if(d&&d[0]==='t')pen[i]=4}
  GPS={N,A,pen}}
 function gpsPerto(x,z){let b=0,bd=1e18;const N=GPS.N;for(let i=0;i<N.length;i++){const d=(N[i][0]-x)**2+(N[i][1]-z)**2;if(d<bd){bd=d;b=i}}return b}
-function gpsRota(a,b,npc){if(!GPS)gpsMontar();const PN=npc&&GPS.pen;const N=GPS.N,A=GPS.A,s=gpsPerto(a.x,a.z),t=gpsPerto(b.x,b.z);if(s===t)return[[a.x,a.z],[b.x,b.z]];
+let VG_HD=null;
+function gpsRota(a,b,npc){if(!GPS)gpsMontar();const PN=npc&&GPS.pen;const N=GPS.N,A=GPS.A;let s=gpsPerto(a.x,a.z),bloq=-1;const t=gpsPerto(b.x,b.z);
+ if(npc&&VG_HD){let bf=-1,bfd=1e18,bt=-1,btd=1e18;for(let i=0;i<N.length;i++){const dx=N[i][0]-a.x,dz=N[i][1]-a.z,d=dx*dx+dz*dz;if(d>4900)continue;if(dx*VG_HD.x+dz*VG_HD.z>0){if(d<bfd){bfd=d;bf=i}}else if(d<btd){btd=d;bt=i}}if(bf>=0){s=bf;if(bt>=0&&bt!==t)bloq=bt}}
+ if(s===t)return[[a.x,a.z],[b.x,b.z]];
  const g=new Float64Array(N.length).fill(1e18),pr=new Int32Array(N.length).fill(-1),fe=new Uint8Array(N.length),H=[],h=i=>Math.hypot(N[i][0]-N[t][0],N[i][1]-N[t][1]);
  const push=(f,i)=>{H.push([f,i]);let k=H.length-1;while(k){const p=(k-1)>>1;if(H[p][0]<=H[k][0])break;[H[p],H[k]]=[H[k],H[p]];k=p}};
  const pop=()=>{const r=H[0],l=H.pop();if(H.length){H[0]=l;let k=0;for(;;){const a2=2*k+1,b2=a2+1;let m=k;if(a2<H.length&&H[a2][0]<H[m][0])m=a2;if(b2<H.length&&H[b2][0]<H[m][0])m=b2;if(m===k)break;[H[m],H[k]]=[H[k],H[m]];k=m}}return r};
- g[s]=0;push(h(s),s);while(H.length){const [,i]=pop();if(fe[i])continue;fe[i]=1;if(i===t)break;for(const [j,d] of A[i]){const ng=g[i]+(PN?d*Math.max(PN[i],PN[j]):d);if(ng<g[j]){g[j]=ng;pr[j]=i;push(ng+h(j),j)}}}
- if(pr[t]<0)return[[a.x,a.z],[b.x,b.z]];const out=[[b.x,b.z]];for(let i=t;i>=0;i=pr[i])out.push(N[i]);out.push([a.x,a.z]);return out.reverse()}
+ if(bloq>=0)fe[bloq]=1;g[s]=0;push(h(s),s);while(H.length){const [,i]=pop();if(fe[i])continue;fe[i]=1;if(i===t)break;for(const [j,d] of A[i]){const ng=g[i]+(PN?d*Math.max(PN[i],PN[j]):d);if(ng<g[j]){g[j]=ng;pr[j]=i;push(ng+h(j),j)}}}
+ if(pr[t]<0){if(bloq>=0){const hd=VG_HD;VG_HD=null;const r=gpsRota(a,b,npc);VG_HD=hd;return r}return[[a.x,a.z],[b.x,b.z]]}const out=[[b.x,b.z]];for(let i=t;i>=0;i=pr[i])out.push(N[i]);out.push([a.x,a.z]);return out.reverse()}
 /* rotas ativas: amarela (trabalho) e roxa (marcação manual); refeitas quando o alvo muda ou o veículo sai da rota */
 G.rotas={job:null,man:null};G.wpMan=null;
 function rotaAtual(nome,alvo,F){const R=G.rotas;let r=R[nome];if(!alvo){R[nome]=null;return null}
