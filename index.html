@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 201 · 18/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 202 · 18/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-18c';
+const VERSAO='2026-12-18d';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -4089,7 +4089,7 @@ function paredeInt(v,def,root,PR){if(v.parInt){PAREDES.delete(v);v.parInt=null}i
  const pl=(w,h,px,py,pz,rx,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),PAR_M);m.position.set(px,py,pz);m.rotation.set(rx,ry,0);m.castShadow=m.receiveShadow=false;m.userData.parede=1;g.add(m)};
  /* rodas ficam livres: nas faixas de cada eixo a parede começa acima do pneu (o aro e o vão da roda continuam aparecendo) */
  const cut=[],wp=new THREE.Vector3();for(const w of ((v.setGLB&&v.setGLB.wheels)||[])){try{w.getWorldPosition(wp);wp.applyMatrix4(inv);const r=Math.max(.35,wp.y);cut.push([wp.z-r-.15,wp.z+r+.15,wp.y+r+.1])}catch(e){}}
- cut.sort((a,b)=>a[0]-b[0]);for(let k=0;k+1<cut.length;k++)if(cut[k+1][0]-cut[k][1]<1.6){const yt=Math.min(cut[k][2],cut[k+1][2]);cut.push([cut[k][1]-.01,cut[k+1][0]+.01,yt])}cut.sort((a,b)=>a[0]-b[0]);const seg=[];let zc=z0;for(const [a,b,yt] of cut){if(b<z0||a>z1)continue;const A=Math.max(a,z0,zc),B=Math.min(b,z1);if(B<=A)continue;if(A>zc)seg.push([zc,A,y0]);seg.push([A,B,Math.max(y0,yt)]);zc=Math.max(zc,B)}if(zc<z1)seg.push([zc,z1,y0]);
+ cut.sort((a,b)=>a[0]-b[0]);/* junta as rodas do mesmo eixo (esquerda/direita) e só depois fecha o vão entre eixos próximos, numa lista à parte */const mg=[];for(const c of cut){const u=mg[mg.length-1];if(u&&c[0]<=u[1]){u[1]=Math.max(u[1],c[1]);u[2]=Math.max(u[2],c[2])}else mg.push(c.slice())}const vaos=[];for(let k=0;k+1<mg.length;k++)if(mg[k+1][0]-mg[k][1]<1.6)vaos.push([mg[k][1]-.01,mg[k+1][0]+.01,Math.min(mg[k][2],mg[k+1][2])]);cut.length=0;cut.push(...mg,...vaos);cut.sort((a,b)=>a[0]-b[0]);const seg=[];let zc=z0;for(const [a,b,yt] of cut){if(b<z0||a>z1)continue;const A=Math.max(a,z0,zc),B=Math.min(b,z1);if(B<=A)continue;if(A>zc)seg.push([zc,A,y0]);seg.push([A,B,Math.max(y0,yt)]);zc=Math.max(zc,B)}if(zc<z1)seg.push([zc,z1,y0]);
  for(const [a,b,yb] of seg){const h=y1-yb,l=b-a;if(h<.05||l<.02)continue;pl(l,h,x,yb+h/2,(a+b)/2,0,Math.PI/2);pl(l,h,-x,yb+h/2,(a+b)/2,0,Math.PI/2)}
  pl(W,H,0,y0+H/2,z0,0,0);pl(W,H,0,y0+H/2,z1,0,0);
  (root.userData.susp||root).add(g);v.parInt=g;PAREDES.add(v)}
