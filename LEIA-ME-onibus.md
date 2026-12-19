@@ -551,3 +551,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Placas de velocidade, marcos de km, placas laterais e sinais não vão mais em cima de ponte (pista elevada ou ponte de rio) — tirava a placa do meio da mureta.
 - Gotas no para-brisa da cabine aparecem à noite (refletem a luz da rua).
 - Noite: manchas de luz dos postes mais fortes e por cima do asfalto; luz nas baias e no pátio das rodoviárias e no pátio das empresas; 3 luzes reais perto da câmera no gráfico baixo (antes 2).
+
+## Atualização 205 — ar-condicionado e retrovisores (19/12)
+- ❄ Ar-condicionado no menu ⋮ de todos os ônibus (liga/desliga, fica salvo). Funciona com o motor ligado: som de ligar, som contínuo em laço e som de desligar (sons/ar_liga.mp3, ar_loop.mp3, ar_desliga.mp3, recortados do arquivo enviado). Mais alto na cabine. Não muda nada na direção e não entra na lista de sons do veículo.
+- Retrovisores da cabine do jogo: a câmera do espelho fica do lado de fora da lataria e mira para trás, levemente para fora — mostra a lateral do ônibus na borda de dentro e a rua (antes, em ônibus de frente arredondada, mostrava o interior pelo para-brisa).
+- Inclui tudo da Atualização 204.

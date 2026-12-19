@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 204 · 19/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 205 · 19/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-19a';
+const VERSAO='2026-12-19b';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -6114,9 +6114,15 @@ function c2Chuva(v,P,dt,bl){const T=P.T,c=T.chuva,X=c.getContext('2d'),Wc=c.widt
   for(let i=SR.length-1;i>=0;i--){const r=SR[i];r.x+=sp*7*dt;r.y+=(26-Math.min(sp,20))*dt*(.6+Math.random()*.8);r.life-=dt;Y.globalAlpha=.8;Y.drawImage(T.gota,r.x-r.r,r.y-r.r,r.r*2.2,r.r*2);r.r*=1-dt*.15;if(r.life<0||r.r<.9||r.x>Ws+10||r.y>Hs+10)SR.splice(i,1)}Y.globalAlpha=1}
  C2S.rAcc=(C2S.rAcc||0)+dt;if((chove||C2S.wet>0||R.length||SR.length)&&C2S.rAcc>1/30){C2S.rAcc=0;T.chuvaT.needsUpdate=true;T.ladoT.needsUpdate=true}}
 const _c2A=new THREE.Vector3(),_c2B=new THREE.Vector3(),_c2N=new THREE.Vector3();
+const _c2M=new THREE.Matrix4(),_c2P=new THREE.Vector3(),_c2D=new THREE.Vector3();
 function c2Espelho(v,e){const root=v.glbRoot;e.q.getWorldPosition(_c2A);_c2N.copy(e.rn||e.n).transformDirection(e.rn?e.sg.parent.matrixWorld:e.q.parent.matrixWorld);
  const d=_c2B.copy(_c2A).sub(camera.position),dist=d.length()||1;d.divideScalar(dist);d.addScaledVector(_c2N,-2*d.dot(_c2N));
  const cam=e.cam,fv=clamp(2*Math.atan(e.h/2/dist)*180/Math.PI*2.4,16,55);if(Math.abs(cam.fov-fv)>.3){cam.fov=fv;cam.updateProjectionMatrix()}
+ /* a câmera do espelho fica do lado de fora da lataria e não mira para dentro do ônibus: mostra a lateral e a rua (antes, em ônibus de frente larga/arredondada, ela via o interior pelo para-brisa) */
+ if(v.g){const Mi=_c2M.copy(v.g.matrixWorld).invert(),pl=_c2P.copy(_c2A).applyMatrix4(Mi),dl=_c2D.copy(d).transformDirection(Mi),sd=pl.x>=0?1:-1,hw=((busDef(v.busId)||{prof:{}}).prof.hw||1.28)+.3,zF=narizV(v)-.6;
+  if(Math.abs(pl.x)<hw)pl.x=sd*hw;if(pl.z>zF)pl.z=zF;dl.x=sd*clamp(dl.x*sd,.045,.065);if(dl.z>-.6)dl.z=-.6;dl.normalize();
+  _c2A.copy(pl.applyMatrix4(v.g.matrixWorld));d.copy(dl.transformDirection(v.g.matrixWorld))}
+ if(cam.near<.3){cam.near=.3;cam.updateProjectionMatrix()}
  cam.position.copy(_c2A);cam.up.set(0,1,0);cam.lookAt(_c2A.x+d.x*10,_c2A.y+d.y*10,_c2A.z+d.z*10);cam.updateMatrixWorld();
  const au=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;const fn=scene.fog?scene.fog.near:0;
  renderer.setRenderTarget(e.rt);renderer.render(scene,cam);renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=au}
@@ -7888,6 +7894,7 @@ function act(a,down){
  case 'gMotor':if(v)toggleDoors(v,'motor');break;
  case 'gJanela':if(v){const ds=v.doors.filter(d=>d.grp==='janela'),op=!ds.some(d=>d.tgt);ds.forEach(d=>d.tgt=op?1:0);blip(op?620:420,.04)}break;
  case 'gCortinas':if(v&&v.glbRoot){v.cortinasOff=!v.cortinasOff;v.glbRoot.traverse(o=>{if(o.name==='cortinas')o.visible=!v.cortinasOff});blip(500,.03)}break;
+ case 'arCond':G.ar=!G.ar;try{localStorage.setItem('sb_ar',G.ar?'1':'0')}catch(e){}toast(G.ar?'❄ Ar-condicionado ligado'+(v&&!v.on?' (funciona com o motor ligado)':''):'Ar-condicionado desligado',1400);try{if($('maisPop').style.display!=='none')buildPop&&buildPop()}catch(e){}break;
  case 'wiper':G.wiper=!G.wiper?3:G.wiper===3?1:G.wiper===1?2:false;G.limpP=0;toast(G.wiper===3?'Limpador intermitente':G.wiper===2?'Limpador rápido':G.wiper?'Limpador normal':'Limpador desligado',900);try{if($('maisPop').style.display!=='none')buildPop&&buildPop()}catch(e){}break;
  case 'gear':setAuto(!G.auto);break;
  case 'up':case 'down':if(v)shift(v,a==='up'?1:-1);break;
@@ -8557,6 +8564,7 @@ function prompts(){const out=[],pop=[],add=(a,k,t)=>out.push(`<button data-a="${
  if(v.doors&&v.doors.some(d=>d.grp==='janela'))addP('gJanela','',doorsOpen(v,'janela')?'🪟 Fechar janela do motorista':'🪟 Abrir janela do motorista');
  for(const [g,ic,nm] of GRP_BT)if(v.doors&&v.doors.some(d=>d.grp===g))addP('gGrp:'+g,'',ic+' '+(g==='parasol'?(doorsOpen(v,g)?'Subir ':'Baixar '):(doorsOpen(v,g)?'Fechar ':'Abrir '))+nm);
  if(v.glbRoot&&v.glbRoot.getObjectByName('cortinas'))addP('gCortinas','',v.cortinasOff?'🎐 Mostrar cortinas':'🎐 Esconder cortinas');
+ if(v.type==='bus')addP('arCond','','❄ Ar-condicionado: '+(G.ar?'ligado':'desligado'));
  if((v.limp&&v.limp.length)||v.type==='bus'||v.type==='truck')addP('wiper','P','🌧 Limpador: '+(G.wiper===3?'intermitente':G.wiper===2?'rápido':G.wiper?'normal':'desligado'));
  if(v.type==='truck'&&!v.mov&&v.trailer&&v.trailer.mov){const l=movRotulo(v.trailer);if(l)addP('trunk','T',l)}
  if(v.type==='truck'&&!v.mov&&v.trailer&&!v.trailer.semPorta&&(v.trailer.doors||[]).some(d=>d.grp==='rear'))addP('trunk','T',doorsOpen(v.trailer,'rear')?'Fechar portas da carreta':'Abrir portas da carreta');
@@ -8652,6 +8660,20 @@ function somNomes(def){const c=(G.somCfg[def.id]||{}).partes||{},p=SOM_MOTOR||de
  for(const [k] of SOM_PARTES)o[k]=c[k]!==undefined&&c[k]!==''?(c[k]==='-'?null:c[k]):(k==='troca'||k==='turbo'?null:k==='buzina'?'buzina_forte.wav':p+'_'+k);
  const cf=G.somCfg[def.id]||{};o.rpm=(cf.rpm||[]).filter(x=>x&&x.u&&x.r>0).slice().sort((a,b)=>a.r-b.r);
  o.giro=cf.giro;if(o.giro==null)o.giro=.5;o.key=def.id+'|'+JSON.stringify(c)+'|'+o.rpm.map(x=>x.r+'@'+x.u).join();return o}  /* null = som de cada veículo (o antigo, onibusN) */
+/* ar-condicionado dos ônibus: liga (partida do ventilador), som contínuo em laço e desliga (ventilador parando).
+   Liga/desliga no menu ⋮; só funciona com o motor ligado; mais alto na cabine. Não depende do som do veículo escolhido. */
+const AR={g:null,loop:null,on:false,carregando:false};
+function arUpd(dt){if(G.ar===undefined)G.ar=(()=>{try{return localStorage.getItem('sb_ar')==='1'}catch(e){return false}})();if(!AC||!master)return;const v=G.active,quer=!!G.ar&&G.mode==='drive'&&!!v&&v.type==='bus'&&!!v.on&&G.started;
+ if(!AR.g){AR.g=AC.createGain();AR.g.gain.value=0;AR.g.connect(master)}
+ const alvo=quer?(G.cam===1?.55:.28):0;AR.g.gain.setTargetAtTime(alvo||(AR.on?AR.g.gain.value:0),AC.currentTime,.15);
+ if(quer&&!AR.on&&!AR.carregando){AR.carregando=true;Promise.all([loadSnd('ar_liga'),loadSnd('ar_loop')]).then(([li,lp])=>{AR.carregando=false;if(!lp||AR.on)return;
+   const t=AC.currentTime+.05;if(li){const s=AC.createBufferSource();s.buffer=li;s.connect(AR.g);s.start(t)}
+   const gl=AC.createGain();gl.gain.setValueAtTime(0,t);gl.connect(AR.g);const q=AC.createBufferSource();q.buffer=lp;q.loop=true;q.loopStart=.1;q.loopEnd=lp.duration-.1;q.connect(gl);
+   const t2=t+(li?Math.max(0,li.duration-.35):0);q.start(t2,.1);gl.gain.setValueAtTime(0,t2);gl.gain.linearRampToValueAtTime(1,t2+.3);AR.loop={q,gl};AR.on=true})}
+ else if(!quer&&AR.on){AR.on=false;const t=AC.currentTime,L=AR.loop;AR.loop=null;
+  if(L){L.gl.gain.cancelScheduledValues(t);L.gl.gain.setValueAtTime(L.gl.gain.value,t);L.gl.gain.linearRampToValueAtTime(0,t+.4);try{L.q.stop(t+.5)}catch(e){}}
+  /* som de desligar: só se ainda estiver no ônibus (descer dele corta junto) */
+  if(G.mode==='drive'&&v&&v.type==='bus')loadSnd('ar_desliga').then(b=>{if(!b)return;const s=AC.createBufferSource();s.buffer=b;const g2=AC.createGain();g2.gain.value=G.cam===1?.55:.28;s.connect(g2);g2.connect(master);s.start()})}}
 function loopSrc(buf,g,margem){const s=AC.createBufferSource();s.buffer=buf;s.loop=true;if(margem){s.loopStart=.1;s.loopEnd=buf.duration-.1}s.connect(g);s.start(0,margem?.1:0);return s}
 function motorSet(p,N){if(MOT.set===p)return;motorStop();MOT.set=p;N=N||{lenta:p+'_lenta',alto:p+'_alto',partida:p+'_partida'};
  if(!MOT.gl){MOT.gl=AC.createGain();MOT.ga=AC.createGain();MOT.gr=AC.createGain();MOT.gf=AC.createGain();const ent=motCadeia();for(const g of [MOT.gl,MOT.ga]){g.gain.value=0;g.connect(ent)}for(const g of [MOT.gr,MOT.gf]){g.gain.value=0;g.connect(master)}}
@@ -8862,7 +8884,7 @@ function frame(now){requestAnimationFrame(frame);FRAME_N++;if(!SIN.ok&&ROADS.len
  for(const v of PV)if(G.mode!=='drive'||v!==G.active)settle(v,dt);
  for(const t of TR){if(t.solto&&(t.attached||!samples(t.solto).some(p=>inBox(p,t))&&!samples(t).some(p=>inBox(p,t.solto))))t.solto=null;if(!t.attached)t.speed=0;if(t.dieT>0&&!t.attached){t.dieT-=dt;if(t.dieT<=0)removeTrailer(t)}}
  aiUpdate(dt);npcUpd(dt);try{vgUpd(dt)}catch(e){console.warn('vg',e)}try{carrosUpd(dt);carrosDesenhar()}catch(e){console.warn('carros',e)}jobUpdate(dt);try{circUpd(dt)}catch(e){console.warn('circ',e)}paxUpdate(dt);try{poeiraUpd(dt)}catch(e){}
- for(const v of PV)sync(v,dt);for(const t of TR)sync(t,dt);for(const v of PV)if(v.trailer&&v.trailer.artic||v.sanf)sanfona(v);try{onlTick(dt)}catch(e){console.warn('online',e)}try{fumaca(dt)}catch(e){}try{chuvaTela(dt)}catch(e){}try{espUpd()}catch(e){if(!G._espE){G._espE=1;console.warn('espelhos',e)}}try{spray(dt)}catch(e){}try{if(BRI.pts)BRI.pts.visible=false}catch(e){if(!G._brE){G._brE=1;console.warn('brilho',e)}}{const v=G.active;if(v&&v.limp&&v.limp.length){if(G.wiper===3){if((G.limpP||0)>0)G.limpP-=dt;else{const T2=Math.PI*2,o0=G.limpF||0;G.limpF=o0+dt*5.2;if(Math.floor(o0/T2)<Math.floor(G.limpF/T2)){G.limpF=Math.ceil(o0/T2)*T2;G.limpP=3}}}else G.limpF=(G.limpF||0)+(G.wiper?dt*(G.wiper===2?8.6:5.2):0);const on=G.wiper||Math.cos(G.limpF)<.999;if(!G.wiper&&on)G.limpF+=dt*5.2;if(!G.wiper&&Math.cos(G.limpF)>.995)G.limpF=0;const a=(1-Math.cos(G.limpF))/2;
+ for(const v of PV)sync(v,dt);for(const t of TR)sync(t,dt);for(const v of PV)if(v.trailer&&v.trailer.artic||v.sanf)sanfona(v);try{onlTick(dt)}catch(e){console.warn('online',e)}try{fumaca(dt)}catch(e){}try{chuvaTela(dt)}catch(e){}try{arUpd(dt)}catch(e){if(!G._arE){G._arE=1;console.warn('ar',e)}}try{espUpd()}catch(e){if(!G._espE){G._espE=1;console.warn('espelhos',e)}}try{spray(dt)}catch(e){}try{if(BRI.pts)BRI.pts.visible=false}catch(e){if(!G._brE){G._brE=1;console.warn('brilho',e)}}{const v=G.active;if(v&&v.limp&&v.limp.length){if(G.wiper===3){if((G.limpP||0)>0)G.limpP-=dt;else{const T2=Math.PI*2,o0=G.limpF||0;G.limpF=o0+dt*5.2;if(Math.floor(o0/T2)<Math.floor(G.limpF/T2)){G.limpF=Math.ceil(o0/T2)*T2;G.limpP=3}}}else G.limpF=(G.limpF||0)+(G.wiper?dt*(G.wiper===2?8.6:5.2):0);const on=G.wiper||Math.cos(G.limpF)<.999;if(!G.wiper&&on)G.limpF+=dt*5.2;if(!G.wiper&&Math.cos(G.limpF)>.995)G.limpF=0;const a=(1-Math.cos(G.limpF))/2;
   for(const pv of v.limp){if(pv.userData.modo==='anim')animPose(pv,pv.userData.k,a);else if(pv.userData.modo==='cima')pv.rotation.z=-Math.sin(G.limpF)*.55;else if(pv.userData.modo==='baixo'&&pv.children[0]&&(pv.children[0].geometry===LIMP_G||pv.children[0].userData.limpE))pv.rotation.z=1.32-a*1.55;else pv.rotation.z=-a*1.45}}}for(const a of AI)sync(a.v,dt);for(const n of CNPC)sync(n.v,dt);
  const F=G.mode==='drive'?G.active:P,tgt=jobTarget();
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
