@@ -556,3 +556,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - ❄ Ar-condicionado no menu ⋮ de todos os ônibus (liga/desliga, fica salvo). Funciona com o motor ligado: som de ligar, som contínuo em laço e som de desligar (sons/ar_liga.mp3, ar_loop.mp3, ar_desliga.mp3, recortados do arquivo enviado). Mais alto na cabine. Não muda nada na direção e não entra na lista de sons do veículo.
 - Retrovisores da cabine do jogo: a câmera do espelho fica do lado de fora da lataria e mira para trás, levemente para fora — mostra a lateral do ônibus na borda de dentro e a rua (antes, em ônibus de frente arredondada, mostrava o interior pelo para-brisa).
 - Inclui tudo da Atualização 204.
+
+## Atualização 206 — luz da noite na lataria, lanternas, tempestade que viaja, raios e trovões (19/12)
+- Noite em cidade/rodoviária/pátio: a luz geral sobe um pouco e fica amarelada conforme a quantidade de postes perto; as luzes reais ficam nos postes mais perto do SEU veículo (ilumina o lado da lataria virado para o poste).
+- Lanternas e freio: lente vermelha pura (não usa mais a textura da lanterna apagada), brilho em volta mais forte à noite e mancha vermelha no chão atrás do veículo (mais forte no freio). Vale para NPCs.
+- Pista molhada: o pisca e o pisca-alerta também aparecem refletidos.
+- Tempestade que viaja pelo mapa: nuvem escura com cortina de chuva que anda (25–45 km/h); só chove dentro dela; de longe dá para ver e ir até ela. O botão "Chuva" nas opções continua ligando/desligando à mão por alguns minutos.
+- Raios caem dentro da tempestade em lugares aleatórios, perto ou longe: perto o céu e o chão piscam forte e o raio aparece; longe só o clarão nas nuvens. O trovão chega depois, pela distância (sons/trovao_perto_1..3.mp3 e trovao_longe_1..5.mp3, recortados dos arquivos enviados; mais abafado na cabine).
+- Trovão perto faz o celular tremer (menos dentro da cabine) — funciona no Android; o iPhone não deixa site vibrar.
+- Com chuva, o céu fica cinza junto com a neblina.
