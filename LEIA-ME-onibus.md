@@ -569,3 +569,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 207 — Optimus: lanternas e pneu antigo (19/12)
 - Optimus: brilho das lanternas, piscas e faróis colocado em cima das peças de verdade (antes ficava mais baixo e para dentro); lanterna com o farol aceso mais forte (vale para todos os modelos com lanterna separada).
 - Optimus: o pneu antigo do modelo sai por inteiro (a parte de cima aparecia no vão da roda quando a carroceria balança ao frear ou arrancar). Só nos Optimus — no Busscar 3 eixos esse corte comia o arco da lataria.
+
+## Atualização 208 (19/12)
+- Juntado com o index da outra conversa: Optimus com medidas, lanternas e portas/bagageiros marcados (PORTAS_CFG), correção da luz de ré.
+- Ar-condicionado com 3 sons (ar2_liga, ar2_loop, ar2_desliga) e transição suave; mais alto fora do ônibus, bem baixo na cabine.
+- Tempestade com cara de nuvem (base escura, torres, bigorna clara) e cortina de chuva cinza-clara como névoa.
+- Relâmpago por distância: longe só pisca a nuvem e o raio desenha nela; clarão geral só perto.
+- Chuva gradual ao se aproximar da tempestade.
+- Inclui a 207 (lâmpadas Optimus, remoção do pneu antigo).
