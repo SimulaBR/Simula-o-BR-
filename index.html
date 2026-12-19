@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 210 · 19/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 211 · 19/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-19g';
+const VERSAO='2026-12-19h';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1100,15 +1100,27 @@ function elevAlt(r,pts,s){const n=pts.length,L=s[n-1];let a;
  else a=s.map(v=>r.elevF(v,L));
  r.altA=a.map(v=>v<.03?0:v);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}
  r.bb=[x0-25,x1+25,z0-25,z1+25];ELEV.push(r)}
-function altS(r,sv){if(!r.altA)return 0;let lo=0,hi=r.s.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(r.s[m]<sv)lo=m;else hi=m}const u=(sv-r.s[lo])/((r.s[hi]-r.s[lo])||1);return r.altA[lo]+(r.altA[hi]-r.altA[lo])*u}
+function altS(r,sv){if(!r.altA)return 0;let lo=0,hi=r.s.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(r.s[m]<sv)lo=m;else hi=m}return altSm(r,sv)}
 /* altura do chão de pista elevada num ponto: escolhe a camada mais perto da altura em que o veículo já está (passa por baixo de viaduto sem subir) */
-function elevY(x,z,py=0,hh){let best=0,bd=2.6;const fx=hh==null?0:Math.sin(hh),fz=hh==null?0:Math.cos(hh);
+/* altura entre dois pontos da pista elevada: curva suave (Catmull-Rom), sem quina a cada ponto — subida e descida sem tremer */
+/* perfil de altura suavizado pela distância (a pista elevada tem pontos irregulares: degraus pequenos viravam tremedeira) */
+function altPerf(r){if(r._apA===r.altA&&r._ap)return r._ap;const A=r.altA,S=r.s,L=S[S.length-1]||0,n=Math.max(2,Math.ceil(L)+1),raw=new Float32Array(n);let j=0;
+ for(let k=0;k<n;k++){const sv=Math.min(L,k);while(j<S.length-2&&S[j+1]<sv)j++;const h=S[j+1]-S[j];raw[k]=h>1e-6?A[j]+(A[j+1]-A[j])*clamp((sv-S[j])/h,0,1):A[j+1]}
+ let a=raw,b=new Float32Array(n);const R=4;for(let pass=0;pass<3;pass++){let acc=0;const q=k=>a[Math.max(0,Math.min(n-1,k))];for(let k=-R;k<=R;k++)acc+=q(k);
+  for(let k=0;k<n;k++){b[k]=acc/(2*R+1);acc+=q(k+R+1)-q(k-R)}const t=a;a=b;b=t===raw?new Float32Array(n):t}
+ for(let k=0;k<n;k++){if(a[k]<.01)a[k]=0}r._ap=a;r._apA=r.altA;return a}
+function altSm(r,sv){const P=altPerf(r),n=P.length,x=clamp(sv,0,n-1),k=Math.min(n-2,Math.floor(x)),u=x-k;return P[k]+(P[k+1]-P[k])*u}
+function altCR(A,i,u){const a=A[Math.max(0,i-1)],b=A[i],c=A[Math.min(A.length-1,i+1)],d=A[Math.min(A.length-1,i+2)],u2=u*u,u3=u2*u;
+ const y=.5*(2*b+(-a+c)*u+(2*a-5*b+4*c-d)*u2+(-a+3*b-3*c+d)*u3);return Math.max(0,Math.min(Math.max(b,c)+.05,Math.max(Math.min(b,c)-.05,y)))}
+function elevY(x,z,py=0,hh){let best=0,bd=Math.min(2.6,Math.abs(py)+.05);const fx=hh==null?0:Math.sin(hh),fz=hh==null?0:Math.cos(hh);
  for(const r of ELEV){if(x<r.bb[0]||x>r.bb[1]||z<r.bb[2]||z>r.bb[3])continue;const P=r.pts;
   // a mesma pista pode passar por cima dela mesma (laço do trevo): testa cada trecho perto, não só o mais perto
   const lim=(r.w/2+9)**2,cand=[];let ri=-1,rd=1e9,last=-99;for(let i=0;i<P.length;i++){const d=(P[i][0]-x)**2+(P[i][1]-z)**2;if(d<lim){if(i-last>3&&ri>=0){cand.push(ri);rd=1e9}if(d<rd){rd=d;ri=i}last=i}}if(ri>=0)cand.push(ri);
   for(const ci of cand){let best2=1e9,ba=0,al=1;for(let i=Math.max(0,ci-4);i<Math.min(P.length-1,ci+4);i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1,u=clamp(((x-a[0])*dx+(z-a[1])*dz)/L2,0,1),qx=a[0]+dx*u-x,qz=a[1]+dz*u-z,d=qx*qx+qz*qz;
-   if(d<best2){best2=d;ba=r.altA[i]+(r.altA[i+1]-r.altA[i])*u;al=hh==null?1:Math.abs(fx*dx+fz*dz)/Math.sqrt(L2)}}
-  if(best2<(r.w/2+1.5)**2&&ba>0&&(al>.55||Math.abs(ba-py)<.9)){const e=Math.abs(ba-py);if(e<bd){bd=e;best=ba}}}}
+   if(d<best2){best2=d;ba=altSm(r,r.s[i]+(r.s[i+1]-r.s[i])*u);al=hh==null?1:Math.abs(fx*dx+fz*dz)/Math.sqrt(L2)}}
+  /* fica na camada em que já está (folga na beirada); trocar para outra só com o veículo dentro da pista dela */
+  if(best2<(r.w/2)**2&&ba<=.001){const e=Math.abs(py);if(e<bd){bd=e;best=0}}/* está dentro de um trecho no chão desta pista: o chão vale como camada */
+  if(best2<(r.w/2+1.5)**2&&ba>0&&(Math.abs(ba-py)<.3||(best2<(r.w/2+.4)**2&&(al>.55||Math.abs(ba-py)<.9)))){const e=Math.abs(ba-py);if(e<bd){bd=e;best=ba}}}}
  return best}
 const ponteY=(x,z)=>elevY(x,z,0);
 function pertoPonte(x,z,m){const r=PONTE_R;if(!r)return false;for(let i=0;i<r.pts.length;i+=3)if(Math.hypot(r.pts[i][0]-x,r.pts[i][1]-z)<m)return true;return false}
@@ -8391,7 +8403,7 @@ function env(dt,F){if(!G.aj)G.time=(G.time+dt/60)%24;G.wNext-=dt/60;if(G.wNext<=
 const camLook=new THREE.Vector3(),camWant=new THREE.Vector3();
 const CAM={yaw:0,pitch:0,zoom:1,idle:9,pts:new Map(),pd:0};
 /* jogador: parado dentro das faixas de uma baia, o ônibus dá um ajuste leve e fica alinhado com os outros (frente a 0,9 m da guia) */
-function encostar(dt){const v=G.active;if(G.mode!=='drive'||!v||v.trailer||Math.abs(v.speed||0)>.05||G.menu){if(v)v._enc=0;return}const d=busDef(v.busId);if(!d||d.tipo==='truck')return;
+function encostar(dt){return;/* desligado na 211: puxava e girava o ônibus parado na baia */const v=G.active;if(G.mode!=='drive'||!v||v.trailer||Math.abs(v.speed||0)>.05||G.menu){if(v)v._enc=0;return}const d=busDef(v.busId);if(!d||d.tipo==='truck')return;
  v._enc=(v._enc||0)+dt;if(v._enc<1.2||v._enc>6)return;
  for(const st of STATIONS){if(st.guia==null||Math.hypot(v.x-st.ctr.x,v.z-st.ctr.z)>160)continue;for(let i=0;i<st.bays.length;i++){if(st.desemb&&st.desemb.has(i))continue;if(!inPose(v,st.bays[i]))continue;
   const p=poseAlinhada(st,i,v),dx=p.x-v.x,dz=p.z-v.z,dd=Math.hypot(dx,dz),dh=angN(p.h-v.h);if(dd>3.6||(dd<.03&&Math.abs(dh)<.004))return;const k=Math.min(1,dt*1.6);v.x+=dx*k;v.z+=dz*k;v.h+=dh*k;return}}}
@@ -8460,7 +8472,7 @@ function placaPoe(root,p,x,y,z,rxGraus){const sus=root.userData&&root.userData.s
 function sync(o,dt){o.g.position.set(o.x,0,o.z);if(o.mov)try{movUpd(o,dt)}catch(e){}o.g.rotation.y=o.h;const rx0=o.g.rotation.x;if(o.wb)suspDin(o,dt);else if(o.L){o.g.position.y=chaoAlt(o.ax,o.az)*.5}
  {const py0=o._py||0;let py=ELEV.length?elevY(o.x,o.z,py0,o.h):0;if(Math.abs(py-py0)>.25&&Math.abs(py-py0)<1.2)py=py0+(py-py0)*Math.min(1,(dt||.016)*12);if(Math.abs(py)<.01)py=0;o._py=py;let pa=0;
   // como suspensão de verdade: inclinação medida entre os eixos (8 m) e amortecida; altura da carroceria segue sem degraus
-  const k=Math.min(1,(dt||.016)*6),kY=Math.min(1,(dt||.016)*14);let yR=o._pyR==null?py:o._pyR;yR=Math.abs(py-yR)>1.5?py:yR+(py-yR)*kY;if(Math.abs(yR)<.005)yR=0;o._pyR=yR;
+  const k=Math.min(1,(dt||.016)*6),kY=Math.min(1,(dt||.016)*14);let yR=o._pyR==null?py:o._pyR;yR=Math.abs(py-yR)>1.5?py:yR+(py-yR)*kY;if(Math.abs(yR)<.0005)yR=0;o._pyR=yR;
   if(py||o._pa||yR){if(o.g.rotation.order!=='YXZ')o.g.rotation.order='YXZ';const f=fwd(o.h);let alvo=0;if(py){let ya=elevY(o.x+f.x*4,o.z+f.z*4,py,o.h),yb=elevY(o.x-f.x*4,o.z-f.z*4,py,o.h);if(Math.abs(ya-py)>1.6)ya=py;if(Math.abs(yb-py)>1.6)yb=py;alvo=-Math.atan2(ya-yb,8)}
    pa=(o._pa||0)+(alvo-(o._pa||0))*k;if(Math.abs(pa)<1e-4&&!py)pa=0;
   if(o.g.rotation.x===rx0)o.g.rotation.x-=o._pa||0;o.g.position.y+=yR;o.g.rotation.x+=pa}o._pa=pa}try{terraAfunda(o,dt)}catch(e){}facho(o);

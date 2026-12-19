@@ -589,3 +589,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Painel: botão "🗑 Copiar lixeira (para o Claude)" copia a lista da lixeira com nomes, ids e arquivos.
 - Robô: pacote com remover.txt (um caminho por linha) apaga esses arquivos do repositório (só modelos/, sons/, skins_oficiais/, texturas/, midia/). O arquivo do robô (.github/workflows/separar-pacote.yml) precisa ser trocado à mão no GitHub.
 - Optimus DD aparece em "Dois andares" e tem a lotação de dois andares.
+
+## Atualização 211 (19/12)
+- Pontes e viadutos: altura da pista suavizada pela distância (os pontos da pista tinham degraus pequenos): subida e descida contínuas, sem tremer. Aceleração vertical nas alças caiu de ~6–10 m/s² para <1 m/s².
+- Camadas de altura: o veículo só passa para outra pista elevada quando está dentro dela; no chão de uma alça, o chão vale como camada. Antes, nas saídas em trombeta, o ônibus "subia" na alça vizinha e despencava (tranco/batida).
+- Baia: o ajuste automático que puxava e girava o ônibus parado foi desligado.
