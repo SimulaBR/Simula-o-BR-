@@ -610,3 +610,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Rio (Novo Rio) e Brasília (Plano Piloto) maiores: ocupam 2×2 quarteirões, ilha de 100 m com 12 vagas de desembarque e 12 de embarque, "Aguarde" nas laterais (como na planta) e alas do prédio dos dois lados.
 - Dentro das rodoviárias não aparece mais a pintura das ruas da cidade (faixas e faixas de pedestre).
 - Pendente (214): São Paulo (Tietê) maior com duas ilhas.
+
+## Atualização 214 (19/12)
+- São Paulo (Terminal Tietê) no formato da planta, maior e com DUAS ilhas: ilha A e ilha B (prédios de concreto com brises), 11 vagas por face
+  (D = desembarque no norte de cada ilha, embarque no sul), pista do meio entre as ilhas, mão única, Aguarde no sul, entrada e saída com cancela pela rua do Metrô.
+  Os NPCs de São Paulo agora usam o mesmo sistema das outras rodoviárias (chegam, desembarcam, embarcam nas duas ilhas, saem). O sistema antigo de NPC do Tietê foi desligado.
+- Acesso pela avenida em todas as rodoviárias: canteiro central na frente com abertura só na entrada e na saída; faixa de acesso pintada (setas e "RODOVIÁRIA")
+  para quem vem na mão oposta virar na entrada. No Tietê, os pilares do Metrô na frente da entrada e da saída foram tirados.
+- Ônibus parados do início do jogo saíram do pátio antigo do Tietê (agora ficam no pátio do Depósito).
