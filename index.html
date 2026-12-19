@@ -38,7 +38,7 @@ button{font-family:Rajdhani,"Arial Narrow",Arial,sans-serif}
 .rb{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;touch-action:none}
 .rb svg{width:21px;height:21px}.rb.on{background:var(--acc);color:#111}
 body.editando>*:not(#pintEd):not(#game):not(#toast){visibility:hidden!important}
-#toast{z-index:80;top:24%;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:18px;font-weight:700;opacity:0;transition:opacity .25s;text-align:center;max-width:70vw;background:rgba(13,16,20,.85);border:1px solid var(--line);border-radius:10px}
+#toast{z-index:80;top:64px;left:50%;transform:translateX(-50%);padding:4px 12px;font-size:13px;font-weight:700;line-height:1.25;opacity:0;transition:opacity .25s;text-align:center;max-width:min(46vw,420px);background:rgba(13,16,20,.62);border:1px solid var(--line);border-radius:8px;pointer-events:none}
 body.rua #drv,body.rua #spdp,body.rua #job,body.rua #top,body.rua #ctx,body.rua #maisPop,body.rua #joy,body.rua #panel,body.rua #lrow{display:none!important}
 #ruaP{position:fixed;right:8px;top:8px;z-index:55;width:min(330px,48vw);max-height:calc(100vh - 16px);overflow:auto;background:rgba(14,18,23,.93);border:1px solid #333c46;border-radius:12px;padding:8px;color:#fff;font:600 14px Rajdhani,Arial}
 #ruaP .rT{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:6px}#ruaP .rT b{font-size:17px;flex:1}
@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 212 · 19/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 213 · 19/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-19i';
+const VERSAO='2026-12-19j';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1524,7 +1524,7 @@ const MARCO_T={};function marcoKm(r,sv,km,lado){if(emPonte(r,sv))return;const p=
  const m=new THREE.Mesh(new THREE.BoxGeometry(.42,.62,.06),[mat(0xdddddd),mat(0xdddddd),mat(0xdddddd),mat(0xdddddd),new THREE.MeshBasicMaterial({map:tx}),new THREE.MeshBasicMaterial({map:tx})]);m.position.set(x,y0+.95,z);m.rotation.y=Math.atan2(rx,rz);q.add(m);box(.08,y0+.65,.08,mat(0x8f969c),x,(y0+.65)/2,z,q)}
 /* frente das entradas: pátios (rodoviária, posto, parada, cargas) e as faixas de entrada/saída das rodoviárias das cidades */
 function naEntrada(x,z){for(const f of LOTF){const dx=x-f.x,dz=z-f.z,c=Math.cos(f.h),s=Math.sin(f.h),lx=dx*c-dz*s,lz=dx*s+dz*c;if(Math.abs(lx)<38&&lz>-1&&lz<18)return true}
- for(const c of CIT){const R=c.rodR;if(!R)continue;const lx=x-R.bx,lz=z-R.z0;if(Math.abs(lx)>12&&Math.abs(lx)<32&&lz>-18&&lz<0)return true}return false}
+ for(const c of CIT){const R=c.rodR;if(!R)continue;const lx=x-R.bx,lz=z-R.z0;const Wh=R.grande?63:28;if(Math.abs(lx)>Wh-16&&Math.abs(lx)<Wh+4&&lz>-18&&lz<0)return true}return false}
 function postosLivres(r,sv,sentido,bw){const p=noPonto(r,sv),t={x:p.t.x*sentido,z:p.t.z*sentido},h=Math.atan2(t.x,t.z),rx=-Math.cos(h),rz=Math.sin(h),off=r.w/2+1.8+bw/2;
  for(const k of [-1,0,1]){const x=p.x+rx*(off+k*bw/2),z=p.z+rz*(off+k*bw/2);if(naEntrada(x,z))return false}return true}
 function placasDistancia(){const G2=grafoRotas(),nome=k=>k==='SP'?'São Paulo':k[0]==='c'?CIT[+k.slice(1)].n:null,kmTxt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
@@ -1672,14 +1672,14 @@ function lotCarga(c,f,nome){const g=lotG(f,c.g);flat(72,58,LOTM,0,.018,-29,0,g);
    (entrada e saída separadas, embarque e desembarque, táxi e estacionamento)
    ====================================================================================================== */
 const CITYCFG={
- rj:{rod:{i:1,j:1,n:'Rodoviária Novo Rio',cor:0xf2f2ee,faixa:0x0f4c81,taxi:0xf2c12e},
+ rj:{rod:{i:1,j:1,grande:1,n:'Rodoviária Novo Rio',cor:0xf2f2ee,faixa:0x0f4c81,taxi:0xf2c12e},
   uso:(i,j,N)=>j===N-1?'orla':(i>=N-3&&j<=2)?'centro':null},
- bs:{rod:{i:3,j:3,n:'Rodoviária do Plano Piloto',cor:0xdedad2,faixa:0x2a6b3a,taxi:0xf4f4f4},
+ bs:{rod:{i:2,j:3,grande:1,n:'Rodoviária do Plano Piloto',cor:0xdedad2,faixa:0x2a6b3a,taxi:0xf4f4f4},
   uso:(i,j,N)=>{if(j===3||j===4){if(i>=4&&i<=6)return i===4&&j===4?'catedral':'esplanada';if(i===7)return j===3?'congresso_torres':'congresso_cupulas';if(i===1&&j===3)return 'torre';if(i!==3)return 'gramado'}return 'superquadra'}}};
 const naRodR=(x,z,m=0)=>CIT.some(c=>c.rodR&&x>c.rodR.x0-m&&x<c.rodR.x1+m&&z>c.rodR.z0-m&&z<c.rodR.z1+m);
 function cidadePrep(c){const C=CITYCFG[c.id];c.rodR=null;if(!C||!C.rod)return;const P=CIDP,N=c.N,R=C.rod,bx=c.x+(R.i-N/2+.5)*P,bz0=c.z+(R.j-N/2+.5)*P,bz1=bz0+P;
- c.rodR={x0:bx-CIDB/2,x1:bx+CIDB/2,z0:bz0-CIDB/2,z1:bz1+CIDB/2,bx,i:R.i,j:R.j}}
-const ehRod=(c,i,j)=>c.rodR&&i===c.rodR.i&&(j===c.rodR.j||j===c.rodR.j+1);
+ const gr=!!R.grande,bxc=gr?bx+P/2:bx,hw=gr?P/2+CIDB/2:CIDB/2;c.rodR={x0:bxc-hw,x1:bxc+hw,z0:bz0-CIDB/2,z1:bz1+CIDB/2,bx:bxc,i:R.i,j:R.j,grande:gr}}
+const ehRod=(c,i,j)=>c.rodR&&(i===c.rodR.i||(c.rodR.grande&&i===c.rodR.i+1))&&(j===c.rodR.j||j===c.rodR.j+1);
 const LAJE=new THREE.MeshLambertMaterial({color:0xcfcac0}),GRAMAC=0x5e8f3e;
 /* ---------- blocos especiais ---------- */
 const ESPECIAL={
@@ -1798,60 +1798,65 @@ function fielRod(c,g,X0,Zn,T0,T1,EP0,EP1,st){const f=FIELR[c.id];if(!f)return;co
    muro entre a pista e a avenida, áreas "Aguarde" nas laterais, prédios da rodoviária no fundo. */
 const RDV={S:.70710678,nN:[-16,-8,0,8,16],nS:[-16,-8,0,8,16],zNN:22,zNS:44,laneN:10,laneS:56,laneE:24.4,laneW:-24.4,ag:[[14,59.3,-Math.PI/2],[-6,59.3,-Math.PI/2]]};
 /* pose de referência de cada baia (centro do ônibus de ~13 m com a frente a 1 m da calçada) */
-function rdvBaias(){const s=RDV.S,o=[];for(const x of RDV.nN)o.push({lx:x-s*6.7,lz:RDV.zNN-s*6.7,h:Math.PI/4,nx:x,nz:RDV.zNN,d:[s,s],tipo:'d'});
- for(const x of RDV.nS)o.push({lx:x+s*6.7,lz:RDV.zNS+s*6.7,h:-3*Math.PI/4,nx:x,nz:RDV.zNS,d:[-s,-s],tipo:'e'});return o}
+function rdvMk(big){const Wh=big?63:28,hx=big?50:20,n=big?12:5,ns=[];for(let k=0;k<n;k++)ns.push(-(n-1)*4+k*8);const L=big?54.5:24.4;
+ return{big,Wh,hx,n,nN:ns,nS:ns,laneE:L,laneW:-L,ent:-(Wh-6.6),sai:Wh-6.6,ag:big?[[59,28,0],[59,40,0]]:RDV.ag,agD:big?[[59,28,0],[59,40,0],[-59,40,Math.PI],[-59,28,Math.PI]]:RDV.ag}}
+const rdvP=st=>st&&st.rp||rdvMk(false);
+function rdvBaias(rp){rp=rp||rdvMk(false);const s=RDV.S,o=[];for(const x of rp.nN)o.push({lx:x-s*6.7,lz:RDV.zNN-s*6.7,h:Math.PI/4,nx:x,nz:RDV.zNN,d:[s,s],tipo:'d'});
+ for(const x of rp.nS)o.push({lx:x+s*6.7,lz:RDV.zNS+s*6.7,h:-3*Math.PI/4,nx:x,nz:RDV.zNS,d:[-s,-s],tipo:'e'});return o}
 function palavraChao(t,w,x,z,rz,col,g){const m=new THREE.MeshBasicMaterial({map:textTex(t,512,128,null,col,96),transparent:true,depthWrite:false});flat(w,w/4,m,x,.036,z,rz,g)}
 function prismaXZ(pts,y0,y1,m,g){const sh=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],-p[1])));const geo=new THREE.ExtrudeGeometry(sh,{depth:y1-y0,bevelEnabled:false});geo.rotateX(-Math.PI/2);geo.translate(0,y0,0);const me=new THREE.Mesh(geo,m);me.receiveShadow=true;me.castShadow=true;g.add(me);return me}
-function rodovCidade(c){const R=c.rodR,C=CITYCFG[c.id].rod,g=new THREE.Group();c.g.add(g);const X0=R.bx,Zn=R.z0,W=(x,z)=>({x:X0+x,z:Zn+z});
+function rodovCidade(c){const R=c.rodR,C=CITYCFG[c.id].rod,g=new THREE.Group();c.g.add(g);const X0=R.bx,Zn=R.z0,W=(x,z)=>({x:X0+x,z:Zn+z}),rp=rdvMk(!!R.grande),Wh=rp.Wh,hx=rp.hx;
  const bx=(w,h,d,m,x,y,z,cast=true)=>box(w,h,d,m,X0+x,y,Zn+z,g,cast),pl=(w,d,m,x,y,z)=>flat(w,d,m,X0+x,y,Zn+z,0,g),sol=(x,z,hw,hl,h)=>solidR(X0+x,Zn+z,hw,hl,h||0);
- const L=126;{const e=new THREE.Mesh(new THREE.PlaneGeometry(CIDB+.4,L+.4),ASFX);e.rotation.x=-Math.PI/2;e.position.set(X0,.024,Zn+L/2);e.receiveShadow=true;g.add(e)}
+ const L=126;{const e=new THREE.Mesh(new THREE.PlaneGeometry(2*Wh+.4,L+.4),ASFX);e.rotation.x=-Math.PI/2;e.position.set(X0,.024,Zn+L/2);e.receiveShadow=true;g.add(e)}
  const piso=offM(PH({color:0xc9c4b8}),-5),conc=mat(0xd3cec4),guiaM=mat(0xb9b4aa),faixa=offM(new THREE.MeshLambertMaterial({color:0xf2f0e8}),-6),amar=offM(new THREE.MeshLambertMaterial({color:0xf2c12e}),-6),corF='#'+C.faixa.toString(16).padStart(6,'0');
  const s=RDV.S;
  // --- ilha: calçadas e dentes (as baias são os vãos entre os dentes) ---
  const ilha=new THREE.Group();ilha.position.set(X0,0,Zn);g.add(ilha);
  const dente=(pts)=>{prismaXZ(pts,0,.26,conc,ilha)};
  // norte: dentes entre as vagas (vaga k ocupa x de xk-22+z-2.69 a xk-22+z+2.69)
- {const e=2.69,N=RDV.nN,zt=16,zb=23,xa=(k,z,sg)=>N[k]-RDV.zNN+z+sg*e;
-  {const z0=Math.max(zt,-20-(N[0]-RDV.zNN)+e);if(z0<zb)dente([[-20,z0],[-20,zb],[xa(0,zb,-1),zb]])}
+ {const e=2.69,N=rp.nN,zt=16,zb=23,xa=(k,z,sg)=>N[k]-RDV.zNN+z+sg*e;
+  {const z0=Math.max(zt,-hx-(N[0]-RDV.zNN)+e);if(z0<zb)dente([[-hx,z0],[-hx,zb],[xa(0,zb,-1),zb]])}
   for(let k=0;k<N.length-1;k++)dente([[xa(k,zt,1),zt],[xa(k+1,zt,-1),zt],[xa(k+1,zb,-1),zb],[xa(k,zb,1),zb]]);
-  {const k=N.length-1;dente([[xa(k,zt,1),zt],[20,zt],[20,zb],[Math.min(20,xa(k,zb,1)),zb]])}
-  prismaXZ([[-20,zb],[20,zb],[20,24],[-20,24]],0,.26,conc,ilha);
+  {const k=N.length-1;dente([[xa(k,zt,1),zt],[hx,zt],[hx,zb],[Math.min(hx,xa(k,zb,1)),zb]])}
+  prismaXZ([[-hx,zb],[hx,zb],[hx,24],[-hx,24]],0,.26,conc,ilha);
   for(let k=0;k<N.length-1;k++){const cx=(xa(k,zt,1)+xa(k+1,zb,-1))/2,cz=(zt+zb)/2;const b=sol(cx,cz,.95,4.6,Math.PI/4);b.ya=0}}
  // sul (espelhado: vaga k ocupa x de xk+z-44-2.69 a xk+z-44+2.69, z de 43 a 50)
- {const e=2.69,N=RDV.nS,zt=43,zb=50,xa=(k,z,sg)=>N[k]+z-RDV.zNS+sg*e;
-  dente([[-20,zt],[xa(0,zt,-1),zt],[xa(0,zb,-1),zb],[-20,zb]]);
+ {const e=2.69,N=rp.nS,zt=43,zb=50,xa=(k,z,sg)=>N[k]+z-RDV.zNS+sg*e;
+  dente([[-hx,zt],[xa(0,zt,-1),zt],[xa(0,zb,-1),zb],[-hx,zb]]);
   for(let k=0;k<N.length-1;k++)dente([[xa(k,zt,1),zt],[xa(k+1,zt,-1),zt],[xa(k+1,zb,-1),zb],[xa(k,zb,1),zb]]);
-  {const k=N.length-1,zc=zt+(20-xa(k,zt,1));dente([[xa(k,zt,1),zt],[20,zt],[20,Math.min(zb,zc)]])}
-  prismaXZ([[-20,42],[20,42],[20,43],[-20,43]],0,.26,conc,ilha);
+  {const k=N.length-1,zc=zt+(hx-xa(k,zt,1));dente([[xa(k,zt,1),zt],[hx,zt],[hx,Math.min(zb,zc)]])}
+  prismaXZ([[-hx,42],[hx,42],[hx,43],[-hx,43]],0,.26,conc,ilha);
   for(let k=0;k<N.length-1;k++){const cx=(xa(k,zt,1)+xa(k+1,zb,-1))/2,cz=(zt+zb)/2;const b=sol(cx,cz,.95,4.6,Math.PI/4);b.ya=0}}
  // pontas arredondadas da ilha (oeste e leste)
- for(const sx of [-1,1]){const pts=[];for(let k=0;k<=12;k++){const a=-Math.PI/2+k/12*Math.PI;pts.push([sx*20+sx*Math.cos(a)*1.6,33+Math.sin(a)*17])}prismaXZ(pts,0,.26,conc,ilha);sol(sx*20.6,33,.8,16)}
+ for(const sx of [-1,1]){const pts=[];for(let k=0;k<=12;k++){const a=-Math.PI/2+k/12*Math.PI;pts.push([sx*hx+sx*Math.cos(a)*1.6,33+Math.sin(a)*17])}prismaXZ(pts,0,.26,conc,ilha);sol(sx*(hx+.6),33,.8,16)}
  // --- prédio principal na ilha ---
  const T0=24,T1=42,SUB=FIEL_SUB.has(c.id),SUBT=SUB||c.id==='rj';
  if(!SUBT){bx(40,9,T1-T0,mat(C.cor),0,4.5,(T0+T1)/2);bx(40.6,.8,T1-T0+.6,mat(C.faixa),0,9.4,(T0+T1)/2)}if(!SUBT&&C.arco){const a=new THREE.Mesh(ARCOG,mat(C.faixa));a.scale.set(40.6,5,(T1-T0)/2+.3);a.position.set(X0,9.8,Zn+(T0+T1)/2);a.castShadow=true;g.add(a)}sol(0,(T0+T1)/2,20,(T1-T0)/2);
  if(!SUBT)for(const z of [T0-.06,T1+.06])bx(36,5.6,.1,GLASS,0,3.4,z,false);
  if(!SUBT)for(const [z,ry] of [[T0-.4,Math.PI],[T1+.4,0]])sign(C.n.toUpperCase(),Math.min(36,C.n.length*1.15+6),2.3,X0,10.9,Zn+z,ry,corF,'#ffffff',g);
+ /* rodoviária grande: alas do prédio dos dois lados do principal */
+ if(hx>20)for(const sx of [-1,1]){const w2=hx-20.4,xc=sx*(20.2+w2/2);bx(w2,6.4,T1-T0,mat(C.cor),xc,3.2,(T0+T1)/2);bx(w2+.4,.6,T1-T0+.4,mat(C.faixa),xc,6.6,(T0+T1)/2);for(const z of [T0-.06,T1+.06])bx(w2-1,3.6,.1,GLASS,xc,2.6,z,false);sol(xc,(T0+T1)/2,w2/2,(T1-T0)/2)}
  // marquises baixas sobre as calçadas das baias (dá para ver o ônibus encostado embaixo)
- for(const [z,d] of [[T0-1.6,-1],[T1+1.6,1]]){bx(40,.3,3.2,mat(0xe9e6df),0,4.7,z);for(let x=-18;x<=18;x+=9)bx(.25,4.6,.25,mat(0x8a9096),x,2.3,z+d*1.3,false)}
+ for(const [z,d] of [[T0-1.6,-1],[T1+1.6,1]]){bx(2*hx,.3,3.2,mat(0xe9e6df),0,4.7,z);for(let x=-hx+2;x<=hx-2;x+=9)bx(.25,4.6,.25,mat(0x8a9096),x,2.3,z+d*1.3,false)}
  // --- baias ---
- const st={n:C.n,cid:CIT.indexOf(c),occ:[],bays:[],ctr:W(0,33),desemb:new Set(),guia:7.4,rdv:1,_ex:[],
+ const st={n:C.n,cid:CIT.indexOf(c),occ:[],bays:[],ctr:W(0,33),desemb:new Set(),guia:7.4,rdv:1,rp,_ex:[],
   pax:i=>{const b=RB[i];return b.tipo==='d'?W(b.nx-1.5+Math.random()*3,23.4):W(b.nx-1.5+Math.random()*3,42.6)},
-  onPlat:(x,z)=>{const lx=x-X0,lz=z-Zn;return lx>-20.5&&lx<20.5&&((lz>22.6&&lz<24.2)||(lz>41.8&&lz<43.4))}};
- const RB=rdvBaias();RB.forEach((b,i)=>{const p=W(b.lx,b.lz);st.bays.push({x:p.x,z:p.z,h:b.h});st.occ.push(null);if(b.tipo==='d')st.desemb.add(i);
-  const n=W(b.nx-b.d[0]*3.2,b.nz-b.d[1]*3.2);groundText((b.tipo==='d'?'D':'')+(b.tipo==='d'?i+1:i-4),2.2,n.x,n.z,b.h+Math.PI)});
+  onPlat:(x,z)=>{const lx=x-X0,lz=z-Zn;return lx>-hx-.5&&lx<hx+.5&&((lz>22.6&&lz<24.2)||(lz>41.8&&lz<43.4))}};
+ const RB=rdvBaias(rp);RB.forEach((b,i)=>{const p=W(b.lx,b.lz);st.bays.push({x:p.x,z:p.z,h:b.h});st.occ.push(null);if(b.tipo==='d')st.desemb.add(i);
+  const n=W(b.nx-b.d[0]*3.2,b.nz-b.d[1]*3.2);groundText((b.tipo==='d'?'D':'')+(b.tipo==='d'?i+1:i-rp.n+1),2.2,n.x,n.z,b.h+Math.PI)});
  // faixas pintadas das vagas (bordas dos vãos)
  for(const b of RB)for(const sg of [-1,1]){const e=2.69/2*1.41,cx=b.nx-b.d[0]*5+sg*s*1.9*(b.tipo==='d'?1:-1),cz=b.nz-b.d[1]*5-sg*s*1.9*(b.tipo==='d'?1:-1);const m=new THREE.Mesh(new THREE.PlaneGeometry(.16,9),faixa);m.rotation.x=-Math.PI/2;m.rotation.z=-b.h;m.position.set(X0+cx,.035,Zn+cz);g.add(m)}
  {const t=textTex('DESEMBARQUE',512,80,corF,'#fff',50),m=new THREE.Mesh(new THREE.PlaneGeometry(7,1.1),new THREE.MeshBasicMaterial({map:t}));m.position.set(X0,4.2,Zn+T0-3.25);m.rotation.y=Math.PI;g.add(m)}
  {const t=textTex('EMBARQUE',512,80,corF,'#fff',50),m=new THREE.Mesh(new THREE.PlaneGeometry(7,1.1),new THREE.MeshBasicMaterial({map:t}));m.position.set(X0,4.2,Zn+T1+3.25);g.add(m)}
  // --- pista de mão única: setas no chão ---
  const seta=(x,z,h)=>groundText('↑',3,X0+x,Zn+z,h,'#f2f0e8');
- for(const x of [-10,2,14])seta(x,RDV.laneN-1.5,Math.PI/2);for(const z of [20,46])seta(RDV.laneE,z,0);for(const x of [12,0,-12])seta(x,RDV.laneS+1.5,-Math.PI/2);for(const z of [46,20])seta(RDV.laneW,z,Math.PI);
+ for(let x=-hx+10;x<hx;x+=12)seta(x,RDV.laneN-1.5,Math.PI/2);for(const z of [20,46])seta(rp.laneE,z,0);for(let x=hx-8;x>-hx;x-=12)seta(x,RDV.laneS+1.5,-Math.PI/2);for(const z of [46,20])seta(rp.laneW,z,Math.PI);
  // --- aguarde: na beira de fora da pista do sul (nas laterais não cabe um ônibus esperando e outro passando) ---
- for(const [x,z,h] of RDV.ag){const p=W(x,z);palavraChao('AGUARDE',5.6,p.x,p.z,h+Math.PI,'#f2c12e',g);for(const dx of [-6.6,6.6])pl(.16,3.2,faixa,x+dx,.034,z)}
+ for(const [x,z,h] of rp.agD){const p=W(x,z);palavraChao('AGUARDE',5.6,p.x,p.z,h+Math.PI,'#f2c12e',g);const ax=Math.abs(Math.sin(h))>.5;for(const d of [-6.6,6.6])if(ax)pl(.16,3.2,faixa,x+d,.034,z);else pl(3.2,.16,faixa,x,.034,z+d)}
  // --- muro entre a pista e a avenida, entrada (noroeste) e saída (nordeste) ---
  const muro=(x0,x1,z)=>{const L2=x1-x0,xc=(x0+x1)/2;bx(L2,2.4,.3,mat(0xbdb7ab),xc,1.2,z);bx(L2+.2,.14,.42,mat(0x9d978b),xc,2.47,z,false);for(let x=x0;x<=x1;x+=4)bx(.42,2.5,.42,mat(0xa9a397),x,1.25,z,false);sol(xc,z,L2/2,.2)};
- muro(-15,15,3.6);bx(30,.25,2.2,conc,0,.125,2.4);
- for(const x of [-15,15]){bx(.6,.26,3,conc,x,.13,1.6);sol(x,1.6,.3,1.5)}
+ muro(-(Wh-13),Wh-13,3.6);bx(2*(Wh-13),.25,2.2,conc,0,.125,2.4);
+ for(const x of [-(Wh-13),Wh-13]){bx(.6,.26,3,conc,x,.13,1.6);sol(x,1.6,.3,1.5)}
  {const t=textTex('RODOVIÁRIA',512,96,corF,'#fff',56),m=new THREE.Mesh(new THREE.PlaneGeometry(9,1.7),new THREE.MeshBasicMaterial({map:t}));m.position.set(X0,2.2,Zn+3.4);m.rotation.y=Math.PI;g.add(m)}
  // cancelas: só abrem para quem vai no sentido delas
  const cancela=(x,ent)=>{const z=2.2,pz=ent?-1:1;bx(1.2,2.4,1.6,mat(0xf2f2ee),x,1.2,z);sol(x,z,.6,.8);const piv=new THREE.Group();const sx=x<0?1:-1;piv.position.set(X0+x+sx*.6,1.1,Zn+z);g.add(piv);
@@ -1859,16 +1864,16 @@ function rodovCidade(c){const R=c.rodR,C=CITYCFG[c.id].rod,g=new THREE.Group();c
   const tx=textTex(ent?'ENTRADA ÔNIBUS':'SAÍDA ÔNIBUS',512,80,ent?'#1b6e3a':'#8a1c1c','#fff',44),m=new THREE.Mesh(new THREE.PlaneGeometry(6,.9),new THREE.MeshBasicMaterial({map:tx}));m.position.set(X0+x+sx*5.4,4.6,Zn+z-1.2);m.rotation.y=Math.PI;g.add(m);
   for(const q of [-1,1])bx(.18,4.8,.18,mat(0x50555b),x+sx*5.4+q*3.2,2.4,z-1.2);
   const xm=x+sx*5.4,b=solidR(X0+xm,Zn+z,5,.25,0);b.ya=0;const k={piv,ang:0,sx,ent,lx:xm,lz:z,b};b.cnc=k;return k};
- st.cancelas=[cancela(-26.8,true),cancela(26.8,false)];
- palavraChao('ENTRADA',6,X0-21.4,Zn+7,0,'#f2f0e8',g);palavraChao('SAÍDA',5,X0+21.4,Zn+7,Math.PI,'#f2f0e8',g);
+ st.cancelas=[cancela(-(Wh-1.2),true),cancela(Wh-1.2,false)];
+ palavraChao('ENTRADA',6,X0+rp.ent,Zn+7,0,'#f2f0e8',g);palavraChao('SAÍDA',5,X0+rp.sai,Zn+7,Math.PI,'#f2f0e8',g);
  // --- laterais e fundo: prédios da rodoviária ---
- const lado=(x)=>{bx(.8,6,59.5,mat(C.cor),x,3,34.75);bx(1,.5,59.9,mat(C.faixa),x,6.2,34.75);for(let z=8;z<=58;z+=6)bx(.12,2.2,3.6,GLASS,x-(x>0?.42:-.42),3.6,z,false);sol(x,34.75,.4,29.75)};lado(-27.6);lado(27.6);
- bx(55,.3,.3,mat(0x9d978b),0,.15,61.8);sol(0,61.8,27.5,.2);
- bx(52,8,20,mat(C.cor),0,4,74);bx(52.6,.7,20.6,mat(C.faixa),0,8.3,74);bx(46,5,.1,GLASS,0,3.2,63.94,false);sol(0,74,26,10);
+ const lado=(x)=>{bx(.8,6,59.5,mat(C.cor),x,3,34.75);bx(1,.5,59.9,mat(C.faixa),x,6.2,34.75);for(let z=8;z<=58;z+=6)bx(.12,2.2,3.6,GLASS,x-(x>0?.42:-.42),3.6,z,false);sol(x,34.75,.4,29.75)};lado(-(Wh-.4));lado(Wh-.4);
+ bx(2*Wh-1,.3,.3,mat(0x9d978b),0,.15,61.8);sol(0,61.8,Wh-.5,.2);
+ bx(2*Wh-4,8,20,mat(C.cor),0,4,74);bx(2*Wh-3.4,.7,20.6,mat(C.faixa),0,8.3,74);bx(2*Wh-10,5,.1,GLASS,0,3.2,63.94,false);sol(0,74,Wh-2,10);
  sign('TERMINAL DE PASSAGEIROS',22,1.8,X0,6.4,Zn+63.6,Math.PI,corF,'#ffffff',g);
- pl(52,6,piso,0,.03,87);for(let k=0;k<5;k++){const x=-20+k*10,col=mat(C.taxi);bx(1.8,1.2,4.2,col,x,.85,93);bx(1.6,.6,2.2,mat(0x2a3440),x,1.7,93.2,false);sol(x,93,.9,2.1)}
- for(const zz of [104,116])for(let k=0;k<14;k++){const x=-24+k*3.6;pl(.12,5,faixa,x-1.8,.034,zz);if(WR()<.7){const r=WR();carroEst(X0+x,.02,Zn+zz,0,r);sol(x,zz,.9,2.1)}}
- for(let k=0;k<6;k++)arvore(X0-24+k*9.6,Zn+123,'arv',.8);
+ pl(2*Wh-4,6,piso,0,.03,87);for(let k=0;k<Math.round(Wh/6);k++){const x=-Wh+8+k*10,col=mat(C.taxi);bx(1.8,1.2,4.2,col,x,.85,93);bx(1.6,.6,2.2,mat(0x2a3440),x,1.7,93.2,false);sol(x,93,.9,2.1)}
+ for(const zz of [104,116])for(let k=0;k<Math.floor((2*Wh-8)/3.6);k++){const x=-Wh+4+k*3.6;pl(.12,5,faixa,x-1.8,.034,zz);if(WR()<.7){const r=WR();carroEst(X0+x,.02,Zn+zz,0,r);sol(x,zz,.9,2.1)}}
+ for(let k=0;k<Math.round(Wh/4.7);k++)arvore(X0-Wh+4+k*9.6,Zn+123,'arv',.8);
  try{rodovDetalhes(c,X0+8,Zn-20,44,62,62,67,C,g,SUB)}catch(e){console.warn('rodoviária detalhes',e)}try{fielRod(c,g,X0+8,Zn-20,44,62,62,67,st)}catch(e){console.warn('rodoviária fiel',e)}
  st._ex=[];STATIONS.push(st);c.est_i=STATIONS.length-1;RODC.push(st);return st}
 
@@ -2534,28 +2539,32 @@ function vgModelo(a){const v=a.v;if(v.poolDe&&v.poolDe===a.mid){a.pronto=1;try{v
  aiLeve(a.mid).then(M=>{if(VIAG.includes(a)&&v.g)try{applyGLB(v,M,def);a.pronto=1;try{frotaPintar(a)}catch(e){}vgCarreta(a)}catch(e){}}).catch(()=>{MOD_FALHA.add(a.mid);if(VIAG.includes(a)){vgTira(a);vgTiraCarreta(a)}})}
 /* ---------- montagem das viagens ---------- */
 /* 212: caminhos dos NPCs na rodoviária no formato da planta (quadro local: x -28..28, z 0..126; pista de mão única no sentido horário) */
-const RDV_ENT=[[-21.4,-9],[-21.4,-1],[-21.2,4.2]];
-const RDV_VOLTA=[[-16,56],[-20,55.2],[-23.4,52],[-24.4,46],[-24.4,20],[-23.4,14.4],[-20,10.8],[-16,10],[-4,10],[8,10],[14,10],[18,8.8],[20.6,5.8],[21.4,2],[21.4,-1],[21.4,-9]];
-function rdvSaida(x0){/* do ponto x0 na pista do sul (indo para oeste) até a rua, pela saída */return RDV_VOLTA.filter(p=>p[1]<50||p[0]<x0-3)}
+/* caminhos (quadro local) a partir dos parâmetros de cada rodoviária (normal ou grande) */
+const rdvEnt=rp=>[[rp.ent,-9],[rp.ent,-1],[rp.ent+.2,4.2]];
+function rdvVolta(rp){const L=rp.laneE,sx=rp.sai;return[[-rp.hx+4,56],[-(L-4.4),55.2],[-(L-1),52],[-L,46],[-L,20],[-(L-1),14.4],[-(L-4.4),10.8],[-(L-8.4),10],[sx-7.4,10],[sx-3.4,8.8],[sx-.8,5.8],[sx,2],[sx,-1],[sx,-9]]}
+function rdvSaida(x0,rp){/* do ponto x0 na pista do sul (indo para oeste) até a rua, pela saída */rp=rp||rdvMk(false);return rdvVolta(rp).filter(p=>p[1]<50||p[0]<x0-3)}
+function rdvSaiNorte(nx,rp){/* da pista do norte (indo para leste, depois de nx) até a rua */const sx=rp.sai;return[[sx-7.4,10],[sx-3.4,8.8],[sx-.8,5.8],[sx,2],[sx,-1],[sx,-9]].filter(p=>p[0]>=nx)}
 function vgSaidaRod(st,bi,zc,v){// sai da baia de ré, segue a pista de mão única e passa pela cancela de saída
- const W=(x,z)=>vgRodW(st,x,z),b=rdvBaias()[bi],s=RDV.S,nz=v?narizV(v):6.4,C=[b.nx-b.d[0]*nz,b.nz-b.d[1]*nz];
- if(b.tipo==='d'){const r1=[C[0]-b.d[0]*8,C[1]-b.d[1]*8];const fw=[r1,[b.nx-6.5,10.4],[b.nx-1,10],[14,10],[18,8.8],[20.6,5.8],[21.4,2],[21.4,-1],[21.4,-9]].filter((p,k)=>k<3||p[0]>=b.nx);
-  return[vgPerna([W(...C),W(C[0]-b.d[0]*4,C[1]-b.d[1]*4),W(...r1)],{re:1,vmax:2.2}),vgPerna(fw.map(p=>W(...p)),{vmax:4.5,cancela:1})]}
- const r1=[C[0]-b.d[0]*8,C[1]-b.d[1]*8];
- return[vgPerna([W(...C),W(C[0]-b.d[0]*4,C[1]-b.d[1]*4),W(...r1)],{re:1,vmax:2.2}),vgPerna([r1,[b.nx+6.5,55.6],[b.nx+1,56],...rdvSaida(b.nx)].map(p=>W(...p)),{vmax:4.5,cancela:1})]}
+ const rp=rdvP(st),W=(x,z)=>vgRodW(st,x,z),b=rdvBaias(rp)[bi],nz=v?narizV(v):6.4,C=[b.nx-b.d[0]*nz,b.nz-b.d[1]*nz],r1=[C[0]-b.d[0]*8,C[1]-b.d[1]*8];
+ const re=vgPerna([W(...C),W(C[0]-b.d[0]*4,C[1]-b.d[1]*4),W(...r1)],{re:1,vmax:2.2});
+ if(b.tipo==='d')return[re,vgPerna([r1,[b.nx-6.5,10.4],[b.nx-1,10],...rdvSaiNorte(b.nx+2,rp)].map(p=>W(...p)),{vmax:4.5,cancela:1})];
+ return[re,vgPerna([r1,[b.nx+6.5,55.6],[b.nx+1,56],...rdvSaida(b.nx,rp)].map(p=>W(...p)),{vmax:4.5,cancela:1})]}
 function vgChegadaRod(st,de){// entra pela cancela (noroeste), desembarca numa vaga do lado norte e depois segue para o embarque
- const W=(x,z)=>vgRodW(st,x,z),RB=rdvBaias(),ops=[1,2,3,4].filter(i=>st.desemb.has(i)),livre=ops.filter(i=>!st.occ[i]&&bayFree(st,i)),di=(livre.length?livre:ops)[((livre.length?livre:ops).length*Math.random())|0],b=RB[di];
- const nz=6.4,C=[b.nx-b.d[0]*nz,b.nz-b.d[1]*nz],P=[...RDV_ENT];for(let x=-16;x<b.nx-12;x+=4)P.push([x,10]);P.push([C[0]-b.d[0]*7,C[1]-b.d[1]*7],[C[0]-b.d[0]*3.5,C[1]-b.d[1]*3.5],C);
- const L=[vgPerna(vgRota(de,W(-21.4,-9)),{vmax:22}),vgPerna(P.map(p=>W(...p)),{vmax:4,cancela:1,baia:[st,di],para:22+Math.random()*16,acao:'desemb'})];
+ const rp=rdvP(st),W=(x,z)=>vgRodW(st,x,z),RB=rdvBaias(rp),ops=[];for(let i=1;i<rp.n;i++)if(st.desemb.has(i))ops.push(i);
+ const livre=ops.filter(i=>!st.occ[i]&&bayFree(st,i)),Lq=livre.length?livre:ops,di=Lq[(Lq.length*Math.random())|0],b=RB[di];
+ const nz=6.4,C=[b.nx-b.d[0]*nz,b.nz-b.d[1]*nz],P=rdvEnt(rp);for(let x=-(rp.laneE-8.4);x<b.nx-12;x+=4)P.push([x,10]);P.push([C[0]-b.d[0]*7,C[1]-b.d[1]*7],[C[0]-b.d[0]*3.5,C[1]-b.d[1]*3.5],C);
+ const L=[vgPerna(vgRota(de,W(rp.ent,-9)),{vmax:22}),vgPerna(P.map(p=>W(...p)),{vmax:4,cancela:1,baia:[st,di],para:22+Math.random()*16,acao:'desemb'})];
  L.push({tipo:'embarque',st,dz:di});return L}
 const vgZc=v=>Math.max(70.5,67+GUIA_FOLGA+narizV(v));
-function vgEmbarque(st,di,v){const W=(x,z)=>vgRodW(st,x,z),RB=rdvBaias(),bd=RB[di]||RB[1],nzv=narizV(v),Cd=[bd.nx-bd.d[0]*6.4,bd.nz-bd.d[1]*6.4],r1=[Cd[0]-bd.d[0]*8,Cd[1]-bd.d[1]*8];
+function vgEmbarque(st,di,v){const rp=rdvP(st),W=(x,z)=>vgRodW(st,x,z),RB=rdvBaias(rp),bd=RB[di]||RB[1],nzv=narizV(v),Cd=[bd.nx-bd.d[0]*6.4,bd.nz-bd.d[1]*6.4],r1=[Cd[0]-bd.d[0]*8,Cd[1]-bd.d[1]*8],L=rp.laneE,sx=rp.sai;
  const re=vgPerna([W(...Cd),W(Cd[0]-bd.d[0]*4,Cd[1]-bd.d[1]*4),W(...r1)],{re:1,vmax:2.2});
- const leste=[r1,[bd.nx-6.5,10.4],[bd.nx-1,10],[14,10],[18,10.4],[21.6,12.6],[23.8,16],[24.4,22],[24.4,46],[23.4,52],[20,55.4]].filter((p,k)=>k<3||k>=4||p[0]>bd.nx);
- const livres=[5,6,7,8].filter(i=>!st.desemb.has(i)&&!st.occ[i]&&bayFree(st,i));
- if(!livres.length){/* sem vaga de embarque: espera no "Aguarde" e depois sai */const ag=RDV.ag[(Math.random()*RDV.ag.length)|0];
-  return[re,vgPerna([...leste,[ag[0]+6,58.4],[ag[0]+3,59.1],[ag[0],59.3]].map(p=>W(...p)),{vmax:3.8,para:15+Math.random()*15}),vgPerna([[ag[0],59.3],[ag[0]-5,58.8],[ag[0]-9,57],...rdvSaida(ag[0]-9)].map(p=>W(...p)),{vmax:4.5,cancela:1}),{tipo:'nova'}]}
- const bi=livres[(Math.random()*livres.length)|0],b=RB[bi],C=[b.nx-b.d[0]*nzv,b.nz-b.d[1]*nzv],P=[...leste];for(let x=16;x>b.nx+12;x-=4)P.push([x,56]);P.push([C[0]-b.d[0]*7,C[1]-b.d[1]*7],[C[0]-b.d[0]*3.5,C[1]-b.d[1]*3.5],C);
+ const ini=[r1,[bd.nx-6.5,10.4],[bd.nx-1,10]],lesteN=[[sx-7.4,10],[sx-3.4,10.4]].filter(p=>p[0]>bd.nx+1),desce=[[L-2.8,12.6],[L-.6,16],[L,22],[L,46],[L-1,52],[L-4.4,55.4]];
+ const livres=[];for(let i=rp.n;i<2*rp.n-1;i++)if(!st.desemb.has(i)&&!st.occ[i]&&bayFree(st,i))livres.push(i);
+ if(!livres.length){/* sem vaga de embarque: espera no "Aguarde" e depois sai */const ag=rp.ag[(Math.random()*rp.ag.length)|0];
+  if(rp.big){/* grande: Aguarde na lateral leste */return[re,vgPerna([...ini,...lesteN,[L-2,12.6],[L+2,17],[ag[0],ag[1]-6],[ag[0],ag[1]]].map(p=>W(...p)),{vmax:3.8,para:15+Math.random()*15}),
+   vgPerna([[ag[0],ag[1]],[ag[0],ag[1]+6],[L+1.5,46],[L-1,52],[L-4.4,55.4],...rdvSaida(L-4.4,rp)].map(p=>W(...p)),{vmax:4.5,cancela:1}),{tipo:'nova'}]}
+  return[re,vgPerna([...ini,...lesteN,...desce,[ag[0]+6,58.4],[ag[0]+3,59.1],[ag[0],59.3]].map(p=>W(...p)),{vmax:3.8,para:15+Math.random()*15}),vgPerna([[ag[0],59.3],[ag[0]-5,58.8],[ag[0]-9,57],...rdvSaida(ag[0]-9,rp)].map(p=>W(...p)),{vmax:4.5,cancela:1}),{tipo:'nova'}]}
+ const bi=livres[(Math.random()*livres.length)|0],b=RB[bi],C=[b.nx-b.d[0]*nzv,b.nz-b.d[1]*nzv],P=[...ini,...lesteN,...desce];for(let x=L-8.4;x>b.nx+12;x-=4)P.push([x,56]);P.push([C[0]-b.d[0]*7,C[1]-b.d[1]*7],[C[0]-b.d[0]*3.5,C[1]-b.d[1]*3.5],C);
  return[re,vgPerna(P.map(p=>W(...p)),{vmax:3.8,baia:[st,bi],para:30+Math.random()*30,acao:'embarq',dz:di}),...vgSaidaRod(st,bi,0,v).map((q,k)=>k?q:Object.assign(q,{solta:[st,bi]})),{tipo:'nova'}]}
 /* NPCs: quem sai do Rio para São Paulo vai primeiro a Macaé e de Macaé segue para São Paulo */
 const vgCidId=c=>c==null||c<0?'sp':(CIT[c]&&CIT[c].id);
@@ -2564,7 +2573,7 @@ function vgDestFiltro(a,o,d,L){const oi=vgCidId(o.cid),di=vgCidId(d.cid);
  if(oi==='rj'&&!VG_LESTE.has(di)){const m=L.find(x=>vgCidId(x.cid)==='mc');if(m){a.depois=di;return m}}
  if(oi==='mc'&&a.depois){const alvo=a.depois;a.depois=null;const x=L.find(x=>vgCidId(x.cid)===alvo);if(x)return x}return d}
 function vgViagemBus(a){const rods=vgRods(),st=a.st,dst=rods.filter(s=>s!==st);const d=vgDestFiltro(a,st,dst[(Math.random()*dst.length)|0],dst);a.dst=d;
- return vgChegadaRod(d,vgRodW(st,21.4,-9))}
+ return vgChegadaRod(d,vgRodW(st,rdvP(st).sai,-9))}
 function vgViagemCam(a){const lotes=vgLotes(),o=a.lote,op=lotes.filter(l=>l.cid!==o.cid),d=vgDestFiltro(a,o,op[(Math.random()*op.length)|0]||lotes[0],op),sd=(Math.random()*d.slots.length)|0;a.dst=d;
  const so=a.slot,s0=o.slots[so],h0=s0.h,f0=fwd(h0),p0=[s0.x,s0.z],p1=[s0.x+f0.x*10,s0.z+f0.z*10],p2=[s0.x+f0.x*15,s0.z+f0.z*15];
  const s1=d.slots[sd],h1=s1.h,f1=fwd(h1),q0=[s1.x+f1.x*15,s1.z+f1.z*15],q1=[s1.x+f1.x*8,s1.z+f1.z*8],q2=[s1.x,s1.z];
@@ -2807,7 +2816,7 @@ CIT.forEach(cidade);try{obrasB()}catch(e){console.warn('obras',e)}
 /* marcações de pista: faixa central amarela (tracejada e dupla perto do cruzamento), bordas brancas, faixa de pedestre e linha de parada */
 const MARKM=offM(PH({vertexColors:true}),-4);
 function marcarGrade(cx,cz,pos,a,b,W,par){const B=MBk(),Y=0xe8b82a,Wt=0xf1efe6,hw=W/2;
- const q=(x,z,sx,sz,c)=>mbAdd(B,UPL,x,0,z,0,c,sx,1,sz);
+ const q=(x,z,sx,sz,c)=>{if(naRodR(x,z,-1.5))return;mbAdd(B,UPL,x,0,z,0,c,sx,1,sz)};/* dentro da rodoviária não tem pintura de rua */
  for(const r of pos)for(const ax of [0,1]){
   const P=(u,v,su,sv,c)=>ax?q(cx+r+v,cz+u,sv,su,c):q(cx+u,cz+r+v,su,sv,c); // u = ao longo da rua, v = transversal
   const cut=[a-50,...pos,b+50];
@@ -4478,7 +4487,13 @@ function suavizaNormais(M,zonas){let z0=1e9,z1=-1e9;for(const n of M.nodes){cons
 let VIDRO_BUS=null;function vidroNo(M){const ns=M.nodes.filter(n=>n.name==='vidro'||/~vidro$/.test(n.name));if(!ns.length)return;
  if(!VIDRO_BUS)VIDRO_BUS=new THREE.MeshPhongMaterial({color:0x10151a,specular:0x8a8f96,shininess:110,transparent:true,opacity:.7,side:THREE.DoubleSide,envMap:metalEnv(),combine:THREE.AddOperation,reflectivity:.08,name:'vidro'});
  let mi=M.mats.indexOf(VIDRO_BUS);if(mi<0){M.mats.push(VIDRO_BUS);mi=M.mats.length-1}for(const n of ns)for(const p of n.prims)p.mi=mi}
-function modConserta(id,M){const k=String(id).replace(/_leve$/,''),F=CONSERTA[k];if(M.consertado)return;M.consertado=true;{const dv=busDef(k);if(dv&&dv.prof&&dv.prof.vidroNo)try{vidroNo(M)}catch(e){console.warn('vidro',e)}}{const df=busDef(k);if(df&&df.prof&&df.prof.exclusivo){if(PORTAS_CFG[k]&&k===String(id))try{const cf=PORTAS_CFG[k];if(cf.some(c=>c.atravessa))for(const c of cf)portasCortar(M,[c]);else portasCortar(M,cf)}catch(e){console.warn('portas',id,e)}return}}if(NORMAIS_SUAVES[k])try{suavizaNormais(M,NORMAIS_SUAVES[k])}catch(e){console.warn('normais',e)}if(F&&!(PORTAS_CFG[k]&&k==='urbano_torino_b10m'))try{F(M)}catch(e){console.warn('conserta',id,e)}if((PORTAS_CFG[k]||vidrosDe(k))&&k===String(id))try{M.__vidExtra=vidrosDe(k)||[];portasCortar(M,PORTAS_CFG[k]||[{t:'nada'}])}catch(e){console.warn('portas',id,e)}}
+/* 213: vidro fumê — de longe escuro (quase não se vê dentro), clareia quando a câmera chega a uns 2–3 m */
+const FUME_RE=/vidr|glass|janel|window|parab/i,FUME_NAO=/farol|lantern|painel|pintura|lampada|seta|luz/i;
+function fumeInject(sh){sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vFumeD;').replace('#include <project_vertex>','#include <project_vertex>\nvFumeD=-mvPosition.z;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vFumeD;').replace('#include <dithering_fragment>','#include <dithering_fragment>\n{float fk=smoothstep(2.2,7.,vFumeD);gl_FragColor.rgb=mix(gl_FragColor.rgb,gl_FragColor.rgb*.32,fk*.7);gl_FragColor.a=mix(min(gl_FragColor.a,.42),max(gl_FragColor.a,.93),fk);}')}
+function fumeMats(M){for(const m of M.mats||[]){if(!m||m.userData&&m.userData.fume||m.isShaderMaterial)continue;const n=m.name||'';if(!FUME_RE.test(n)||FUME_NAO.test(n))continue;
+ m.userData=m.userData||{};m.userData.fume=1;m.transparent=true;m.depthWrite=false;m.onBeforeCompile=fumeInject;m.customProgramCacheKey=()=>'fume1';m.needsUpdate=true}}
+function modConserta(id,M){const k=String(id).replace(/_leve$/,''),F=CONSERTA[k];if(M.consertado)return;M.consertado=true;{const dv=busDef(k);if(dv&&dv.prof&&dv.prof.vidroNo)try{vidroNo(M)}catch(e){console.warn('vidro',e)}}try{fumeMats(M)}catch(e){console.warn('fumê',e)}{const df=busDef(k);if(df&&df.prof&&df.prof.exclusivo){if(PORTAS_CFG[k]&&k===String(id))try{const cf=PORTAS_CFG[k];if(cf.some(c=>c.atravessa))for(const c of cf)portasCortar(M,[c]);else portasCortar(M,cf)}catch(e){console.warn('portas',id,e)}return}}if(NORMAIS_SUAVES[k])try{suavizaNormais(M,NORMAIS_SUAVES[k])}catch(e){console.warn('normais',e)}if(F&&!(PORTAS_CFG[k]&&k==='urbano_torino_b10m'))try{F(M)}catch(e){console.warn('conserta',id,e)}if((PORTAS_CFG[k]||vidrosDe(k))&&k===String(id))try{M.__vidExtra=vidrosDe(k)||[];portasCortar(M,PORTAS_CFG[k]||[{t:'nada'}])}catch(e){console.warn('portas',id,e)}}
 function portasFolha(M,C){const N0=M.nodes.find(n=>n.name==='carroceria')||M.nodes[0],t0=N0.t||[0,0,0];
  for(const F of C.folhas){const cru=[];let len=0;
   for(const p of N0.prims){const mt=M.mats[p.mi];if(mt&&C.sem.includes(mt.name))continue;const g=p.g,P=g.attributes.position,Nm=g.attributes.normal,U=g.attributes.uv,I=g.index,nt=(I?I.count:P.count)/3;
@@ -6005,7 +6020,7 @@ function embPrende(v){embSolta(v);const L=[];v.glbRoot.traverse(o=>{if(!o.isMesh
   const c=m.clone();c.name=n;c.userData=Object.assign({},m.userData,{emb:1});c.onBeforeCompile=sh=>{Object.assign(sh.uniforms,EMBU);
    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vEmbP;varying vec3 vEmbN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvEmbP=position;vEmbN=normal;');
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vEmbP;varying vec3 vEmbN;\n'+EMB_GLSL).replace('#include <dithering_fragment>','#include <dithering_fragment>\n{vec3 an=abs(vEmbN);float lado=step(an.z,an.x+.15),fr=(1.-lado)*step(0.,vEmbN.z),fo=fr>.5?uEP:uEF,de=uED*(fr>.5?.3:1.);gl_FragColor=embMix(gl_FragColor,lado>.5?vEmbP.zy:vEmbP.xy,fo,de,40.);}')};
-  c.customProgramCacheKey=()=>'emb1';L.push([o,m]);o.material=c});v._emb=L;v._embRoot=v.glbRoot;EMB.v=v}
+  const fu=!!(m.userData&&m.userData.fume);if(fu){const ob=c.onBeforeCompile;c.onBeforeCompile=sh=>{fumeInject(sh);ob(sh)}}c.customProgramCacheKey=()=>fu?'emb1f':'emb1';L.push([o,m]);o.material=c});v._emb=L;v._embRoot=v.glbRoot;EMB.v=v}
 function embSolta(v){if(!v||!v._emb)return;for(const [o,m] of v._emb){try{if(o.material&&o.material.userData&&o.material.userData.emb){o.material.dispose();o.material=m}}catch(e){}}v._emb=null;v._embRoot=null;if(EMB.v===v)EMB.v=null}
 function embUpd(dt){const v=G.active,h=G.time==null?12:G.time,mad=h>=3&&h<8?.65:h<3||h>=20?.4:.12,chove=(G.rain||0)>.02;
  EMB.wetR=Math.max(EMB.wetR-dt/240,chove?1:0);const umid=Math.max(Math.min(1,(G.rain||0)*1.6),EMB.wetR*.8,mad),ar=!!AR.on,mov=(a,b,su,de)=>b>a?Math.min(b,a+dt/su):Math.max(b,a-dt/de);
@@ -8682,7 +8697,7 @@ function startGame(){try{musFade(1.5)}catch(e){}if(NET.on&&!NET.pronto)return;if
 $('play').onclick=()=>{telaCheia();if(!CARG.ok){CARG.quer=true;$('play').textContent='Começa assim que carregar…';return}startGame()};
 addEventListener('pointerdown',()=>{try{if(TOUCH&&!document.fullscreenElement)telaCheia()}catch(e){}try{if(MUS.el&&MUS.el.paused&&!MUS.fim&&MUS.el.src){if(AC&&AC.state==='suspended')AC.resume();MUS.el.play().catch(()=>{})}}catch(e){}},{capture:true});
 function telaCheia(){if(!TOUCH)return;try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&!matchMedia('(display-mode: fullscreen)').matches)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}$('oAdm').onclick=()=>abrirAdm();netIniciar();
-let toastT=null;function toast(m,ms=2000){const e=$('toast');e.textContent=m;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,ms)}
+let toastT=null;function toast(m,ms=2000){const e=$('toast');/* 213: pequeno e logo abaixo da faixa do trabalho, sem tapar a pista */try{const j=$('job'),r=j&&j.offsetParent!==null?j.getBoundingClientRect():null;e.style.top=Math.round((r&&r.height?r.bottom:8)+6)+'px'}catch(er){}if(e.textContent===m&&+e.style.opacity===1){clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,ms);return}e.textContent=m;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,ms)}
 const clock=()=>{const h=Math.floor(G.time),m=Math.floor((G.time-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
 function save(){netEstado();try{localStorage.setItem('rotabrasil',JSON.stringify({money:Math.round(G.money),v:PV.map(v=>({fuel:v.fuel,eng:v.eng,tires:v.tires,brakes:v.brakes,body:v.body}))}))}catch(e){}}
 setInterval(save,15000);

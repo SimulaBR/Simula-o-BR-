@@ -603,3 +603,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - "Aguarde": nas laterais não cabe um ônibus esperando e outro passando, então as vagas de espera ficam na beira de fora da pista do sul.
 - NPCs: entram pela cancela, desembarcam no lado norte, seguem a mão única até o embarque (ou esperam no Aguarde) e saem pela cancela de saída.
 - Pendente (213): São Paulo maior com duas ilhas; Rio e Brasília maiores que as outras.
+
+## Atualização 213 (19/12)
+- Avisos (ex.: "Combustível acabando") menores, mais transparentes e logo abaixo da faixa do trabalho no topo; aviso repetido não pisca de novo.
+- Vidro fumê nos ônibus: de longe escuro (quase não se vê dentro); a uns 2–3 m da câmera clareia e dá para ver através. Funciona junto com o embaçado do ar.
+- Rio (Novo Rio) e Brasília (Plano Piloto) maiores: ocupam 2×2 quarteirões, ilha de 100 m com 12 vagas de desembarque e 12 de embarque, "Aguarde" nas laterais (como na planta) e alas do prédio dos dois lados.
+- Dentro das rodoviárias não aparece mais a pintura das ruas da cidade (faixas e faixas de pedestre).
+- Pendente (214): São Paulo (Tietê) maior com duas ilhas.
