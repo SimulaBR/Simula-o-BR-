@@ -543,3 +543,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Botão "📥 Baixar APK (Android)" ao lado de "Instalar no celular": aparece só no Android, fora do app, e só se existir `app/SimulaBr.apk` no site.
 - O service worker não guarda cópia do APK (baixa direto).
 - Para publicar o APK: gere no PWABuilder, renomeie para `SimulaBr.apk` e ponha na pasta `app/`.
+
+## Atualização 204 — Optimus, setas, rodoviária, chuva na cabine e luz à noite (19/12)
+- 4 ônibus novos: Optimus 1052 (2 eixos), Optimus 1202 (2 eixos), Optimus LD 1500 (4 eixos) e Optimus DD (4 eixos), com versão leve. Pneus do jogo por cima (sobra do pneu do modelo some), faróis, lanternas, ré, freio alto e setas pelas peças do arquivo. No online aparecem depois de liberar no painel admin (beta/público).
+- Setas: o lado agora vem da posição real da peça. Corrige as setas laterais trocadas no Busscar 3 eixos, Irizar i6, Audace 1050 e Paradiso G6 DD.
+- Rodoviária: o círculo verde vale quando estiver debaixo do ônibus, em qualquer parte dele; a baia (embarque/desembarque) é medida pelo meio da carroceria (nos modelos novos a origem fica no eixo de trás e o jogo achava que você estava fora).
+- Placas de velocidade, marcos de km, placas laterais e sinais não vão mais em cima de ponte (pista elevada ou ponte de rio) — tirava a placa do meio da mureta.
+- Gotas no para-brisa da cabine aparecem à noite (refletem a luz da rua).
+- Noite: manchas de luz dos postes mais fortes e por cima do asfalto; luz nas baias e no pátio das rodoviárias e no pátio das empresas; 3 luzes reais perto da câmera no gráfico baixo (antes 2).
