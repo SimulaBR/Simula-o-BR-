@@ -594,3 +594,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Pontes e viadutos: altura da pista suavizada pela distância (os pontos da pista tinham degraus pequenos): subida e descida contínuas, sem tremer. Aceleração vertical nas alças caiu de ~6–10 m/s² para <1 m/s².
 - Camadas de altura: o veículo só passa para outra pista elevada quando está dentro dela; no chão de uma alça, o chão vale como camada. Antes, nas saídas em trombeta, o ônibus "subia" na alça vizinha e despencava (tranco/batida).
 - Baia: o ajuste automático que puxava e girava o ônibus parado foi desligado.
+
+## Atualização 212 (19/12)
+- Rodoviárias das cidades (12: Campinas, Ribeirão Preto, Uberlândia, Goiânia, BH, Macaé, Vitória, Santos, Curitiba, Niterói, Rio e Brasília) no formato da planta:
+  ilha central = prédio principal com baias em dente de serra (norte: desembarque preferencial D1–D5; sul: embarque preferencial 1–5),
+  pista de mão única em volta (sentido horário), muro na frente, entrada única com cancela (noroeste) e saída única com cancela (nordeste).
+  As cancelas só abrem no sentido delas (braço baixado bloqueia). Prédios da rodoviária nas laterais e no fundo (terminal de passageiros, táxi, estacionamento).
+- "Aguarde": nas laterais não cabe um ônibus esperando e outro passando, então as vagas de espera ficam na beira de fora da pista do sul.
+- NPCs: entram pela cancela, desembarcam no lado norte, seguem a mão única até o embarque (ou esperam no Aguarde) e saem pela cancela de saída.
+- Pendente (213): São Paulo maior com duas ilhas; Rio e Brasília maiores que as outras.
