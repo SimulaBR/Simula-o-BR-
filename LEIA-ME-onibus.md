@@ -565,3 +565,7 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Raios caem dentro da tempestade em lugares aleatórios, perto ou longe: perto o céu e o chão piscam forte e o raio aparece; longe só o clarão nas nuvens. O trovão chega depois, pela distância (sons/trovao_perto_1..3.mp3 e trovao_longe_1..5.mp3, recortados dos arquivos enviados; mais abafado na cabine).
 - Trovão perto faz o celular tremer (menos dentro da cabine) — funciona no Android; o iPhone não deixa site vibrar.
 - Com chuva, o céu fica cinza junto com a neblina.
+
+## Atualização 207 — Optimus: lanternas e pneu antigo (19/12)
+- Optimus: brilho das lanternas, piscas e faróis colocado em cima das peças de verdade (antes ficava mais baixo e para dentro); lanterna com o farol aceso mais forte (vale para todos os modelos com lanterna separada).
+- Optimus: o pneu antigo do modelo sai por inteiro (a parte de cima aparecia no vão da roda quando a carroceria balança ao frear ou arrancar). Só nos Optimus — no Busscar 3 eixos esse corte comia o arco da lataria.
