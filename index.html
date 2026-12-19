@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 208 · 19/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 209 · 19/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-19e';
+const VERSAO='2026-12-19f';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1043,6 +1043,8 @@ function texPlaca(L,bw,bh,bg){const W=1024,H=Math.max(160,Math.round(W*bh/bw)),c
  L.forEach((x,i)=>g.fillText(x,W/2,H*(i+1)/(L.length+1)+2));const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
 let PLACA_OK=true;const PLACA_FILA=[];
 function placa(r,sv,txt,sentido=1,cor='#1b6e3a'){if(r.pts&&!r.altA&&r.elev!==false&&!PLACA_OK){PLACA_FILA.push([r,sv,txt,sentido,cor]);return}
+ /* nunca em cima/encostada em ponte ou viaduto: recua até um trecho livre antes dele; fora da estrada (início/fim) não põe */
+ if(r.L&&(sv<20||sv>r.L-20))return;if(r.pts){let k=0;while(k<=15&&emPonte(r,sv-sentido*20*k))k++;if(k>15)return;sv-=sentido*20*k;if(sv<20||sv>r.L-20)return}
  const y0=(()=>{try{return altS(r,Math.max(5,Math.min(r.L-5,sv)))||0}catch(e){return 0}})();const p=noPonto(r,Math.max(5,Math.min(r.L-5,sv))),t={x:p.t.x*sentido,z:p.t.z*sentido},h=Math.atan2(t.x,t.z),rx=-Math.cos(h),rz=Math.sin(h),ry=Math.atan2(-t.x,-t.z);
  const L=linhasPlaca(txt),lg=Math.max(...L.map(x=>x.length)),q=chunk(p.x,p.z).g,cinza=mat(0x8f969c);
  if(L.length>1||lg>20){// pórtico: postes fora da pista, viga alta, placa com texto nos dois lados
@@ -1277,7 +1279,7 @@ const ACESSOS=[...POSTOS_R.map(([ri,sv,ld])=>[ri,sv,ld,32,28]),...PARADAS_R.map(
 let _LOTE=null;const pertoLote=(x,z)=>{if(!_LOTE){_LOTE=[];for(const c of CIT)if(c.rota){try{const f=aoLado(c.rota,c.rota.L-150,-1);_LOTE.push({x:f.x,z:f.z})}catch(e){}}}let L=_LOTE;try{L=L.concat(FUEL,SHOP)}catch(e){}return L.some(f=>f&&Math.hypot(f.x-x,f.z-z)<62)};
 const pertoAcesso=(x,z)=>ACESSOS.some(([ri,sv,ld,m,t])=>{const q=noPonto(RT[ri],sv);return Math.hypot(q.x-x,q.z-z)<m+t+6});
 /* guard-rail no lado de fora das curvas */
-{const MB2=new Map();for(const r of RT){if(r.alca||r.meio)continue;for(let sv=40;sv<r.L-40;sv+=4){const p=noPonto(r,sv),a=p.t,b=noPonto(r,Math.min(r.L,sv+30)).t,cr=a.x*b.z-a.z*b.x;if(Math.abs(cr)<.06||altS(r,sv)>.1||pertoAcesso(p.x,p.z)||pertoLote(p.x,p.z))continue;
+{const MB2=new Map();for(const r of RT){if(r.alca||r.meio)continue;for(let sv=40;sv<r.L-40;sv+=4){const p=noPonto(r,sv),a=p.t,b=noPonto(r,Math.min(r.L,sv+30)).t,cr=a.x*b.z-a.z*b.x;if(Math.abs(cr)<.06||altS(r,sv)>.1||pertoAcesso(p.x,p.z)||pertoLote(p.x,p.z)||terraPtsPre().some(T=>Math.hypot(T.ini[0]-p.x,T.ini[1]-p.z)<40))continue;
   const ox=cr>0?a.z:-a.z,oz=cr>0?-a.x:a.x,d=r.w/2+1.4,x=p.x+ox*d,z=p.z+oz*d,h=Math.atan2(a.x,a.z);if(sobreEstrada(x,z,r,4))continue;const c=chunk(x,z);let B=MB2.get(c);if(!B){B=MBk();MB2.set(c,B)}
   mbAdd(B,UB,x,.37,z,h,0x6d6f72,.14,.74,.14);mbAdd(B,UB,x+ox*.1,.6,z+oz*.1,h,0xb9bec4,.06,.32,4.15);solidR(x,z,.12,2.08,h)}}
  for(const [c,B] of MB2)mbMesh(B,CMAT,c.g)}
@@ -1491,7 +1493,12 @@ function grafoRotas(){const no=r=>[r.de||(r.alca||r.ponte||r.dest?null:'SP'),r.a
  for(const r of RT){const [a,b]=no(r);if(!a||!b)continue;(E[a]=E[a]||[]).push([b,r.L,r]);(E[b]=E[b]||[]).push([a,r.L,r])}
  const dist=(o,proib)=>{const D={[o]:0},Q=[o];while(Q.length){const u=Q.shift();for(const [v,L,r] of E[u]||[]){if(r===proib||D[v]!==undefined)continue;D[v]=D[u]+L;Q.push(v)}}return D};return{no,dist}}
 const PLD=[];/* trecho de ponte (pista elevada ou ponte sobre rio): ali o acostamento é a mureta de concreto, então não vai placa nem poste */
-function emPonte(r,sv){try{if(r.rioX&&Math.abs(sv-r.rioX.sv)<r.rioX.W/2+12+(r.rioX.ramp||0)+15)return true;if(!r.serra&&Math.abs(altS(r,sv))>.25)return true}catch(e){}return false}
+/* pontos de pista elevada (pontes, viadutos, alças) de TODAS as estradas: placa nenhuma pode ficar dentro ou encostada nelas */
+var ELEVG=null,ELEVK='';function elevGrade(){if(typeof ELEV==='undefined')return new Map();const k=ROADS.length+'/'+ELEV.length;if(ELEVG&&ELEVK===k)return ELEVG;ELEVK=k;ELEVG=new Map();
+ for(const q of ROADS){if(!q.pts||!q.altA)continue;for(let i=0;i<q.pts.length;i++){const a=q.altA[i]||0;if(a<.8)continue;const p=q.pts[i],c=Math.floor(p[0]/30)+','+Math.floor(p[1]/30);let L=ELEVG.get(c);if(!L)ELEVG.set(c,L=[]);L.push([p[0],p[1],q.w/2,q,a])}}return ELEVG}
+function pertoElevado(r,x,z,y0,m){const G2=elevGrade(),cx=Math.floor(x/30),cz=Math.floor(z/30);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=G2.get((cx+i)+','+(cz+j));if(!L)continue;for(const e of L){if(e[3]===r||e[4]<y0+.8)continue;if(Math.hypot(e[0]-x,e[1]-z)<e[2]+m)return true}}return false}
+function emPonte(r,sv){try{if(r.rioX&&Math.abs(sv-r.rioX.sv)<r.rioX.W/2+12+(r.rioX.ramp||0)+15)return true;if(!r.serra&&Math.abs(altS(r,sv))>.25)return true;
+ const p=noPonto(r,sv);if(pertoElevado(r,p.x,p.z,altS(r,sv)||0,r.w/2+10))return true}catch(e){}return false}
 function placaLat(r,sv,L,sentido,cor='#1b6e3a'){if(emPonte(r,sv))return;const y0=(()=>{try{return altS(r,sv)||0}catch(e){return 0}})(),p=noPonto(r,sv),t={x:p.t.x*sentido,z:p.t.z*sentido},h=Math.atan2(t.x,t.z),rx=-Math.cos(h),rz=Math.sin(h),ry=Math.atan2(-t.x,-t.z),q=chunk(p.x,p.z).g,cinza=mat(0x8f969c);
  const lg=Math.max(...L.map(x=>x.length)),bw=Math.max(4,Math.min(8.5,lg*.38+1.2)),bh=L.length*.72+.5,off=r.w/2+1.8+bw/2,x=p.x+rx*off,z=p.z+rz*off,yc=y0+2.4+bh/2;
  for(const sg of [-1,1]){const px=x+Math.cos(ry)*sg*(bw/2-.4),pz=z-Math.sin(ry)*sg*(bw/2-.4);box(.16,yc+bh/2,.16,cinza,px,(yc+bh/2)/2,pz,q);solidR(px,pz,.15,.15,0,true)}
@@ -2166,11 +2173,15 @@ const SERRA_T=[];
 function TER(x,z){let h=0;for(const T of SERRA_T){if(x<T.x0||z<T.z0)continue;const fx=(x-T.x0)/T.cs,fz=(z-T.z0)/T.cs,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=T.nx-1||j>=T.nz-1)continue;
  const u=fx-i,v=fz-j,H=T.h,k=j*T.nx+i,y=H[k]*(1-u)*(1-v)+H[k+1]*u*(1-v)+H[k+T.nx]*(1-u)*v+H[k+T.nx+1]*u*v;if(y>h)h=y}return h}
 
+/* pontos das estradas de terra já conhecidos antes de montá-las (o morro da serra e o guard-rail abrem espaço) */
+function terraPtsPre(){if(terraPtsPre.c)return terraPtsPre.c;const o=[];for(const D of TERRA_DEF){try{const B=D.base();if(!B)continue;const q=noPonto(B,B.L*D.f),nx=-q.t.z,nz=q.t.x,sg=Math.sign(nx*(D.P[0][0]-q.x)+nz*(D.P[0][1]-q.z))||1,ini=[q.x+nx*sg*(B.w/2-1),q.z+nz*sg*(B.w/2-1)];
+ o.push({D,ini,pts:arredonda([ini,...D.P],60)})}catch(e){}}return terraPtsPre.c=o}
 function serraTerreno(r){const {s0,s1,h:Hp}=r.serraI,P=r.pts,A=r.altA,S=r.s,hw=r.w/2,near=hw+10,pad=230,cs=8;
  const id=[];for(let i=0;i<P.length;i++)if(S[i]>=s0-120&&S[i]<=s1+120)id.push(i);if(!id.length)return;
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const i of id){x0=Math.min(x0,P[i][0]);x1=Math.max(x1,P[i][0]);z0=Math.min(z0,P[i][1]);z1=Math.max(z1,P[i][1])}
  x0-=pad;x1+=pad;z0-=pad;z1+=pad;const nx=Math.ceil((x1-x0)/cs)+1,nz=Math.ceil((z1-z0)/cs)+1,H=new Float32Array(nx*nz),DD=new Float32Array(nx*nz);
  const outros=[];for(const q of ROADS){if(q===r)continue;for(let i=0;i<q.pts.length;i+=2){const p=q.pts[i];if(p[0]>x0-40&&p[0]<x1+40&&p[1]>z0-40&&p[1]<z1+40)outros.push([p[0],p[1],q.w/2])}}
+ for(const T of terraPtsPre())for(const p of T.pts)if(p[0]>x0-40&&p[0]<x1+40&&p[1]>z0-40&&p[1]<z1+40)outros.push([p[0],p[1],T.D.w/2+3]);
  const vales=[s0+.3*(s1-s0),s0+.7*(s1-s0)];
  // lado do morro: perpendicular à direção geral da estrada, virado para o interior (longe do mar)
  const pa=P[id[0]],pb=P[id[id.length-1]],gl=Math.hypot(pb[0]-pa[0],pb[1]-pa[1])||1;let U=[-(pb[1]-pa[1])/gl,(pb[0]-pa[0])/gl];if(r.serra.lado)U=[U[0]*r.serra.lado,U[1]*r.serra.lado];else if(U[1]>0)U=[-U[0],-U[1]];
@@ -2239,7 +2250,7 @@ function vigaP(o,A,B,t,cor,t2){const dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2],L=Ma
  for(const q of F)for(const k of [q[0],q[1],q[2],q[0],q[2],q[3]]){o.pos.push(...P[k]);o.col.push(C.r,C.g,C.b)}}
 function pontesRio(){const AG=new THREE.MeshPhongMaterial({color:0x3a74a0,emissive:0x061a2c,shininess:40,specular:0x6f94ac}),MAR=new THREE.MeshLambertMaterial({color:0x7d6b4a});
  for(const r of ROADS){const X=r.rioX;if(!X||!r.pts)continue;const q=noPonto(r,X.sv),t={x:q.t.x,z:q.t.z},n={x:-t.z,z:t.x},hw=r.w/2,Lp=X.W/2+12,yd=r.y+altS(r,X.sv),o={pos:[],col:[]},B=MBk();
-  const W3=(u,lat,h)=>[q.x+t.x*u+n.x*lat,yd+h,q.z+t.z*u+n.z*lat];
+  /* segue a curva da pista: cada ponto da estrutura sai do eixo da estrada naquele trecho */const PQ=u=>noPonto(r,X.sv+u),HD=u=>{const p=PQ(u);return Math.atan2(p.t.x,p.t.z)},W3=(u,lat,h)=>{const p=PQ(u);return[p.x-p.t.z*lat,yd+h,p.z+p.t.x*lat]};
   /* rio: atravessa a pista por baixo, com leve sinuosidade; afina e some onde chegaria em outra pista ou cidade */
   const ph=X.sv*.013,RP=[];let lim=[0,0];
   for(const sg of [-1,1]){let u=0;for(;u<=330;u+=10){const v=sg*u,w=Math.sin(v/85+ph)*14,x=q.x+n.x*v+t.x*w,z=q.z+n.z*v+t.z*w;if(u>X.W&&(sobreEstrada(x,z,r,X.W/2+14)||sinalNaCidade(x,z)))break}lim[sg>0?1:0]=u-10}
@@ -2258,17 +2269,17 @@ function pontesRio(){const AG=new THREE.MeshPhongMaterial({color:0x3a74a0,emissi
     for(let k=1;k<Np;k++){vigaP(o,Bt(k),T(k),.3,cor);if(k<Np/2)vigaP(o,T(k),Bt(k+1),.25,cor);else if(k<Np-1)vigaP(o,Bt(k),T(k+1),.25,cor)}}
    for(let k=1;k<Np;k++){const u=-Ls/2+k*du;vigaP(o,W3(u,-hw-.75,Ht),W3(u,hw+.75,Ht),.3,cor)}
    for(let k=1;k<Np-1;k+=2){const u=-Ls/2+k*du,u2=u+du;vigaP(o,W3(u,-hw-.75,Ht),W3(u2,hw+.75,Ht),.18,cor);vigaP(o,W3(u,hw+.75,Ht),W3(u2,-hw-.75,Ht),.18,cor)}
-   for(const sg of [-1,1])mbAdd(B,UB,q.x+t.x*sg*(X.W/2+4),(yd-1.3)/2,q.z+t.z*sg*(X.W/2+4),Math.atan2(t.x,t.z),0xb0aba0,2*hw+2,yd-1.3,3)}
+   for(const sg of [-1,1]){const c=W3(sg*(X.W/2+4),0,0);mbAdd(B,UB,c[0],(yd-1.3)/2,c[2],HD(sg*(X.W/2+4)),0xb0aba0,2*hw+2,yd-1.3,3)}}
   else if(X.estilo==='arco'){const cor=0xd3cec4,us=X.W/2+5,yc=yd-1.45,NS=18;
    for(const lat of [-(hw-1.6),hw-1.6]){const A=k=>{const u=-us+2*us*k/NS;return W3(u,lat,yc-yd-yc*(u/us)**2)};for(let k=0;k<NS;k++)vigaP(o,A(k),A(k+1),1.3,cor);
     for(let u=-us+4;u<=us-4;u+=4){const ya=yc*(1-(u/us)**2);vigaP(o,W3(u,lat,ya-yd),W3(u,lat,-1.3),.45,cor)}}
-   for(const sg of [-1,1]){const b=W3(sg*us,0,0);mbAdd(B,UB,b[0],1.2,b[2],Math.atan2(t.x,t.z),0xc4bfb4,2*hw,2.4,4)}}
+   for(const sg of [-1,1]){const b=W3(sg*us,0,0);mbAdd(B,UB,b[0],1.2,b[2],HD(sg*us),0xc4bfb4,2*hw,2.4,4)}}
   else if(X.estilo==='viga'){const cor=0x9aa3aa;vigaP(o,W3(-Ls/2,0,-2.2),W3(Ls/2,0,-2.2),2*hw*.55,cor,1.8);
-   for(const uf of [-.25,.25]){const u=uf*X.W;for(const lat of [-hw*.3,hw*.3])mbAdd(B,CILG,q.x+t.x*u+n.x*lat,(yd-3.2)/2,q.z+t.z*u+n.z*lat,0,0xb0aba0,1.6,yd-3.2,1.6);
-    const c=W3(u,0,-3.6);mbAdd(B,UB,c[0],c[1],c[2],Math.atan2(t.x,t.z),0xa8a398,2*hw*.8,1,2)}
-   for(const sg of [-1,1]){const b=W3(sg*(X.W/2+5),0,0);mbAdd(B,UB,b[0],(yd-1.3)/2,b[2],Math.atan2(t.x,t.z),0xb0aba0,2*hw+1,yd-1.3,2.6)}}
-  else{/* ponte baixa: muitos pilares curtos dentro do rio */for(let u=-X.W/2+4;u<=X.W/2-4;u+=9){for(const lat of [-hw*.45,hw*.45])mbAdd(B,CILG,q.x+t.x*u+n.x*lat,(yd-1.3)/2,q.z+t.z*u+n.z*lat,0,0xa8a398,.9,yd-1.3,.9);
-    const c=W3(u,0,-1.55);mbAdd(B,UB,c[0],c[1],c[2],Math.atan2(t.x,t.z),0xa8a398,2*hw+.6,.5,1.1)}}
+   for(const uf of [-.25,.25]){const u=uf*X.W;for(const lat of [-hw*.3,hw*.3]){const c=W3(u,lat,0);mbAdd(B,CILG,c[0],(yd-3.2)/2,c[2],0,0xb0aba0,1.6,yd-3.2,1.6)}
+    const c=W3(u,0,-3.6);mbAdd(B,UB,c[0],c[1],c[2],HD(u),0xa8a398,2*hw*.8,1,2)}
+   for(const sg of [-1,1]){const b=W3(sg*(X.W/2+5),0,0);mbAdd(B,UB,b[0],(yd-1.3)/2,b[2],HD(sg*(X.W/2+5)),0xb0aba0,2*hw+1,yd-1.3,2.6)}}
+  else{/* ponte baixa: muitos pilares curtos dentro do rio */for(let u=-X.W/2+4;u<=X.W/2-4;u+=9){for(const lat of [-hw*.45,hw*.45]){const c=W3(u,lat,0);mbAdd(B,CILG,c[0],(yd-1.3)/2,c[2],0,0xa8a398,.9,yd-1.3,.9)}
+    const c=W3(u,0,-1.55);mbAdd(B,UB,c[0],c[1],c[2],HD(u),0xa8a398,2*hw+.6,.5,1.1)}}
   /* juntas de dilatação: faixa escura de aço na pista, com o "tum-tum" ao passar */
   const ju=X.estilo==='baixa'?[-Lp,Lp]:[-Lp,-X.W/2-5,X.W/2+5,Lp];
   for(const u of ju){const sv=X.sv+u,p=noPonto(r,sv),y=r.y+altS(r,sv)+.03;mbAdd(B,UB,p.x,y,p.z,Math.atan2(p.t.x,p.t.z),0x2a2c2f,2*hw-.2,.025,.32);JUNTAS.push({x:p.x,z:p.z,tx:p.t.x,tz:p.t.z,hw,ya:altS(r,sv)})}

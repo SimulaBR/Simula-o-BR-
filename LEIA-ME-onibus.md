@@ -577,3 +577,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Relâmpago por distância: longe só pisca a nuvem e o raio desenha nela; clarão geral só perto.
 - Chuva gradual ao se aproximar da tempestade.
 - Inclui a 207 (lâmpadas Optimus, remoção do pneu antigo).
+
+## Atualização 209 (19/12)
+- Estrada da Mineradora (BH): o morro da serra da BR-381 agora abre espaço para a estrada de terra; sem bloqueio invisível e sem guard-rail fechando a entrada.
+- Pontes sobre rios (treliça, arco, viga, baixa): a estrutura segue a curva da pista (ponte da BR-050 em Brasília).
+- Placas: nenhuma placa fica em cima ou encostada em ponte/viaduto de qualquer estrada; placas de distância recuam para antes da ponte (ex.: "Parada Bandeirante 700 m" no trevo de Santos).
