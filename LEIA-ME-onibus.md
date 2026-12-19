@@ -582,3 +582,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Estrada da Mineradora (BH): o morro da serra da BR-381 agora abre espaço para a estrada de terra; sem bloqueio invisível e sem guard-rail fechando a entrada.
 - Pontes sobre rios (treliça, arco, viga, baixa): a estrutura segue a curva da pista (ponte da BR-050 em Brasília).
 - Placas: nenhuma placa fica em cima ou encostada em ponte/viaduto de qualquer estrada; placas de distância recuam para antes da ponte (ex.: "Parada Bandeirante 700 m" no trevo de Santos).
+
+## Atualização 210 (19/12)
+- Vidros embaçados: com o ar ligado em tempo úmido (chuva, depois da chuva, madrugada) as janelas laterais embaçam por fora, com gotas e escorridos, ainda dando para ver através; o para-brisa (desembaçador) só fica úmido na chuva e o limpador tira por alguns segundos. Ar desligado na chuva: embaça por dentro. Desligando o ar, some em ~5 s.
+- Skins nos NPCs: painel → Pintura → Skins → botão "🚌 NPC". Cada NPC do modelo sorteia uma das skins marcadas (precisa rodar banco/atualizacao_10.sql). Vale para modelos com skin no molde.
+- Painel: botão "🗑 Copiar lixeira (para o Claude)" copia a lista da lixeira com nomes, ids e arquivos.
+- Robô: pacote com remover.txt (um caminho por linha) apaga esses arquivos do repositório (só modelos/, sons/, skins_oficiais/, texturas/, midia/). O arquivo do robô (.github/workflows/separar-pacote.yml) precisa ser trocado à mão no GitHub.
+- Optimus DD aparece em "Dois andares" e tem a lotação de dois andares.
