@@ -627,3 +627,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Primeira e última vaga de cada lado não ficam mais bloqueadas pela ponta da ilha.
 - Faixas brancas das vagas no sentido certo (estavam atravessadas).
 - NPC parado nas vagas: recebe o modelo de verdade quando termina de carregar (antes ficava o ônibus de caixa); enquanto carrega fica escondido e não bate.
+
+## Atualização 216 (20/12)
+- Optimus 1052, 1202, LD 1500 e DD: lataria remapeada para o molde padrão (lado esquerdo, lado direito, teto, frente, traseira e peças escondidas), igual ao Busscar. A pintura original foi redesenhada nesse formato.
+- Os quatro agora aceitam skins (Baixar molde → pintar → enviar), skins oficiais e skins de NPC.
+- GLBs novos (completo e _leve) dos quatro modelos; `mv` 3 para o celular baixar de novo.
