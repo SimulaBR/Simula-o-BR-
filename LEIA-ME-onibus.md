@@ -650,3 +650,7 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 
 ## Atualização 220 (20/12)
 - Vidro adesivado também nas skins feitas no molde de 5 vistas (o "LADO ESQUERDO / FRENTE / LADO DIREITO / TRASEIRA / TETO"): ao enviar, o desenho das vistas agora também é passado para os vidros traseiro e laterais (antes só ia para a lataria, por isso o adesivo não aparecia). Skins já enviadas por esse molde precisam ser enviadas de novo.
+
+## Atualização 221 (20/12)
+- Rodoviárias: as viagens só aparecem com o ônibus parado e certinho dentro da baia (contorno verde: no máximo 1 m para o lado e pouco torto). Passar devagar por cima da baia ou parar torto não abre mais o menu. Nas rodoviárias novas o círculo verde saiu (quem indica é o contorno da baia). Aviso do topo atualizado.
+- Setas trocadas: nas lanternas colocadas pelo painel (Peças: lanternas), o lado da seta agora vem de onde a peça está de verdade (esquerda/direita), não do espelho. Corrige qualquer veículo em que a peça foi posicionada do lado direito e piscava com a seta da esquerda.

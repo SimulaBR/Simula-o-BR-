@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 220 · 20/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 221 · 20/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-20f';
+const VERSAO='2026-12-20g';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1811,7 +1811,7 @@ function baiaLuz(){const v=G.active;let alvo=null;
  if(BLUZ.k!==key){BLUZ.k=key;const st=alvo.st,b=rdvBaias(rdvP(st))[alvo.i],X0=st.fr.X0,Zn=st.fr.Zn,d=b.d,p=[-d[1],d[0]],w=1.9,L=13,W=.34,seg=[];
   for(const sg of [-1,1])seg.push([b.nx-d[0]*L/2+sg*p[0]*w,b.nz-d[1]*L/2+sg*p[1]*w,L+W,b.h]);for(const k of [.35,L])seg.push([b.nx-d[0]*k,b.nz-d[1]*k,2*w+W,b.h+Math.PI/2]);
   seg.forEach(([x,z,len,rot],k)=>{const m=BLUZ.g.children[k];m.scale.set(W,len,1);m.rotation.z=rot;m.position.set(X0+x,.06,Zn+z)})}
- const ok=inPose(v,alvo.st.bays[alvo.i]);if(ok!==BLUZ.ok){BLUZ.ok=ok;for(const m of BLUZ.g.children)m.material=ok?BLUZ.mv:BLUZ.mr}BLUZ.g.visible=true}
+ const ok=inBaiaCerta(v,alvo.st.bays[alvo.i]);if(ok!==BLUZ.ok){BLUZ.ok=ok;for(const m of BLUZ.g.children)m.material=ok?BLUZ.mv:BLUZ.mr}BLUZ.g.visible=true}
 function rdvBaias(rp){rp=rp||rdvMk(false);const o=[];rp.faces.forEach((f,fi)=>{for(const x of rp.nN)o.push({lx:x-f.d[0]*6.7,lz:f.nz-f.d[1]*6.7,h:Math.atan2(f.d[0],f.d[1]),nx:x,nz:f.nz,d:f.d,tipo:f.tipo,face:fi})});return o}
 function palavraChao(t,w,x,z,rz,col,g){const m=new THREE.MeshBasicMaterial({map:textTex(t,512,128,null,col,96),transparent:true,depthWrite:false});flat(w,w/4,m,x,.036,z,rz,g)}
 function prismaXZ(pts,y0,y1,m,g){const sh=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],-p[1])));const geo=new THREE.ExtrudeGeometry(sh,{depth:y1-y0,bevelEnabled:false});geo.rotateX(-Math.PI/2);geo.translate(0,y0,0);const me=new THREE.Mesh(geo,m);me.receiveShadow=true;me.castShadow=true;g.add(me);return me}
@@ -3294,6 +3294,8 @@ let lodT=0;function lodUpd(F,dt){lodT-=dt;if(lodT>0)return;lodT=.4;
  for(const c of ARV_CEL.values()){const d=Math.max(Math.abs(c.x-F.x),Math.abs(c.z-F.z)),perto=ARVM&&d<ARV_CS/2+250;
   if(perto&&!c.mod)c.mod=arvModelo(c);if(c.mod)c.mod.visible=perto;c.proc.visible=!perto&&d<ARV_CS/2+540}}
 /* ---------- baias: livres ou ocupadas ---------- */
+/* 221: "certinho" na baia de rodoviária: mais justo que o inPose (no máx. 1 m para o lado e 11° torto) */
+function inBaiaCerta(v,p){if(!inPose(v,p))return false;let cx=v.x,cz=v.z;try{if(v.glbRoot&&v.g){const c=vCaixa(v),m=(c.z0+c.z1)/2,f=fwd(v.h);cx+=f.x*m;cz+=f.z*m}}catch(e){}const q=toL(p,cx,cz);return Math.abs(q.x)<1&&Math.abs(angN(v.h-p.h))<.2}
 function inPose(v,p){/* mede pelo meio da carroceria (em vários ônibus a origem fica perto do eixo de trás) */let cx=v.x,cz=v.z;try{if(v.glbRoot&&v.g){const c=vCaixa(v),m=(c.z0+c.z1)/2,f=fwd(v.h);cx+=f.x*m;cz+=f.z*m}}catch(e){}const q=toL(p,cx,cz);return Math.abs(q.x)<1.8&&q.z>-5.6&&q.z<6.5&&Math.abs(angN(v.h-p.h))<.32}
 function bayFree(st,i,ex){const o=st.occ[i];if(o==='ai'||o==='npc'||o==='viag')return false;const p=st.bays[i];
  for(const v of PV){if(v===ex)continue;if(dist(v,p)<4.5)return false;const q=toL(p,v.x,v.z);if(Math.abs(q.x)<2.8&&q.z>-5&&q.z<9)return false}try{for(const pr of ONL.peers.values()){const v=pr.v;if(!v)continue;const q=toL(p,v.x,v.z);if(Math.abs(q.x)<2.8&&q.z>-5&&q.z<9)return false}}catch(e){}for(const a of AI)if(dist(a.v,p)<5)return false;for(const n of CNPC)if(dist(n.v,p)<4.5)return false;
@@ -4097,7 +4099,7 @@ function montarLant(root,cfg,id){{const vel=[];let r0=root;while(r0&&!r0.userDat
   const det=D.tipo!=='vidro',ik=id+(det?'|d':''),alvo=lat?(ALVOL[id]||(ALVOL[id]=lataToda(root))):fr?(ALVOF[ik]||(ALVOF[ik]=lataFrente(root,det))):(ALVO[ik]||(ALVO[ik]=lataTraseira(root,det)));
   const VID=D.tipo==='vidro',base=D.tampa?new THREE.MeshLambertMaterial({map:T.base,color:0xeeeeee,transparent:true,alphaTest:.3,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}):new THREE.MeshLambertMaterial({map:T.base,transparent:true,alphaTest:.3,side:VID?LADO_VID:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
   puxarPeca(base,D.tampa?.04:.06);if(D.tampa)L.tampa.push(base);
-  for(const sg of lat?[so||1]:uni?[1]:[1,-1]){const gk=id+'|'+sg+'|'+JSON.stringify(P);let g=GEOC.get(gk);if(g){GEOC.delete(gk);GEOC.set(gk,g)}else{g=geoLant(alvo,P,sg);g.userData.cache=true;GEOC.set(gk,g);if(GEOC.size>300){const [k0,g0]=GEOC.entries().next().value;GEOC.delete(k0);g0.dispose()}}const lado=sg>0?'E':'D';const add=m=>{const e=new THREE.Mesh(g,m);e.renderOrder=D.tampa?1:2;lg.add(e)};add(base);
+  for(const sg of lat?[so||1]:uni?[1]:[1,-1]){const gk=id+'|'+sg+'|'+JSON.stringify(P);let g=GEOC.get(gk);if(g){GEOC.delete(gk);GEOC.set(gk,g)}else{g=geoLant(alvo,P,sg);g.userData.cache=true;GEOC.set(gk,g);if(GEOC.size>300){const [k0,g0]=GEOC.entries().next().value;GEOC.delete(k0);g0.dispose()}}/* 220: o lado da seta vem de onde a peça fica (x>0 = esquerda), não do espelho — peça posicionada do lado direito piscava com a seta da esquerda */const cxL=((P.lados&&P.lados[sg>0?'E':'D'])||{}).x,xr=sg*(cxL!=null?cxL:(P.x||0)),lado=Math.abs(xr)>.05?(xr>0?'E':'D'):(sg>0?'E':'D');const add=m=>{const e=new THREE.Mesh(g,m);e.renderOrder=D.tampa?1:2;lg.add(e)};add(base);
    for(const c of D.c){const m=brilho(T[c]);add(m);if(c==='seta')L[lado].push(m);else if(L[c])L[c].push(m)}}}
  for(const t of [0,400,1500,4000])setTimeout(()=>{if(lg.parent)try{plugPecas(root,lg)}catch(e){console.warn('pecas na porta',e)}try{vaoPecas(root,lg)}catch(e){console.warn('pecas no vao',e)}},t);
  return L}
@@ -8375,7 +8377,7 @@ function circMontes(cp){if(!cp.f)return;const g=new THREE.Group(),f=cp.f;g.posit
  const pal=new THREE.MeshLambertMaterial({color:0xa07a4c}),cx=new THREE.MeshLambertMaterial({color:0xc9b48e}),fil=new THREE.MeshLambertMaterial({color:0xd9dde0});
  for(const [lx,lz] of [[1,-35],[1,-31.5],[3.4,-35]])for(let n=0;n<3;n++){const y=n*1.15;const b=new THREE.Mesh(new THREE.BoxGeometry(1.2,.14,1),pal);b.position.set(lx,y+.07,lz);g.add(b);const c=new THREE.Mesh(new THREE.BoxGeometry(1.1,.9,.95),n%2?fil:cx);c.position.set(lx,y+.6,lz);c.castShadow=true;g.add(c)}}
 function circMontar(F){if(!CIRC.g){CIRC.g=new THREE.Group();scene.add(CIRC.g)}
- STATIONS.forEach((st,s)=>{const k='s'+s;if(CIRC.feitos.has(k)||!st.bays||!st.bays.length||dist(F,st.ctr||st.bays[0])>700)return;CIRC.feitos.add(k);st.bays.forEach((p,bi)=>circAdd(p.x,p.z,{tipo:'bay',s,bi,n:st.n}))});
+ STATIONS.forEach((st,s)=>{const k='s'+s;if(CIRC.feitos.has(k)||!st.bays||!st.bays.length||dist(F,st.ctr||st.bays[0])>700)return;CIRC.feitos.add(k);st.bays.forEach((p,bi)=>{if(st.rdv){CIRC.itens.push({tipo:'bay',s,bi,n:st.n,x:p.x,z:p.z,rdv:1});return}circAdd(p.x,p.z,{tipo:'bay',s,bi,n:st.n})})});
  CP.forEach((cp,o)=>{const k='c'+o;if(CIRC.feitos.has(k)||!cp.slots||dist(F,cp)>700)return;CIRC.feitos.add(k);
   const pos=cp.f?[[-23,-24],[-16,-24],[-9,-24]].map(([a,b])=>toW(cp.f,a,b)):[[-12,0],[0,0],[12,0]].map(([a,b])=>({x:cp.x+a,z:cp.z+b}));
   for(const p of pos)circAdd(p.x,p.z,{tipo:'cp',o,n:cpNome(cp)});try{circMontes(cp)}catch(e){console.warn('montes',e)}})}
@@ -8401,9 +8403,12 @@ function circAbre(it){const v=G.active,cls=jobCls(v),cam=v.type==='truck';CIRC.a
 function circUpd(dt){const F=G.mode==='drive'&&G.active?G.active:P;CIRC.t-=dt;if(CIRC.t<=0){CIRC.t=1;try{circMontar(F)}catch(e){console.warn('circulos',e)}}
  if(!CIRC.g)return;const on=!G.job&&G.mode==='drive'&&!!G.active;CIRC.g.visible=on;if(!on){if(CIRC.atual)circFecha();return}
  CIRC.ph+=dt;if(CIRC.m)CIRC.m.a.opacity=.55+.25*Math.sin(CIRC.ph*3);
- const v=G.active;let it=null,bd=3.6;for(const c of CIRC.itens){const d=Math.hypot(c.x-v.x,c.z-v.z);if(d<bd){bd=d;it=c}}
+ const v=G.active;let it=null,bd=3.6;
+ /* 219b: baia de rodoviária só abre as viagens com o ônibus parado e certinho dentro (contorno verde) */
+ for(const c of CIRC.itens){if(!c.rdv||Math.abs(c.x-v.x)>25||Math.abs(c.z-v.z)>25)continue;const st=STATIONS[c.s];if(st&&st.bays[c.bi]&&inBaiaCerta(v,st.bays[c.bi])&&Math.abs(v.speed||0)<.5){it=c;break}}
+ if(!it)for(const c of CIRC.itens){if(c.rdv)continue;const d=Math.hypot(c.x-v.x,c.z-v.z);if(d<bd){bd=d;it=c}}
  /* o círculo vale se estiver debaixo do veículo, em qualquer parte dele (em vários ônibus o ponto central fica perto do eixo de trás) */
- if(!it){const cx=vCaixa(v),fr=cx.z1,tr=cx.z0,hw=cx.x1+.6,mz=(fr+tr)/2;let b2=1e9;for(const c of CIRC.itens){if(Math.abs(c.x-v.x)>30||Math.abs(c.z-v.z)>30)continue;const q=toL(v,c.x,c.z);if(Math.abs(q.x)<hw&&q.z>tr-.5&&q.z<fr+.5){const d=Math.abs(q.z-mz);if(d<b2){b2=d;it=c}}}}
+ if(!it){const cx=vCaixa(v),fr=cx.z1,tr=cx.z0,hw=cx.x1+.6,mz=(fr+tr)/2;let b2=1e9;for(const c of CIRC.itens){if(c.rdv)continue;if(Math.abs(c.x-v.x)>30||Math.abs(c.z-v.z)>30)continue;const q=toL(v,c.x,c.z);if(Math.abs(q.x)<hw&&q.z>tr-.5&&q.z<fr+.5){const d=Math.abs(q.z-mz);if(d<b2){b2=d;it=c}}}}
  if(it&&Math.abs(v.speed||0)<3){if(CIRC.atual!==it&&CIRC.fechadoEm!==it)circAbre(it)}else{CIRC.fechadoEm=null;if(CIRC.atual)circFecha()}}
 /* fretes de carreta com carga de verdade: caçamba (retroescavadeira enche, bascula para descarregar)
    e carga seca em bitrem/tritrem (empilhadeira pela lateral, carreta por carreta) */
@@ -8459,7 +8464,7 @@ function prCarga(j,t,C,kind,cab,dt,stopped){const O=CP[j.o],W=CP[j.dd],c=toW(t,0
   if(fim){t.loaded=false;t.empty=true;const qd=Math.round(100*(1-Math.min(.7,j.cdmg)));payOut(j,j.pay*(1-Math.min(.7,j.cdmg)),`Carga especial entregue! ${qd}%`);setTimeout(()=>{if(!G.job)toast('Levante as rampas '+key('T','Rampas')+' e solte a prancha '+key('J','Engatar'),3200)},3600)}return true}
  return false}
 function jobUpdate(dt){const j=G.job;
- if(!j){ui('Sem trabalho',G.active&&G.active.type==='truck'?'Pare no círculo verde no pátio de uma empresa para ver as cargas':'Pare no círculo verde de qualquer baia de uma rodoviária para ver as viagens');return}
+ if(!j){ui('Sem trabalho',G.active&&G.active.type==='truck'?'Pare no círculo verde no pátio de uma empresa para ver as cargas':'Pare certinho dentro de uma baia de rodoviária (o contorno fica verde) para ver as viagens');return}
  const stopped=o=>Math.abs(o.speed)<.3;
  if(j.kind==='entrega'){const v=TRUCK,ok=G.mode==='drive'&&G.active===v&&ehRigido(v),O=CP[j.o];
   if(!ok){ui(j.title,'Pegue um caminhão baú (sem carreta) na garagem');return}
