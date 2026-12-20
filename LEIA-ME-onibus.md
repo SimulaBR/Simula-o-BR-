@@ -618,3 +618,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Acesso pela avenida em todas as rodoviárias: canteiro central na frente com abertura só na entrada e na saída; faixa de acesso pintada (setas e "RODOVIÁRIA")
   para quem vem na mão oposta virar na entrada. No Tietê, os pilares do Metrô na frente da entrada e da saída foram tirados.
 - Ônibus parados do início do jogo saíram do pátio antigo do Tietê (agora ficam no pátio do Depósito).
+
+## Atualização 215 (20/12)
+- Entrada das rodoviárias: a guarita da cancela atrapalhava quem vinha pela mão do lado da rodoviária (virando à direita, o ônibus batia nela na esquina). A guarita passou para o lado do muro e o braço abre para fora; a entrada ficou mais larga (o muro encurtou).
+  Testado entrando pelos dois sentidos da avenida (virando à direita e à esquerda) em Campinas, BH, Rio e São Paulo.
+- Cancelas abrem antes (mais longe) e não fecham em cima de quem dá uma leve ré; continuam só no sentido delas.
+- São Paulo: saiu a cerca do pátio antigo do Tietê, que atravessava as pistas laterais e a do fundo.
+- Primeira e última vaga de cada lado não ficam mais bloqueadas pela ponta da ilha.
+- Faixas brancas das vagas no sentido certo (estavam atravessadas).
+- NPC parado nas vagas: recebe o modelo de verdade quando termina de carregar (antes ficava o ônibus de caixa); enquanto carrega fica escondido e não bate.
