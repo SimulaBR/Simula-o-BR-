@@ -659,3 +659,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - G8 1200 3 eixos: vidros recortados da lataria pelo molde marcado (janelas, para-brisa, vidros da cabine e da porta). Agora são vidro de verdade (fumê, reflexo, transparente da cabine, embaçado do ar) e a pintura não cobre mais as janelas.
 - G8 1200 3 eixos: faróis, lanternas/freio, ré e setas recortados e funcionando (lentes acendem). Setas laterais, das lanternas e o tom laranja ao lado dos faróis piscam do lado certo.
 - GLB novo (completo e _leve); mv 2.
+
+## Atualização 223 (20/12)
+- "Rodoviário Busscar 3 eixos" renomeado para "Rodoviário Busscar Vissta Buss 380 Elegance" (mesmo veículo e mesmo código; skins mantidas).
+- Elegance 380 antigo substituído pelo Busscar Vissta Buss 400 (6x2), mesmo código (quem tinha o Elegance passa a ter o 400): 14,0 × 2,60 × 3,95 m, rodas separadas (giram e esterçam; eixo de apoio esterça como no G8).
+- Novo: Busscar Vissta Buss 345 (2 eixos), 13,2 × 2,60 × 3,70 m, rodas separadas. Preço/XP/visibilidade: ajustar no painel.
+- Removidas as configurações antigas de porta e vidro do Elegance (eram do modelo antigo).
