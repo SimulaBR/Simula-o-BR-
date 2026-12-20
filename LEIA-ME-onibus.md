@@ -654,3 +654,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 221 (20/12)
 - Rodoviárias: as viagens só aparecem com o ônibus parado e certinho dentro da baia (contorno verde: no máximo 1 m para o lado e pouco torto). Passar devagar por cima da baia ou parar torto não abre mais o menu. Nas rodoviárias novas o círculo verde saiu (quem indica é o contorno da baia). Aviso do topo atualizado.
 - Setas trocadas: nas lanternas colocadas pelo painel (Peças: lanternas), o lado da seta agora vem de onde a peça está de verdade (esquerda/direita), não do espelho. Corrige qualquer veículo em que a peça foi posicionada do lado direito e piscava com a seta da esquerda.
+
+## Atualização 222 (20/12)
+- G8 1200 3 eixos: vidros recortados da lataria pelo molde marcado (janelas, para-brisa, vidros da cabine e da porta). Agora são vidro de verdade (fumê, reflexo, transparente da cabine, embaçado do ar) e a pintura não cobre mais as janelas.
+- G8 1200 3 eixos: faróis, lanternas/freio, ré e setas recortados e funcionando (lentes acendem). Setas laterais, das lanternas e o tom laranja ao lado dos faróis piscam do lado certo.
+- GLB novo (completo e _leve); mv 2.
