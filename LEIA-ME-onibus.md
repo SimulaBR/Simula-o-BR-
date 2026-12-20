@@ -647,3 +647,6 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Rodoviárias: sem os "dentes" da ilha (nem desenho nem colisão). A beira da ilha é reta e a baia é só pintura: passar por cima das linhas não bate mais (o impacto vinha dos sólidos dos dentes, que ficavam bem em cima das linhas).
 - A baia em que o seu ônibus está acende: vermelha enquanto fora de posição, verde quando está certinho dentro (mesma regra que libera embarque e desembarque).
 - Vidro adesivado nas skins (12 modelos com molde): onde a skin pinta por cima do vidro traseiro ou das laterais, aparece um adesivo fosco, como o perfurado de verdade. O jogo calcula sozinho onde cada vidro fica no molde a partir da lataria. Vidro deixado igual ao molde, ou pintado de preto/cinza escuro, continua vidro. Para-brisa e janelas da cabine nunca recebem. Da câmera da cabine o adesivo do seu ônibus não aparece (dá para ver através).
+
+## Atualização 220 (20/12)
+- Vidro adesivado também nas skins feitas no molde de 5 vistas (o "LADO ESQUERDO / FRENTE / LADO DIREITO / TRASEIRA / TETO"): ao enviar, o desenho das vistas agora também é passado para os vidros traseiro e laterais (antes só ia para a lataria, por isso o adesivo não aparecia). Skins já enviadas por esse molde precisam ser enviadas de novo.

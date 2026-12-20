@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 219 · 20/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 220 · 20/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-20e';
+const VERSAO='2026-12-20f';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -5038,7 +5038,8 @@ async function camVistas(id){const def=busDef(id),Mo=await getModel(id);const v=
    rt.dispose();V.W=w;V.H=h;V.dep=dep;V.M=new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);V.dir=new THREE.Vector3(...V.pos);V.ox=px(V.x);V.oy=px(V.y);V.tol=.05/(R*2);
    rg.fillStyle='#ffc233';rg.font='bold '+Math.max(14,Math.round(s*.13))+'px Arial';rg.fillText(V.nome,px(V.x),px(V.y)-Math.round(s*.07));await new Promise(r=>setTimeout(r,0))}
   renderer.setRenderTarget(oldRT);renderer.setClearColor(oldCC,oldCA);for(const m of mats.values())m.dispose();dmat.dispose();
-  return{ref,VS,locs,im,W,H}}
+  let vg=null;try{if((def.prof||{}).skinMolde)vg=vadGeo(v)}catch(e){}
+  return{ref,VS,locs,im,W,H,vg}}
  finally{scene.remove(v.g)}}
 /* pinta a lataria com o desenho das vistas: cada pedacinho da imagem da lataria pega a cor da vista de onde ele aparece */
 async function camProjetar(I,up){const {ref,VS,locs,im,W,H}=I,RW=ref.width,RH=ref.height,uc=cnv(RW,RH),ug=uc.getContext('2d');ug.imageSmoothingEnabled=true;ug.drawImage(up,0,0,RW,RH);const U=ug.getImageData(0,0,RW,RH).data;
@@ -5057,6 +5058,19 @@ async function camProjetar(I,up){const {ref,VS,locs,im,W,H}=I,RW=ref.width,RH=re
      const sx=Math.floor((nx+1)/2*V.W),sy=Math.floor((1-ny)/2*V.H);if(sx<0||sy<0||sx>=V.W||sy>=V.H)continue;if((nz+1)/2>V.dep[sy*V.W+sx]+V.tol)continue;
      const s=((V.oy+sy)*RW+V.ox+sx)*4,k=ii*4;D[k]=U[s];D[k+1]=U[s+1];D[k+2]=U[s+2];D[k+3]=255;wr[ii]=1;feitos++;break}}
    if((++cont&2047)===0){await new Promise(r=>setTimeout(r,0));if(I.prog&&performance.now()-(I.tp||0)>2500){I.tp=performance.now();I.prog(feitosT=cont/totT)}}}}
+ /* 219: vidros (traseiro e laterais) também pegam o desenho das vistas — vira o adesivo do vidro (onde a vista do vidro foi pintada) */
+ if(I.vg){const g=I.vg,pa=g.attributes.position,uv=g.attributes.uv,nt=(pa.count/3)|0;
+  for(let t=0;t<nt;t++){const ia=t*3,ib=ia+1,ic=ia+2;A.set(pa.getX(ia),pa.getY(ia),pa.getZ(ia));B.set(pa.getX(ib),pa.getY(ib),pa.getZ(ib));C.set(pa.getX(ic),pa.getY(ic),pa.getZ(ic));
+   N.crossVectors(e1.subVectors(B,A),e2.subVectors(C,A));const nl=N.length();if(nl<1e-12)continue;N.multiplyScalar(1/nl);
+   const ord=VS.map(V=>[Math.abs(N.dot(V.dir)),V]).filter(a=>a[0]>.15).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);if(!ord.length)continue;
+   const q=[ia,ib,ic].map(i=>[uv.getX(i)*W,uv.getY(i)*H]),[a,b,c]=q,den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-9)continue;
+   const mnx=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),mxx=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0]))),mny=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),mxy=Math.min(H-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+   for(let py=mny;py<=mxy;py++)for(let qx=mnx;qx<=mxx;qx++){const X=qx+.5,Y=py+.5,l0=((b[1]-c[1])*(X-c[0])+(c[0]-b[0])*(Y-c[1]))/den,l1=((c[1]-a[1])*(X-c[0])+(a[0]-c[0])*(Y-c[1]))/den,l2=1-l0-l1;if(l0<-.02||l1<-.02||l2<-.02)continue;
+    const ii=py*W+qx;if(cov[ii])continue;P.set(A.x*l0+B.x*l1+C.x*l2,A.y*l0+B.y*l1+C.y*l2,A.z*l0+B.z*l1+C.z*l2);
+    for(const V of ord){const e=V.M.elements,nx=e[0]*P.x+e[4]*P.y+e[8]*P.z+e[12],ny=e[1]*P.x+e[5]*P.y+e[9]*P.z+e[13],nz=e[2]*P.x+e[6]*P.y+e[10]*P.z+e[14];
+     const sx=Math.floor((nx+1)/2*V.W),sy=Math.floor((1-ny)/2*V.H);if(sx<0||sy<0||sx>=V.W||sy>=V.H)continue;if((nz+1)/2>V.dep[sy*V.W+sx]+V.tol*4)continue;
+     const s2=((V.oy+sy)*RW+V.ox+sx)*4,k=ii*4;D[k]=U[s2];D[k+1]=U[s2+1];D[k+2]=U[s2+2];D[k+3]=255;cov[ii]=1;wr[ii]=1;break}}
+   if((++cont&2047)===0)await new Promise(r=>setTimeout(r,0))}}
  /* fecha as frestas: espalha 3 pixels para fora das ilhas pintadas (só onde não há lataria) */
  let f=[];for(let i=0;i<wr.length;i++)if(wr[i])f.push(i);
  for(let it=0;it<3&&f.length;it++){const nx=[];for(const i of f){const x=i%W,y=(i/W)|0;for(const j of [x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1]){if(j<0||wr[j]||cov[j])continue;D[j*4]=D[i*4];D[j*4+1]=D[i*4+1];D[j*4+2]=D[i*4+2];D[j*4+3]=255;wr[j]=1;nx.push(j)}}f=nx}
