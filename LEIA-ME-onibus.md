@@ -639,3 +639,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Rodoviárias: cada baia agora é desenhada com contorno completo (laterais, fundo e linha da guia), como na planta, no lugar das duas faixas soltas.
 - NPCs entram até o fim da baia: param com a frente na guia, alinhados (antes paravam uns 3,5 m antes, meio tortos).
 - Som do ar-condicionado mais alto do lado de fora; novo controle no painel do Administrador (0–200%, salvo no aparelho). Dentro da cabine não mudou.
+
+## Atualização 218 (20/12)
+- Baias das rodoviárias já aparecem desenhadas por inteiro de longe: o contorno das baias agora também fica pintado numa textura do chão (com mipmap), então as linhas não somem mais em pedaços à distância nem "vão se formando" quando o ônibus chega perto. De perto continuam as linhas nítidas por cima.
+
+## Atualização 219 (20/12)
+- Rodoviárias: sem os "dentes" da ilha (nem desenho nem colisão). A beira da ilha é reta e a baia é só pintura: passar por cima das linhas não bate mais (o impacto vinha dos sólidos dos dentes, que ficavam bem em cima das linhas).
+- A baia em que o seu ônibus está acende: vermelha enquanto fora de posição, verde quando está certinho dentro (mesma regra que libera embarque e desembarque).
+- Vidro adesivado nas skins (12 modelos com molde): onde a skin pinta por cima do vidro traseiro ou das laterais, aparece um adesivo fosco, como o perfurado de verdade. O jogo calcula sozinho onde cada vidro fica no molde a partir da lataria. Vidro deixado igual ao molde, ou pintado de preto/cinza escuro, continua vidro. Para-brisa e janelas da cabine nunca recebem. Da câmera da cabine o adesivo do seu ônibus não aparece (dá para ver através).
