@@ -632,3 +632,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Optimus 1052, 1202, LD 1500 e DD: lataria remapeada para o molde padrão (lado esquerdo, lado direito, teto, frente, traseira e peças escondidas), igual ao Busscar. A pintura original foi redesenhada nesse formato.
 - Os quatro agora aceitam skins (Baixar molde → pintar → enviar), skins oficiais e skins de NPC.
 - GLBs novos (completo e _leve) dos quatro modelos; `mv` 3 para o celular baixar de novo.
+
+## Atualização 217 (20/12)
+- Vidros (para-brisa e janelas) quase pretos por fora, com reflexo: não mostram mais o interior vazio. Na câmera da cabine o vidro do seu ônibus continua transparente.
+- SP-150 (Via Anchieta, ponte indo para Santos): a curva em "S" e a rampa eram curtas e íngremes demais (curva de raio ~24 m, rampa de ~23%) e o ônibus agarrava. Agora a serra sobe e desce com no máximo ~9% e curvas de raio 50 m ou mais.
+- Rodoviárias: cada baia agora é desenhada com contorno completo (laterais, fundo e linha da guia), como na planta, no lugar das duas faixas soltas.
+- NPCs entram até o fim da baia: param com a frente na guia, alinhados (antes paravam uns 3,5 m antes, meio tortos).
+- Som do ar-condicionado mais alto do lado de fora; novo controle no painel do Administrador (0–200%, salvo no aparelho). Dentro da cabine não mudou.
