@@ -665,3 +665,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Elegance 380 antigo substituído pelo Busscar Vissta Buss 400 (6x2), mesmo código (quem tinha o Elegance passa a ter o 400): 14,0 × 2,60 × 3,95 m, rodas separadas (giram e esterçam; eixo de apoio esterça como no G8).
 - Novo: Busscar Vissta Buss 345 (2 eixos), 13,2 × 2,60 × 3,70 m, rodas separadas. Preço/XP/visibilidade: ajustar no painel.
 - Removidas as configurações antigas de porta e vidro do Elegance (eram do modelo antigo).
+
+## Atualização 224 · 20/12 — Vissta Buss 400 e 345 completos
+- Vidros, para-brisa, faróis, lanternas/freio, setas e ré (400) recortados dos moldes marcados e funcionando (vidro escuro por fora, transparente na cabine).
+- Porta dianteira (desliza) e bagageiros dos dois lados (sobem) recortados das marcações: 400 e 345 com 4 bagageiros por lado.
+- Lataria convertida para molde padrão: os dois aceitam skin (molde baixável no jogo), com adesivo nos vidros laterais e traseiro.
+- Luzinhas laterais que ficavam dentro de um bagageiro passaram a fazer parte da folha (sobem junto).
