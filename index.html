@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 229 · 21/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 230 · 21/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-21c';
+const VERSAO='2026-12-21d';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -4581,7 +4581,7 @@ function fumeUpd(){const v=G.active,r=v&&v.glbRoot;if(!r||G.cam!==1){FUMEU.uFD.v
   bx.expandByScalar(.15);v._fbR=r;v._fb=bx}
  r.updateWorldMatrix(true,false);FUMEU.uFD.value=1;FUMEU.uFM.value.copy(r.matrixWorld).invert();FUMEU.uFa.value.copy(v._fb.min);FUMEU.uFb.value.copy(v._fb.max)}
 function fumeMats(M){for(const m of M.mats||[]){if(!m||m.userData&&m.userData.fume||m.isShaderMaterial)continue;const n=m.name||'';if(!FUME_RE.test(n)||FUME_NAO.test(n))continue;
- m.userData=m.userData||{};m.userData.fume=1;m.transparent=true;m.depthWrite=false;m.onBeforeCompile=fumeInject;m.customProgramCacheKey=()=>'fume2';m.needsUpdate=true}}
+ m.userData=m.userData||{};m.userData.fume=1;m.transparent=true;m.depthWrite=false;/* 230: o vidro sempre ganha da lataria que está no mesmo lugar (janela desenhada na lataria): a pintura da skin não aparece nem pisca por baixo */m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-8;m.onBeforeCompile=fumeInject;m.customProgramCacheKey=()=>'fume2';m.needsUpdate=true}}
 function modConserta(id,M){const k=String(id).replace(/_leve$/,''),F=CONSERTA[k];if(M.consertado)return;M.consertado=true;{const dv=busDef(k);if(dv&&dv.prof&&dv.prof.vidroNo)try{vidroNo(M)}catch(e){console.warn('vidro',e)}}try{fumeMats(M)}catch(e){console.warn('fumê',e)}{const df=busDef(k);if(df&&df.prof&&df.prof.exclusivo){if(PORTAS_CFG[k]&&k===String(id))try{const cf=PORTAS_CFG[k];if(cf.some(c=>c.atravessa))for(const c of cf)portasCortar(M,[c]);else portasCortar(M,cf)}catch(e){console.warn('portas',id,e)}return}}if(NORMAIS_SUAVES[k])try{suavizaNormais(M,NORMAIS_SUAVES[k])}catch(e){console.warn('normais',e)}if(F&&!(PORTAS_CFG[k]&&k==='urbano_torino_b10m'))try{F(M)}catch(e){console.warn('conserta',id,e)}if((PORTAS_CFG[k]||vidrosDe(k))&&k===String(id))try{M.__vidExtra=vidrosDe(k)||[];portasCortar(M,PORTAS_CFG[k]||[{t:'nada'}])}catch(e){console.warn('portas',id,e)}}
 function portasFolha(M,C){const N0=M.nodes.find(n=>n.name==='carroceria')||M.nodes[0],t0=N0.t||[0,0,0];
  for(const F of C.folhas){const cru=[];let len=0;

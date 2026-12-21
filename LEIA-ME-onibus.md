@@ -692,3 +692,6 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 
 ## Atualização 229 · 21/12 — skin só na lataria
 - A pintura da skin nos vidros (adesivo / vidro-lataria) foi desligada (VAD_OFF=true em vidroAdesivo). Os vidros ficam sempre vidro escuro; a skin pinta só a lataria. O código ficou no arquivo, desligado.
+
+## Atualização 230 · 21/12 — vidro nunca pega pintura
+- Todo vidro fumê ganha polygonOffset (-2,-8): sempre aparece na frente da lataria que está no mesmo lugar (modelos com a janela desenhada na lataria, ex.: Vissta 380 Elegance). A pintura da skin por baixo fica escondida e não pisca.
