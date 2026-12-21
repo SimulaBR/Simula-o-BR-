@@ -676,3 +676,7 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Lataria do G8 1200 (15 texturas da Tripo + a folha da porta antiga) juntada numa só e convertida para o molde padrão: aceita skin.
 - Vidros, luzes, porta e bagageiros da 222 continuam iguais (a porta continua recortada pelo PORTAS_CFG).
 - Lataria reduzida para 560 mil triângulos (completo) e 250 mil (leve) para caber no pacote.
+
+## Atualização 226 · 20/12 — nomes e ônibus trocados aparecem na hora
+- Loja/garagem: o nome do veículo vem sempre do jogo (o do Supabase era só o do cadastro e ficava velho quando renomeávamos).
+- sw.js: arquivo pesado com versão nova (?v= diferente da cópia do aparelho) é baixado na hora; a cópia velha só é usada sem internet. Com a mesma versão continua abrindo da cópia.

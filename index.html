@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 225 · 20/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 226 · 20/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-20k';
+const VERSAO='2026-12-20l';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -5401,7 +5401,7 @@ async function netEntrou(user){if(!user)return;NET.user=user;
 async function netRecarregar(){const sb=NET.sb,uid=NET.user.id;
  const [p,c,m]=await Promise.all([sb.from('perfis').select('*').eq('id',uid).single(),sb.from('veiculos_catalogo').select('*'),sb.from('veiculos_jogador').select('*').eq('dono',uid)]);
  if(p.error)throw p.error;if(c.error)throw c.error;if(m.error)throw m.error;
- NET.perfil=p.data;NET.cat={};for(const r of c.data){const df=busDef(r.id);if(df&&df.prof&&df.prof.exclusivo)r.nome=df.nome;NET.cat[r.id]=r}NET.meus=m.data.filter(r=>!lixo(r.modelo));if((G.lixeira||[]).length)setTimeout(()=>{try{lixoGaragem()}catch(e){}},600);G.money=+p.data.dinheiro;try{await netSkins()}catch(e){}
+ NET.perfil=p.data;NET.cat={};for(const r of c.data){const df=busDef(r.id);if(df&&df.nome)r.nome=df.nome;/* 226: o nome vem sempre do jogo (o do banco é só o do cadastro) */NET.cat[r.id]=r}NET.meus=m.data.filter(r=>!lixo(r.modelo));if((G.lixeira||[]).length)setTimeout(()=>{try{lixoGaragem()}catch(e){}},600);G.money=+p.data.dinheiro;try{await netSkins()}catch(e){}
  $('oAdm').style.display=ehAdm()?'':'none'}
 function telaConta(){const el=$('auth'),P=NET.perfil;
  el.innerHTML=`<div class="row" style="margin-top:10px"><span>Olá, <b>${P.usuario}</b>${P.admin?' <span style="background:#7d5ba6;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':''}<br><small class="note">${brl(G.money)}${xpOn()?' · '+(+NET.perfil.xp||0).toLocaleString('pt-BR')+' XP':''} · ${NET.meus.length?NET.meus.length+' veículo(s)':'escolha seu primeiro veículo ao jogar'}</small></span><button class="btn" id="auSair">Sair</button></div>`;
