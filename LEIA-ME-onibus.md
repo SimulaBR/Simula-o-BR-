@@ -695,3 +695,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 
 ## Atualização 230 · 21/12 — vidro nunca pega pintura
 - Todo vidro fumê ganha polygonOffset (-2,-8): sempre aparece na frente da lataria que está no mesmo lugar (modelos com a janela desenhada na lataria, ex.: Vissta 380 Elegance). A pintura da skin por baixo fica escondida e não pisca.
+
+## Atualização 231 · 21/12 — molde de vidros (Vissta 400, Vissta 345, G8 1200)
+- O nó "vidro" desses três ganhou coordenadas próprias (TEXCOORD_0) no mesmo desenho do molde da lataria (vistas L, R, F, B, T) — script /home/claude/vg/vidro_uv.py. prof.vidroMolde:true.
+- Pintura dos vidros = imagem à parte no Storage, ao lado da skin: <caminho da skin>_vidros.png. Aplicada no próprio vidro (vgMat): cor do "vidro vazio" (rgb 32,38,46) = vidro fumê; o resto = pintura opaca com brilho de vidro. Sem camada extra, sem disputa de profundidade.
+- Tela da skin: "⬇ Baixar molde dos vidros" (gerado no jogo: lataria apagada + áreas dos vidros contornadas) e "🪟 Enviar vidros" (vai para a skin escolhida; só o autor da skin, ou admin nas oficiais). Prévia no ônibus antes de enviar.
+- Na cabine, o vidro pintado do próprio ônibus não escreve profundidade (não esconde o que está lá fora).
