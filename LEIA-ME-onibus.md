@@ -671,3 +671,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Porta dianteira (desliza) e bagageiros dos dois lados (sobem) recortados das marcações: 400 e 345 com 4 bagageiros por lado.
 - Lataria convertida para molde padrão: os dois aceitam skin (molde baixável no jogo), com adesivo nos vidros laterais e traseiro.
 - Luzinhas laterais que ficavam dentro de um bagageiro passaram a fazer parte da folha (sobem junto).
+
+## Atualização 225 · 20/12 — G8 1200 com skin
+- Lataria do G8 1200 (15 texturas da Tripo + a folha da porta antiga) juntada numa só e convertida para o molde padrão: aceita skin.
+- Vidros, luzes, porta e bagageiros da 222 continuam iguais (a porta continua recortada pelo PORTAS_CFG).
+- Lataria reduzida para 560 mil triângulos (completo) e 250 mil (leve) para caber no pacote.
