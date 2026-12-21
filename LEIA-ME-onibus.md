@@ -689,3 +689,6 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Máscara da skin no vidro: agora tudo que não é janela escura (preto/cinza) conta como pintura — a pintura cola no vidro igual na lataria (antes, pintura parecida com o molde virava "vidro" e piscava).
 - A camada de vidro-lataria fica na frente da lataria que ocupa o mesmo lugar (modelos com a janela traseira pintada na lataria, ex.: Vissta 380 Elegance) e o vidro que sobra fica atrás dela.
 - Entram todos os pedaços de vidro de trás da cabine (bordas, quinas e faces de malha invertida).
+
+## Atualização 229 · 21/12 — skin só na lataria
+- A pintura da skin nos vidros (adesivo / vidro-lataria) foi desligada (VAD_OFF=true em vidroAdesivo). Os vidros ficam sempre vidro escuro; a skin pinta só a lataria. O código ficou no arquivo, desligado.

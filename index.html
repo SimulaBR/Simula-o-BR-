@@ -300,7 +300,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 228 · 21/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 229 · 21/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +310,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-21b';
+const VERSAO='2026-12-21c';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -4843,9 +4843,12 @@ function vadFiltra(g,tris){const k=g.uuid+'|'+tris.length;if(VAD.fg[k])return VA
 function vadVidroMat(t,mk){const m=new THREE.MeshPhongMaterial({map:t,color:0xffffff,specular:0x2a2a2a,shininess:60,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-24});/* na frente da lataria que fica no mesmo lugar (modelos com janela pintada na lataria) */m.userData.vadMk={value:mk};
  m.onBeforeCompile=sh=>{sh.uniforms.uVadMk=m.userData.vadMk;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uVadMk;').replace('#include <map_fragment>','#include <map_fragment>\n{float mkA=smoothstep(.35,.65,texture2D(uVadMk,vUv).g);diffuseColor.rgb=mix(vec3(.012,.014,.017),diffuseColor.rgb,mkA);}')};
  m.customProgramCacheKey=()=>'vad227';return m}
+const VAD_OFF=true;
 function vidroAdesivo(v,t,orig,key){try{if(v._adM){v._adM.parent&&v._adM.parent.remove(v._adM);v._adM.material.dispose();v._adM=null}
  if(v._adG){for(const [o,g0] of v._adG)o.geometry=g0;v._adG=null}
  if(v._adV){for(const [o,m0] of v._adV){o.material.dispose();o.material=m0}v._adV=null}
+ /* 229: skin só na lataria — os vidros ficam sempre vidro (escuros), sem pintura */
+ if(VAD_OFF)return;
  if(!t||!orig||!v.glbRoot||!(busDef(v.busId).prof||{}).skinMolde)return;const geo=vadGeo(v);if(!geo)return;const mk=vadMask(t,orig,key);if(!mk||!mk.userData.n)return;
  const src=geo.userData.src||{},tr=[];v.glbRoot.traverse(o=>{if(o.isMesh&&o.geometry&&src[o.geometry.uuid])tr.push(o)});
  v._adG=tr.map(o=>{const g0=o.geometry;o.geometry=vadFiltra(g0,src[g0.uuid]);return[o,g0]});
