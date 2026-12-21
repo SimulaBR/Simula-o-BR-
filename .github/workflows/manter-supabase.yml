@@ -1,0 +1,37 @@
+# Robô que mantém o Supabase acordado.
+# No plano grátis o projeto pausa depois de ~7 dias sem uso; este robô faz uma
+# consulta pequena a cada 3 dias. Usa só a URL e a chave PÚBLICA (publishable)
+# que já estão em banco/config.js — nenhuma chave secreta.
+name: Manter Supabase acordado
+
+on:
+  schedule:
+    - cron: '17 9 */3 * *'   # a cada 3 dias, 06:17 de Brasília
+  workflow_dispatch:          # botão "Run workflow" para testar na hora
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: banco/config.js
+          sparse-checkout-cone-mode: false
+
+      - name: Consultar o banco
+        run: |
+          URL=$(grep -oE "url:[[:space:]]*'[^']+'" banco/config.js | sed -E "s/.*'([^']+)'/\1/")
+          CHAVE=$(grep -oE "chave:[[:space:]]*'[^']+'" banco/config.js | sed -E "s/.*'([^']+)'/\1/")
+          if [ -z "$URL" ] || [ -z "$CHAVE" ]; then echo "Não achei url/chave em banco/config.js"; exit 1; fi
+          for i in 1 2 3; do
+            CODIGO=$(curl -s -o resposta.txt -w '%{http_code}' \
+              -H "apikey: $CHAVE" \
+              "$URL/rest/v1/veiculos_catalogo?select=id&limit=1")
+            echo "Tentativa $i: HTTP $CODIGO"
+            if [ "$CODIGO" -ge 200 ] && [ "$CODIGO" -lt 300 ]; then echo "Supabase respondeu, projeto ativo."; exit 0; fi
+            sleep 20
+          done
+          echo "O Supabase não respondeu:"; cat resposta.txt; exit 1
