@@ -684,3 +684,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 227 · 21/12 — vidro com skin sem chuvisco + vidros novos do 400/345
 - Ônibus com skin: os vidros de trás da cabine (laterais e traseiro) viram "lataria de vidro" — uma camada só, opaca, preta brilhante onde a skin não pinta e com a pintura onde pinta. O vidro de verdade dessas janelas é retirado só nesse ônibus (vadFiltra), então não existe mais briga de profundidade (chuvisco). Cabine do motorista e para-brisa continuam vidro de verdade.
 - Vissta Buss 400 e 345: vidros recortados de novo com as áreas maiores marcadas pelo usuário (luzes, porta e bagageiros iguais). mv 4 e 3.
+
+## Atualização 228 · 21/12 — vidro-lataria sem tremer
+- Máscara da skin no vidro: agora tudo que não é janela escura (preto/cinza) conta como pintura — a pintura cola no vidro igual na lataria (antes, pintura parecida com o molde virava "vidro" e piscava).
+- A camada de vidro-lataria fica na frente da lataria que ocupa o mesmo lugar (modelos com a janela traseira pintada na lataria, ex.: Vissta 380 Elegance) e o vidro que sobra fica atrás dela.
+- Entram todos os pedaços de vidro de trás da cabine (bordas, quinas e faces de malha invertida).
