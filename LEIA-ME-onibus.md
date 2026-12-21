@@ -680,3 +680,7 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 226 · 20/12 — nomes e ônibus trocados aparecem na hora
 - Loja/garagem: o nome do veículo vem sempre do jogo (o do Supabase era só o do cadastro e ficava velho quando renomeávamos).
 - sw.js: arquivo pesado com versão nova (?v= diferente da cópia do aparelho) é baixado na hora; a cópia velha só é usada sem internet. Com a mesma versão continua abrindo da cópia.
+
+## Atualização 227 · 21/12 — vidro com skin sem chuvisco + vidros novos do 400/345
+- Ônibus com skin: os vidros de trás da cabine (laterais e traseiro) viram "lataria de vidro" — uma camada só, opaca, preta brilhante onde a skin não pinta e com a pintura onde pinta. O vidro de verdade dessas janelas é retirado só nesse ônibus (vadFiltra), então não existe mais briga de profundidade (chuvisco). Cabine do motorista e para-brisa continuam vidro de verdade.
+- Vissta Buss 400 e 345: vidros recortados de novo com as áreas maiores marcadas pelo usuário (luzes, porta e bagageiros iguais). mv 4 e 3.
