@@ -705,3 +705,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 232 · 21/12 — o vidro lê a própria skin
 - Sai o molde de vidros separado da 231 (travava no celular ao desenhar). Agora, nos ônibus com prof.vidroMolde (Vissta 400, 345, G8 1200), o próprio vidro lê a skin crua da lataria: as janelas caem nos "buracos" do molde.
 - Vazio = escuro/cinza sem cor (o buraco do molde, ou janela pintada de preto) → vidro fumê. Com cor/claro → pintura opaca no vidro. Vale também para skins de 5 lados (camProjetar já leva as janelas).
+
+## Atualização 233 · 22/12 — vidro pintável em mais 12 ônibus
+- Recorte com os moldes verdes do usuário (classificação no navegador com profundidade) + vidro com coordenadas do molde da lataria, achadas por ajuste exato (afim por vista) nas próprias coordenadas da lataria: /home/claude/vg/glass_cut.py, fitview.py.
+- Lataria que estava embaixo do vidro foi retirada (sem duas camadas no mesmo lugar).
+- prof.vidroMolde:true e mv+1 em: G7 1800 LD, Paradiso G6 DD, G8 1800 LD, Vissta 365, G8 1200 (de novo), Viaggio 1050, Irizar i6, Optimus 1052, 1202, DD, Vissta 380 Elegance, Audace 1050.
