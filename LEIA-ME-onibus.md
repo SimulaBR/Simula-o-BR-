@@ -710,3 +710,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Recorte com os moldes verdes do usuário (classificação no navegador com profundidade) + vidro com coordenadas do molde da lataria, achadas por ajuste exato (afim por vista) nas próprias coordenadas da lataria: /home/claude/vg/glass_cut.py, fitview.py.
 - Lataria que estava embaixo do vidro foi retirada (sem duas camadas no mesmo lugar).
 - prof.vidroMolde:true e mv+1 em: G7 1800 LD, Paradiso G6 DD, G8 1800 LD, Vissta 365, G8 1200 (de novo), Viaggio 1050, Irizar i6, Optimus 1052, 1202, DD, Vissta 380 Elegance, Audace 1050.
+
+## Atualização 234 · 22/12 — vidro pintável no Optimus LD 1500, Spectrum Road, Invictus 1200 e Tribus 2
+- Optimus LD 1500: mesmo recorte da 233.
+- Spectrum Road, Invictus 1200 e Tecnus Tribus 2: lataria convertida para o molde padrão (skinMolde, convert.py + molde2.py com cor da superfície mais próxima), vidro recortado das marcações verdes + vidro antigo, com coordenadas do molde (vidro_uv.py). Skins antigas desses três (planta/5 lados antigos) não encaixam mais: refazer no molde novo.
+- Spectrum: modelo era muito simples (8 mil triângulos); foi subdividido antes de recortar.
