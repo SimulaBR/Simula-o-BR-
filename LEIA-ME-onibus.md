@@ -701,3 +701,7 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Pintura dos vidros = imagem à parte no Storage, ao lado da skin: <caminho da skin>_vidros.png. Aplicada no próprio vidro (vgMat): cor do "vidro vazio" (rgb 32,38,46) = vidro fumê; o resto = pintura opaca com brilho de vidro. Sem camada extra, sem disputa de profundidade.
 - Tela da skin: "⬇ Baixar molde dos vidros" (gerado no jogo: lataria apagada + áreas dos vidros contornadas) e "🪟 Enviar vidros" (vai para a skin escolhida; só o autor da skin, ou admin nas oficiais). Prévia no ônibus antes de enviar.
 - Na cabine, o vidro pintado do próprio ônibus não escreve profundidade (não esconde o que está lá fora).
+
+## Atualização 232 · 21/12 — o vidro lê a própria skin
+- Sai o molde de vidros separado da 231 (travava no celular ao desenhar). Agora, nos ônibus com prof.vidroMolde (Vissta 400, 345, G8 1200), o próprio vidro lê a skin crua da lataria: as janelas caem nos "buracos" do molde.
+- Vazio = escuro/cinza sem cor (o buraco do molde, ou janela pintada de preto) → vidro fumê. Com cor/claro → pintura opaca no vidro. Vale também para skins de 5 lados (camProjetar já leva as janelas).
