@@ -276,6 +276,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
     <button class="btn" id="oRain">Chuva: desligada</button>
     <button class="btn" id="oVeg">Vegetação: completa</button>
     <button class="btn" id="oGraf">Gráfico: alto</button>
+    <button class="btn" id="oRefl">Reflexo nas poças: ligado</button>
     <button class="btn" id="oTime">Avançar 3 horas</button>
     <button class="btn" id="oSound">Som: ligado</button>
     <button class="btn" id="oInstall" style="display:none">📲 Instalar no celular</button>
@@ -300,7 +301,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 236 · 31/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 237 · 31/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -310,7 +311,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-31a';
+const VERSAO='2026-12-31b';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -7984,10 +7985,14 @@ function amassar(v,lx,lz,imp){if(!v.glbRoot)return;const ms=corpoMeshes(v);if(!m
 function desamassar(v){v.amassT=0;for(const m of corpoMeshes(v))if(m.userData.geoOrig){m.geometry.dispose();m.geometry=m.userData.geoOrig;delete m.userData.geoOrig}}
 const FUM={pool:[],t:0,tex:null};
 /* asfalto molhado: céu refletido, poças e o reflexo esticado de faróis, lanternas e postes */
-const WET_N=16,WETU={uWetR:{value:0},uCamW:{value:new THREE.Vector3()},uSkyW:{value:new THREE.Color()},uLP:{value:Array.from({length:WET_N},()=>new THREE.Vector4())},uLC:{value:Array.from({length:WET_N},()=>new THREE.Vector3())}};
-const WET_GLSL=`if(uWetR>.01){vec3 Vw=normalize(uCamW-vWPw);float fr=pow(1.-clamp(Vw.y,0.,1.),3.);
- float n=wNz(vWPw.xz*.11)*.6+wNz(vWPw.xz*.41+7.)*.4;float poca=smoothstep(.6,.7,n)*smoothstep(.3,.8,uWetR);float w=uWetR*(.6+.4*poca);
- gl_FragColor.rgb*=1.-.18*w-.3*poca;gl_FragColor.rgb+=uSkyW*fr*(.18+.55*poca)*w;
+const WET_N=16,WETU={uWetR:{value:0},uPoca:{value:0},uRefOn:{value:0},uRefT:{value:null},uRefM:{value:new THREE.Matrix4()},uCamW:{value:new THREE.Vector3()},uSkyW:{value:new THREE.Color()},uLP:{value:Array.from({length:WET_N},()=>new THREE.Vector4())},uLC:{value:Array.from({length:WET_N},()=>new THREE.Vector3())}};
+const WET_GLSL=`if(uWetR>.01||uPoca>.01){vec3 Vw=normalize(uCamW-vWPw);float fr=pow(1.-clamp(Vw.y,0.,1.),3.);
+ float n=wNz(vWPw.xz*.11)*.6+wNz(vWPw.xz*.41+7.)*.4;/* 237: poças encolhem das bordas para o centro enquanto secam */float pt=mix(.985,.6,uPoca);float poca=smoothstep(pt,pt+.1,n)*step(.01,uPoca);float w=max(uWetR*(.6+.4*poca),poca*.9);
+ gl_FragColor.rgb*=1.-.18*w-.3*poca;
+ if(uRefOn>.5){/* 237: reflexo de verdade (ônibus, carros, prédios) — nítido na poça, borrado no asfalto só molhado */vec4 rq=uRefM*vec4(vWPw,1.);vec2 ru=rq.xy/rq.w+(vec2(wNz(vWPw.xz*2.3),wNz(vWPw.xz*2.3+5.))-.5)*mix(.012,.004,poca);
+  vec3 rs=texture2D(uRefT,ru).rgb;vec3 rb=(rs+texture2D(uRefT,ru+vec2(0.,.012)).rgb+texture2D(uRefT,ru-vec2(0.,.012)).rgb+texture2D(uRefT,ru+vec2(.003,.026)).rgb+texture2D(uRefT,ru-vec2(.003,.026)).rgb)*.2;
+  vec3 rf=mix(rb,rs,poca);float kr=clamp((.1+.9*fr)*mix(.32,.85,poca)*w,0.,.88);gl_FragColor.rgb=mix(gl_FragColor.rgb,rf,kr);}
+ else gl_FragColor.rgb+=uSkyW*fr*(.18+.55*poca)*w;
  vec3 acc=vec3(0.);vec3 b=normalize(vWPw-uCamW);float ab=atan(b.x,b.z),eb=asin(clamp(b.y,-1.,1.));float sg=mix(.06,.018,poca);
  for(int i=0;i<${WET_N};i++){vec4 L=uLP[i];if(L.w<=0.)continue;vec3 a=vec3(L.x,-L.y,L.z)-uCamW;float dl=length(a);a/=dl;
   float az=atan(a.x,a.z)-ab;az=mod(az+3.14159,6.28318)-3.14159;float el=asin(clamp(a.y,-1.,1.))-eb;float wd=.45/(dl+3.);
@@ -7996,13 +8001,15 @@ const WET_GLSL=`if(uWetR>.01){vec3 Vw=normalize(uCamW-vWPw);float fr=pow(1.-clam
 function molhar(m){if(!m||m.userData.molh)return;m.userData.molh=1;const prev=m.onBeforeCompile,pk=prev?prev.toString():'';
  m.onBeforeCompile=(sh,r)=>{if(prev)prev.call(m,sh,r);Object.assign(sh.uniforms,WETU);
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWPw;').replace('#include <project_vertex>','#include <project_vertex>\nvWPw=(modelMatrix*vec4(transformed,1.)).xyz;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uWetR;uniform vec3 uCamW,uSkyW;uniform vec4 uLP['+WET_N+'];uniform vec3 uLC['+WET_N+'];varying vec3 vWPw;\nfloat wHs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat wNz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wHs(i),wHs(i+vec2(1,0)),f.x),mix(wHs(i+vec2(0,1)),wHs(i+vec2(1,1)),f.x),f.y);}')
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uWetR,uPoca,uRefOn;uniform sampler2D uRefT;uniform mat4 uRefM;uniform vec3 uCamW,uSkyW;uniform vec4 uLP['+WET_N+'];uniform vec3 uLC['+WET_N+'];varying vec3 vWPw;\nfloat wHs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat wNz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wHs(i),wHs(i+vec2(1,0)),f.x),mix(wHs(i+vec2(0,1)),wHs(i+vec2(1,1)),f.x),f.y);}')
    .replace('#include <dithering_fragment>',WET_GLSL+'\n#include <dithering_fragment>')};
- m.customProgramCacheKey=()=>'molh2|'+pk;m.needsUpdate=true}
+ m.customProgramCacheKey=()=>'molh3|'+pk;m.needsUpdate=true}
 const _wl=[];let _wT=0;
-function molhadoUpd(dt,night){G.molh=clamp((G.molh||0)+(G.rain>.25?dt/25*G.rain:-dt/150),0,1);
+/* 237: depois da chuva a pista fica molhada e com poças por 5 minutos; depois o asfalto seca em ~3 min e as poças vão encolhendo em ~5 min */
+function molhadoUpd(dt,night){const ch=G.rain>.25;G.posChuva=ch?0:(G.posChuva||0)+dt;const sec=!ch&&G.posChuva>300;
+ G.molh=clamp((G.molh||0)+(ch?dt/25*G.rain:sec?-dt/180:0),0,1);G.poca=clamp((G.poca||0)+(ch?dt/40*G.rain:sec?-dt/300:0),0,1);WETU.uPoca.value=G.poca;
  for(const m of [ROADM,LOTM,RMAT2,RMAT4,...RMATN,...ROADMS])molhar(m);
- const W=Math.max(G.molh,G.rain*.6);WETU.uWetR.value=W;WETU.uCamW.value.copy(camera.position);WETU.uSkyW.value.copy(scene.background);if(W<.02)return;
+ const W=Math.max(G.molh,G.rain*.6);WETU.uWetR.value=W;WETU.uCamW.value.copy(camera.position);WETU.uSkyW.value.copy(scene.background);if(W<.02&&G.poca<.02)return;
  _wT-=dt;if(_wT>0)return;_wT=.05;_wl.length=0;const cp=camera.position,lig=night>.15||G.rain>.3,R2=150*150;
  const add=(x,y,z,r,g,b,k)=>{const d=(x-cp.x)**2+(z-cp.z)**2;if(d<R2)_wl.push([d,x,y,z,r,g,b,k])};
  if(night>.05){for(const [x,z] of LUZPOS){const d=(x-cp.x)**2+(z-cp.z)**2;if(d<14400)_wl.push([d+900,x,7,z,1,.78,.5,1.1*night])}}
@@ -8012,9 +8019,27 @@ function molhadoUpd(dt,night){G.molh=clamp((G.molh||0)+(G.rain>.25?dt/25*G.rain:
   for(const sx of [-1,1]){const a=toW(v,sx*hw,rz);add(a.x,1,a.z,1,.08,.04,br*(lig?1:.5))}
   if(G.blink)for(const sx of [1,-1]){if(!(v.haz||(sx>0?v.indL:v.indR)))continue;for(const zz of [fz,rz]){const a=toW(v,sx*(hw+.15),zz);add(a.x,.9,a.z,1,.5,.04,1.5)}}}
  _wl.sort((a,b)=>a[0]-b[0]);for(let i=0;i<WET_N;i++){const l=_wl[i],P=WETU.uLP.value[i],C=WETU.uLC.value[i];if(!l){P.w=0;continue}P.set(l[1],l[2],l[3],l[7]);C.set(l[4],l[5],l[6])}}
+/* 237: reflexo nas poças — desenha a cena espelhada no chão, em resolução baixa, só com a pista molhada */
+const REF={rt:null,cam:new THREE.PerspectiveCamera(),dum:null,on:true,pl:new THREE.Plane(),q:new THREE.Vector4(),cp:new THREE.Vector4(),v:new THREE.Vector3(),t:new THREE.Vector3(),u:new THREE.Vector3()};
+try{REF.on=localStorage.getItem('sb_refl')!=='0'}catch(e){}
+function reflexoPoca(){const W=Math.max(WETU.uWetR.value,WETU.uPoca.value);if(!REF.on||!GFX.alto||W<.04||!G.started){WETU.uRefOn.value=0;return}
+ const R=renderer.domElement,w=Math.max(64,Math.round(R.width/3)),h=Math.max(64,Math.round(R.height/3));
+ if(!REF.rt){REF.rt=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});REF.dum=new THREE.DataTexture(new Uint8Array(4),1,1);REF.dum.needsUpdate=true}
+ else if(REF.rt.width!==w||REF.rt.height!==h)REF.rt.setSize(w,h);
+ const F=G.mode==='drive'&&G.active?G.active:null,y0=F&&F.g?F.g.position.y:(P&&P.g?P.g.position.y:0),c=REF.cam;
+ camera.updateMatrixWorld();const cp=camera.position;REF.t.set(0,0,-1).applyQuaternion(camera.quaternion).add(cp);REF.u.set(0,1,0).applyQuaternion(camera.quaternion);
+ c.position.set(cp.x,2*y0-cp.y,cp.z);c.up.set(REF.u.x,-REF.u.y,REF.u.z);c.lookAt(REF.t.x,2*y0-REF.t.y,REF.t.z);c.fov=camera.fov;c.aspect=camera.aspect;c.near=camera.near;c.far=Math.min(camera.far,260);c.zoom=camera.zoom;c.updateProjectionMatrix();c.updateMatrixWorld();c.matrixWorldInverse.copy(c.matrixWorld).invert();
+ WETU.uRefM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
+ // corta o que fica embaixo do chão (plano oblíquo, como o Reflector do three)
+ REF.pl.set(new THREE.Vector3(0,1,0),-(y0+.02)).applyMatrix4(c.matrixWorldInverse);const cl=REF.cp.set(REF.pl.normal.x,REF.pl.normal.y,REF.pl.normal.z,REF.pl.constant),pm=c.projectionMatrix.elements,q=REF.q;
+ q.x=(Math.sign(cl.x)+pm[8])/pm[0];q.y=(Math.sign(cl.y)+pm[9])/pm[5];q.z=-1;q.w=(1+pm[10])/pm[14];cl.multiplyScalar(2/cl.dot(q));pm[2]=cl.x;pm[6]=cl.y;pm[10]=cl.z+1-.003;pm[14]=cl.w;c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+ WETU.uRefOn.value=0;WETU.uRefT.value=REF.dum;const au=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
+ try{renderer.setRenderTarget(REF.rt);renderer.clear();renderer.render(scene,c)}finally{renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=au}
+ WETU.uRefT.value=REF.rt.texture;WETU.uRefOn.value=1}
+function reflBtn(){const b=$('oRefl');if(b)b.textContent='Reflexo nas poças: '+(REF.on?'ligado':'desligado')}
 /* spray dos pneus na pista molhada */
 const SPR={pool:[],tex:null};
-function spray(dt){const W=Math.max(G.molh||0,G.rain*.6);if(W<.2){for(const s of SPR.pool)s.visible=false;return}
+function spray(dt){const W=Math.max((G.molh||0)*(G.rain>.25?1:.55),(G.poca||0)*.4,G.rain*.6);if(W<.2){for(const s of SPR.pool)s.visible=false;return}
  if(!SPR.tex)SPR.tex=FUM.tex;if(!SPR.tex)return;const cp=camera.position,vs=[];if(G.mode==='drive'&&G.active)vs.push(G.active);for(const x of VIAG)if(x.v){x.v._sp=x.spd;vs.push(x.v)}for(const x of AI)if(x.v){x.v._sp=x.spd!=null?x.spd:x.v.speed;vs.push(x.v)}for(const p of ONL.peers.values())if(p.ok&&p.v)vs.push(p.v);
  for(const v of vs){if(!v.g||!v.g.visible||v.hw==null)continue;const sp=Math.abs(v.speed||v._sp||0);if(sp<5||(v.x-cp.x)**2+(v.z-cp.z)**2>120*120)continue;v.sprT=(v.sprT||0)-dt;if(v.sprT>0)continue;v.sprT=.035;
   let tr=v.trailer;while(tr&&tr.reboque)tr=tr.reboque;const O=tr&&tr.hw!=null?tr:v;
@@ -8852,6 +8877,7 @@ $('oSteer').onclick=()=>{G.steer=G.steer==='wheel'?'arrows':'wheel';document.bod
 function syncRainBtn(){$('oRain').textContent='Chuva: '+(G.rainT?'ligada':'desligada')}
 $('oVeg').onclick=()=>{VEG.pouca=!VEG.pouca;vegAplica()};try{vegAplica()}catch(e){}
 $('oGraf').onclick=()=>{GFX.alto=!GFX.alto;gfxAplica();toast(GFX.alto?'Gráfico alto':'Gráfico leve: menos detalhe, roda melhor em celular fraco',2500)};try{gfxAplica()}catch(e){}
+$('oRefl').onclick=()=>{REF.on=!REF.on;try{localStorage.setItem('sb_refl',REF.on?'1':'0')}catch(e){}reflBtn();toast(REF.on?'Reflexo nas poças ligado (só com gráfico alto)':'Reflexo nas poças desligado: roda melhor em celular fraco',2500)};try{reflBtn()}catch(e){}
 $('oRain').onclick=()=>{G.rainT=G.rainT?0:1;G.wNext=4;G.chuvaMan=true;syncRainBtn()};
 $('oTime').onclick=()=>{G.time=(G.time+3)%24;toast('Agora são '+clock(),1200)};
 $('oGear').onclick=()=>setAuto(!G.auto);
@@ -9325,7 +9351,7 @@ function frame(now){requestAnimationFrame(frame);FRAME_N++;if(!SIN.ok&&ROADS.len
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
  arrow.visible=!!tgt&&(!tgt||dist(F,tgt)>14)&&G.cam!==1;if(arrow.visible){arrow.position.set(F.x,(G.mode==='drive'?F.top:2)+2.2+Math.sin(now/300)*.2,F.z);arrow.rotation.y=Math.atan2(tgt.x-F.x,tgt.z-F.z)}
  lodUpd(F,Math.max(dt,.016));env(G.started?dt:0,F);try{tachaUpd(F)}catch(e){}try{gfxCeuUpd(dt);semUpd(dt);if(PV.includes(G.active))sinalVermelho(G.active);abastUpd(dt);try{terraUpd(dt)}catch(e){}try{cgMontesUpd(dt)}catch(e){}try{pxTick(dt)}catch(e){console.warn('puxar',e)}rodCidUpd(Math.max(dt,.016));pedagio2Upd(Math.max(dt,.016));balancaUpd(Math.max(dt,.016));pedagioUpd(Math.max(dt,.016))}catch(e){}if(G.started){npcCarregaTodos();try{ambUpd(Math.max(dt,.016),F)}catch(e){}}camUpdate(Math.max(dt,.016));if(G.ajC&&G.cam===0&&G.ajC.v){const v=G.ajC.v,P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),y=(v.seat||[0,2,0])[1],ang=G.ajC.ang||0;v.g.updateMatrixWorld(true);camera.position.copy(new THREE.Vector3(Math.sin(ang)*4.2,y+.5,F+Math.cos(ang)*4.2-1).applyMatrix4(v.g.matrixWorld));camera.lookAt(new THREE.Vector3(0,y-.3,F-1.2).applyMatrix4(v.g.matrixWorld))}audio();hud(F,tgt);
- if(ED.on)edCam();try{cab2Frame(Math.max(dt,.016))}catch(e){console.warn('cabine',e)}camDentro();try{fumeUpd()}catch(e){}try{baiaLuz()}catch(e){}if(!SH.on)renderer.render(scene,camera);if(ED.on)edLupa()}
+ if(ED.on)edCam();try{cab2Frame(Math.max(dt,.016))}catch(e){console.warn('cabine',e)}camDentro();try{fumeUpd()}catch(e){}try{baiaLuz()}catch(e){}try{if(!SH.on)reflexoPoca()}catch(e){WETU.uRefOn.value=0;if(!G._rfE){G._rfE=1;console.warn('reflexo',e)}}if(!SH.on)renderer.render(scene,camera);if(ED.on)edLupa()}
 requestAnimationFrame(frame);
 }
 </script>
