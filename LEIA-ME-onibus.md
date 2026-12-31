@@ -723,3 +723,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Retrovisor na cor do veículo: o jogo fotografa o retrovisor do próprio veículo (com pintura ou skin) e usa a cor que mais aparece.
 - Ajuste de cabine do administrador: chave nova `cab3` em cada veículo; os ajustes da cabine antiga ficam guardados em `cab2`/`cab`.
 - Créditos novos no menu (CC-BY-4.0): SquielOFICIAL (G7) e r730r620 (Meteor).
+
+## Atualização 240 · 31/12 — porta e janela da cabine
+- Porta dos passageiros abre por dentro junto com a de fora (mesmo botão). Janela do motorista desliza (menu ⋮) e pode ficar aberta andando: a trava "Feche as portas para andar" não conta mais a janela, inclusive nos exclusivos.
+- O pacote da 240 traz tudo da 239.
+
+## Atualização 241 · 31/12 — braço da porta na cabine
+- Cabine G7: a folha da porta é levada pelo braço amarelo (nó `braco_porta`, gira no poste); a barra e o suporte vão presos na folha.
+- O pacote da 241 traz tudo da 239 e da 240.

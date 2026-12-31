@@ -302,7 +302,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 239 · 31/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 241 · 31/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -312,7 +312,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-31d';
+const VERSAO='2026-12-31f';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -4284,7 +4284,7 @@ function paredeInt(v,def,root,PR){if(v.parInt){PAREDES.delete(v);v.parInt=null}i
  for(const [a,b,yb] of seg){const h=y1-yb,l=b-a;if(h<.05||l<.02)continue;pl(l,h,x,yb+h/2,(a+b)/2,0,Math.PI/2);pl(l,h,-x,yb+h/2,(a+b)/2,0,Math.PI/2)}
  pl(W,H,0,y0+H/2,z0,0,0);pl(W,H,0,y0+H/2,z1,0,0);
  (root.userData.susp||root).add(g);v.parInt=g;PAREDES.add(v)}
-function paredesUpd(){for(const v of PAREDES){const g=v.parInt;if(!g||!g.parent){PAREDES.delete(v);continue}const set=v.setGLB,ab=set&&set.doors&&set.doors.some(d=>(d.cur||0)>.02||(d.tgt||0)>0);
+function paredesUpd(){for(const v of PAREDES){const g=v.parInt;if(!g||!g.parent){PAREDES.delete(v);continue}const set=v.setGLB,ab=set&&set.doors&&set.doors.some(d=>d.grp!=='janela'&&((d.cur||0)>.02||(d.tgt||0)>0));
   g.visible=!ab&&!(v===G.active&&G.mode==='drive'&&G.cam===1)}}
 function useModel(v,glb){if(!v.glbRoot)return;if(v.spots&&v.busId){const P=busDef(v.busId).prof,F=(P.hl||6)+(P.cz||0),hy=(P.lamps&&P.lamps.head&&P.lamps.head[0]?P.lamps.head[0][1]:1.05);for(const s of v.spots){s.position.z=F+.35;s.position.y=Math.max(.6,hy);s.target.position.z=F+26}}const set=glb?v.setGLB:v.setProc,old=glb?v.setProc:v.setGLB;
  set.doors.forEach(d=>{const o=old.doors.filter(x=>x.grp===d.grp)[0];if(o){d.tgt=o.tgt;d.cur=o.cur}});
@@ -6392,7 +6392,7 @@ const CAB3=(()=>{
    this.cPb=mk(C.cv[0]*Q,C.cv[1]*Q|0);this.cLd=mk(C.lado[0]*Q,C.lado[1]*Q|0);this.cPn=mk(1024,400);this.cLt=mk(256,128);this.cTc=mk(384,128);this.cRe=mk(640,400);
    this.tPb=tx(this.cPb);this.tLd=tx(this.cLd);this.tPn=tx(this.cPn,1);this.tLt=tx(this.cLt,1);this.tTc=tx(this.cTc,1);this.tRe=tx(this.cRe,1);
    this.gota=(()=>{const c=mk(32,32),X=c.getContext('2d'),g=X.createRadialGradient(16,16,0,16,16,15);for(let i=0;i<=8;i++){const r=i/8;g.addColorStop(r,`rgba(255,255,255,${Math.sqrt(Math.max(0,1-r*r)).toFixed(3)})`)}X.fillStyle=g;X.beginPath();X.arc(16,16,15,0,7);X.fill();return c})();
-   this.M.parabrisa=c2VidroMat(null,this.tPb,0x8cb3a6,.04);this.M.vidro_esq=c2VidroMat(null,this.tLd,0x80998f,.07,1);this.M.vidro_dir=c2VidroMat(null,this.tLd,0x46524f,.2,1);this.M.casca_retrovisor=M.casca_retrovisor.clone();this.M.casca_retrovisor.userData.e0=.6;
+   this.M.parabrisa=c2VidroMat(null,this.tPb,0x8cb3a6,.04);this.M.vidro_esq=c2VidroMat(null,this.tLd,0x80998f,.12,1);this.M.vidro_dir=c2VidroMat(null,this.tLd,0x46524f,.2,1);this.M.casca_retrovisor=M.casca_retrovisor.clone();this.M.casca_retrovisor.userData.e0=.6;
    for(const n of NOS[k]){const o=new THREE.Group();o.position.set(...n.pos);o.name=n.nome;this.g.add(o);this.p[n.nome]=o;
     for(const {g,mat} of n.prims){let m=this.M[mat]||M.lateral;const u=g.attributes.uv;
      if(/^(parabrisa|vidro_esq|vidro_dir)$/.test(mat)&&!g.userData.v){g.userData.v=1;for(let i=0;i<u.count;i++)u.setY(i,1-u.getY(i))}
@@ -6418,7 +6418,7 @@ const CAB3=(()=>{
   atualiza(c,dt){const P=this.p,su=1-Math.exp(-dt*14),mv=(o,k,v)=>{o.rotation[k]+=(v-o.rotation[k])*su};P.volante.rotation.y=-c.volante;
    mv(P.pedal_acelerador,'x',-.2*c.acel);mv(P.pedal_freio,'x',.2*c.freio);mv(P.pedal_embreagem,'x',.2*c.embreagem);
    const G0=c.g<0?[-1,1]:c.g===0?[0,0]:[[-.5,1],[-.5,-1],[.1,1],[.1,-1],[.8,1],[.8,-1]][Math.min(5,c.g-1)];mv(P.alavanca_cambio,'z',-G0[0]*.13);mv(P.alavanca_cambio,'x',-G0[1]*.15);
-   mv(P.freio_mao,'x',c.mao?.5:0);mv(P.alavanca_seta,'z',c.seta<0?.16:c.seta>0?-.16:0);this.limpar(c);this.chover(c,dt);
+   mv(P.freio_mao,'x',c.mao?.5:0);mv(P.alavanca_seta,'z',c.seta<0?.16:c.seta>0?-.16:0);if(P.porta){const e=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},/* a folha é levada pelo braço amarelo: ele gira no poste e a barra da folha fica presa na ponta dele */a=-2.06*e(c.porta),x=.155,z=-.56,cs=Math.cos(a),sn=Math.sin(a);if(P.braco_porta)P.braco_porta.rotation.y=a;P.porta.position.set(x*cs+z*sn-x,0,z*cs-x*sn-z);P.janela.position.z=-.39*e(c.janela)}this.limpar(c);this.chover(c,dt);
    for(const m of [this.M.parabrisa,this.M.vidro_esq,this.M.vidro_dir]){const u=m.uniforms;u.uSky.value.copy(scene.background);u.uGnd.value.setRGB(.29,.31,.27).multiplyScalar(.4+.6*c.dia);u.uWet.value=this.molhado}
    const ln=(1-c.dia)*(c.on?.2:.07);if(Math.abs((this.ln==null?-1:this.ln)-ln)>.008){this.ln=ln;for(const m of this.ml){m.envMapIntensity=m.userData.e0*(.12+.88*c.dia);if(m.emissive)m.emissiveIntensity=ln}}
    if((this.tp=(this.tp||0)-dt)<=0){this.tp=TOUCH?.1:.06;this.painel(c)}const ch=c.destino+c.hora+(c.vel*3.6|0);if(ch!==this.ch){this.ch=ch;this.telinhas(c)}}
@@ -6463,7 +6463,7 @@ const CAB3=(()=>{
  const inst=k=>INST[k]||(INST[k]=new Cab(k));
  /* o veículo do jogador guarda só o lugar da cabine; a cabine entra nele quando a 1ª pessoa liga */
  function monta(root,def,G2){const k=kind(def),g=new THREE.Group(),C=KC[k],P=def.prof;g.name='cabineNova';g.rotation.y=Math.PI;const hw=P.hw||1.27,F=(P.hl||6)+(P.cz||0),st=P.seat||[.6,2.1,5];
-  g.userData={c2:true,c3:k,vis:[],esc:clamp((hw-.02)/C.meia,.94,C.emax),F,Y:st[1]};root.add(g);G2.cab2=g;G2.retrov=null;pos(g,cabCfg(def.id),G2);inst(k);return true}
+  g.userData={c2:true,c3:k,vis:[],esc:clamp((hw-.02)/C.meia,.94,C.emax),F,Y:st[1]};root.add(g);G2.cab2=g;G2.retrov=null;pos(g,cabCfg(def.id),G2);/* janela do motorista (só o G7): entra na lista de portas para ganhar o botão do menu ⋮ e o som de fora mais alto; não trava o ônibus */if(k==='coach'&&!G2.doors.some(d=>d.grp==='janela'))G2.doors.push({piv:new THREE.Group(),axis:'y',ang:0,grp:'janela',cur:0,tgt:0});inst(k);return true}
  function pos(g,C,G2){const u=g.userData,K=KC[u.c3],sc=+C.sc||1,sx=u.esc*(+C.sw||1)*sc,E=K.olho;g.scale.set(sx,sc,sc);g.position.set(K.centro*sx,u.Y-E[1]+(+C.dy||0),u.F-.12+K.frente*sc+(+C.dz||0));
   const st=[+(g.position.x-E[0]*sx+(+C.mx||0)).toFixed(3),+(g.position.y+E[1]*sc+(+C.my||0)).toFixed(3),+(g.position.z-E[2]*sc+(+C.mz||0)).toFixed(3)];
   if(G2)G2.seat=st;return st}
@@ -6482,12 +6482,13 @@ const CAB3=(()=>{
  /* ré: quanto falta para bater na primeira coisa atrás (parede, plataforma, veículo) */
  function distAtras(o,ign){const L=dyn().filter(b=>!ign.includes(b)&&Math.abs(b.x-o.x)<40&&Math.abs(b.z-o.z)<40),py=o._py||0,z0=(o.cz||0)-(o.hl||6);
   for(let d=.2;d<9;d+=.2)for(const lx of [-(o.hw||1.27),0,o.hw||1.27]){const p=toW(o,lx,z0-d);if(solQ(p.x,p.z,.5,b=>Math.abs(b.x-p.x)<=b.r+.5&&Math.abs(b.z-p.z)<=b.r+.5&&!(b.cnc&&b.cnc.ang>.9)&&!b.cal&&(b.ya!=null?Math.abs(py-b.ya)<2.6:py<1.5)&&inBox(p,b)))return d;for(const b of L)if(Math.abs((b._py||0)-py)<2.6&&inBox(p,b))return d}return 99}
+ const abre=(v,g)=>{let m=0;for(const d of v.doors||[])if(d.grp===g&&d.cur>m)m=d.cur;return m<.02?0:m>.98?1:m};
  const RE={o:null,z:0,k:0,L:3,dist:99};let nQ=0,tD=0;
  function frame(v,dt){const I=prende(v),g=v.cab2;v.odo=(v.odo||128734.2)+Math.abs(v.speed||0)*dt/1000;v.temp=v.temp||40;v.temp+=((v.on?88:30)-v.temp)*Math.min(1,dt*.02);
   if(I.gA!==v.gear){I.gA=v.gear;I.emb=.35}I.emb=Math.max(0,(I.emb||0)-dt);const re=!!v.on&&(G.auto?v.sel==='R':v.gear<0),j=G.job,pn=pneusDe(v);
   let R=null;if(re){const tr=v.trailer?cadeia(v.trailer):[],o=tr.length?tr[tr.length-1]:v;R=RE;R.o=o;R.z=(o.cz||0)-(o.hl||6);R.k=o===v?Math.tan(clamp(v.steer||0,-1,1))/(v.wb||6):0;R.L=o===v?Math.max(1,(v.hl||6)-(v.wb||6)/2):0;if((tD-=dt)<=0){tD=.15;try{R.dist=distAtras(o,[v,...tr])}catch(e){R.dist=99}}
    o.g.updateMatrixWorld();const y=clamp((o.top||v.top||3.4)-.6,2.1,3.1);I.camRe.position.set(0,y,R.z-.15).applyMatrix4(o.g.matrixWorld);_v3.set(0,.1,R.z-3.6).applyMatrix4(o.g.matrixWorld);I.camRe.lookAt(_v3);I.camRe.updateMatrixWorld()}
-  const fase=G.limpF||0;I.atualiza({volante:-(v.steer||0)*15.8,acel:clamp(+v.thr||0,0,1),freio:v.brk&&!v.hb?1:0,embreagem:I.emb>0?1:0,g:G.auto&&v.sel==='N'?0:G.auto&&v.sel==='R'?-1:v.gear||0,marcha:gearTxt(v),mao:!!v.hb,seta:v.indL?-1:v.indR?1:0,alerta:v.haz,vel:Math.abs(v.speed||0),rpm:v.rpm||0,comb:clamp((v.fuel||0)/100,0,1),temp:v.temp,
+  const fase=G.limpF||0;I.atualiza({volante:-(v.steer||0)*15.8,acel:clamp(+v.thr||0,0,1),freio:v.brk&&!v.hb?1:0,embreagem:I.emb>0?1:0,g:G.auto&&v.sel==='N'?0:G.auto&&v.sel==='R'?-1:v.gear||0,marcha:gearTxt(v),mao:!!v.hb,porta:abre(v,'main'),janela:abre(v,'janela'),seta:v.indL?-1:v.indR?1:0,alerta:v.haz,vel:Math.abs(v.speed||0),rpm:v.rpm||0,comb:clamp((v.fuel||0)/100,0,1),temp:v.temp,
    chuva:G.rain>.02?Math.min(1,G.rain*1.3):0,limpador:!!G.wiper,limpando:!!G.wiper||Math.cos(fase)<.9998,fase,farol:v.lights||0,odo:v.odo,on:!!v.on,dia:G.day==null?1:clamp(G.day,0,1),hora:clock(),destino:g.userData.c3==='truck'?'SIM FM':((j&&j.kind==='bus'&&j.nome)||'RODOVIÁRIO').toUpperCase(),pneu:!!(pn&&pn.some(p=>p.est))},dt);C2S.wet=I.molhado;
   // cor do retrovisor: ao entrar e mais duas vezes (a skin pode terminar de carregar depois)
   if((I.tCor-=dt)<=0){I.tCor=I.nCor++<3?1.5:12;const c=corEspelho(v);if(c)I.M.casca_retrovisor.color.setRGB(...c)}
@@ -8305,7 +8306,7 @@ function drive(v,dt,I){
  if(v.eng<=0){if(thr)warn('Motor quebrado! Chame o guincho no menu.');thr=0}
  if(!v.on){if(thr)warn('Motor desligado: ligue no botão '+key('I','⏻'));thr=0}
   else if(v.tLiga&&performance.now()-v.tLiga<5000){if(thr)warn('Motor ligando… espere '+Math.ceil((5000-(performance.now()-v.tLiga))/1000)+' s');thr=0}
- if(v.type==='bus'&&doorsOpen(v)&&thr){warn('Feche as portas para andar');thr=0}
+ if(v.type==='bus'&&v.doors.some(d=>d.grp!=='janela'&&d.tgt>0)&&thr){/* 239: janela do motorista aberta não impede de andar */warn('Feche as portas para andar');thr=0}
  if(v.hb&&thr)warn('Freio de mão puxado '+key('Espaço','P'));
  if(G.auto&&v.sel==='N'&&thr&&Math.abs(v.speed)<.5)warn('Câmbio em N: engate D ou R '+key('R/Q','▲▼'));
  const s=v.speed,as=Math.abs(s),gm=v.gears;let acc=0,stop=brk,cap=v.maxSpeed;
