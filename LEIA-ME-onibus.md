@@ -731,3 +731,10 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 241 · 31/12 — braço da porta na cabine
 - Cabine G7: a folha da porta é levada pelo braço amarelo (nó `braco_porta`, gira no poste); a barra e o suporte vão presos na folha.
 - O pacote da 241 traz tudo da 239 e da 240.
+
+## Atualização 242 · 31/12 — cabine vista pela porta (portal) e vidro da porta do G8 1200
+- Por fora, com a porta da frente aberta, o vão mostra a cabine nova lá dentro (escada, poste, poltrona, painel). O desenho só existe dentro do vão: nada passa dos limites do ônibus, de nenhum ângulo.
+- Vale para o SEU ônibus, até 60 m da câmera, nos 12 com porta que abre: G8 1200, Invictus 1200, Viaggio 800, New Road 380, DD G8 1800, G7 LD, G8 LD, Busscar 365, Optimus 1052, 1202, LD 1500 e DD. Ônibus dos outros jogadores e do trânsito continuam com a escada simples.
+- O braço amarelo sai junto com a porta por fora. Código: `CAB3.fora`, `portalLiga`, `portalSai`.
+- G8 1200: a faixa azulada no vidro da porta e o letreiro cortado viraram vidro, e as frestas foram fechadas (`VIDRO_FALTA`).
+- Lanterna que pega na porta (G7 LD, Busscar 365) agora abre junto com ela; antes ficava solta no vão e deixava um buraco na folha.
