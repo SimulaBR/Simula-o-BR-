@@ -277,6 +277,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
     <button class="btn" id="oVeg">Vegetação: completa</button>
     <button class="btn" id="oGraf">Gráfico: alto</button>
     <button class="btn" id="oRefl">Reflexo nas poças: ligado</button>
+    <button class="btn" id="oBarr">Mostrar barreiras: não</button>
     <button class="btn" id="oTime">Avançar 3 horas</button>
     <button class="btn" id="oSound">Som: ligado</button>
     <button class="btn" id="oInstall" style="display:none">📲 Instalar no celular</button>
@@ -301,7 +302,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 237 · 31/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 238 · 31/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -311,7 +312,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-31b';
+const VERSAO='2026-12-31c';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1841,7 +1842,7 @@ function rdvFace(ilha,f,ns,hx,conc,solW){const e=2.69,r=f.d[0]/f.d[1],nor=f.d[1]
 /* 214: acesso pela avenida (a rua da frente): canteiro central com aberturas só na entrada e na saída, e faixa de acesso
    marcada para quem vem na mão oposta (vira à esquerda na abertura da entrada) */
 function rdvAcesso(X0,Zn,rp,g,semCanteiro){const zc=Zn-7,Wh=rp.Wh,cm=mat(0xc9c4b8),cg=mat(0x6e8f45);
- if(!semCanteiro){const cortes=[[-Wh+2,rp.ent-8],[rp.ent+8,rp.sai-8],[rp.sai+8,Wh-2]];for(const [a,b] of cortes){if(b-a<2)continue;const L=b-a,xc=X0+(a+b)/2;box(L,.22,1.3,cm,xc,.11,zc,g);box(L-.4,.05,.9,cg,xc,.245,zc,g,false);solidR(xc,zc,L/2,.65,0,true)}}
+ if(!semCanteiro){const cortes=[[-Wh+2,rp.ent-8],[rp.ent+8,rp.sai-8],[rp.sai+8,Wh-2]];for(const [a,b] of cortes){if(b-a<2)continue;const L=b-a,xc=X0+(a+b)/2;box(L,.22,1.3,cm,xc,.11,zc,g);box(L-.4,.05,.9,cg,xc,.245,zc,g,false)/* 238: canteiro baixo (parecia pintura) não segura mais o ônibus */}}
  const seta=(x,z,h)=>groundText('↑',3,X0+x,z,h,'#f2f0e8');
  for(const dx of [12,24,36])seta(rp.ent+dx,zc-3.5,-Math.PI/2);seta(rp.ent+3,zc-3.2,-Math.PI/4);
  palavraChao('RODOVIÁRIA',7,X0+rp.ent+18,zc-3.6,0,'#f2c12e',g);
@@ -1872,8 +1873,7 @@ function rodovSP(st){const rp=st.rp,X0=st.fr.X0,Zn=st.fr.Zn,Wh=rp.Wh,hx=rp.hx,g=
  {const m=new THREE.Mesh(new THREE.PlaneGeometry(16,1.7),new THREE.MeshBasicMaterial({map:textTex('TERMINAL RODOVIÁRIO TIETÊ',1024,96,corF,'#fff',56)}));m.position.set(X0,2.2,Zn+3.4);m.rotation.y=Math.PI;g.add(m)}
  const cancela=(x,ent)=>{const z=2.2,sx=x<0?-1:1;bx(1.2,2.4,1.6,mat(0xf2f2ee),x,1.2,z);sol(x,z,.6,.8);const piv=new THREE.Group();piv.position.set(X0+x+sx*.6,1.1,Zn+z);g.add(piv);
   const arm=new THREE.Mesh(new THREE.BoxGeometry(13.6,.12,.12),new THREE.MeshLambertMaterial({color:0xd01818}));arm.position.x=sx*6.8;piv.add(arm);for(let k=1;k<7;k++){const w=new THREE.Mesh(new THREE.BoxGeometry(1,.125,.125),new THREE.MeshLambertMaterial({color:0xffffff}));w.position.x=sx*k*2.1;piv.add(w)}
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(6,.9),new THREE.MeshBasicMaterial({map:textTex(ent?'ENTRADA ÔNIBUS':'SAÍDA ÔNIBUS',512,80,ent?'#1b6e3a':'#8a1c1c','#fff',44)}));m.position.set(X0+x+sx*5.4,4.6,Zn+z-1.2);m.rotation.y=Math.PI;g.add(m);
-  for(const q of [-1,1])bx(.18,4.8,.18,mat(0x50555b),x+sx*5.4+q*3.2,2.4,z-1.2);const xm=x+sx*7.2,b=solidR(X0+xm,Zn+z,6.6,.25,0);b.ya=0;const k={piv,ang:0,sx,ent,lx:xm,lz:z,b};b.cnc=k;return k};
+  /* 238: sem a placa "ENTRADA/SAÍDA ÔNIBUS" (um poste dela ficava no meio da entrada): fica só a cancela */const xm=x+sx*7.2,b=solidR(X0+xm,Zn+z,6.6,.25,0);b.ya=0;const k={piv,ang:0,sx,ent,lx:xm,lz:z,b};b.cnc=k;return k};
  st.cancelas=[cancela(-(Wh-15.7),true),cancela(Wh-15.7,false)];palavraChao('ENTRADA',6,X0+rp.ent,Zn+7,0,'#f2f0e8',g);palavraChao('SAÍDA',5,X0+rp.sai,Zn+7,Math.PI,'#f2f0e8',g);try{rdvAcesso(X0,Zn,rp,g,true)}catch(e){console.warn('acesso',e)}
  for(const x of [-(Wh-.4),Wh-.4]){bx(.8,6,100.5,CONC,x,3,55.75);bx(1,.5,100.9,CONC2,x,6.2,55.75);for(let z=9;z<=103;z+=7)bx(.12,2.2,4,GLASS,x-(x>0?.42:-.42),3.6,z,false);sol(x,55.75,.4,50.25)}
  bx(2*Wh-1,2.4,.3,mat(0xbdb7ab),0,1.2,105.8);sol(0,105.8,Wh-.5,.2);
@@ -1934,8 +1934,7 @@ function rodovCidade(c){const R=c.rodR,C=CITYCFG[c.id].rod,g=new THREE.Group();c
  // cancelas: só abrem para quem vai no sentido delas
  const cancela=(x,ent)=>{const z=2.2,pz=ent?-1:1;bx(1.2,2.4,1.6,mat(0xf2f2ee),x,1.2,z);sol(x,z,.6,.8);const piv=new THREE.Group();const sx=x<0?-1:1;/* 215: guarita do lado do muro, braço para fora: a esquina da entrada fica livre para o ônibus virar */piv.position.set(X0+x+sx*.6,1.1,Zn+z);g.add(piv);
   const arm=new THREE.Mesh(new THREE.BoxGeometry(13.6,.12,.12),new THREE.MeshLambertMaterial({color:0xd01818}));arm.position.x=sx*6.8;piv.add(arm);for(let k=1;k<7;k++){const w=new THREE.Mesh(new THREE.BoxGeometry(1,.125,.125),new THREE.MeshLambertMaterial({color:0xffffff}));w.position.x=sx*k*2.1;piv.add(w)}
-  const tx=textTex(ent?'ENTRADA ÔNIBUS':'SAÍDA ÔNIBUS',512,80,ent?'#1b6e3a':'#8a1c1c','#fff',44),m=new THREE.Mesh(new THREE.PlaneGeometry(6,.9),new THREE.MeshBasicMaterial({map:tx}));m.position.set(X0+x+sx*5.4,4.6,Zn+z-1.2);m.rotation.y=Math.PI;g.add(m);
-  for(const q of [-1,1])bx(.18,4.8,.18,mat(0x50555b),x+sx*5.4+q*3.2,2.4,z-1.2);
+  /* 238: sem a placa "ENTRADA/SAÍDA ÔNIBUS" (um poste dela ficava no meio da entrada): fica só a cancela */
   const xm=x+sx*7.2,b=solidR(X0+xm,Zn+z,6.6,.25,0);b.ya=0;const k={piv,ang:0,sx,ent,lx:xm,lz:z,b};b.cnc=k;return k};
  st.cancelas=[cancela(-(Wh-15.7),true),cancela(Wh-15.7,false)];
  palavraChao('ENTRADA',6,X0+rp.ent,Zn+7,0,'#f2f0e8',g);palavraChao('SAÍDA',5,X0+rp.sai,Zn+7,Math.PI,'#f2f0e8',g);
@@ -2984,7 +2983,9 @@ function texLimite(t){const k=t.join('|');if(SIN_TEX[k])return SIN_TEX[k];const 
  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='bold 44px Arial';g.fillText(t[0]||'',256,42,480);g.font='600 52px Arial';
  const rest=t.slice(1).filter(Boolean);rest.forEach((x,i)=>g.fillText(x,256,74+(182/(rest.length+1))*(i+1),480));const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;return SIN_TEX[k]=tx}
 function listaSinais(){const C=G.placasCfg||{add:[],del:[]},del=C.del||[];const perto=s=>del.some(d=>Math.abs(d[0]-s.x)<1.6&&Math.abs(d[1]-s.z)<1.6);
- return SINAIS.filter(s=>!perto(s)).concat((C.add||[]).map(a=>Object.assign({y:chaoAlt(a.x,a.z)},a)))}
+ /* 238: nenhuma placa automática na boca da entrada/saída das rodoviárias (o poste ficava no meio da entrada) */
+ const naBoca=s=>{try{for(const st of RODC){if(!st.fr||!st.rp)continue;const X0=st.fr.X0,Zn=st.fr.Zn;if(s.z<Zn-10||s.z>Zn+5)continue;for(const e of [st.rp.ent,st.rp.sai])if(Math.abs(s.x-(X0+e))<9)return true}}catch(e){}return false};
+ return SINAIS.filter(s=>!perto(s)&&!naBoca(s)).concat((C.add||[]).map(a=>Object.assign({y:chaoAlt(a.x,a.z)},a)))}
 function desenharSinais(){SIN_MATS.length=0;if(SIN_G){scene.remove(SIN_G);SIN_G.traverse(o=>{if(o.isInstancedMesh)o.dispose()})}SIN_G=new THREE.Group();scene.add(SIN_G);
  const L=listaSinais(),peq=L.filter(s=>s.tipo!=='limite'),gr=L.filter(s=>s.tipo==='limite'),o=new THREE.Object3D();
  const SZ=1.45,PL=new THREE.PlaneGeometry(SZ,SZ),POL=new THREE.CylinderGeometry(.05,.05,3.4,6),BK=new THREE.PlaneGeometry(SZ,SZ).rotateY(Math.PI);
@@ -8037,6 +8038,16 @@ function reflexoPoca(){const W=Math.max(WETU.uWetR.value,WETU.uPoca.value);if(!R
  try{renderer.setRenderTarget(REF.rt);renderer.clear();renderer.render(scene,c)}finally{renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=au}
  WETU.uRefT.value=REF.rt.texture;WETU.uRefOn.value=1}
 function reflBtn(){const b=$('oRefl');if(b)b.textContent='Reflexo nas poças: '+(REF.on?'ligado':'desligado')}
+/* 238: "Mostrar barreiras": desenha em vermelho as caixas de colisão perto de você (para achar barreira invisível) */
+const BARR={on:false,g:null,t:0,pool:[]};
+function barrUpd(dt){if(!BARR.on){if(BARR.g)BARR.g.visible=false;return}BARR.t-=dt;if(BARR.t>0&&BARR.g)return;BARR.t=.4;
+ if(!BARR.g){BARR.g=new THREE.Group();scene.add(BARR.g);BARR.geo=new THREE.BoxGeometry(1,1,1);BARR.m=new THREE.MeshBasicMaterial({color:0xff1a1a,transparent:true,opacity:.42,depthWrite:false});BARR.ms=new THREE.MeshBasicMaterial({color:0xffd21a,transparent:true,opacity:.42,depthWrite:false})}
+ BARR.g.visible=true;const F=G.mode==='drive'&&G.active?G.active:P,y0=F&&F.g?F.g.position.y:0;let n=0;
+ solQ(F.x,F.z,80,b=>{if(!b.r||Math.abs(b.x-F.x)>80+b.r||Math.abs(b.z-F.z)>80+b.r)return false;let m=BARR.pool[n];if(!m){m=new THREE.Mesh(BARR.geo,BARR.m);m.renderOrder=998;m.frustumCulled=false;BARR.pool.push(m);BARR.g.add(m)}n++;
+  const H=b.cnc?1.2:1.6,yb=b.ya!=null?b.ya:y0;m.material=b.small?BARR.ms:BARR.m;m.visible=true;m.rotation.set(0,b.h||0,0);m.scale.set(Math.max(.1,b.hw*2),H,Math.max(.1,b.hl*2));
+  m.position.set(b.x+Math.sin(b.h||0)*(b.cz||0),yb+H/2,b.z+Math.cos(b.h||0)*(b.cz||0));return false});
+ for(let i=n;i<BARR.pool.length;i++)BARR.pool[i].visible=false}
+function barrBtn(){const b=$('oBarr');if(b)b.textContent='Mostrar barreiras: '+(BARR.on?'sim':'não')}
 /* spray dos pneus na pista molhada */
 const SPR={pool:[],tex:null};
 function spray(dt){const W=Math.max((G.molh||0)*(G.rain>.25?1:.55),(G.poca||0)*.4,G.rain*.6);if(W<.2){for(const s of SPR.pool)s.visible=false;return}
@@ -8877,6 +8888,7 @@ $('oSteer').onclick=()=>{G.steer=G.steer==='wheel'?'arrows':'wheel';document.bod
 function syncRainBtn(){$('oRain').textContent='Chuva: '+(G.rainT?'ligada':'desligada')}
 $('oVeg').onclick=()=>{VEG.pouca=!VEG.pouca;vegAplica()};try{vegAplica()}catch(e){}
 $('oGraf').onclick=()=>{GFX.alto=!GFX.alto;gfxAplica();toast(GFX.alto?'Gráfico alto':'Gráfico leve: menos detalhe, roda melhor em celular fraco',2500)};try{gfxAplica()}catch(e){}
+$('oBarr').onclick=()=>{BARR.on=!BARR.on;barrBtn();toast(BARR.on?'Barreiras em vermelho (amarelo = objeto pequeno). Tire um print se achar uma sem nada em cima':'Barreiras escondidas',3500)};try{barrBtn()}catch(e){}
 $('oRefl').onclick=()=>{REF.on=!REF.on;try{localStorage.setItem('sb_refl',REF.on?'1':'0')}catch(e){}reflBtn();toast(REF.on?'Reflexo nas poças ligado (só com gráfico alto)':'Reflexo nas poças desligado: roda melhor em celular fraco',2500)};try{reflBtn()}catch(e){}
 $('oRain').onclick=()=>{G.rainT=G.rainT?0:1;G.wNext=4;G.chuvaMan=true;syncRainBtn()};
 $('oTime').onclick=()=>{G.time=(G.time+3)%24;toast('Agora são '+clock(),1200)};
@@ -9345,7 +9357,7 @@ function frame(now){requestAnimationFrame(frame);FRAME_N++;if(!SIN.ok&&ROADS.len
  for(const v of PV)if(G.mode!=='drive'||v!==G.active)settle(v,dt);
  for(const t of TR){if(t.solto&&(t.attached||!samples(t.solto).some(p=>inBox(p,t))&&!samples(t).some(p=>inBox(p,t.solto))))t.solto=null;if(!t.attached)t.speed=0;if(t.dieT>0&&!t.attached){t.dieT-=dt;if(t.dieT<=0)removeTrailer(t)}}
  aiUpdate(dt);npcUpd(dt);try{vgUpd(dt)}catch(e){console.warn('vg',e)}try{carrosUpd(dt);carrosDesenhar()}catch(e){console.warn('carros',e)}jobUpdate(dt);try{circUpd(dt)}catch(e){console.warn('circ',e)}paxUpdate(dt);try{poeiraUpd(dt)}catch(e){}
- for(const v of PV)sync(v,dt);for(const t of TR)sync(t,dt);for(const v of PV)if(v.trailer&&v.trailer.artic||v.sanf)sanfona(v);try{onlTick(dt)}catch(e){console.warn('online',e)}try{fumaca(dt)}catch(e){}try{chuvaTela(dt)}catch(e){}try{arUpd(dt)}catch(e){if(!G._arE){G._arE=1;console.warn('ar',e)}}try{embUpd(dt)}catch(e){if(!G._emE){G._emE=1;console.warn('embaçado',e)}}try{espUpd()}catch(e){if(!G._espE){G._espE=1;console.warn('espelhos',e)}}try{spray(dt)}catch(e){}try{if(BRI.pts)BRI.pts.visible=false}catch(e){if(!G._brE){G._brE=1;console.warn('brilho',e)}}{const v=G.active;if(v&&v.limp&&v.limp.length){if(G.wiper===3){if((G.limpP||0)>0)G.limpP-=dt;else{const T2=Math.PI*2,o0=G.limpF||0;G.limpF=o0+dt*5.2;if(Math.floor(o0/T2)<Math.floor(G.limpF/T2)){G.limpF=Math.ceil(o0/T2)*T2;G.limpP=3}}}else G.limpF=(G.limpF||0)+(G.wiper?dt*(G.wiper===2?8.6:5.2):0);const on=G.wiper||Math.cos(G.limpF)<.999;if(!G.wiper&&on)G.limpF+=dt*5.2;if(!G.wiper&&Math.cos(G.limpF)>.995)G.limpF=0;const a=(1-Math.cos(G.limpF))/2;
+ for(const v of PV)sync(v,dt);for(const t of TR)sync(t,dt);for(const v of PV)if(v.trailer&&v.trailer.artic||v.sanf)sanfona(v);try{onlTick(dt)}catch(e){console.warn('online',e)}try{fumaca(dt)}catch(e){}try{chuvaTela(dt)}catch(e){}try{arUpd(dt)}catch(e){if(!G._arE){G._arE=1;console.warn('ar',e)}}try{embUpd(dt)}catch(e){if(!G._emE){G._emE=1;console.warn('embaçado',e)}}try{espUpd()}catch(e){if(!G._espE){G._espE=1;console.warn('espelhos',e)}}try{spray(dt)}catch(e){}try{barrUpd(dt)}catch(e){if(!G._baE){G._baE=1;console.warn('barreiras',e)}}try{if(BRI.pts)BRI.pts.visible=false}catch(e){if(!G._brE){G._brE=1;console.warn('brilho',e)}}{const v=G.active;if(v&&v.limp&&v.limp.length){if(G.wiper===3){if((G.limpP||0)>0)G.limpP-=dt;else{const T2=Math.PI*2,o0=G.limpF||0;G.limpF=o0+dt*5.2;if(Math.floor(o0/T2)<Math.floor(G.limpF/T2)){G.limpF=Math.ceil(o0/T2)*T2;G.limpP=3}}}else G.limpF=(G.limpF||0)+(G.wiper?dt*(G.wiper===2?8.6:5.2):0);const on=G.wiper||Math.cos(G.limpF)<.999;if(!G.wiper&&on)G.limpF+=dt*5.2;if(!G.wiper&&Math.cos(G.limpF)>.995)G.limpF=0;const a=(1-Math.cos(G.limpF))/2;
   for(const pv of v.limp){if(pv.userData.modo==='anim')animPose(pv,pv.userData.k,a);else if(pv.userData.modo==='cima')pv.rotation.z=-Math.sin(G.limpF)*.55;else if(pv.userData.modo==='baixo'&&pv.children[0]&&(pv.children[0].geometry===LIMP_G||pv.children[0].userData.limpE))pv.rotation.z=1.32-a*1.55;else pv.rotation.z=-a*1.45}}}for(const a of AI)sync(a.v,dt);for(const n of CNPC)sync(n.v,dt);
  const F=G.mode==='drive'?G.active:P,tgt=jobTarget();
  beacon.visible=!!tgt;if(tgt){beacon.position.x=tgt.x;beacon.position.z=tgt.z}
