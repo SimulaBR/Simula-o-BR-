@@ -715,3 +715,11 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Optimus LD 1500: mesmo recorte da 233.
 - Spectrum Road, Invictus 1200 e Tecnus Tribus 2: lataria convertida para o molde padrão (skinMolde, convert.py + molde2.py com cor da superfície mais próxima), vidro recortado das marcações verdes + vidro antigo, com coordenadas do molde (vidro_uv.py). Skins antigas desses três (planta/5 lados antigos) não encaixam mais: refazer no molde novo.
 - Spectrum: modelo era muito simples (8 mil triângulos); foi subdividido antes de recortar.
+
+## Atualização 239 · 31/12 — cabines novas (G7 nos rodoviários, Meteor nos caminhões)
+- `modelos/cabines/cabine_g7.glb`: 1ª pessoa de todos os rodoviários e dois andares que não são exclusivos. `modelos/cabines/cabine_meteor.glb`: 1ª pessoa dos caminhões sem interior próprio. Exclusivos, urbanos, vans, Hino e Delivery continuam com a cabine deles.
+- Código: módulo `CAB3` no index.html (materiais, telas, limpador, chuva, espelhos, câmera de ré). Uma cabine de cada tipo fica montada e passa para o veículo ativo. Texturas de interior desenhadas por código (não há imagem para baixar). Voltar às antigas: `CAB3_ON=false` (os arquivos antigos continuam em modelos/cabines).
+- Funciona: volante, pedais, câmbio, freio de mão, alavanca de seta, relógios, letreiro/rádio, relógio, limpador que limpa as gotas, vidro embaçado, retrovisores, câmera de ré no painel com linhas-guia e distância do obstáculo (com carreta, a câmera vai na traseira do último implemento e as linhas ficam retas).
+- Retrovisor na cor do veículo: o jogo fotografa o retrovisor do próprio veículo (com pintura ou skin) e usa a cor que mais aparece.
+- Ajuste de cabine do administrador: chave nova `cab3` em cada veículo; os ajustes da cabine antiga ficam guardados em `cab2`/`cab`.
+- Créditos novos no menu (CC-BY-4.0): SquielOFICIAL (G7) e r730r620 (Meteor).
