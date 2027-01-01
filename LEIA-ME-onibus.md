@@ -763,3 +763,13 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - `LUZDES`: novo desenho livre `luzPecas` (filete, área, fileira de LEDs, foco) e atalhos `luzZT/luzZF/luzZB/luzTeto/luzFreio/luzHalos`. `limpa:1` apaga restos da peça antiga fora das zonas.
 - O fumê das janelas escurecia a lente do farol ("vidro farois") do Invictus DD e do G7 de 2 e 3 eixos: corrigido.
 - Trocar de um ônibus com desenho para um sem desenho deixava o desenho antigo preso e o brilho fraco: corrigido.
+
+## Atualização 248 · 01/01/2027 — luzes do Neobus, Audace, Paradiso G6, Master e Optimus
+- Desenho exato das luzes em: New Road 380, DD New Road N10, Spectrum Road, Audace 1050, Paradiso G6 DD, G6 1200 K380, G6 exclusivo (`rodoviario_03`), van de passageiros (Master).
+- Optimus 1052, 1202, LD 1500 e DD: assinatura própria (`optTras`/`optFrente`): moldura em C, três caudas em leque, seta correndo em pé, sobrancelha com gancho e três garras.
+- `luzHA`: posição do clarão calculada pelo próprio desenho, sem atravessar a lataria.
+
+## Atualização 249 · 01/01/2027 — exclusivos, vidros do G8 LD e do Vissta Buss 345
+- Exclusivos (`exclusivo`/`cabPropria`): a `paredeInt` (parede escura interna) não é mais criada; ela saía por fora da lataria porque a largura deles conta os retrovisores.
+- G8 LD e Vissta Buss 345 (normal e leve): vidro recortado de novo por contorno desenhado; molde com as janelas limpas.
+- `skinPad`: preto/cinza-escuro pintado na lataria não é mais confundido com o fundo do molde (traseira preta saía manchada).
