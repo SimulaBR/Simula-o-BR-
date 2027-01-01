@@ -738,3 +738,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - O braço amarelo sai junto com a porta por fora. Código: `CAB3.fora`, `portalLiga`, `portalSai`.
 - G8 1200: a faixa azulada no vidro da porta e o letreiro cortado viraram vidro, e as frestas foram fechadas (`VIDRO_FALTA`).
 - Lanterna que pega na porta (G7 LD, Busscar 365) agora abre junto com ela; antes ficava solta no vão e deixava um buraco na folha.
+
+## Atualização 243 · 31/12 — ônibus preso na rodoviária e setas trocadas
+- Encostar devagar (até ~14 km/h) em muro, quina ou poste não trava mais o veículo: ele desliza (`desliza`, `foraDe`). Batida forte continua igual.
+- Rodoviárias menores (todas, menos São Paulo, Rio e Brasília): a ponta da calçada da plataforma não é mais parede; a passagem lateral foi de 5,8 m para 7,2 m.
+- Placas automáticas (PARE, lombada) não aparecem mais dentro do pátio das rodoviárias.
+- Setas: o lado vem da posição de cada pedaço da luz (`setaLados`). O Viaggio G7 1050 estava trocado.

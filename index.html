@@ -302,7 +302,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 242 · 31/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 243 · 31/12</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -312,7 +312,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-31g';
+const VERSAO='2026-12-31h';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -1901,7 +1901,7 @@ function rodovCidade(c){const R=c.rodR,C=CITYCFG[c.id].rod,g=new THREE.Group();c
   prismaXZ([[-hx,42],[hx,42],[hx,43],[-hx,43]],0,.26,conc,ilha);
   }
  // pontas arredondadas da ilha (oeste e leste)
- for(const sx of [-1,1]){const pts=[];for(let k=0;k<=12;k++){const a=-Math.PI/2+k/12*Math.PI;pts.push([sx*hx+sx*Math.cos(a)*1.6,33+Math.sin(a)*17])}prismaXZ(pts,0,.26,conc,ilha);sol(sx*(hx+.6),33,.8,8.5)}
+ for(const sx of [-1,1]){const pts=[];for(let k=0;k<=12;k++){const a=-Math.PI/2+k/12*Math.PI;pts.push([sx*hx+sx*Math.cos(a)*(rp.big?1.6:.5),33+Math.sin(a)*(rp.big?17:10)])}prismaXZ(pts,0,.26,conc,ilha);if(rp.big)sol(sx*(hx+.6),33,.8,8.5)/* 243: nas rodoviárias menores a ponta da calçada não é parede e ficou mais curta: passagem lateral de 5,8 para 7,2 m */}
  // --- prédio principal na ilha ---
  const T0=24,T1=42,SUB=FIEL_SUB.has(c.id),SUBT=SUB||c.id==='rj';
  if(!SUBT){bx(40,9,T1-T0,mat(C.cor),0,4.5,(T0+T1)/2);bx(40.6,.8,T1-T0+.6,mat(C.faixa),0,9.4,(T0+T1)/2)}if(!SUBT&&C.arco){const a=new THREE.Mesh(ARCOG,mat(C.faixa));a.scale.set(40.6,5,(T1-T0)/2+.3);a.position.set(X0,9.8,Zn+(T0+T1)/2);a.castShadow=true;g.add(a)}sol(0,(T0+T1)/2,20,(T1-T0)/2);
@@ -2984,7 +2984,7 @@ function texLimite(t){const k=t.join('|');if(SIN_TEX[k])return SIN_TEX[k];const 
  const rest=t.slice(1).filter(Boolean);rest.forEach((x,i)=>g.fillText(x,256,74+(182/(rest.length+1))*(i+1),480));const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;return SIN_TEX[k]=tx}
 function listaSinais(){const C=G.placasCfg||{add:[],del:[]},del=C.del||[];const perto=s=>del.some(d=>Math.abs(d[0]-s.x)<1.6&&Math.abs(d[1]-s.z)<1.6);
  /* 238: nenhuma placa automática na boca da entrada/saída das rodoviárias (o poste ficava no meio da entrada) */
- const naBoca=s=>{try{for(const st of RODC){if(!st.fr||!st.rp)continue;const X0=st.fr.X0,Zn=st.fr.Zn;if(s.z<Zn-10||s.z>Zn+5)continue;for(const e of [st.rp.ent,st.rp.sai])if(Math.abs(s.x-(X0+e))<9)return true}}catch(e){}return false};
+ const naBoca=s=>{try{for(const st of RODC){if(!st.fr||!st.rp)continue;const X0=st.fr.X0,Zn=st.fr.Zn;if(Math.abs(s.x-X0)<st.rp.Wh+.3&&s.z>Zn&&s.z<Zn+(st.rp.sp?106:62))return true;/* 243: nem dentro do pátio */if(s.z<Zn-10||s.z>Zn+5)continue;for(const e of [st.rp.ent,st.rp.sai])if(Math.abs(s.x-(X0+e))<9)return true}}catch(e){}return false};
  return SINAIS.filter(s=>!perto(s)&&!naBoca(s)).concat((C.add||[]).map(a=>Object.assign({y:chaoAlt(a.x,a.z)},a)))}
 function desenharSinais(){SIN_MATS.length=0;if(SIN_G){scene.remove(SIN_G);SIN_G.traverse(o=>{if(o.isInstancedMesh)o.dispose()})}SIN_G=new THREE.Group();scene.add(SIN_G);
  const L=listaSinais(),peq=L.filter(s=>s.tipo!=='limite'),gr=L.filter(s=>s.tipo==='limite'),o=new THREE.Object3D();
@@ -4597,7 +4597,14 @@ function vidroFalta(M,C){const nv=M.nodes.find(n=>n.name==='vidro'),nc=M.nodes.f
  for(let i=0;i<nz;i++)for(let k=0;k<ny;k++){const a=pt(i,k),b=pt(i+1,k),c=pt(i+1,k+1),d=pt(i,k+1);for(const v of s<0?[a,b,c,a,c,d]:[a,c,b,a,d,c]){pos.push(...v);nor.push(s,0,0)}}
  const n=pos.length/3,uv=new Float32Array(n*2),mem=new Map();for(let i=0;i<n;i++){const y=pos[i*3+1]+tn[1],z=pos[i*3+2]+tn[2],k=Math.round(z*50)+'|'+Math.round(y*50);let m=mem.get(k);if(!m){let bd=1e9;for(const w of VV){const d=(w[0]-z)**2+(w[1]-y)**2;if(d<bd){bd=d;m=w}}mem.set(k,m)}uv[i*2]=m[2];uv[i*2+1]=m[3]}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));nv.prims.push({g,mi:vp.mi})}
-function modConserta(id,M){const k=String(id).replace(/_leve$/,''),F=CONSERTA[k];if(M.consertado)return;M.consertado=true;{const dv=busDef(k);if(dv&&dv.prof&&dv.prof.vidroNo)try{vidroNo(M);if(VIDRO_FALTA[k])vidroFalta(M,VIDRO_FALTA[k])}catch(e){console.warn('vidro',e)}}try{fumeMats(M)}catch(e){console.warn('fumê',e)}{const df=busDef(k);if(df&&df.prof&&df.prof.exclusivo){if(PORTAS_CFG[k]&&k===String(id))try{const cf=PORTAS_CFG[k];if(cf.some(c=>c.atravessa))for(const c of cf)portasCortar(M,[c]);else portasCortar(M,cf)}catch(e){console.warn('portas',id,e)}return}}if(NORMAIS_SUAVES[k])try{suavizaNormais(M,NORMAIS_SUAVES[k])}catch(e){console.warn('normais',e)}if(F&&!(PORTAS_CFG[k]&&k==='urbano_torino_b10m'))try{F(M)}catch(e){console.warn('conserta',id,e)}if((PORTAS_CFG[k]||vidrosDe(k))&&k===String(id))try{M.__vidExtra=vidrosDe(k)||[];portasCortar(M,PORTAS_CFG[k]||[{t:'nada'}])}catch(e){console.warn('portas',id,e)}}
+/* 243: setas — separa os triângulos pelo lado em que estão (x>0 = esquerda); alguns modelos vieram com o nome trocado e com pedaços soltos do outro lado */
+function setaLados(M){const S=M.nodes.filter(n=>/^luz~seta[ED](~|$)/.test(n.name));if(!S.length)return;
+ for(const n of S.slice()){const t=n.t||[0,0,0],meu=/setaE/.test(n.name)?1:-1,nome=n.name.replace(/seta[ED]/,meu>0?'setaD':'setaE');let par=S.find(q=>q!==n&&q.name===nome)||null;if(par&&(par.t||[0,0,0]).some((v,i)=>Math.abs(v-t[i])>1e-6))continue;
+  for(const p of n.prims.slice()){if(p._sl)continue;const g=p.g,P=g.attributes.position,I=g.index,nt=((I?I.count:P.count)/3)|0,A=[],B=[];for(let q=0;q<nt;q++){const i=[0,1,2].map(k=>I?I.getX(q*3+k):q*3+k),x=(P.getX(i[0])+P.getX(i[1])+P.getX(i[2]))/3+t[0];(x*meu>=0?A:B).push(...i)}
+   if(!B.length)continue;const faz=ix=>{const u=g.clone();u.setIndex(ix);u.boundingBox=u.boundingSphere=null;/* só os vértices usados contam na caixa */return u.toNonIndexed()};
+   if(!par){par={...n,name:nome,prims:[]};M.nodes.push(par);S.push(par)}par.prims.push({...p,g:faz(B),_sl:1});if(A.length){p.g=faz(A);p._sl=1}else n.prims.splice(n.prims.indexOf(p),1)}}
+ for(const n of S)if(!n.prims.length)M.nodes.splice(M.nodes.indexOf(n),1)}
+function modConserta(id,M){const k=String(id).replace(/_leve$/,''),F=CONSERTA[k];if(M.consertado)return;M.consertado=true;try{setaLados(M)}catch(e){console.warn('setas',e)}{const dv=busDef(k);if(dv&&dv.prof&&dv.prof.vidroNo)try{vidroNo(M);if(VIDRO_FALTA[k])vidroFalta(M,VIDRO_FALTA[k])}catch(e){console.warn('vidro',e)}}try{fumeMats(M)}catch(e){console.warn('fumê',e)}{const df=busDef(k);if(df&&df.prof&&df.prof.exclusivo){if(PORTAS_CFG[k]&&k===String(id))try{const cf=PORTAS_CFG[k];if(cf.some(c=>c.atravessa))for(const c of cf)portasCortar(M,[c]);else portasCortar(M,cf)}catch(e){console.warn('portas',id,e)}return}}if(NORMAIS_SUAVES[k])try{suavizaNormais(M,NORMAIS_SUAVES[k])}catch(e){console.warn('normais',e)}if(F&&!(PORTAS_CFG[k]&&k==='urbano_torino_b10m'))try{F(M)}catch(e){console.warn('conserta',id,e)}if((PORTAS_CFG[k]||vidrosDe(k))&&k===String(id))try{M.__vidExtra=vidrosDe(k)||[];portasCortar(M,PORTAS_CFG[k]||[{t:'nada'}])}catch(e){console.warn('portas',id,e)}}
 function portasFolha(M,C){const N0=M.nodes.find(n=>n.name==='carroceria')||M.nodes[0],t0=N0.t||[0,0,0];
  for(const F of C.folhas){const cru=[];let len=0;
   for(const p of N0.prims){const mt=M.mats[p.mi];if(mt&&C.sem.includes(mt.name))continue;const g=p.g,P=g.attributes.position,Nm=g.attributes.normal,U=g.attributes.uv,I=g.index,nt=(I?I.count:P.count)/3;
@@ -8174,6 +8181,17 @@ function collide(o,ign){collide.b=null;if(Math.abs(o.x)>WLIM||Math.abs(o.z)>WLIM
  return false}
 /* depois de uma batida o veículo pode ficar um pouco dentro do outro: deixa sair (só se afastando), sem travar os dois */
 const sobrepoe=(o,b)=>samples(o).some(p=>inBox(p,b))||samples(b).some(p=>inBox(p,o));
+/* 243: encostou DEVAGAR em coisa fixa (muro, quina de plataforma, poste): em vez de cancelar o movimento (o ônibus ficava travado sem ir para a frente nem para trás),
+   empurra o veículo para fora só o que entrou e ele desliza. Batida forte continua como antes. */
+function foraDe(o,b){const K=(q,hw,hl,cz)=>[[-hw,cz-hl],[hw,cz-hl],[hw,cz+hl],[-hw,cz+hl]].map(p=>toW(q,p[0],p[1])),A=K(o,o.hw,o.hl,o.cz||0),B=K(b,b.hw,b.hl,b.cz||0);let m=null;
+ for(const h of [o.h,b.h||0])for(const a of [h,h+Math.PI/2]){const nx=Math.sin(a),nz=Math.cos(a);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const p of A){const d=p.x*nx+p.z*nz;a0=Math.min(a0,d);a1=Math.max(a1,d)}for(const p of B){const d=p.x*nx+p.z*nz;b0=Math.min(b0,d);b1=Math.max(b1,d)}
+  const e=b1-a0,d=a1-b0;if(e<=0||d<=0)return null;if(e<d){if(!m||e<m.p)m={x:nx,z:nz,p:e}}else if(!m||d<m.p)m={x:-nx,z:-nz,p:d}}return m}
+function fixosEm(o){const R=bRad(o),L=[];solQ(o.x,o.z,R,b=>{if(Math.abs(b.x-o.x)>b.r+R||Math.abs(b.z-o.z)>b.r+R)return false;if(b.cal&&rodasAsfalto(o))return false;if(b.cnc&&b.cnc.ang>.9)return false;if(b.ya!=null?Math.abs((o._py||0)-b.ya)>2.6:(o._py||0)>1.5)return false;const m=foraDe(o,b);if(m)L.push(m);return false});return L}
+function desliza(o,ign,pp,vx,vz){if(Math.hypot(vx,vz)>4)return false;const novo={x:o.x,z:o.z,h:o.h};Object.assign(o,pp);const ja=fixosEm(o).length>0;Object.assign(o,novo);let tot=0;const N=[];
+ for(let k=0;k<6;k++){let m=null;for(const q of fixosEm(o))if(!m||q.p>m.p)m=q;if(!m)break;if(-(vx*m.x+vz*m.z)>1.8){Object.assign(o,novo);return false}
+  const d=Math.min(m.p+.002,.3-tot);if(d<=0)break;o.x+=m.x*d;o.z+=m.z*d;tot+=d;N.push(m);if(ja&&tot>=.06)break}
+ if(!N.length||(colideSai(o,ign,pp)&&(!ja||collide.b))){Object.assign(o,novo);return false}
+ const f=fwd(o.h);for(const m of N){const q=f.x*m.x+f.z*m.z;if(o.speed*q<0)o.speed*=1-q*q;const w=o.vx*m.x+o.vz*m.z;if(w<0){o.vx-=w*m.x;o.vz-=w*m.z}}return true}
 function colideSai(o,ign,pp){if(!collide(o,ign))return false;const b=collide.b;if(!b)return true;const n={x:o.x,z:o.z,h:o.h,ax:o.ax,az:o.az};Object.assign(o,pp);const ja=sobrepoe(o,b);Object.assign(o,n);if(!ja)return true;
  return colideSai(o,ign.concat([b]),pp)}
 function blockedP(x,z){if(Math.abs(x)>WLIM+2||Math.abs(z)>WLIM+2)return true;const p={x,z};
@@ -8381,7 +8399,7 @@ function drive(v,dt,I){
  const f=fwd(v.h),k=Math.min(1,grip*dt*(as<3?4:1));
  v.vx+=(f.x*v.speed-v.vx)*k;v.vz+=(f.z*v.speed-v.vz)*k;v.x+=v.vx*dt;v.z+=v.vz*dt;
  const t=v.trailer,CH=t?cadeia(t):[],TP=CH.map(q=>({x:q.x,z:q.z,h:q.h,ax:q.ax,az:q.az}));
- let hit=colideSai(v,CH,{x:px,z:pz,h:ph});
+ let hit=colideSai(v,CH,{x:px,z:pz,h:ph});if(hit&&!collide.b&&desliza(v,CH,{x:px,z:pz,h:ph},pvx,pvz))hit=false;
  for(let i=0;i<CH.length&&!hit;i++){updTrailer(CH[i],i?CH[i-1]:v);if(colideSai(CH[i],[v,...CH.filter((_,k)=>k!==i)],TP[i]))hit=true}
  if(hit){const ob=collide.b,m1=pesoT(v),m2=ob?pesoT(ob):1e9,fm=ob?clamp(2*m2/(m1+m2),.3,1.5):1;
   // o mais leve leva o tranco: bate num caminhão carregado e volta mais e amassa mais; bate num ônibus menor e quase não volta
