@@ -744,3 +744,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Rodoviárias menores (todas, menos São Paulo, Rio e Brasília): a ponta da calçada da plataforma não é mais parede; a passagem lateral foi de 5,8 m para 7,2 m.
 - Placas automáticas (PARE, lombada) não aparecem mais dentro do pátio das rodoviárias.
 - Setas: o lado vem da posição de cada pedaço da luz (`setaLados`). O Viaggio G7 1050 estava trocado.
+
+## Atualização 244 · 01/01/2027 — desenho das luzes (família G8)
+- G8 1200, G8 LD e DD G8 1800: faróis e lanternas acendem pelo desenho (filetes de LED e focos), não mais pela peça inteira. Seta corre de fora para dentro; farol alto acende o terceiro foco; freio acende a barra acima da grade.
+- Código: `LUZDES` (pontos de cada modelo), `luzDesMonta`, `luzDesPoe`, `luzDesSync`. Para outro modelo, basta acrescentar a entrada em `LUZDES`.
+- Nesses modelos, o clarão (painel 💡 luzes) e as peças de farol/lanterna do painel não entram por cima do desenho; peças laterais, vidros e tampas continuam.

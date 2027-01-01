@@ -302,7 +302,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 243 · 31/12</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 244 · 01/01</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -312,7 +312,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2026-12-31h';
+const VERSAO='2027-01-01a';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -3876,7 +3876,7 @@ const PROF={
   lamps:{head:[[.8,.85,6.04],[-.8,.85,6.04]],tail:[[1.12,1.6,-6.04],[-1.12,1.6,-6.04]],il:[[1.1,1.1,6.02],[1.12,1.1,-6.05]],ir:[[-1.1,1.1,6.02],[-1.12,1.1,-6.05]]}},
  urban:{wb:4.83,seat:[.6,2.15,4.3],cockOff:[0,-.45,-.75],hl:5.28,hw:1.18,exit:[-2.2,4.07],door:[-1.7,4.07],hasLug:false,interior:'urban',hubs:true,
   lamps:{head:[[.82,.92,5.24],[-.82,.92,5.24]],tail:[[.98,1.35,-5.26],[-.98,1.35,-5.26]],il:[[1,1.26,5.16],[1.05,1.65,-5.26]],ir:[[-1,1.26,5.16],[-1.05,1.65,-5.26]]}}};
-const PKEYS=['giram','bloco','correia','luzes','cab2','retrov','cabCasco','limp','intMesh','eng5','engY','wheels','front','doors','wb','glows','halos','seat','cockOff','hl','hw','cz','exit','door','hasLug','lant','dentro','corpo','name','accel','maxSpeed','brakeF','gears','redline','maxSteer','top','camD','camH'];
+const PKEYS=['giram','bloco','correia','luzes','luzDes','cab2','retrov','cabCasco','limp','intMesh','eng5','engY','wheels','front','doors','wb','glows','halos','seat','cockOff','hl','hw','cz','exit','door','hasLug','lant','dentro','corpo','name','accel','maxSpeed','brakeF','gears','redline','maxSteer','top','camD','camH'];
 function interior(root,kind){const add=(geo,m,x,y,z,rx)=>{const e=new THREE.Mesh(geo,m);e.position.set(x,y,z);if(rx)e.rotation.x=rx;root.add(e);return e};
  const bx=(w,h,d,x,y,z,m,rx)=>{const e=add(BOX1,m,x,y,z,rx);e.scale.set(w,h,d);return e};
  const FL=mat(0x4a4f57),WALL=mat(0x3a3f47),CEIL=mat(0xd8d6d0),YEL=mat(0xe0c341),GRY=mat(0x8d9398),RED=mat(0xc8312e);
@@ -4205,7 +4205,7 @@ function restoRodaFora(g,t,R){const pa=g.attributes.position,ix=g.index;if(!pa)r
   /* o pneu antigo inteiro (a parte de cima aparecia no vão da roda quando a carroceria balança ao frear/arrancar) */if(!fora&&R.circ&&Math.abs(x)>.55)for(const ze of E)if(Math.hypot(z-ze,y-(R.cy||.55))<rC){fora=true;break}
   if(fora){tir++;continue}keep.push(a,b,c)}
  if(tir)g.setIndex(keep)}
-function applyGLB(v,M,def){v._fk=undefined;const PR={...def.prof};{const F=PR.exclusivo?null:farolCfg(def.id);if(F&&F.head&&PR.lamps){const [x,y,z]=F.head;PR.lamps={...PR.lamps,head:[[x,y,z],[-x,y,z]]}}PR.farTam=F&&F.tam||PR.farTam||1}
+function applyGLB(v,M,def){v._fk=undefined;if(LUZDES[def.id]&&!M.luzDes)try{luzDesMonta(def.id,M)}catch(e){console.warn('desenho das luzes',e)}const PR={...def.prof};{const F=PR.exclusivo?null:farolCfg(def.id);if(F&&F.head&&PR.lamps){const [x,y,z]=F.head;PR.lamps={...PR.lamps,head:[[x,y,z],[-x,y,z]]}}PR.farTam=F&&F.tam||PR.farTam||1}
  if(v.glbRoot){v.g.remove(v.glbRoot);v.glbRoot=null}
  const root=new THREE.Group();v.g.add(root);v.glbRoot=root;v.busId=def.id;
  const G2={giram:[],bloco:[],correia:null,cab2:null,retrov:null,cabCasco:false,cabPropria:!!PR.cabPropria,wheels:[],front:[],doors:[],glows:[],halos:[],dentro:[],intMesh:[],lant:null,name:def.tipo==='coach'?'ônibus':def.tipo==='truck'?'caminhão':'ônibus urbano',eng5:PR.engate,engY:PR.engY,...def.fis};for(const k of PKEYS)if(PR[k]!==undefined)G2[k]=PR[k];
@@ -4243,9 +4243,10 @@ function applyGLB(v,M,def){v._fk=undefined;const PR={...def.prof};{const F=PR.ex
   const mt=m.material.clone();const sta=r==='setaE'||r==='setaD';mt.emissive=r==='head'?new THREE.Color(1,.97,.88):(sta||r==='pos')?new THREE.Color(1,.5,.02):(r==='tail'||r==='brake'||r==='posr')?new THREE.Color(1,.07,.03):new THREE.Color(1,1,1);/* lanterna e freio: vermelho puro, sem a textura (que muitas vezes é a da lanterna apagada e sumia no escuro) */mt.emissiveMap=r==='head'||sta||r==='tail'||r==='brake'||r==='pos'||r==='posr'||r.includes('+')?null:(mt.map||null);/* pisca: âmbar forte, não depende da textura (que pode ser a de lanterna apagada) */mt.emissiveIntensity=0;m.material=mt;G2.luzes.push({r,m:mt})})}
  /* caminhões sem as lanternas marcadas no arquivo: acha as peças vermelhas/âmbar pequenas na traseira e faz elas acenderem (lanterna, freio e seta) */
  if(def.tipo==='truck'&&!G2.luzes.some(L=>L.r==='tail'||L.r==='brake'))try{luzAuto(root,G2)}catch(e){console.warn('lanterna auto',e)}
+ try{luzDesPoe(root,M,G2)}catch(e){console.warn('desenho das luzes',e)}
  montarLuzes(root,G2,v.hm,def);
  v.placaMs=null;if(!PR.exclusivo)try{const P=placaCfg(def);v.placaMs=[];for(const k of ['t','f']){const q=P[k];if(!q||!q.on)continue;if(!G.placaArq[def.id]&&!(G.placaPrev&&G.placaPrev.id===def.id)){const z=placaZ(def.id,k,root,q);if(z!=null)q.z=z}const m=placaPor(root,v,q.x||0,q.y,q.z,k==='f');m.rotation.x=(q.rx||0)*Math.PI/180;m.userData.lado=k;v.placaMs.push(m)}}catch(e){}
- {const lc=PR.exclusivo?null:lantCfgV(v,def);if(lc){try{G2.lant=montarLant(root,lc,def.id)}catch(e){console.warn('lanterna',e)}}}
+ {const lc=PR.exclusivo?null:semLuzPeca(G2,lantCfgV(v,def));if(lc){try{G2.lant=montarLant(root,lc,def.id)}catch(e){console.warn('lanterna',e)}}}
  if(PR.interior!=='none'){const ig=new THREE.Group();ig.name='interiorProc';ig.position.z=PR.intZ||0;root.add(ig);interior(ig,PR.interior)}
  {let ig=null;for(const ch of root.children){let tem=false;ch.traverse(o=>{if(o.isMesh&&G2.intMesh.includes(o))tem=true});if(tem){ig=ig||new THREE.Group();ig.add(ch)}}
   if(ig||PR.cabPropria){ig=ig||new THREE.Group();ig.name='interiorAj';root.add(ig);const C=PR.exclusivo?{}:cabCfg(def.id),s0=(PR.seat||[.6,2,5]).slice();ig.userData={emb:true,s0};ajInterior(ig,C);G2.seat=seatInt(s0,C)}}
@@ -4597,6 +4598,92 @@ function vidroFalta(M,C){const nv=M.nodes.find(n=>n.name==='vidro'),nc=M.nodes.f
  for(let i=0;i<nz;i++)for(let k=0;k<ny;k++){const a=pt(i,k),b=pt(i+1,k),c=pt(i+1,k+1),d=pt(i,k+1);for(const v of s<0?[a,b,c,a,c,d]:[a,c,b,a,d,c]){pos.push(...v);nor.push(s,0,0)}}
  const n=pos.length/3,uv=new Float32Array(n*2),mem=new Map();for(let i=0;i<n;i++){const y=pos[i*3+1]+tn[1],z=pos[i*3+2]+tn[2],k=Math.round(z*50)+'|'+Math.round(y*50);let m=mem.get(k);if(!m){let bd=1e9;for(const w of VV){const d=(w[0]-z)**2+(w[1]-y)**2;if(d<bd){bd=d;m=w}}mem.set(k,m)}uv[i*2]=m[2];uv[i*2+1]=m[3]}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));nv.prims.push({g,mi:vp.mi})}
+/* ---------- 244: desenho das luzes (LEDs e focos) ----------
+   Cada modelo em LUZDES tem zonas: a lente é "desenrolada" em volta da quina (u = |x| + distância para trás, v = altura) e o desenho é pintado nesse plano.
+   Canais da textura: R = lanterna/filete diurno, G = seta (traseira) ou farol baixo (frente) ou freio (centro), B = ré ou farol alto, A = ordem em que a seta corre (0→1). */
+const LUZDES={rodoviario_g8_1200:{
+ halos:[{t:'farol',x:1.02,y:.98,z:6.66,w:.9,h:.65},{t:'alto',x:.96,y:.93,z:6.7,w:.55,h:.42},{t:'lanterna',x:1.04,y:1.2,z:-6.74,w:.62,h:1.15},{t:'re',x:.9,y:1.03,z:-6.76,w:.34,h:.3},{t:'seta',x:1.0,y:.98,z:6.68,w:.8,h:.5},{t:'seta',x:1.1,y:1.12,z:-6.74,w:.45,h:.6}],
+ zonas:[
+  {k:'tras',zr:-1,zq:6.75,u:[.68,1.75],v:[.58,1.9],px:[556,686],dx:6,tx(c){
+   c.R(g=>{g.poli([[190,84],[250,100],[306,134],[338,196],[346,240],[262,226],[196,200]],.1);g.poli([[192,262],[262,262],[266,392],[190,470],[92,514],[30,504],[120,436],[186,380]],.1);g.poli([[280,262],[322,296],[356,346],[284,404]],.13);
+    g.poli([[198,88],[224,94],[241,140],[249,218],[200,197]],.8);g.lin([[200,86],[252,101],[304,136],[334,192],[343,236]],6,.95);g.lin([[246,140],[254,222]],4,.9);
+    g.lin([[212,272],[213,362],[186,400],[120,446],[52,487]],30,.8,'butt');g.lin([[228,268],[230,368],[200,408],[130,455]],5,1);g.lin([[196,268],[197,358],[172,392],[110,436],[40,486]],4,1);
+    g.lin([[46,498],[92,505],[150,486],[215,452],[258,424]],12,.95);g.lin([[276,256],[316,290],[352,344]],4,.75)});
+   c.G(g=>{g.lin([[252,272],[253,378],[234,402],[146,452]],12,1)});c.A([[252,272],[253,378],[234,402],[146,452]]);
+   c.B(g=>{g.lin([[136,457],[84,482]],12,1)})}},
+  {k:'frente',zr:1,zq:6.75,u:[.45,1.75],v:[.6,1.3],px:[676,364],dx:4,tx(c){const L=[[622,74],[525,121],[420,163],[315,199],[240,226],[176,258],[200,273],[266,276]];
+   c.R(g=>{g.lin(L,9,1)});c.A(L);
+   const foco=(g,x,y)=>{g.poli([[x-26,y+1],[x+14,y-17],[x+27,y-5],[x-10,y+17]],.55);g.circ(x,y,13,1)};
+   c.G(g=>{g.poli([[215,256],[330,214],[520,140],[606,98],[588,160],[470,214],[366,256],[268,268]],.07);foco(g,415,200);foco(g,530,152)});c.B(g=>foco(g,306,236))}},
+  {k:'teto',plano:1,zr:-1,u:[-1.25,1.25],v:[3.5,3.8],px:[750,90],tx(c){c.R(g=>{g.lin([[268,68],[482,68]],8,1);g.poli([[36,46],[92,20],[88,36],[40,62]],.9);g.poli([[714,46],[658,20],[662,36],[710,62]],.9)})}},
+  {k:'freio',plano:1,zr:-1,u:[-.45,.45],v:[2.28,2.48],px:[270,60],tx(c){c.G(g=>{g.lin([[50,30],[220,30]],9,1)})}}]},
+rodoviario_g8_ld:{
+ halos:[{t:'farol',x:1.08,y:.93,z:10.88,w:.85,h:.6},{t:'alto',x:1.0,y:.84,z:10.92,w:.5,h:.4},{t:'lanterna',x:1.1,y:1.3,z:-3.78,w:.62,h:1.15},{t:'re',x:.98,y:.94,z:-3.8,w:.34,h:.3},{t:'seta',x:1.05,y:.98,z:10.9,w:.8,h:.5},{t:'seta',x:1.18,y:1.22,z:-3.76,w:.45,h:.6}],
+ zonas:[{k:'tras',zr:-1,zm:2.9,zq:3.74,u:[.55,1.85],v:[.5,2.3],px:[644,891],dx:4,tx:c=>traseiraG8(c,{
+   fundo:[[242,294],[368,338],[430,425],[476,600],[462,634],[330,682],[170,716],[252,622],[260,560],[250,350]],cima:[[258,345],[322,354],[338,402],[338,450],[258,436]],topo:[[250,303],[318,331],[366,366],[410,424],[442,496]],
+   baixo:[[260,466],[338,472],[338,556],[316,602],[190,706],[172,702],[256,626],[263,560]],miolo:[[326,474],[326,552],[304,594],[182,700]],sob:[[186,713],[262,695],[372,656],[456,627]],fora:[[392,474],[436,548],[462,608]],seta:[[364,472],[370,562],[344,602],[262,655]],re:[[250,662],[206,689]]})},
+  {k:'frente',zr:1,zm:9.8,zq:11.04,u:[.35,1.85],v:[.5,1.5],px:[644,429],dx:0,tx:c=>farolG8(c,{linha:[[594,181],[520,202],[420,226],[310,264],[222,304],[213,316],[234,327],[292,325]],lente:[[225,312],[310,270],[420,234],[590,190],[592,226],[430,296],[250,328]],baixo:[[520,232],[428,257]],alto:[[336,288]]})},
+  {k:'teto',plano:1,zr:-1,zm:2.8,u:[-1.25,1.25],v:[3.5,3.8],px:[750,90],tx(c){c.R(g=>{g.lin([[278,41],[472,41]],9,1);g.poli([[38,60],[78,46],[76,58],[40,68]],.9);g.poli([[712,60],[672,46],[674,58],[710,68]],.9)})}},
+  {k:'freio',plano:1,zr:-1,zm:2.8,u:[-.5,.5],v:[2.09,2.29],px:[300,60],tx(c){c.G(g=>{g.lin([[48,30],[252,30]],9,1)})}}]},
+dd_g8_1800:{
+ halos:[{t:'farol',x:1.24,y:1.13,z:6.72,w:.85,h:.6},{t:'alto',x:1.13,y:.99,z:6.9,w:.5,h:.4},{t:'lanterna',x:1.25,y:1.4,z:-7.42,w:.62,h:1.1},{t:'re',x:1.03,y:1.05,z:-7.5,w:.34,h:.3},{t:'seta',x:1.12,y:1.12,z:6.9,w:.8,h:.5},{t:'seta',x:1.33,y:1.3,z:-7.38,w:.45,h:.6}],
+ zonas:[{k:'tras',zr:-1,zm:6.5,zq:7.4,u:[.55,1.85],v:[.5,2.3],px:[644,891],dx:-4,tx:c=>traseiraG8(c,{
+   fundo:[[318,234],[420,262],[470,352],[502,540],[496,570],[428,598],[268,656],[172,656],[312,548],[330,480],[338,305]],cima:[[326,262],[392,275],[408,328],[412,392],[340,396],[340,302]],topo:[[322,240],[380,254],[438,298],[466,368]],
+   baixo:[[338,416],[410,418],[412,492],[386,532],[206,648],[186,641],[314,552],[335,500]],miolo:[[398,420],[400,488],[374,526],[198,642]],sob:[[200,659],[270,646],[390,609],[490,569]],fora:[[462,404],[488,540]],seta:[[436,420],[442,512],[412,552],[298,607]],re:[[284,614],[234,637]]})},
+  {k:'frente',zr:1,zm:5.9,zq:7.08,u:[.55,2.15],v:[.6,1.6],px:[644,403],dx:0,tx:c=>farolG8(c,{linha:[[547,105],[480,130],[400,166],[312,213],[245,251],[216,277],[234,286],[286,281]],lente:[[228,272],[312,222],[400,174],[545,114],[548,162],[480,196],[350,258],[262,284]],baixo:[[500,158],[412,202]],alto:[[322,246]]})},
+  {k:'teto',plano:1,zr:-1,zm:6.5,u:[-1.25,1.25],v:[4.15,4.45],px:[750,90],tx(c){c.R(g=>{g.lin([[276,52],[474,52]],10,1);g.poli([[34,62],[74,48],[72,60],[38,70]],.9);g.poli([[716,62],[676,48],[678,60],[712,70]],.9)})}},
+  {k:'freio',plano:1,zr:-1,zm:6.5,u:[-.5,.5],v:[2.7,2.9],px:[300,60],tx(c){c.G(g=>{g.lin([[62,31],[238,31]],9,1)})}}]}};
+/* família G8: mesmas peças, com os pontos de cada modelo */
+function traseiraG8(c,K){c.R(g=>{g.poli(K.fundo,.1);g.poli(K.cima,.8);g.lin(K.topo,6,.95);g.poli(K.baixo,.8);g.lin(K.miolo,4,1);g.lin(K.sob,11,.95);g.lin(K.fora,4,.65)});c.G(g=>g.lin(K.seta,12,1));c.A(K.seta);c.B(g=>g.lin(K.re,12,1))}
+function farolG8(c,K){const foco=(g,q)=>{const[x,y]=q;g.poli([[x-25,y+1],[x+13,y-16],[x+26,y-5],[x-10,y+16]],.55);g.circ(x,y,12,1)};c.R(g=>g.lin(K.linha,8,1));c.A(K.linha);c.G(g=>{g.poli(K.lente,.07);K.baixo.forEach(q=>foco(g,q))});c.B(g=>K.alto.forEach(q=>foco(g,q)))}
+const LUZTX={};
+function luzTex(id,Z){const k=id+Z.k;if(LUZTX[k])return LUZTX[k];const esc=Z.plano?1:1,pot=v=>2**Math.ceil(Math.log2(v)),W=pot(Z.px[0]*.9),H=pot(Z.px[1]*.9),D=new Uint8Array(W*H*4),sx=W/Z.px[0],sy=H/Z.px[1];
+ const pinta=(ch,f)=>{const cv=cnv(W,H),g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);g.scale(sx,sy);g.lineJoin='round';const cor=a=>'rgba(255,255,255,'+a+')';g.globalCompositeOperation='lighten';
+  const P={poli(p,a){g.fillStyle=cor(a);g.shadowBlur=3;g.shadowColor=cor(a*.6);g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},
+   lin(p,w,a,cap){g.strokeStyle=cor(a);g.lineWidth=w;g.lineCap=cap||'round';g.shadowBlur=5;g.shadowColor=cor(a*.6);g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()},
+   circ(x,y,r,a){const d=g.createRadialGradient(x,y,0,x,y,r*1.5);d.addColorStop(0,cor(a));d.addColorStop(.62,cor(a));d.addColorStop(1,cor(0));g.shadowBlur=0;g.fillStyle=d;g.beginPath();g.arc(x,y,r*1.5,0,7);g.fill()}};
+  f(P);const d=g.getImageData(0,0,W,H).data;for(let y=0;y<H;y++)for(let x=0;x<W;x++)D[((H-1-y)*W+x)*4+ch]=d[(y*W+x)*4]};
+ for(let i=3;i<D.length;i+=4)D[i]=0;
+ Z.tx({R:f=>pinta(0,f),G:f=>pinta(1,f),B:f=>pinta(2,f),A:L=>{let tot=0;const S=[];for(let i=1;i<L.length;i++){const l=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);S.push([L[i-1],L[i],tot,l]);tot+=l}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x/sx,Y=y/sy;let bd=1e9,s=0;for(const [a,b,t0,l] of S){const t=clamp(((X-a[0])*(b[0]-a[0])+(Y-a[1])*(b[1]-a[1]))/(l*l),0,1),d=Math.hypot(X-a[0]-t*(b[0]-a[0]),Y-a[1]-t*(b[1]-a[1]));if(d<bd){bd=d;s=t0+t*l}}D[((H-1-y)*W+x)*4+3]=s/tot*255}}});
+ const t=new THREE.DataTexture(D,W,H,THREE.RGBAFormat);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return LUZTX[k]=t}
+/* no modelo: recorta a pele da lata em cada zona (uma vez por arquivo) e apaga o acendimento antigo, que era a peça inteira */
+function luzDesMonta(id,M){const C=LUZDES[id];if(!C||M.luzDes)return;M.luzDes=[];const lados=[];for(const Z of C.zonas)for(const s of Z.plano?[0]:[1,-1])lados.push({Z,s,T:[],cel:new Map()});
+ const uv=(L,x,y,z)=>{const Z=L.Z,zz=z*Z.zr;return Z.plano?[x,y,zz]:[x*L.s+(Z.zq-zz)-L.s*0,y,x*L.s+zz]};
+ const nos=M.nodes.filter(n=>/^carroceria|^luz~|^vidro$/.test(n.name));
+ for(const n of nos){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g,P=g.attributes.position,N=g.attributes.normal,I=g.index,nt=((I?I.count:P.count)/3)|0;let tira=null;
+  for(let q=0;q<nt;q++){const ix=[0,1,2].map(k=>I?I.getX(q*3+k):q*3+k),V=ix.map(i=>[P.getX(i)+t[0],P.getY(i)+t[1],P.getZ(i)+t[2]]),cz=(V[0][2]+V[1][2]+V[2][2])/3;
+   for(const L of lados){const Z=L.Z;if(cz*Z.zr<(Z.zm||5.6))continue;const cx=(V[0][0]+V[1][0]+V[2][0])/3;if(L.s&&cx*L.s<.3)continue;const U=V.map(v=>uv(L,v[0],v[1],v[2]));
+    if(Math.max(U[0][0],U[1][0],U[2][0])<Z.u[0]||Math.min(U[0][0],U[1][0],U[2][0])>Z.u[1]||Math.max(U[0][1],U[1][1],U[2][1])<Z.v[0]||Math.min(U[0][1],U[1][1],U[2][1])>Z.v[1])continue;
+    const a=V[0],b=V[1],c=V[2],e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],nx=e[1]*f[2]-e[2]*f[1],ny=e[2]*f[0]-e[0]*f[2],nz=e[0]*f[1]-e[1]*f[0],nl=Math.hypot(nx,ny,nz)||1;let fo=(L.s*nx*.7+Z.zr*nz)/nl;if(Math.abs(fo)<.12)continue;
+    const d=(U[0][2]+U[1][2]+U[2][2])/3,k=Math.floor((U[0][0]+U[1][0]+U[2][0])/3/.04)*1000+Math.floor((U[0][1]+U[1][1]+U[2][1])/3/.04),m=L.cel.get(k);if(m===undefined||d>m)L.cel.set(k,d);
+    L.T.push({V,U,d,k,f:fo<0,n:ix.map(i=>{let v=N?[N.getX(i),N.getY(i),N.getZ(i)]:[nx/nl,ny/nl,nz/nl];if(v[0]*L.s*.7+v[2]*Z.zr<0)v=v.map(w=>-w);return v})});if(/^luz~/.test(n.name))(tira=tira||new Set()).add(q)}}
+  if(tira){const A=[],B=[];for(let q=0;q<nt;q++)for(let k=0;k<3;k++)(tira.has(q)?A:B).push(I?I.getX(q*3+k):q*3+k);const u=g.clone();u.setIndex(A);(M._lzf=M._lzf||[]).push({...p,g:u.toNonIndexed(),t:n.t});const w=g.clone();w.setIndex(B);p.g=w.toNonIndexed();if(!B.length)p._vazio=1}}
+  n.prims=n.prims.filter(p=>!p._vazio)}
+ if(M._lzf)for(const p of M._lzf){let no=M.nodes.find(n=>n.name==='luz~fundo'&&String(n.t)===String(p.t));if(!no){const mo=M.nodes.find(n=>/^luz~/.test(n.name));no={...mo,name:'luz~fundo',t:p.t||[0,0,0],prims:[]};M.nodes.push(no)}no.prims.push(p)}
+ M.nodes=M.nodes.filter(n=>n.prims.length||!/^luz~/.test(n.name));
+ /* superfície lisa: mede a profundidade da lata numa grade, tira os dentes e pinta nela (a lata do modelo é cheia de degraus e cortava os filetes) */
+ for(const L of lados){const Z=L.Z,PG=.022,nu=Math.ceil((Z.u[1]-Z.u[0])/PG),nv=Math.ceil((Z.v[1]-Z.v[0])/PG),C=nu+1,R=nv+1,D=new Float32Array(C*R).fill(-99);
+  for(const T of L.T){if(T.d<L.cel.get(T.k)-.07)continue;const X=T.U.map(q=>(q[0]-Z.u[0])/PG),Y=T.U.map(q=>(q[1]-Z.v[0])/PG),dd=(Y[1]-Y[2])*(X[0]-X[2])+(X[2]-X[1])*(Y[0]-Y[2]);const poe=(i,k,v)=>{if(i<0||k<0||i>=C||k>=R)return;const o=k*C+i;if(v>D[o])D[o]=v};for(let i=0;i<3;i++)poe(Math.round(X[i]),Math.round(Y[i]),T.U[i][2]);if(Math.abs(dd)<1e-9)continue;
+   for(let k=Math.max(0,Math.ceil(Math.min(...Y)));k<=Math.min(nv,Math.max(...Y));k++)for(let i=Math.max(0,Math.ceil(Math.min(...X)));i<=Math.min(nu,Math.max(...X));i++){const l0=((Y[1]-Y[2])*(i-X[2])+(X[2]-X[1])*(k-Y[2]))/dd,l1=((Y[2]-Y[0])*(i-X[2])+(X[0]-X[2])*(k-Y[2]))/dd,l2=1-l0-l1;if(l0>=-.01&&l1>=-.01&&l2>=-.01)poe(i,k,l0*T.U[0][2]+l1*T.U[1][2]+l2*T.U[2][2])}}
+  const viz=(A,f)=>{const o=new Float32Array(A.length);for(let k=0;k<R;k++)for(let i=0;i<C;i++){const v=[];for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const x=i+a,y=k+b;if(x>=0&&y>=0&&x<C&&y<R&&A[y*C+x]>-90)v.push(A[y*C+x])}o[k*C+i]=v.length>1?f(v,A[k*C+i]):A[k*C+i]}return o};
+  const mx=viz(D,v=>Math.max(...v)),me=v=>v.reduce((a,b)=>a+b,0)/v.length,S=viz(viz(mx,me),me),pos=[],uvs=[],P3=(i,k)=>{const o=k*C+i;if(S[o]<-90)return null;const u=Z.u[0]+i*PG,y=Z.v[0]+k*PG,d=Math.max(S[o],D[o])+.014;if(Z.plano)return[u,y,d*Z.zr,i/nu*(nu*PG/(Z.u[1]-Z.u[0])),(y-Z.v[0])/(Z.v[1]-Z.v[0])];const x=(u+d-Z.zq)/2,zz=(d-u+Z.zq)/2;return[x*L.s,y,zz*Z.zr,(u-Z.u[0])/(Z.u[1]-Z.u[0])-(L.s<0?(Z.dx||0)/Z.px[0]:0),(y-Z.v[0])/(Z.v[1]-Z.v[0])]};
+  for(let k=0;k<nv;k++)for(let i=0;i<nu;i++){const q=[P3(i,k),P3(i+1,k),P3(i+1,k+1),P3(i,k+1)];if(q.some(v=>!v))continue;/* lado de fora = frente da face */const inv=Z.plano?Z.zr<0:L.s*Z.zr<0;for(const t of inv?[0,2,1,0,3,2]:[0,1,2,0,2,3]){pos.push(q[t][0],q[t][1],q[t][2]);uvs.push(q[t][3],q[t][4])}}
+  if(!pos.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(uvs),2));M.luzDes.push({g,Z,s:L.s,id})}}
+function luzDesPoe(root,M,G2){if(!M.luzDes||!M.luzDes.length)return;G2.luzDes=[];for(const L of M.luzDes){const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.FrontSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-12,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+   uniforms:{t:{value:luzTex(L.id,L.Z)},cR:{value:new THREE.Vector3()},cG:{value:new THREE.Vector3()},cB:{value:new THREE.Vector3()},pR:{value:2},pG:{value:2}},
+   vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:'uniform sampler2D t;uniform vec3 cR,cG,cB;uniform float pR,pG;varying vec2 u;void main(){if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)discard;vec4 q=texture2D(t,u);float r=q.r*(1.-smoothstep(pR-.03,pR+.03,q.a)),g=q.g*(1.-smoothstep(pG-.03,pG+.03,q.a));vec3 c=cR*r+cG*g+cB*q.b;float m=max(c.r,max(c.g,c.b));if(m<.004)discard;c+=vec3(.55,.42,.3)*max(0.,m-.85);gl_FragColor=vec4(min(c,vec3(1.)),min(1.,m));}'});
+  const q=new THREE.Mesh(L.g,m);q.name='luzDes';q.renderOrder=3;q.userData.luzDes=true;q.visible=false;root.add(q);G2.luzDes.push({q,m,U:m.uniforms,k:L.Z.k,s:L.s})}}
+/* modelo com desenho próprio: as peças de farol/lanterna do painel (frente e trás) não entram por cima; as laterais, vidros e tampas continuam */
+function semLuzPeca(o,cfg){if(!cfg||!o.luzDes)return cfg;const L=(cfg.pecas||[cfg]).filter(p=>{const D=LDES[p.des];return D&&(!D.c||!D.c.length||(p.lat!=null?p.lat:D.lat))});return L.length?{...cfg,pecas:L}:null}
+function luzDesSync(o,dt){const A=G.ajL&&G.ajL.v===o?G.ajL.teste:null,lz=A?A.luz:o.lights||0,fr=A?A.freio:o.brk,re=A?A.re:o.on&&(o.gear<0||o.sel==='R'),hz=A?A.seta:o.haz,dia=G.day==null?1:G.day;
+ o._sc=G.blink?Math.min(1.1,(o._sc||0)+(dt||.016)*4.5):0;/* a seta corre de fora para dentro em ~0,25 s */
+ for(const L of o.luzDes){const U=L.U,z=(v,a,b,c,k)=>v.value.set(a*k,b*k,c*k),sl=L.s>0?o.indL||hz:L.s<0?o.indR||hz:false;let tem=0;const p=(v,a,b,c,k)=>{z(v,a,b,c,k);if(k>0)tem=1};
+  if(L.k==='tras'){p(U.cR,1,.045,.03,fr?1.45:lz?(dia<.5?.8:.9):0);p(U.cG,1,.5,.02,sl&&G.blink?1.2:0);p(U.cB,1,1,1,re?1.1:0);U.pG.value=o._sc}
+  else if(L.k==='frente'){const s=sl;if(s){p(U.cR,1,.52,.02,G.blink?1.2:0);U.pR.value=o._sc}else{p(U.cR,.93,.97,1,o.on||lz?(lz?.8:1.05):0);U.pR.value=2}p(U.cG,1,.97,.88,lz?1.2:0);p(U.cB,1,.98,.92,lz===2?1.25:0)}
+  else if(L.k==='teto')p(U.cR,1,.05,.03,lz?.85:0);else if(L.k==='freio')p(U.cG,1,.05,.03,fr?1.3:0);
+  L.q.visible=!!tem}}
 /* 243: setas — separa os triângulos pelo lado em que estão (x>0 = esquerda); alguns modelos vieram com o nome trocado e com pedaços soltos do outro lado */
 function setaLados(M){const S=M.nodes.filter(n=>/^luz~seta[ED](~|$)/.test(n.name));if(!S.length)return;
  for(const n of S.slice()){const t=n.t||[0,0,0],meu=/setaE/.test(n.name)?1:-1,nome=n.name.replace(/seta[ED]/,meu>0?'setaD':'setaE');let par=S.find(q=>q!==n&&q.name===nome)||null;if(par&&(par.t||[0,0,0]).some((v,i)=>Math.abs(v-t[i])>1e-6))continue;
@@ -5317,7 +5404,7 @@ const lantOk=(c,def)=>c&&!c.off&&(c.ver||1)===(def.prof.lantVer||1);
 const lantCfg=def=>(G.lantPrev&&G.lantPrev.id===def.id?G.lantPrev.cfg:null)||(lantOk(G.lantLocal[def.id],def)?G.lantLocal[def.id]:null)||(lantOk(G.lantArq[def.id],def)?G.lantArq[def.id]:null)||null;
 function refazLant(v){if(!v||!v.glbRoot||!v.busId)return;const def=busDef(v.busId),cfg=lantCfgV(v,def);
  if(v.lant&&v.lant.g){if(v.lant.g.parent)v.lant.g.parent.remove(v.lant.g);v.lant.g.traverse(m=>{if(m.isMesh&&!m.geometry.userData.cache)m.geometry.dispose()})}
- v.lant=null;if(cfg){try{v.lant=montarLant(v.glbRoot.userData.susp||v.glbRoot,cfg,def.id)}catch(e){console.warn('lanterna',e)}}if(v.setGLB)v.setGLB.lant=v.lant;try{tingirTampa(v)}catch(e){}}
+ v.lant=null;cfg=semLuzPeca(v,cfg);if(cfg){try{v.lant=montarLant(v.glbRoot.userData.susp||v.glbRoot,cfg,def.id)}catch(e){console.warn('lanterna',e)}}if(v.setGLB)v.setGLB.lant=v.lant;try{tingirTampa(v)}catch(e){}}
 const refazLantId=id=>{G.lantRev=(G.lantRev||0)+1;for(const v of [...new Set([BUS,BUS2,TRUCK,...PV,...AI.map(a=>a.v)])])if(v.busId===id)refazLant(v)};
 false&&fetch('modelos/lanternas/ajustes.json?v='+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{G.lantArq=j&&typeof j==='object'?j:{};
  for(const id in G.lantArq)if(!G.lantLocal[id])refazLantId(id)}).catch(()=>{});
@@ -5901,7 +5988,7 @@ function luzesPadrao(def){const P=def.prof,L=P.lamps||{},o=[],r=v=>Math.round(v*
  return {v:2,pontos:o}}
 const luzesCfg=id=>(G.luzPrev&&G.luzPrev.id===id?G.luzPrev.cfg:null)||G.luzLocal[id]||G.luzArq[id]||luzesPadrao(busDef(id));
 function montarLuzes(root,G2,hm,def){let zt=null;if(def.tipo==='truck')try{root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),M=new THREE.Matrix4(),B=new THREE.Box3();let mn=1e9;root.traverse(m=>{if(!m.isMesh||!m.geometry)return;if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();M.multiplyMatrices(inv,m.matrixWorld);B.copy(m.geometry.boundingBox).applyMatrix4(M);if(B.min.z<mn)mn=B.min.z});if(mn<1e8)zt=mn-.04}catch(e){}
- for(const p0 of luzesCfg(def.id).pontos){const p=zt!=null&&p0.z<0&&!G.luzLocal[def.id]&&!G.luzArq[def.id]?Object.assign({},p0,{z:Math.min(p0.z,zt)}):p0;for(const sg of (p.esp===false?[1]:[1,-1])){const x=p.x*sg;
+ for(const p0 of (G2.luzDes&&!(G.luzPrev&&G.luzPrev.id===def.id)&&!G.luzLocal[def.id]?LUZDES[def.id].halos:luzesCfg(def.id).pontos)){const p=zt!=null&&p0.z<0&&!G.luzLocal[def.id]&&!G.luzArq[def.id]?Object.assign({},p0,{z:Math.min(p0.z,zt)}):p0;for(const sg of (p.esp===false?[1]:[1,-1])){const x=p.x*sg;
  const k=p.t==='farol'?'head':p.t==='alto'?'alto':p.t==='lanterna'?'tail':p.t==='re'?'re':(x>0?'il':'ir');if(!hm[k])continue;
  const sp=halo(G2.halos,root,hm[k],x,p.y,p.z+(p.z>0?.05:-.05),1);sp.scale.set(p.w,p.h,1);sp.userData.b=[p.w,p.h]}}}
 /* painel de luzes (administrador, ou ?ajuste no modo local) */
@@ -9019,11 +9106,13 @@ function sync(o,dt){o.g.position.set(o.x,0,o.z);if(o.mov)try{movUpd(o,dt)}catch(
   for(const q of o.giram){q.ang+=vel*q.w*dt;q.piv.quaternion.setFromAxisAngle(q.ax,q.ang)}
   const tr=o._rpmV>200?(o._rpmV<1000?.0035:.002):0;for(const b of o.bloco||[])b.piv.position.set(b.p0.x+(Math.random()-.5)*tr,b.p0.y+(Math.random()-.5)*tr,b.p0.z);
   for(const t of o.correia||[])t.offset.x=(t.offset.x+vel*.05*dt)%1}
+ if(o.luzDes)luzDesSync(o,dt);
  if(o.luzes&&o.luzes.length)for(const L of o.luzes){const bl=G.blink;if(L.r.includes('+')){/* lente que é ré e pisca ao mesmo tempo (Invictus DD) */const sE=L.r.includes('setaE'),sp=((sE?o.indL:o.indR)||o.haz)&&bl,re=o.sel==='R';const k2=sp||re?1:0;if(sp)L.m.emissive.setRGB(1,.5,.02);else L.m.emissive.setRGB(1,1,1);if(L.m.emissiveIntensity!==k2)L.m.emissiveIntensity=k2;continue}const r=L.r;let k=0;if(r==='head')k=o.lights?1:0;else if(r==='tail')k=o.brk?1:(o.lights?.75:0);else if(r==='brake')k=o.brk?1:0;else if(r==='re')k=o.on&&(o.gear<0||o.sel==='R')?1:0;else if(r==='fog')k=o.lights===2?.8:0;else if(r==='pos')k=o.lights?.85:0;else if(r==='posr')k=o.lights?.75:0;else if(r==='setaE')k=(o.indL||o.haz)&&bl?1:0;else if(r==='setaD')k=(o.indR||o.haz)&&bl?1:0;if(L.m.emissiveIntensity!==k)L.m.emissiveIntensity=k}
  try{lantChao(o)}catch(e){}
  if(o.mHead){o.mHead.emissiveIntensity=o.lights?1:0;o.mBrake.emissiveIntensity=o.brk?1:(o.lights?.35:0);o.mIL.emissiveIntensity=(o.indL||o.haz)&&G.blink?1:0;o.mIR.emissiveIntensity=(o.indR||o.haz)&&G.blink?1:0;
   if(o.glows)for(const e of o.glows)e.visible=e.material.emissiveIntensity>0;
   {const hm=o.hm,rf=reflexo(o);o._rf=rf;if(o.placaM)o.placaM.emissiveIntensity=(G.day<.5?.08:0)+rf*.85;hm.head.opacity=o.lights?(o.lights===2?1:.7):0;hm.tail.opacity=Math.max(o.brk?1:(o.lights?(G.day<.5?.85:.45):0),rf*.55);hm.il.opacity=(o.indL||o.haz)&&G.blink?.95:0;hm.ir.opacity=(o.indR||o.haz)&&G.blink?.95:0;
+   if(o.luzDes&&!(G.ajL&&G.ajL.v===o)){hm.head.opacity*=.5;if(hm.alto)hm.alto.opacity*=.32;hm.tail.opacity*=o.brk?.55:.4;hm.il.opacity*=.5;hm.ir.opacity*=.5}/* com o desenho, o clarão é só um halo leve */
    {const A=G.ajL&&G.ajL.v===o?G.ajL.teste:null;if(A){hm.head.opacity=A.luz?(A.luz===2?1:.7):0;hm.tail.opacity=A.freio?1:(A.luz?.38:0);hm.il.opacity=hm.ir.opacity=A.seta&&G.blink?.95:0}
     if(hm.alto)hm.alto.opacity=(A?A.luz===2:o.lights===2)?1:0;if(hm.re)hm.re.opacity=(A?A.re:o.on&&(o.gear<0||(G.auto&&o.sel==='R')))?.9:0}
    for(const s of o.halos){const b=s.userData.b;if(b){if(s.material===hm.head){const k=hm.head.opacity>.9?1.2:1;s.scale.set(b[0]*k,b[1]*k,1)}}else if(s.material===hm.head)s.scale.setScalar(o.lights===2?1.9:1.3)}
