@@ -754,3 +754,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Corrigido: o ✖ do painel 🔧 Peças não fechava (erro da 244 em `refazLant`, que também impedia refazer as peças de qualquer veículo).
 - G7 1800 LD: lanterna em grade de LEDs, ré redonda, seta em fileira de LEDs na base, dois focos no farol, neblina e seta na ponta (`traseiraG7`, `farolG7`).
 - Viaggio 1050: desenho da família G8, que é a lente do modelo.
+
+## Atualização 246 · 01/01/2027 — luzes do G7 1050 e G7 1200 (2 e 3 eixos)
+- Lanterna acende pela grade de LEDs (antes era a moldura que acendia), ré redonda, seta na fileira da base, farol baixo no foco do meio, alto nos três, neblina com LEDs, filetes do teto e freio embaixo do vidro. Mesmas posições dos LEDs do modelo.
+
+## Atualização 247 · 01/01/2027 — luzes do Comil Invictus e dos Busscar
+- Desenho exato das luzes (LEDs, focos, seta, ré, freio, teto) em: Invictus 1200, os 6 Invictus DD, Vissta Buss 345, 365, 380 Elegance e 400.
+- `LUZDES`: novo desenho livre `luzPecas` (filete, área, fileira de LEDs, foco) e atalhos `luzZT/luzZF/luzZB/luzTeto/luzFreio/luzHalos`. `limpa:1` apaga restos da peça antiga fora das zonas.
+- O fumê das janelas escurecia a lente do farol ("vidro farois") do Invictus DD e do G7 de 2 e 3 eixos: corrigido.
+- Trocar de um ônibus com desenho para um sem desenho deixava o desenho antigo preso e o brilho fraco: corrigido.

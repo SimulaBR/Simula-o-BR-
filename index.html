@@ -302,7 +302,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 245 · 01/01</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 247 · 01/01</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -312,7 +312,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2027-01-01b';
+const VERSAO='2027-01-01d';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -4208,7 +4208,7 @@ function restoRodaFora(g,t,R){const pa=g.attributes.position,ix=g.index;if(!pa)r
 function applyGLB(v,M,def){v._fk=undefined;if(LUZDES[def.id]&&!M.luzDes)try{luzDesMonta(def.id,M)}catch(e){console.warn('desenho das luzes',e)}const PR={...def.prof};{const F=PR.exclusivo?null:farolCfg(def.id);if(F&&F.head&&PR.lamps){const [x,y,z]=F.head;PR.lamps={...PR.lamps,head:[[x,y,z],[-x,y,z]]}}PR.farTam=F&&F.tam||PR.farTam||1}
  if(v.glbRoot){v.g.remove(v.glbRoot);v.glbRoot=null}
  const root=new THREE.Group();v.g.add(root);v.glbRoot=root;v.busId=def.id;
- const G2={giram:[],bloco:[],correia:null,cab2:null,retrov:null,cabCasco:false,cabPropria:!!PR.cabPropria,wheels:[],front:[],doors:[],glows:[],halos:[],dentro:[],intMesh:[],lant:null,name:def.tipo==='coach'?'ônibus':def.tipo==='truck'?'caminhão':'ônibus urbano',eng5:PR.engate,engY:PR.engY,...def.fis};for(const k of PKEYS)if(PR[k]!==undefined)G2[k]=PR[k];
+ const G2={luzDes:null,/* 247: sem isto, trocar de um ônibus com desenho para um sem deixava o desenho velho preso */giram:[],bloco:[],correia:null,cab2:null,retrov:null,cabCasco:false,cabPropria:!!PR.cabPropria,wheels:[],front:[],doors:[],glows:[],halos:[],dentro:[],intMesh:[],lant:null,name:def.tipo==='coach'?'ônibus':def.tipo==='truck'?'caminhão':'ônibus urbano',eng5:PR.engate,engY:PR.engY,...def.fis};for(const k of PKEYS)if(PR[k]!==undefined)G2[k]=PR[k];
  PR.coach=def.tipo==='coach';PR.cam=def.tipo==='truck';const EIX=RODA2&&!PR.rodas&&!PR.rodasProprias?eixosRoda(M,PR.roda2==='todas',PR.cam):null;
  if(PR.semRestoRoda&&PR.rodas&&!M._semResto){M._semResto=1;for(const n of M.nodes)if(/^carroceria/.test(n.name))for(const p of n.prims)try{restoRodaFora(p.g,n.t||[0,0,0],PR.rodas)}catch(e){console.warn('resto roda',e)}}
  for(const n of M.nodes){if(PR.rodas&&n.name.startsWith('roda'))continue;const piv=new THREE.Group();piv.name=n.name;piv.position.fromArray(n.t);root.add(piv);const sp=new THREE.Group();piv.add(sp);
@@ -4575,7 +4575,7 @@ let VIDRO_BUS=null;function vidroNo(M){const ns=M.nodes.filter(n=>n.name==='vidr
  if(!VIDRO_BUS)VIDRO_BUS=new THREE.MeshPhongMaterial({color:0x10151a,specular:0x8a8f96,shininess:110,transparent:true,opacity:.7,side:THREE.DoubleSide,envMap:metalEnv(),combine:THREE.AddOperation,reflectivity:.08,name:'vidro'});
  let mi=M.mats.indexOf(VIDRO_BUS);if(mi<0){M.mats.push(VIDRO_BUS);mi=M.mats.length-1}for(const n of ns)for(const p of n.prims)p.mi=mi}
 /* 217: vidro fumê escuro — por fora quase preto (não mostra o interior vazio); só o vidro do próprio ônibus, visto da câmera da cabine, fica transparente */
-const FUME_RE=/vidr|glass|janel|window|parab/i,FUME_NAO=/farol|lantern|painel|pintura|lampada|seta|luz/i;
+const FUME_RE=/vidr|glass|janel|window|parab/i,FUME_NAO=/faro[il]|faróis|lantern|lente|painel|pintura|lampada|seta|luz/i;
 const FUMEU={uFD:{value:0},uFM:{value:new THREE.Matrix4()},uFa:{value:new THREE.Vector3()},uFb:{value:new THREE.Vector3()}};
 function fumeInject(sh){Object.assign(sh.uniforms,FUMEU);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFumeW;').replace('#include <project_vertex>','#include <project_vertex>\nvFumeW=(modelMatrix*vec4(transformed,1.)).xyz;');
  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vFumeW;uniform float uFD;uniform mat4 uFM;uniform vec3 uFa;uniform vec3 uFb;').replace('#include <dithering_fragment>','#include <dithering_fragment>\n{vec3 lp=(uFM*vec4(vFumeW,1.)).xyz;float den=uFD*step(uFa.x,lp.x)*step(lp.x,uFb.x)*step(uFa.y,lp.y)*step(lp.y,uFb.y)*step(uFa.z,lp.z)*step(lp.z,uFb.z);gl_FragColor.rgb=mix(gl_FragColor.rgb*.28,gl_FragColor.rgb,den);gl_FragColor.a=mix(max(gl_FragColor.a,.965),min(gl_FragColor.a,.42),den);}')}
@@ -4649,16 +4649,78 @@ rodoviario_g7_ld:{
   {k:'frente',zr:1,zm:9.7,zq:10.94,u:[.35,1.85],v:[.5,1.5],px:[644,429],dx:0,pos:.4,tx:c=>farolG7(c,{lente:[[130,250],[300,208],[450,180],[585,158],[585,200],[420,240],[240,280]],baixo:[242,246,19],alto:[350,221,16],seta:[[[440,190],[584,162],[586,196],[446,226]],[[603,157],[642,149],[642,183],[603,192]]],ordem:[[440,205],[642,166]],neblina:[[272,378],[298,358],[370,350],[356,368],[300,390],[272,394]]})},
   {k:'teto',plano:1,zr:-1,zm:2.9,u:[-1.25,1.25],v:[3.6,3.9],px:[750,90],tx(c){c.R(g=>{g.lin([[315,52],[435,52]],9,1);g.poli([[70,58],[106,42],[108,55],[76,68]],.95);g.poli([[680,58],[644,42],[642,55],[674,68]],.95)})}},
   {k:'freio',plano:1,zr:-1,zm:2.9,u:[-.5,.5],v:[3.02,3.22],px:[300,60],tx(c){c.G(g=>{g.lin([[92,30],[208,30]],10,1)})}}]}};
+for(const k of ['rodoviario_2e','rodoviario_3e'])LUZDES[k]={
+ halos:[{t:'farol',x:.97,y:1.13,z:6.83,w:.85,h:.6},{t:'alto',x:1.08,y:1.17,z:6.74,w:.6,h:.45},{t:'lanterna',x:1.05,y:1.66,z:-7.06,w:.55,h:1.0},{t:'re',x:1.06,y:1.36,z:-7.08,w:.4,h:.4},{t:'seta',x:1.2,y:1.26,z:6.65,w:.6,h:.45},{t:'seta',x:1.02,y:1.24,z:-7.1,w:.55,h:.32}],
+ zonas:[{k:'tras',zr:-1,zm:6.1,zq:7.09,u:[.55,1.85],v:[.5,2.3],px:[676,936],dx:0,kR:1.3,tx:c=>traseiraG7(c,{
+   fundo:[[238,160],[310,169],[366,196],[400,282],[440,440],[458,540],[400,545],[250,605],[112,617],[205,460],[226,300]],painel:[[237,164],[314,176],[322,440],[214,448],[228,300]],
+   filas:[[268,189,296,194,2],[268,217,297,223,2],[255,269,302,278],[254,301,303,305],[253,332,303,332],[251,362,304,361],[249,393,303,390],[247,425,303,417]],redonda:[281,486,29],base:[[325,531],[264,553],[192,574]],n:8})},
+  {k:'frente',zr:1,zm:5.7,zq:6.91,u:[.35,1.85],v:[.5,1.5],px:[780,520],dx:0,pos:.35,tx:c=>farolG7(c,{lente:[[140,208],[360,154],[655,74],[655,140],[400,220],[305,250]],baixo:[379,193,27],alto:[487,160,24],alto2:[273,210,17],seta:[[[578,120],[612,104],[612,130],[592,152],[578,152]],[[668,100],[776,68],[771,80],[668,113]]],ordem:[[580,135],[774,74]],
+   neblina:[[352,362],[440,350],[432,388],[408,410],[350,428]],nebA:.22,foco:[412,381,20],pontos:[[306,377],[323,374],[306,392],[322,390],[305,407],[322,404],[305,421],[321,418],[305,437],[321,432]]})},
+  {k:'teto',plano:1,zr:-1,zm:6.1,u:[-1.25,1.25],v:[3.6,3.9],px:[750,90],tx(c){c.R(g=>{g.lin([[306,35],[444,35]],11,1);g.poli([[76,72],[104,38],[134,31],[124,52],[96,62]],.95);g.poli([[674,72],[646,38],[616,31],[626,52],[654,62]],.95)})}},
+  {k:'freio',plano:1,zr:-1,zm:6.1,u:[-.5,.5],v:[2.83,3.03],px:[300,60],tx(c){c.G(g=>{g.lin([[90,30],[210,30]],10,1)})}}]};
 /* família G7: grade de LEDs, lâmpada redonda (ré) e fileira de LEDs na base (seta); na frente, dois focos redondos e a seta na ponta de fora */
-function traseiraG7(c,K){c.R(g=>{g.poli(K.fundo,.07);g.poli(K.painel,.3);for(const[a,b,d,e]of K.filas)for(let i=0;i<3;i++)g.circ(a+(d-a)*i/2,b+(e-b)*i/2,8.5,1)});
+function traseiraG7(c,K){c.R(g=>{g.poli(K.fundo,.07);g.poli(K.painel,.3);for(const[a,b,d,e,m=3]of K.filas)for(let i=0;i<m;i++)g.circ(a+(d-a)*i/(m-1),b+(e-b)*i/(m-1),8.5,1)});
  const L=K.base;let tot=0;const S=[];for(let i=1;i<L.length;i++){const l=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);S.push([L[i-1],L[i],tot,l]);tot+=l}
  c.G(g=>{g.lin(L,13,.28);for(let i=0;i<K.n;i++){const d=tot*i/(K.n-1),s=S.find(q=>d<=q[2]+q[3]+1e-6)||S[S.length-1],t=(d-s[2])/s[3];g.circ(s[0][0]+(s[1][0]-s[0][0])*t,s[0][1]+(s[1][1]-s[0][1])*t,6.5,1)}});c.A(L);c.B(g=>{g.circ(K.redonda[0],K.redonda[1],K.redonda[2]*.95,.75);g.circ(K.redonda[0],K.redonda[1],K.redonda[2]*.4,1)})}
-function farolG7(c,K){const foco=(g,[x,y,r])=>{g.circ(x,y,r*1.15,.55);g.circ(x,y,r*.7,1)};c.R(g=>K.seta.forEach(p=>g.poli(p,.9)));c.A(K.ordem);c.G(g=>{g.poli(K.lente,.07);foco(g,K.baixo);if(K.neblina)g.poli(K.neblina,.85)});c.B(g=>foco(g,K.alto))}
+function farolG7(c,K){const foco=(g,[x,y,r])=>{g.circ(x,y,r*1.15,.55);g.circ(x,y,r*.7,1)};c.R(g=>K.seta.forEach(p=>g.poli(p,.9)));c.A(K.ordem);c.G(g=>{g.poli(K.lente,.07);foco(g,K.baixo);if(K.neblina)g.poli(K.neblina,K.nebA||.85);if(K.foco)foco(g,K.foco);for(const[x,y]of K.pontos||[])g.circ(x,y,4.5,1)});c.B(g=>{foco(g,K.alto);if(K.alto2)foco(g,K.alto2)})}
 /* família G8: mesmas peças, com os pontos de cada modelo */
 function traseiraG8(c,K){c.R(g=>{g.poli(K.fundo,.1);g.poli(K.cima,.8);g.lin(K.topo,6,.95);g.poli(K.baixo,.8);g.lin(K.miolo,4,1);g.lin(K.sob,11,.95);g.lin(K.fora,4,.65)});c.G(g=>g.lin(K.seta,12,1));c.A(K.seta);c.B(g=>g.lin(K.re,12,1))}
 function farolG8(c,K){const foco=(g,q)=>{const[x,y]=q;g.poli([[x-25,y+1],[x+13,y-16],[x+26,y-5],[x-10,y+16]],.55);g.circ(x,y,12,1)};c.R(g=>g.lin(K.linha,8,1));c.A(K.linha);c.G(g=>{g.poli(K.lente,.07);K.baixo.forEach(q=>foco(g,q))});c.B(g=>K.alto.forEach(q=>foco(g,q)))}
+/* 247: desenho livre — cada canal é uma lista de peças: ['l',pontos,largura,força] filete · ['p',pontos,força] área · ['d',pontos,quantos,raio,força] LEDs em fila · ['f',x,y,raio] foco · ['c',x,y,raio,força] */
+function luzPecas(c,K){const pin=g=>q=>{const[t,a,b,d,e]=q;if(t==='l')g.lin(a,b,d);else if(t==='p')g.poli(a,b);else if(t==='c')g.circ(a,b,d,e);else if(t==='f'){g.circ(a,b,d*1.15,.55);g.circ(a,b,d*.7,1)}
+  else if(t==='d'){const S=[];let tot=0;for(let i=1;i<a.length;i++){const l=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);S.push([a[i-1],a[i],tot,l]);tot+=l}for(let i=0;i<b;i++){const u=tot*i/(b-1),s=S.find(s=>u<=s[2]+s[3]+1e-6)||S[S.length-1],k=(u-s[2])/s[3];g.circ(s[0][0]+(s[1][0]-s[0][0])*k,s[0][1]+(s[1][1]-s[0][1])*k,d,e)}}};
+ for(const k of 'RGB')if(K[k])c[k](g=>K[k].forEach(pin(g)));if(K.A)c.A(K.A)}
+const luzZT=(zq,dx,K)=>({k:'tras',zr:-1,zm:zq-.9,zq,u:[.55,1.85],v:[.5,2.3],px:[676,936],dx,tx:c=>luzPecas(c,K)}),
+ luzZF=(zq,dx,pos,K)=>({k:'frente',zr:1,zm:zq-1.1,zq,u:[.35,1.85],v:[.2,1.5],px:[780,676],dx,pos,tx:c=>luzPecas(c,K)}),
+ luzZB=(zq,v,K)=>({k:'freio',n:'b',zr:-1,zm:zq-.9,zq,u:[.55,1.85],v,px:[676,(v[1]-v[0])*520],tx:c=>luzPecas(c,K)}),/* só o freio acende */
+ luzTeto=(zm,y,S,w)=>({k:'teto',plano:1,zr:-1,zm,u:[-1.25,1.25],v:[y-.12,y+.12],px:[750,72],tx(c){c.R(g=>S.forEach(([a,b,d=0])=>g.lin([[375+a*300,36-d*300],[375+b*300,36-d*300]],w||9,1)))}}),
+ luzFreio=(zm,y,x,w)=>({k:'freio',plano:1,zr:-1,zm,u:[-.75,.75],v:[y-.1,y+.1],px:[450,60],tx(c){c.G(g=>{g.lin([[225-x*300,30],[225+x*300,30]],w||9,1)})}}),
+ luzHalos=(zf,zt,f,a,t,r,s)=>(zf+=.2,zt+=.14,[{t:'farol',x:f[0],y:f[1],z:zf,w:.85,h:.6},{t:'alto',x:a[0],y:a[1],z:zf,w:.5,h:.4},{t:'lanterna',x:t[0],y:t[1],z:-zt,w:.62,h:1.1},{t:'re',x:r[0],y:r[1],z:-zt,w:.34,h:.3},{t:'seta',x:f[0]+.05,y:f[1],z:zf,w:.8,h:.5},{t:'seta',x:s[0],y:s[1],z:-zt,w:.45,h:.5}]);
+/* Comil Invictus: gancho em cima, barra + C no meio, C de LEDs embaixo (seta em cima e na curva, ré na perna de baixo) e a faixa do freio na base */
+LUZDES.rodoviario_invictus_1200={limpa:1,halos:luzHalos(6.6,6.75,[1.08,.9],[1.17,.98],[1.13,1.55],[.98,1.15],[1.1,1.3]),zonas:[
+ luzZT(6.9,2,{R:[['p',[[382,190],[420,166],[474,160],[530,235],[546,340],[546,480],[510,560],[455,618],[395,642],[322,642],[352,480]],.08],['l',[[394,222],[402,201],[440,184],[478,176]],15,1],['l',[[394,264],[366,478]],21,.95],['l',[[428,262],[480,280],[512,330],[516,420],[482,462],[398,488]],17,.95],['p',[[436,300],[470,306],[484,350],[482,410],[424,440]],.22]],
+  G:[['l',[[356,528],[430,518],[500,505],[518,528],[502,568]],13,.3],['d',[[356,528],[430,518],[500,505],[518,528],[502,568]],13,7,1]],A:[[356,528],[430,518],[500,505],[518,528],[502,568]],
+  B:[['l',[[490,586],[452,612],[400,622],[336,626]],12,.45],['d',[[490,586],[452,612],[400,622],[336,626]],10,6.5,1]]}),
+ luzZB(6.9,[1.0,1.16],{G:[['l',[[326,640-592.8],[398,637-592.8]],13,1]]}),
+ luzZF(6.78,-2,0,{R:[['l',[[268,384],[330,378],[420,355],[486,334],[506,304],[510,268]],8,1],['l',[[520,322],[592,294],[616,262],[618,232]],8,1]],A:[[268,384],[330,378],[420,355],[500,330],[592,294],[618,232]],G:[['p',[[300,340],[400,290],[490,270],[486,320],[400,350],[310,368]],.1],['f',430,314,23],['f',530,470,20]],B:[['p',[[520,276],[600,244],[600,280],[524,310]],.35],['f',562,278,18]]}),
+ luzTeto(6,3.7,[[-.98,-.82],[.82,.98]],12),luzFreio(5.9,2.63,.3,11)]};
+/* Invictus DD: o modelo traz a lanterna e o farol com as formas certas; o desenho segue as peças dele. Os de 4 eixos são 50 cm mais compridos em cada ponta */
+for(const[k,d]of[['',0],['_b450r',.5],['_k400_6x2',0],['_k440_8x2',.5],['_o500rsd',0],['_o500rsdd',.5]])LUZDES['dd_invictus'+k]={limpa:1,halos:luzHalos(6.6+d,7.0+d,[1.0,.98],[1.1,1.05],[1.07,1.6],[.97,1.27],[1.1,1.43]),zonas:[
+ luzZT(7.1+d,0,{R:[['p',[[294,156],[360,126],[386,130],[420,230],[444,340],[444,420],[400,500],[318,568],[226,574],[272,290]],.07],['l',[[384,146],[346,149],[314,163],[305,180]],13,1],['l',[[309,212],[281,412]],21,.95],['l',[[344,226],[394,238],[414,300],[420,344],[382,382],[312,408]],17,.95],['p',[[350,262],[374,256],[386,340],[380,362],[336,370]],.2]],
+  G:[['l',[[256,452],[304,443],[350,440],[371,457],[352,498]],13,.3],['d',[[256,452],[304,443],[350,440],[371,457],[352,498]],13,6.5,1]],A:[[256,452],[304,443],[350,440],[371,457],[352,498]],
+  B:[['l',[[338,514],[314,536],[282,543],[242,547]],12,.45],['d',[[338,514],[314,536],[282,543],[242,547]],9,6,1]]}),
+ luzZB(7.1+d,[1.15,1.27],{G:[['l',[[234,566-535.6],[296,562-535.6]],12,1]]}),
+ luzZF(6.75+d,0,0,{R:[['l',[[168,311],[215,306],[258,313],[350,291],[369,278],[377,240],[357,228]],7,1],['l',[[376,288],[463,253],[479,206],[458,198]],7,1]],A:[[168,311],[258,313],[360,286],[463,253],[479,200]],G:[['f',327,267,19],['p',[[262,262],[300,244],[362,232],[368,272],[300,296],[268,296]],.12],['f',423,400,18]],B:[['p',[[404,222],[456,204],[468,210],[458,246],[394,266]],.3],['f',439,232,17]]}),
+ luzTeto(6.2+d,4.13,[[-.96,-.8],[.8,.96]],12),luzFreio(6.2+d,3.27,.58,12)]};
+/* Busscar NB1 (365 e 345): três ou quatro gomos com o contorno aceso, barras da seta no meio e a lâmina branca da ré na base */
+LUZDES.rodoviario_busscar_365={limpa:1,halos:luzHalos(9.85,3.4,[1.15,.93],[.95,.87],[1.1,1.65],[1.0,1.08],[1.05,1.4]),zonas:[
+ luzZT(3.52,0,{R:[['l',[[238,88],[292,114],[316,134],[320,166],[236,156]],10,1],['l',[[232,200],[336,214],[346,290],[228,273]],10,1],['p',[[240,216],[318,226],[326,272],[238,262]],.3],['l',[[230,308],[346,320],[358,400]],11,1],['l',[[370,446],[390,522],[206,572]],12,1],['p',[[222,478],[348,474],[362,516],[212,556]],.16]],
+  G:[['l',[[230,332],[328,340]],13,1],['l',[[226,366],[332,370]],8,.55],['l',[[224,396],[336,400]],13,1],['l',[[218,452],[346,452]],14,1],['d',[[216,484],[346,482]],9,6,.8],['d',[[214,508],[340,504]],9,6,.8]],A:[[220,420],[350,420]],
+  B:[['l',[[152,650],[240,632],[330,606],[392,586]],15,1]]}),
+ luzZF(9.97,-4,0,{R:[['l',[[162,388],[300,366],[410,340],[455,320],[520,311],[606,276],[618,262]],8,1],['l',[[584,256],[602,252]],7,1],['l',[[590,268],[606,264]],7,1]],A:[[162,388],[410,340],[520,311],[618,262]],G:[['p',[[190,374],[250,330],[330,308],[450,278],[450,310],[300,352]],.28],['f',547,283,21],['f',372,514,22]],B:[['p',[[200,366],[256,330],[330,310],[450,284],[446,312],[330,344]],.5],['f',412,312,18]]}),
+ luzTeto(2.6,3.56,[[-.98,-.72,-.03],[.72,.98,-.03],[-.1,.1,.02]],9),luzFreio(2.4,2.46,.3,10)]};
+LUZDES.rodoviario_vissta_buss_345={limpa:1,halos:luzHalos(6.15,6.35,[1.08,.92],[.9,.83],[1.1,1.55],[1.05,1.02],[1.1,1.45]),zonas:[
+ luzZT(6.5,-4,{R:[['l',[[268,268],[334,294],[364,328],[370,354],[268,350]],10,1],['l',[[272,386],[390,397],[403,453],[274,450]],10,1],['l',[[418,484],[430,536],[262,606]],12,1],['p',[[268,516],[400,514],[404,536],[266,588]],.16]],
+  G:[['l',[[282,408],[372,414]],11,1],['l',[[282,432],[378,436]],11,1],['l',[[270,490],[402,490]],14,1],['d',[[270,520],[396,518]],9,6,.8]],A:[[270,450],[405,450]],
+  B:[['l',[[192,694],[250,668],[340,636],[432,606]],14,1]]}),
+ luzZF(6.31,0,0,{R:[['l',[[178,394],[340,354],[535,308],[636,264],[642,252]],8,1],['l',[[596,244],[620,239]],7,1],['l',[[604,257],[628,251]],7,1]],A:[[178,394],[340,354],[535,308],[642,252]],G:[['p',[[200,368],[330,296],[470,258],[530,250],[530,296],[340,344]],.25],['f',403,291,25],['f',414,520,22]],B:[['p',[[204,370],[250,328],[330,302],[344,326],[330,346]],.6],['f',508,272,18]]}),
+ luzTeto(5.6,3.53,[[-1.02,-.86],[.86,1.02],[-.1,.1,.03]],9),luzFreio(5.6,2.47,.36,12)]};
+/* Vissta Buss 400: dois gomos; lanterna em L de LEDs, seta na faixa clara de baixo e ré na ponta dela; na frente o contorno âmbar */
+LUZDES.rodoviario_elegance_380={limpa:1,halos:luzHalos(6.5,6.75,[1.02,.87],[.88,.82],[1.05,1.45],[.98,1.02],[1.1,1.1]),zonas:[
+ luzZT(6.9,-2,{R:[['p',[[236,308],[316,326],[336,370],[344,432],[232,414]],.15],['l',[[324,340],[336,382],[341,430]],9,.7],['p',[[230,438],[346,462],[400,520],[436,584],[330,612],[224,634]],.09],['l',[[268,500],[336,502],[364,530],[380,592]],15,.45],['d',[[268,500],[336,502],[364,530],[380,592]],15,7,1]],
+  G:[['l',[[226,652],[330,627],[432,602]],14,.45],['d',[[226,652],[330,627],[432,602]],15,7,1]],A:[[226,652],[432,602]],
+  B:[['l',[[222,676],[290,660],[344,648]],12,1]]}),
+ luzZF(6.66,2,.8,{R:[['l',[[526,309],[400,350],[226,412],[162,420],[196,366],[234,324]],9,1]],A:[[200,345],[162,420],[226,412],[400,350],[526,309]],G:[['p',[[190,400],[240,322],[380,294],[486,282],[500,306],[390,342],[220,400]],.1],['f',354,326,22],['f',452,513,20]],B:[['f',438,304,18],['f',270,362,18]]}),
+ luzTeto(5.9,3.61,[[-1.02,-.87,-.02],[.87,1.02,-.02],[-.29,-.16],[-.065,.065],[.16,.29]],8),luzFreio(5.9,2.63,.14,11)]};
+/* Vissta Buss 380 Elegance (Jum Buss): lâmpadas, não LEDs — lanterna/freio, seta amarela e ré em blocos; farol de foco redondo */
+LUZDES.rodoviario_busscar_exclusivo={limpa:1,halos:luzHalos(9.8,3.55,[1.1,.95],[.92,.91],[1.1,1.7],[1.08,1.1],[1.1,1.31]),zonas:[
+ luzZT(3.77,-12,{R:[['p',[[328,172],[352,182],[420,210],[462,270],[468,370],[468,470],[328,470]],.16],['p',[[332,290],[464,290],[466,372],[332,372]],.6],['c',398,331,34,1],['d',[[398,392],[398,458]],6,6,.75]],
+  G:[['p',[[330,484],[442,484],[442,546],[330,546]],.75],['c',388,515,24,1]],A:[[330,515],[470,515]],
+  B:[['p',[[332,566],[462,566],[456,640],[400,678],[332,690]],.45],['c',390,616,34,1]]}),
+ luzZF(9.94,6,.3,{R:[['p',[[560,246],[604,240],[604,298],[548,306]],.95]],A:[[550,270],[606,270]],G:[['p',[[190,350],[214,300],[276,262],[540,244],[530,310],[370,332]],.1],['f',424,286,27],['f',432,538,22]],B:[['f',292,304,25]]}),
+ luzTeto(2.8,3.6,[[-.99,-.83,-.02],[.84,.99,-.02],[-.28,-.1],[-.08,.1],[.15,.32]],11)]};
 const LUZTX={};
-function luzTex(id,Z){const k=id+Z.k;if(LUZTX[k])return LUZTX[k];const esc=Z.plano?1:1,pot=v=>2**Math.ceil(Math.log2(v)),W=pot(Z.px[0]*.9),H=pot(Z.px[1]*.9),D=new Uint8Array(W*H*4),sx=W/Z.px[0],sy=H/Z.px[1];
+function luzTex(id,Z){const k=id+Z.k+(Z.n||'');if(LUZTX[k])return LUZTX[k];const esc=Z.plano?1:1,pot=v=>2**Math.ceil(Math.log2(v)),W=pot(Z.px[0]*.9),H=pot(Z.px[1]*.9),D=new Uint8Array(W*H*4),sx=W/Z.px[0],sy=H/Z.px[1];
  const pinta=(ch,f)=>{const cv=cnv(W,H),g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);g.scale(sx,sy);g.lineJoin='round';const cor=a=>'rgba(255,255,255,'+a+')';g.globalCompositeOperation='lighten';
   const P={poli(p,a){g.fillStyle=cor(a);g.shadowBlur=3;g.shadowColor=cor(a*.6);g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},
    lin(p,w,a,cap){g.strokeStyle=cor(a);g.lineWidth=w;g.lineCap=cap||'round';g.shadowBlur=5;g.shadowColor=cor(a*.6);g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()},
@@ -4672,13 +4734,14 @@ function luzTex(id,Z){const k=id+Z.k;if(LUZTX[k])return LUZTX[k];const esc=Z.pla
 function luzDesMonta(id,M){const C=LUZDES[id];if(!C||M.luzDes)return;M.luzDes=[];const lados=[];for(const Z of C.zonas)for(const s of Z.plano?[0]:[1,-1])lados.push({Z,s,T:[],cel:new Map()});
  const uv=(L,x,y,z)=>{const Z=L.Z,zz=z*Z.zr;return Z.plano?[x,y,zz]:[x*L.s+(Z.zq-zz)-L.s*0,y,x*L.s+zz]};
  const nos=M.nodes.filter(n=>/^carroceria|^luz~|^vidro$/.test(n.name));
- for(const n of nos){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g,P=g.attributes.position,N=g.attributes.normal,I=g.index,nt=((I?I.count:P.count)/3)|0;let tira=null;
+ for(const n of nos){const t=n.t||[0,0,0];for(const p of n.prims){const g=p.g,P=g.attributes.position,N=g.attributes.normal,I=g.index,nt=((I?I.count:P.count)/3)|0;let tira=null;const luzN=/^luz~/.test(n.name);
   for(let q=0;q<nt;q++){const ix=[0,1,2].map(k=>I?I.getX(q*3+k):q*3+k),V=ix.map(i=>[P.getX(i)+t[0],P.getY(i)+t[1],P.getZ(i)+t[2]]),cz=(V[0][2]+V[1][2]+V[2][2])/3;
+   if(C.limpa&&luzN&&Math.abs(V[0][0]+V[1][0]+V[2][0])<3.45&&C.zonas.some(Z=>cz*Z.zr>(Z.zm||5.6)))(tira=tira||new Set()).add(q);/* restos da peça antiga fora das zonas */
    for(const L of lados){const Z=L.Z;if(cz*Z.zr<(Z.zm||5.6))continue;const cx=(V[0][0]+V[1][0]+V[2][0])/3;if(L.s&&cx*L.s<.3)continue;const U=V.map(v=>uv(L,v[0],v[1],v[2]));
     if(Math.max(U[0][0],U[1][0],U[2][0])<Z.u[0]||Math.min(U[0][0],U[1][0],U[2][0])>Z.u[1]||Math.max(U[0][1],U[1][1],U[2][1])<Z.v[0]||Math.min(U[0][1],U[1][1],U[2][1])>Z.v[1])continue;
-    const a=V[0],b=V[1],c=V[2],e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],nx=e[1]*f[2]-e[2]*f[1],ny=e[2]*f[0]-e[0]*f[2],nz=e[0]*f[1]-e[1]*f[0],nl=Math.hypot(nx,ny,nz)||1;let fo=(L.s*nx*.7+Z.zr*nz)/nl;if(Math.abs(fo)<.12)continue;
+    const a=V[0],b=V[1],c=V[2],e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],nx=e[1]*f[2]-e[2]*f[1],ny=e[2]*f[0]-e[0]*f[2],nz=e[0]*f[1]-e[1]*f[0],nl=Math.hypot(nx,ny,nz)||1;let fo=(L.s*nx*.7+Z.zr*nz)/nl;if(/^luz~/.test(n.name))(tira=tira||new Set()).add(q);if(Math.abs(fo)<.12)continue;
     const d=(U[0][2]+U[1][2]+U[2][2])/3,k=Math.floor((U[0][0]+U[1][0]+U[2][0])/3/.04)*1000+Math.floor((U[0][1]+U[1][1]+U[2][1])/3/.04),m=L.cel.get(k);if(m===undefined||d>m)L.cel.set(k,d);
-    L.T.push({V,U,d,k,f:fo<0,n:ix.map(i=>{let v=N?[N.getX(i),N.getY(i),N.getZ(i)]:[nx/nl,ny/nl,nz/nl];if(v[0]*L.s*.7+v[2]*Z.zr<0)v=v.map(w=>-w);return v})});if(/^luz~/.test(n.name))(tira=tira||new Set()).add(q)}}
+    L.T.push({V,U,d,k,f:fo<0,n:ix.map(i=>{let v=N?[N.getX(i),N.getY(i),N.getZ(i)]:[nx/nl,ny/nl,nz/nl];if(v[0]*L.s*.7+v[2]*Z.zr<0)v=v.map(w=>-w);return v})})}}
   if(tira){const A=[],B=[];for(let q=0;q<nt;q++)for(let k=0;k<3;k++)(tira.has(q)?A:B).push(I?I.getX(q*3+k):q*3+k);const u=g.clone();u.setIndex(A);(M._lzf=M._lzf||[]).push({...p,g:u.toNonIndexed(),t:n.t});const w=g.clone();w.setIndex(B);p.g=w.toNonIndexed();if(!B.length)p._vazio=1}}
   n.prims=n.prims.filter(p=>!p._vazio)}
  if(M._lzf)for(const p of M._lzf){let no=M.nodes.find(n=>n.name==='luz~fundo'&&String(n.t)===String(p.t));if(!no){const mo=M.nodes.find(n=>/^luz~/.test(n.name));no={...mo,name:'luz~fundo',t:p.t||[0,0,0],prims:[]};M.nodes.push(no)}no.prims.push(p)}
