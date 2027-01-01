@@ -773,3 +773,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Exclusivos (`exclusivo`/`cabPropria`): a `paredeInt` (parede escura interna) não é mais criada; ela saía por fora da lataria porque a largura deles conta os retrovisores.
 - G8 LD e Vissta Buss 345 (normal e leve): vidro recortado de novo por contorno desenhado; molde com as janelas limpas.
 - `skinPad`: preto/cinza-escuro pintado na lataria não é mais confundido com o fundo do molde (traseira preta saía manchada).
+
+## Atualização 250 · 01/01/2027 — G7 1050 O500RS com molde de skin (teste dos exclusivos)
+- `rodoviario_2e` (normal e leve): lataria, portas, bagageiros, tampa do motor e retrovisores numa folha só (4096×2048, leve 2048×1024), no desenho dos outros moldes. Saíram as skins próprias (`g7_skins` continua na pasta porque o G7 1200 ainda usa) e as peças que só elas ligavam (rodas de aço, logos).
+- Ficha: `skinMolde`, `vidroMolde`, `skinMat:["farbschema_tex1"]` e `vidroPinta:["farbschema_tex7"]` (vidro lateral de fora aceita pintura; para-brisa e janelas da cabine não).
+- `exclusivo(def)` agora é só quem ainda usa skins próprias. Cabine, portas e animações seguem pela ficha `exclusivo`/`cabPropria`.
