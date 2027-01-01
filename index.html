@@ -302,7 +302,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
   <div class="stChips"><span>🛣️ São Paulo + 11 cidades</span><span>🚌 Linhas</span><span>🚚 Fretes</span><span>🌙 Dia, noite e chuva</span><span>🌐 Online</span></div>
   <details><summary>Como jogar</summary><div class="keys" id="keys2"></div></details>
   
-  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 244 · 01/01</b></p></div>
+  <p class="note" style="margin:8px 0 0;font-size:12px">Créditos dos modelos e skins: menu ☰ → 📜 Créditos.</p><p class="note stVer" id="verNota">Versão de teste 0.8 · seu dinheiro fica salvo neste navegador · <b style="color:#ffc233">Atualização 245 · 01/01</b></p></div>
   <div class="stR"><div id="auth" style="display:none"></div><button class="btn pri" id="play">Jogar</button><div id="carga"><div class="cbar"><i id="cargaBar"></i></div><span id="cargaTx">Preparando o mundo…</span></div></div>
 </div></div>
 <div id="wmap"><canvas id="wmc"></canvas><div style="display:flex;gap:8px"><button class="btn" id="wmlimpa">Limpar marcação</button><button class="btn" id="wmx">Fechar mapa</button></div></div>
@@ -312,7 +312,7 @@ body.aj #ajLantBtn,body.aj #ajFarBtn,body.aj #pedrow,body.aj #wheel{visibility:h
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const VERSAO='2027-01-01a';
+const VERSAO='2027-01-01b';
 {const f0=window.fetch.bind(window),vv=u=>(typeof u==='string'&&/\.(glb|png|jpe?g|webp|json)$/i.test(u)&&!/^(https?:|data:|blob:)/.test(u))?u+(u.includes('?')?'&':'?')+'v='+VERSAO:u;
  window.fetch=(u,o)=>f0(vv(u),o);const L0=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=function(u,...r){return L0.call(this,vv(u),...r)}}
 const $=id=>document.getElementById(id);
@@ -4632,7 +4632,28 @@ dd_g8_1800:{
    baixo:[[338,416],[410,418],[412,492],[386,532],[206,648],[186,641],[314,552],[335,500]],miolo:[[398,420],[400,488],[374,526],[198,642]],sob:[[200,659],[270,646],[390,609],[490,569]],fora:[[462,404],[488,540]],seta:[[436,420],[442,512],[412,552],[298,607]],re:[[284,614],[234,637]]})},
   {k:'frente',zr:1,zm:5.9,zq:7.08,u:[.55,2.15],v:[.6,1.6],px:[644,403],dx:0,tx:c=>farolG8(c,{linha:[[547,105],[480,130],[400,166],[312,213],[245,251],[216,277],[234,286],[286,281]],lente:[[228,272],[312,222],[400,174],[545,114],[548,162],[480,196],[350,258],[262,284]],baixo:[[500,158],[412,202]],alto:[[322,246]]})},
   {k:'teto',plano:1,zr:-1,zm:6.5,u:[-1.25,1.25],v:[4.15,4.45],px:[750,90],tx(c){c.R(g=>{g.lin([[276,52],[474,52]],10,1);g.poli([[34,62],[74,48],[72,60],[38,70]],.9);g.poli([[716,62],[676,48],[678,60],[712,70]],.9)})}},
-  {k:'freio',plano:1,zr:-1,zm:6.5,u:[-.5,.5],v:[2.7,2.9],px:[300,60],tx(c){c.G(g=>{g.lin([[62,31],[238,31]],9,1)})}}]}};
+  {k:'freio',plano:1,zr:-1,zm:6.5,u:[-.5,.5],v:[2.7,2.9],px:[300,60],tx(c){c.G(g=>{g.lin([[62,31],[238,31]],9,1)})}}]},
+rodoviario_viaggio_1050:{
+ halos:[{t:'farol',x:1.08,y:1.07,z:9.38,w:.85,h:.6},{t:'alto',x:1.0,y:.93,z:9.46,w:.5,h:.4},{t:'lanterna',x:1.05,y:1.16,z:-3.44,w:.62,h:.9},{t:'re',x:.96,y:.98,z:-3.46,w:.34,h:.3},{t:'seta',x:1.05,y:1.07,z:9.4,w:.8,h:.5},{t:'seta',x:1.15,y:1.15,z:-3.42,w:.45,h:.55}],
+ zonas:[{k:'tras',zr:-1,zm:2.6,zq:3.4,u:[.55,1.85],v:[.5,2.3],px:[644,891],dx:0,tx:c=>traseiraG8(c,{
+   fundo:[[224,384],[330,432],[410,476],[430,570],[430,632],[330,656],[116,702],[214,610],[226,490]],cima:[[238,418],[300,445],[312,482],[312,503],[234,499]],topo:[[229,393],[320,433],[392,473],[408,518]],
+   baixo:[[230,516],[312,520],[306,560],[275,592],[150,688],[134,684],[210,620],[228,572]],miolo:[[300,522],[294,556],[264,584],[146,681]],sob:[[146,694],[220,673],[330,648],[422,625]],fora:[[402,532],[417,600]],seta:[[352,508],[366,545],[350,586],[246,636]],re:[[234,642],[190,665]]})},
+  {k:'frente',zr:1,zm:8.5,zq:9.6,u:[.35,1.85],v:[.5,1.5],px:[644,429],dx:0,tx:c=>farolG8(c,{linha:[[612,136],[540,154],[450,180],[340,223],[236,267],[219,281],[236,292],[292,288]],lente:[[230,280],[320,235],[450,186],[612,142],[620,182],[440,236],[262,286]],baixo:[[540,180],[440,209]],alto:[[342,246]]})},
+  {k:'teto',plano:1,zr:-1,zm:2.6,u:[-1.25,1.25],v:[3.15,3.45],px:[750,90],tx(c){c.R(g=>{g.lin([[318,42],[432,42]],9,1);g.poli([[72,58],[106,44],[106,56],[76,66]],.9);g.poli([[678,58],[644,44],[644,56],[674,66]],.9)})}},
+  {k:'freio',plano:1,zr:-1,zm:2.6,u:[-.5,.5],v:[1.95,2.15],px:[300,60],tx(c){c.G(g=>{g.lin([[108,31],[192,31]],9,1)})}}]},
+rodoviario_g7_ld:{
+ halos:[{t:'farol',x:.93,y:.93,z:10.9,w:.8,h:.6},{t:'alto',x:1.1,y:.98,z:10.82,w:.6,h:.45},{t:'lanterna',x:1.07,y:1.48,z:-3.9,w:.55,h:.95},{t:'re',x:1.09,y:1.19,z:-3.9,w:.4,h:.4},{t:'seta',x:1.22,y:1.05,z:10.65,w:.7,h:.45},{t:'seta',x:1.08,y:1.08,z:-3.9,w:.55,h:.32}],
+ zonas:[{k:'tras',zr:-1,zm:2.9,zq:3.86,u:[.55,1.85],v:[.5,2.3],px:[644,891],dx:4,kR:1.3,tx:c=>traseiraG7(c,{
+   fundo:[[248,262],[330,276],[382,322],[440,440],[462,584],[380,600],[150,656],[222,540],[240,420]],painel:[[250,272],[332,286],[336,500],[228,508],[243,400]],
+   filas:[[262,290,318,298],[260,315,320,323],[258,360,322,366],[256,384,322,390],[254,408,321,414],[252,432,320,438],[249,456,319,462],[246,480,318,486]],redonda:[289,553,27],base:[[386,572],[330,588],[206,615]],n:10})},
+  {k:'frente',zr:1,zm:9.7,zq:10.94,u:[.35,1.85],v:[.5,1.5],px:[644,429],dx:0,pos:.4,tx:c=>farolG7(c,{lente:[[130,250],[300,208],[450,180],[585,158],[585,200],[420,240],[240,280]],baixo:[242,246,19],alto:[350,221,16],seta:[[[440,190],[584,162],[586,196],[446,226]],[[603,157],[642,149],[642,183],[603,192]]],ordem:[[440,205],[642,166]],neblina:[[272,378],[298,358],[370,350],[356,368],[300,390],[272,394]]})},
+  {k:'teto',plano:1,zr:-1,zm:2.9,u:[-1.25,1.25],v:[3.6,3.9],px:[750,90],tx(c){c.R(g=>{g.lin([[315,52],[435,52]],9,1);g.poli([[70,58],[106,42],[108,55],[76,68]],.95);g.poli([[680,58],[644,42],[642,55],[674,68]],.95)})}},
+  {k:'freio',plano:1,zr:-1,zm:2.9,u:[-.5,.5],v:[3.02,3.22],px:[300,60],tx(c){c.G(g=>{g.lin([[92,30],[208,30]],10,1)})}}]}};
+/* família G7: grade de LEDs, lâmpada redonda (ré) e fileira de LEDs na base (seta); na frente, dois focos redondos e a seta na ponta de fora */
+function traseiraG7(c,K){c.R(g=>{g.poli(K.fundo,.07);g.poli(K.painel,.3);for(const[a,b,d,e]of K.filas)for(let i=0;i<3;i++)g.circ(a+(d-a)*i/2,b+(e-b)*i/2,8.5,1)});
+ const L=K.base;let tot=0;const S=[];for(let i=1;i<L.length;i++){const l=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);S.push([L[i-1],L[i],tot,l]);tot+=l}
+ c.G(g=>{g.lin(L,13,.28);for(let i=0;i<K.n;i++){const d=tot*i/(K.n-1),s=S.find(q=>d<=q[2]+q[3]+1e-6)||S[S.length-1],t=(d-s[2])/s[3];g.circ(s[0][0]+(s[1][0]-s[0][0])*t,s[0][1]+(s[1][1]-s[0][1])*t,6.5,1)}});c.A(L);c.B(g=>{g.circ(K.redonda[0],K.redonda[1],K.redonda[2]*.95,.75);g.circ(K.redonda[0],K.redonda[1],K.redonda[2]*.4,1)})}
+function farolG7(c,K){const foco=(g,[x,y,r])=>{g.circ(x,y,r*1.15,.55);g.circ(x,y,r*.7,1)};c.R(g=>K.seta.forEach(p=>g.poli(p,.9)));c.A(K.ordem);c.G(g=>{g.poli(K.lente,.07);foco(g,K.baixo);if(K.neblina)g.poli(K.neblina,.85)});c.B(g=>foco(g,K.alto))}
 /* família G8: mesmas peças, com os pontos de cada modelo */
 function traseiraG8(c,K){c.R(g=>{g.poli(K.fundo,.1);g.poli(K.cima,.8);g.lin(K.topo,6,.95);g.poli(K.baixo,.8);g.lin(K.miolo,4,1);g.lin(K.sob,11,.95);g.lin(K.fora,4,.65)});c.G(g=>g.lin(K.seta,12,1));c.A(K.seta);c.B(g=>g.lin(K.re,12,1))}
 function farolG8(c,K){const foco=(g,q)=>{const[x,y]=q;g.poli([[x-25,y+1],[x+13,y-16],[x+26,y-5],[x-10,y+16]],.55);g.circ(x,y,12,1)};c.R(g=>g.lin(K.linha,8,1));c.A(K.linha);c.G(g=>{g.poli(K.lente,.07);K.baixo.forEach(q=>foco(g,q))});c.B(g=>K.alto.forEach(q=>foco(g,q)))}
@@ -4674,14 +4695,14 @@ function luzDesPoe(root,M,G2){if(!M.luzDes||!M.luzDes.length)return;G2.luzDes=[]
    uniforms:{t:{value:luzTex(L.id,L.Z)},cR:{value:new THREE.Vector3()},cG:{value:new THREE.Vector3()},cB:{value:new THREE.Vector3()},pR:{value:2},pG:{value:2}},
    vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:'uniform sampler2D t;uniform vec3 cR,cG,cB;uniform float pR,pG;varying vec2 u;void main(){if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)discard;vec4 q=texture2D(t,u);float r=q.r*(1.-smoothstep(pR-.03,pR+.03,q.a)),g=q.g*(1.-smoothstep(pG-.03,pG+.03,q.a));vec3 c=cR*r+cG*g+cB*q.b;float m=max(c.r,max(c.g,c.b));if(m<.004)discard;c+=vec3(.55,.42,.3)*max(0.,m-.85);gl_FragColor=vec4(min(c,vec3(1.)),min(1.,m));}'});
-  const q=new THREE.Mesh(L.g,m);q.name='luzDes';q.renderOrder=3;q.userData.luzDes=true;q.visible=false;root.add(q);G2.luzDes.push({q,m,U:m.uniforms,k:L.Z.k,s:L.s})}}
+  const q=new THREE.Mesh(L.g,m);q.name='luzDes';q.renderOrder=3;q.userData.luzDes=true;q.visible=false;root.add(q);G2.luzDes.push({q,m,U:m.uniforms,k:L.Z.k,Z:L.Z,s:L.s})}}
 /* modelo com desenho próprio: as peças de farol/lanterna do painel (frente e trás) não entram por cima; as laterais, vidros e tampas continuam */
 function semLuzPeca(o,cfg){if(!cfg||!o.luzDes)return cfg;const L=(cfg.pecas||[cfg]).filter(p=>{const D=LDES[p.des];return D&&(!D.c||!D.c.length||(p.lat!=null?p.lat:D.lat))});return L.length?{...cfg,pecas:L}:null}
 function luzDesSync(o,dt){const A=G.ajL&&G.ajL.v===o?G.ajL.teste:null,lz=A?A.luz:o.lights||0,fr=A?A.freio:o.brk,re=A?A.re:o.on&&(o.gear<0||o.sel==='R'),hz=A?A.seta:o.haz,dia=G.day==null?1:G.day;
  o._sc=G.blink?Math.min(1.1,(o._sc||0)+(dt||.016)*4.5):0;/* a seta corre de fora para dentro em ~0,25 s */
  for(const L of o.luzDes){const U=L.U,z=(v,a,b,c,k)=>v.value.set(a*k,b*k,c*k),sl=L.s>0?o.indL||hz:L.s<0?o.indR||hz:false;let tem=0;const p=(v,a,b,c,k)=>{z(v,a,b,c,k);if(k>0)tem=1};
-  if(L.k==='tras'){p(U.cR,1,.045,.03,fr?1.45:lz?(dia<.5?.8:.9):0);p(U.cG,1,.5,.02,sl&&G.blink?1.2:0);p(U.cB,1,1,1,re?1.1:0);U.pG.value=o._sc}
-  else if(L.k==='frente'){const s=sl;if(s){p(U.cR,1,.52,.02,G.blink?1.2:0);U.pR.value=o._sc}else{p(U.cR,.93,.97,1,o.on||lz?(lz?.8:1.05):0);U.pR.value=2}p(U.cG,1,.97,.88,lz?1.2:0);p(U.cB,1,.98,.92,lz===2?1.25:0)}
+  if(L.k==='tras'){p(U.cR,1,.045,.03,(fr?1.45:lz?(dia<.5?.8:.9):0)*(L.Z.kR||1));p(U.cG,1,.5,.02,sl&&G.blink?1.2:0);p(U.cB,1,1,1,re?1.1:0);U.pG.value=o._sc}
+  else if(L.k==='frente'){const s=sl;if(s){p(U.cR,1,.52,.02,G.blink?1.2:0);U.pR.value=o._sc}else if(L.Z.pos){p(U.cR,1,.55,.04,lz?L.Z.pos:0);U.pR.value=2}/* sem filete diurno: luz de posição âmbar fraca */else{p(U.cR,.93,.97,1,o.on||lz?(lz?.8:1.05):0);U.pR.value=2}p(U.cG,1,.97,.88,lz?1.2:0);p(U.cB,1,.98,.92,lz===2?1.25:0)}
   else if(L.k==='teto')p(U.cR,1,.05,.03,lz?.85:0);else if(L.k==='freio')p(U.cG,1,.05,.03,fr?1.3:0);
   L.q.visible=!!tem}}
 /* 243: setas — separa os triângulos pelo lado em que estão (x>0 = esquerda); alguns modelos vieram com o nome trocado e com pedaços soltos do outro lado */
@@ -5402,7 +5423,7 @@ try{G.lantLocal=JSON.parse(localStorage.getItem('sb_lant_aj')||'{}')||{}}catch(e
 /* ver: versão do modelo; ajuste feito para o modelo antigo não vale no novo */
 const lantOk=(c,def)=>c&&!c.off&&(c.ver||1)===(def.prof.lantVer||1);
 const lantCfg=def=>(G.lantPrev&&G.lantPrev.id===def.id?G.lantPrev.cfg:null)||(lantOk(G.lantLocal[def.id],def)?G.lantLocal[def.id]:null)||(lantOk(G.lantArq[def.id],def)?G.lantArq[def.id]:null)||null;
-function refazLant(v){if(!v||!v.glbRoot||!v.busId)return;const def=busDef(v.busId),cfg=lantCfgV(v,def);
+function refazLant(v){if(!v||!v.glbRoot||!v.busId)return;const def=busDef(v.busId);let cfg=lantCfgV(v,def);
  if(v.lant&&v.lant.g){if(v.lant.g.parent)v.lant.g.parent.remove(v.lant.g);v.lant.g.traverse(m=>{if(m.isMesh&&!m.geometry.userData.cache)m.geometry.dispose()})}
  v.lant=null;cfg=semLuzPeca(v,cfg);if(cfg){try{v.lant=montarLant(v.glbRoot.userData.susp||v.glbRoot,cfg,def.id)}catch(e){console.warn('lanterna',e)}}if(v.setGLB)v.setGLB.lant=v.lant;try{tingirTampa(v)}catch(e){}}
 const refazLantId=id=>{G.lantRev=(G.lantRev||0)+1;for(const v of [...new Set([BUS,BUS2,TRUCK,...PV,...AI.map(a=>a.v)])])if(v.busId===id)refazLant(v)};
@@ -5421,14 +5442,14 @@ function trocarAjLant(id){const A=G.aj,def=busDef(id);G.lantPrev=null;A.id=id;A.
    CAM.yaw=.42;CAM.pitch=-.05;CAM.zoom=.62;desenharAjLant()}},200)}
 function aplicarAjLant(){const A=G.aj;desenharAjLant();clearTimeout(A.tRef);A.tRef=setTimeout(()=>{if(G.aj!==A)return;G.lantPrev={id:A.id,cfg:A.cfg};if(A.v&&A.v.busId===A.id)refazLant(A.v);else refazLantId(A.id)},120);return;G.lantPrev={id:A.id,cfg:A.cfg};refazLantId(A.id);desenharAjLant()}
 const alvoAjLant=()=>{const C=G.aj.cfg;return C.pecas?(G.aj.peca>=0&&C.pecas[G.aj.peca]?[C.pecas[G.aj.peca]]:C.pecas):[C]};
-function fecharAjLant(){const A=G.aj;if(!A)return;clearInterval(A.tm);G.lantPrev=null;if(A.id)refazLantId(A.id);A.el.remove();G.time=A.t0;G.aj=null;CAM.idle=9;document.body.classList.remove('aj')}
+function fecharAjLant(){const A=G.aj;if(!A)return;clearInterval(A.tm);clearTimeout(A.tRef);G.lantPrev=null;A.el.remove();G.time=A.t0;G.aj=null;CAM.idle=9;document.body.classList.remove('aj');if(A.id)try{refazLantId(A.id)}catch(e){console.warn('peças',e)}}
 function exportarLant(){const tudo={...G.lantArq,...G.lantLocal},txt=JSON.stringify(tudo,null,1);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='lanternas-ajustes.json';document.body.appendChild(a);a.click();
  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Baixado: lanternas-ajustes.json. Suba na raiz do repositório para valer para todos.',5000)}
 function desenharAjLant(){const A=G.aj;if(!A)return;let C=A.cfg;
  const bt=(id,t,cor)=>`<button data-l="${id}"${cor?` style="background:${cor}"`:''}>${t}</button>`;
  const ops=(NET.user&&!ehAdm()?FROTA.filter(b=>b.id===A.id):FROTA).map(b=>`<option value="${b.id}"${b.id===A.id?' selected':''}>${b.nome}</option>`).join('');
- let h=`<b>🔧 Peças</b><select data-l="modelo">${ops}</select>`;
+ let h=`<b>🔧 Peças</b><select data-l="modelo">${ops}</select>`;if(LUZDES[A.id])h+='<span style="color:#ffc46b">Farol e lanterna deste modelo já são desenhados: peças de luz da frente e de trás não aparecem. Laterais, vidros e tampas funcionam.</span>';
  if(!C){A.el.innerHTML=h+' <span>carregando o veículo…</span>'+bt('fechar','✖');ligarAjLant();return}
  if(!C.pecas){C=A.cfg={pecas:C.off?[]:[C]}}
  const grupo=(t,f)=>{const ks=Object.keys(LDES).filter(f);return ks.length?`<optgroup label="${t}">${ks.map(k=>`<option value="${k}">${LNOME[k]||k}</option>`).join('')}</optgroup>`:''};
