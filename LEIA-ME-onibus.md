@@ -784,3 +784,14 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - Ônibus com `skinMolde`: camadas, textos e logos salvos no sistema antigo não são mais desenhados (`aplicarLogo0`).
 - `skinPad`: nas folhas `moldeX`, o que é escuro no molde fica (janela do banheiro, grades), não é trocado pela cor do lado.
 - Invictus DD: a película de dentro não cobre mais a pintura do vidro; a camada de poeira (sujeira) saiu.
+
+## Atualização 252 · 02/01/2027 — luzes dos caminhões e portas da van
+- Caminhões com desenho próprio de luz (farol baixo/alto, seta, lanterna, freio e ré), como nos ônibus: 1113, 1518, 1620, 1618, Atego, Actros/4144, Cargo, Scania, Volvo, Volkswagen, Delivery, Hino, Isuzu, Tector, Kenworth. Medidas em `LUZDES` (bloco "252: caminhões").
+- A faixa refletiva e as lentes brancas/âmbar da traseira não acendem mais em vermelho.
+- Cabines brancas (1518, 1620, 4144, VW): sumiram as manchas pretas serrilhadas em volta do farol (`farolCabLimpa`).
+- Van de carga: freio de cima, letreiro e placa acompanham as portas de trás (`vanPortas`, `placaPorta`); placa no encaixe da porta; lado de dentro da porta liso.
+
+## Atualização 253 · 02/01/2027 — Viaggio 800 fora do jogo
+- `rodoviario_viaggio_800` entrou na lista `REMOV` (some da loja, da garagem e dos NPCs); os dois arquivos 3D dele (38 MB) saem do repositório. As peças avulsas "G8 Viaggio 800" (faróis, lanternas e vidros do painel) continuam.
+- Este pacote traz junto tudo da 252.
+- Irizar i6: luzes desenhadas pelas fotos reais (farol, filete de LED que vira seta, lanterna em J, seta, ré, luz do para-choque e freio de cima).
