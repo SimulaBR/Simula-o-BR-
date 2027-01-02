@@ -795,3 +795,6 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - `rodoviario_viaggio_800` entrou na lista `REMOV` (some da loja, da garagem e dos NPCs); os dois arquivos 3D dele (38 MB) saem do repositório. As peças avulsas "G8 Viaggio 800" (faróis, lanternas e vidros do painel) continuam.
 - Este pacote traz junto tudo da 252.
 - Irizar i6: luzes desenhadas pelas fotos reais (farol, filete de LED que vira seta, lanterna em J, seta, ré, luz do para-choque e freio de cima).
+
+## Atualização 254 · 02/01/2027 — vidro preto com skin
+- O vidro com pintura da skin ficava preto quando o efeito de vidro embaçado ligava (ar ligado em tempo úmido). O embaçado por fora saiu; ficou só o de dentro (chuva com o ar desligado), visto na câmera do motorista, e ele mantém a pintura.
