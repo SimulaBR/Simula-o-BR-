@@ -807,3 +807,7 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 256 · 02/01/2027 — Comil Invictus 1050 na largura certa
 - `rodoviario_invictus_1200` agora se chama Comil Invictus 1050 (o id continua o mesmo). Largura de 2,95 m para 2,60 m por `prof.escX` / `escLarg()`: encolhe de lado a lado ao abrir o modelo; luzes, portas e vidros acompanham.
 - A versão leve carregada junto com o ônibus do jogador passa pelos mesmos consertos do modelo normal.
+
+## Atualização 257 · 02/01/2027 — letreiro de LED em todos os ônibus
+- `LETR` guarda o lugar marcado pelo dono em cada frente (44 modelos; o Optimus DD tem dois). Mostra a cidade de destino (rodoviário), ou linha + ponto (urbano); nome comprido corre na tela; ônibus do trânsito mostram uma cidade sorteada.
+- Corrigido: o letreiro do G8 DD e o painel da cabine não mostravam o destino da viagem (`letrDest`).
