@@ -798,3 +798,12 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 
 ## Atualização 254 · 02/01/2027 — vidro preto com skin
 - O vidro com pintura da skin ficava preto quando o efeito de vidro embaçado ligava (ar ligado em tempo úmido). O embaçado por fora saiu; ficou só o de dentro (chuva com o ar desligado), visto na câmera do motorista, e ele mantém a pintura.
+
+## Atualização 255 · 02/01/2027 — Dois andares G8 1800 DD: vidros e molde de skin
+- Vidros recortados pela marcação do dono (vermelho), com a skin podendo pintar por cima; parede de dentro atrás do vidro retirada.
+- As 71 imagens da lataria viraram uma folha só (4096×2048, leve 2048×1024) no molde padrão, com retrovisores em quadro próprio. Aceita skin.
+- Letreiro de LED na frente (`prof.letr`, `letrFora`): mostra o destino da viagem; sem viagem, SIMULABR. Apaga com o ônibus desligado.
+
+## Atualização 256 · 02/01/2027 — Comil Invictus 1050 na largura certa
+- `rodoviario_invictus_1200` agora se chama Comil Invictus 1050 (o id continua o mesmo). Largura de 2,95 m para 2,60 m por `prof.escX` / `escLarg()`: encolhe de lado a lado ao abrir o modelo; luzes, portas e vidros acompanham.
+- A versão leve carregada junto com o ônibus do jogador passa pelos mesmos consertos do modelo normal.
