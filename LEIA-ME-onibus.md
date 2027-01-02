@@ -817,3 +817,8 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - As skins antigas desse modelo (formato quadrado 2048 × 2048) são convertidas pelo jogo na hora (`skinVelha`), sem reenviar nada.
 - **G6 exclusivo** (`rodoviario_03`): a versão leve, usada no trânsito e de longe, não recebia o molde branco e continuava com os logos antigos. Corrigido em `aiLeve`; vale para todos os exclusivos com molde próprio.
 - **G8 1800 DD**: a vista do teto na folha de skin estava espelhada; corrigida nos dois arquivos.
+
+## Atualização 259 · 02/01/2027 — largura de três modelos e Audace no molde padrão
+- Largura de 2,60 m: G8 1800 DD (era 2,81), New Road 380 (2,79) por `prof.escX`; Marcopolo Audace 2 eixos (2,78) gravada no próprio arquivo (`prof.escA` guarda a proporção). Altura e comprimento iguais.
+- **Audace 2 eixos** (`rodoviario_audace`): passa a usar o molde padrão (`skinMolde`, `vidroMolde`), com os vidros na folha; o desenho da folha é o mesmo de antes, então skin antiga continua valendo. Farol, seta, neblina, lanterna, ré e freio alto desenhados.
+- Ajuste de luz salvo no painel antes desta atualização é trazido para a largura nova (`escAjuste`).
