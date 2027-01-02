@@ -811,3 +811,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 ## Atualização 257 · 02/01/2027 — letreiro de LED em todos os ônibus
 - `LETR` guarda o lugar marcado pelo dono em cada frente (44 modelos; o Optimus DD tem dois). Mostra a cidade de destino (rodoviário), ou linha + ponto (urbano); nome comprido corre na tela; ônibus do trânsito mostram uma cidade sorteada.
 - Corrigido: o letreiro do G8 DD e o painel da cabine não mostravam o destino da viagem (`letrDest`).
+
+## Atualização 258 · 02/01/2027 — G7 Viaggio 1050 refeito e G6 exclusivo branco
+- **G7 Viaggio 1050** (`rodoviario_09`): vidros separados da lataria (marcação em verde), farol, seta, neblina, lanterna, freio e ré próprios, pintura branca sem "FATOR RP" e molde de skin no padrão dos outros (4096 × 2048).
+- As skins antigas desse modelo (formato quadrado 2048 × 2048) são convertidas pelo jogo na hora (`skinVelha`), sem reenviar nada.
+- **G6 exclusivo** (`rodoviario_03`): a versão leve, usada no trânsito e de longe, não recebia o molde branco e continuava com os logos antigos. Corrigido em `aiLeve`; vale para todos os exclusivos com molde próprio.
+- **G8 1800 DD**: a vista do teto na folha de skin estava espelhada; corrigida nos dois arquivos.
