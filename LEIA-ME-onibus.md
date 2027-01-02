@@ -778,3 +778,9 @@ Um som só para ônibus e caminhões, separado do áudio enviado (pasta `sons`):
 - `rodoviario_2e` (normal e leve): lataria, portas, bagageiros, tampa do motor e retrovisores numa folha só (4096×2048, leve 2048×1024), no desenho dos outros moldes. Saíram as skins próprias (`g7_skins` continua na pasta porque o G7 1200 ainda usa) e as peças que só elas ligavam (rodas de aço, logos).
 - Ficha: `skinMolde`, `vidroMolde`, `skinMat:["farbschema_tex1"]` e `vidroPinta:["farbschema_tex7"]` (vidro lateral de fora aceita pintura; para-brisa e janelas da cabine não).
 - `exclusivo(def)` agora é só quem ainda usa skins próprias. Cabine, portas e animações seguem pela ficha `exclusivo`/`cabPropria`.
+
+## Atualização 251 · 01/01/2027 — molde de skin em todos os exclusivos
+- G7 1200, G6 K380, Paradiso G6 e os 6 Invictus DD: `MOLDEX`/`moldeX()` reendereça a pintura ao abrir o modelo para a folha no desenho padrão (`modelos/onibus/moldes/<id>.webp` e `_leve.webp`). Os .glb não mudam. O G7 1050 continua com o .glb da 250.
+- Ônibus com `skinMolde`: camadas, textos e logos salvos no sistema antigo não são mais desenhados (`aplicarLogo0`).
+- `skinPad`: nas folhas `moldeX`, o que é escuro no molde fica (janela do banheiro, grades), não é trocado pela cor do lado.
+- Invictus DD: a película de dentro não cobre mais a pintura do vidro; a camada de poeira (sujeira) saiu.
